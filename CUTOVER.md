@@ -1,6 +1,21 @@
 # CUTOVER — making this repo the real shauna.dev
 
-Status: **COMPLETE — all 7 steps done 2026-08-13.**
+> ## SUPERSEDED 2026-08-19 — everything below is history
+>
+> **This repo is RETIRED and no longer serves shauna.dev.** The 2026-08-13 move
+> described below was reversed six days later: shauna.dev became the primary
+> address for the portfolio itself, the link-in-bio page was ported back into
+> `shaunagits/portfolio-2026` as `/links`, and the `shauna-dev` Netlify project
+> was DELETED. shauna.dev is now a domain on the `byshauna` project.
+>
+> **Do not follow anything below.** The runbook for the reversal, its
+> verification and the two steps still outstanding are in portfolio-2026's
+> `DOMAIN-SWAP.md`. See README.md here for where the page lives now.
+>
+> Kept as the record of the 2026-08-13 move, and for rule 3 in particular (the
+> Netlify API must not be used for domain moves), which is still true.
+
+Status (as of 2026-08-13, now HISTORY): **COMPLETE — all 7 steps done 2026-08-13.**
 
 `shauna.dev` and `www.shauna.dev` are served by the `shauna-dev` Netlify
 project from this repo, on their own certificate. `www` 301s to the apex.
