@@ -1,6 +1,6 @@
 ---
 /**
- * Link-in-bio page, served at https://shauna.dev/links/.
+ * Link-in-bio page, served at https://shauna.digital/links/ (business card QR: /card).
  *
  * 2026-09-26: rebuilt as a single profile card (a "microsite" card): a photo
  * mosaic of recent work, the avatar overlapping it with a verified badge, the
@@ -72,7 +72,9 @@ const UI = {
 const title = 'Shauna Arnold · Designer and developer';
 const description =
   'Shauna Arnold takes websites, web apps and AI tools from idea to live, from Honolulu. Recent work, and how to get in touch.';
-const canonical = 'https://shauna.dev/links/';
+// Derived from `site` in astro.config.mjs so a domain change is a one-line edit.
+const canonical = new URL('/links/', Astro.site);
+const ogImage = new URL('/images/og-image.jpg', Astro.site);
 ---
 
 <!doctype html>
@@ -98,13 +100,13 @@ const canonical = 'https://shauna.dev/links/';
     <meta property="og:description" content={description} />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://shauna.dev/images/og-image.jpg" />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://shauna.dev/images/og-image.jpg" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#F2F5F6" />
   </head>
 

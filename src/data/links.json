@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "Drives the link-in-bio page at https://shauna.dev/links/ (src/pages/links.astro).",
+    "Drives the link-in-bio page at https://shauna.digital/links/ (src/pages/links.astro).",
     "",
     "2026-09-26: the page is now ONE profile card, modelled on a microsite card:",
     "a photo mosaic of recent work, the avatar overlapping it, name + verified",

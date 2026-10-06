@@ -11,11 +11,12 @@ const {
   description = 'Designer and developer building websites, web apps, and AI tools for founders, small teams, and nonprofits. Nike & Apple production background. Based in Hawaii.',
 } = Astro.props;
 
-// Primary domain is shauna.dev as of the 2026-08-19 swap; shauna.digital 301s
-// here at the Netlify level. `site` is set in astro.config.mjs — the canonical
+// Primary domain is shauna.digital (2026-10-06); shauna.dev 301s here at the
+// Netlify level. `site` is set in astro.config.mjs — the canonical
 // is per-page so the redirect target search engines consolidate on is always
 // the page itself, not the homepage.
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/og-image.jpg', Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -40,13 +41,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://shauna.dev/images/og-image.jpg" />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://shauna.dev/images/og-image.jpg" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#FFFFFF" />
   </head>
   <body>
