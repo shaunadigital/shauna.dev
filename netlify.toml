@@ -13,6 +13,14 @@
 # from the retired shauna-dev Netlify project in the same swap, so the 301s
 # that used to bridge it are gone.
 
+# Business card QR code -> link-in-bio page. Deliberately a 302, not a 301:
+# browsers cache 301s hard, and a 302 lets the card point somewhere else later
+# without reprinting it.
+[[redirects]]
+  from = "/card"
+  to = "/links/"
+  status = 302
+
 # ---------------------------------------------------------------------------
 # Security headers. The site is fully static, so it can afford a tight policy.
 # script-src/style-src need 'unsafe-inline' because Astro inlines the small

@@ -38,12 +38,16 @@
   .hero-eyebrow { color: var(--accent-ink); margin-bottom: 1.9rem; display: flex; align-items: center; gap: 14px; }
   .hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--primary); }
   .hero-title {
-    font-family: var(--font-display); font-weight: 400;
-    font-size: clamp(2.5rem, 6.4vw, 5.5rem); line-height: 1.0; letter-spacing: -0.025em; max-width: 20ch;
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(2.5rem, 6.4vw, 5.5rem); line-height: 1.0; letter-spacing: -0.025em;
+    /* 22ch, not 20: Funnel Display is wider than Fraunces and 20ch left "too." alone
+       on a third line at desktop. balance guards odd in-between widths. */
+    max-width: 22ch; text-wrap: balance;
   }
   /* keeps "& AI tools" together so it wraps to line 2 as one unit */
   .hero-title .nb { white-space: nowrap; }
-  .hero-title em { font-style: normal; color: var(--primary); position: relative; }
+  /* Funnel has no italic: "build" is teal + bold, as on the business card. */
+  .hero-title em { font-style: normal; font-weight: 700; color: var(--primary); position: relative; }
   .hero-title em::after { content: ''; position: absolute; left: 0; bottom: 0.04em; height: 0.07em; width: 0; background: var(--accent); border-radius: 3px; transition: width 0.9s 0.35s var(--ease); }
   .hero-title.is-visible em::after { width: 100%; }
   /* keeps the role on one line so it wraps as a unit on phones */

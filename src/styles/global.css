@@ -54,8 +54,11 @@
   --c-accent: var(--primary);
 
   /* Typography */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Funnel Display + Funnel Sans match the business card (2026-10-06). Loaded weights:
+     Display 500/700, Sans 400/500, Mono 400/500. Ask only for those, or the browser
+     fakes a bold. Neither Funnel face is loaded in italic. */
+  --font-display: 'Funnel Display', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Funnel Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Layout */
@@ -99,6 +102,9 @@ body {
   position: relative;
 }
 img, video { display: block; max-width: 100%; }
+/* Funnel Display sets wider than Fraunces did; balance stops headings leaving one word
+   alone on the last line (e.g. project card titles). */
+h1, h2, h3 { text-wrap: balance; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
