@@ -1,5 +1,5 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
-updated 2026-10-08 (Waikīkī homepage designed on the canvas, header fix live; session closing)
+updated 2026-10-09 (short session: reopened the Waikīkī canvas, verified state, no code changes)
 
 ## Hosting (since 2026-10-07)
 - THIS repo = shauna.dev only (Netlify "byshauna"). Push to `main` = prod deploy. Never without Shauna's OK.
@@ -7,13 +7,16 @@ updated 2026-10-08 (Waikīkī homepage designed on the canvas, header fix live; 
   stories, about, contact, /links, /card. Edits to links/card here do NOT reach shauna.digital.
 - shauna.digital/work/* 301s to shauna.dev. No blog on shauna.digital; old posts stay here.
 
-## State (verified 2026-10-08)
-- origin/main == edee71d. LIVE: Dusk theme (day/dusk switch), composer demo, Hawaiʻi 311 card, and the
-  header fix (edee71d: header stays clear at the top on short windows; it went solid at scrollY 0 because
-  the marker sat inside the 90px rootMargin). Shauna pushed these herself (`git push origin redesign-v2:main`).
-- Local redesign-v2 is 1 ahead of origin/redesign-v2 (edee71d only went to main). Harmless; next push of
-  the branch syncs it: `cd ~/Desktop/claudecode/shauna.digital/portfolio && git push origin redesign-v2`
-- check-ui: all 6 checks pass on source. Its dist/ step needs a build, which fails in the Cowork VM
+## State (verified 2026-10-09)
+- origin/main == 5bbf0f4 (Shauna's README + .github/screenshot.jpg commit, 2026-10-09). It sits on top of
+  edee71d, so LIVE is still: Dusk theme (day/dusk switch), composer demo, Hawaiʻi 311 card, header fix.
+- redesign-v2 == origin/redesign-v2 == b3d49a1 (in sync). main has 1 commit (5bbf0f4) that redesign-v2
+  lacks; redesign-v2 has 2 (handoff + Direction C icons) that main lacks. Before branching for the
+  homepage build, merge main in: `cd ~/Desktop/claudecode/shauna.digital/portfolio && git merge origin/main`
+- Git housekeeping (2026-10-09): a fetch from the Cowork VM left .git/objects/maintenance.lock (moved to
+  .git/stale-maintenance-lock-20261009) and ~45 .git/objects/*/tmp_obj_* files. Both are harmless; delete
+  on the Mac when convenient: `cd ~/Desktop/claudecode/shauna.digital/portfolio && rm -f .git/stale-maintenance-lock-* && find .git/objects -name 'tmp_obj_*' -delete`
+- check-ui: all 6 checks pass on source (re-run 2026-10-09). Its dist/ step needs a build, which fails in the Cowork VM
   (rollup linux module); run on the Mac: `cd ~/Desktop/claudecode/shauna.digital/portfolio && npm run build`
 - Still TEMPORARY in netlify.toml: /work and /work/ -> /#work. Other case studies are the OLD design.
 
@@ -48,7 +51,7 @@ The boards are the spec; their current Tweak defaults are the chosen settings. S
 Curated gallery of Shauna's paintings that re-themes the whole site. Step 0 (Dusk) is live. Remaining
 plan is in DECISIONS 2026-10-07. Needs Shauna's paintings (ask where they are).
 
-## Next (in order; Shauna to confirm item 1)
+## Next (in order; Shauna to confirm item 1, still unanswered as of 2026-10-09)
 1. Build the Waikīkī homepage on a preview branch from the canvas boards; preview before prod.
 2. Paint a theme (above). 3. Rebuild other case studies in v2, then drop the /work redirect.
 4. 808alerts.com card + résumé line (read ../808-alert/CLAUDE.md). TMK Reports OFF until Shauna says fixed.
