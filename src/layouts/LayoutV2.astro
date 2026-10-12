@@ -2,10 +2,11 @@
 import '../styles/v2.css';
 import SiteHeader from '../components/v2/SiteHeader.astro';
 import SiteFooter from '../components/v2/SiteFooter.astro';
-interface Props { title?: string; description?: string; headerOverHero?: boolean }
+interface Props { title?: string; description?: string; headerOverHero?: boolean; bare?: boolean }
 const {
   title = 'Shauna Arnold · Product designer + developer',
   headerOverHero = false,
+  bare = false, // no header or footer (the under-construction homepage)
   description = 'Product designer and developer in Hawaiʻi. Design systems, icons and motion, built in code: software people can trust, for animal rescue, field teams and AI-assisted workflows.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -50,9 +51,9 @@ const ld = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <SiteHeader overHero={headerOverHero} />
+    {!bare && <SiteHeader overHero={headerOverHero} />}
     <main id="main"><slot /></main>
-    <SiteFooter />
+    {!bare && <SiteFooter />}
   </body>
 </html>
 <style is:global>
