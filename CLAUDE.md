@@ -6,7 +6,7 @@ Durable rules for this repo. Edit only with Shauna's approval.
 1. HANDOFF.md — current state + what's open. Always read first.
 2. This file (CLAUDE.md) — durable design/structure/deploy rules.
 3. DECISIONS.md — the reasoning behind locked choices (don't re-litigate these).
-4. DEPLOY.md — how to ship (Netlify auto-deploys on push to `main`; never push without approval).
+4. DEPLOY.md — how to ship (Netlify auto-deploys on push to `main`; default is to ship (Shauna, 2026-10-11): push finished, checked work to `main`; a push IS a prod deploy; hold only when Shauna says to).
 Recalled memories (Netlify account, Formspree, hosting topology, working style) load automatically.
 
 ## What this is
@@ -93,7 +93,7 @@ Astro static site. Goal: personal brand
 - Netlify, auto-deploys on push to `main`. Preview via Netlify CLI before promoting.
 - Netlify project is "byshauna" (id f63775ef-f653-4328-bf37-d5270d1882f2) on the PERSONAL
   account shauna.coy@gmail.com — NOT the AAO account, which has no portfolio site.
-- NEVER push to main without Shauna's approval. See DEPLOY.md.
+- Default is to ship: push finished, checked work to `main` unless Shauna says to hold (changed 2026-10-11; was "never without approval"). See DEPLOY.md.
 
 ## Hosting topology for shauna.digital (verified 2026-07-16 via live DNS)
 - WEB hosting: Netlify (apex A -> 75.2.60.5; www CNAME -> byshauna.netlify.app; Server: Netlify).

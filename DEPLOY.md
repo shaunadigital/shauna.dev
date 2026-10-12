@@ -6,7 +6,7 @@ domain since 2026-10-07). shauna.digital is a different site and project now
 ("shauna-digital", repo folder ../shauna-digital); deploying this repo does not touch it.
 
 ## Rule
-NEVER push to `main` without Shauna's approval — a push IS a production deploy.
+Default (Shauna, 2026-10-11): push finished, checked work to `main` unless Shauna says to hold. A push IS a production deploy, so check it first. (Until 2026-10-11 the rule was "never without approval".)
 
 ## Standard change flow
 1. Make the change on a branch or on `main` locally (don't push yet).

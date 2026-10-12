@@ -335,3 +335,23 @@ Locked reasoning. Append new decisions; don't rewrite history.
 ## 2026-10-07: Header stays transparent at the top
 - Fix: solid only when the marker has scrolled off the top (`!isIntersecting && top < 90`). On short
   windows the marker sat inside the -90px rootMargin at scrollY 0, so the bar went solid with no scroll.
+
+## 2026-10-11: Project detail template (canvas design, not built)
+- One simple, image-led template for every project instead of the long story-style case study. Reason:
+  images are what matter and what Shauna can keep up to date per project; long stories are not.
+- Text is limited to title, one-line summary, Role, Type, Year, Tools, Challenge, Solution. Title and
+  summary line were added by Claude (every page needs a title; the line gives the hero context). Approved.
+- Hero kept before the facts, not facts-first. Reason: standard for image-led portfolios; facts-first suits
+  text-heavy case studies, the opposite of the goal.
+- Type appears once, in the facts row. The small Type label above the title was dropped as a duplicate.
+- Hero is a device group (browser + phone or tablet, or three phones), not one full-bleed screen. Reason:
+  most projects have several parts, and small screens protect client data. Supersedes the full-bleed
+  single-image hero tried earlier the same session. The grey band still runs full width.
+- Layout is settled in a wireframe on the Waikīkī page first; it gets the Waikīkī style only if that
+  direction goes live. A copy in shauna.digital's style was added to that page with placeholders.
+- The template REPLACES the shauna.digital "Project story page" (Shauna). One page type on both sites.
+- Phone mockups section is optional; skip it when the hero is Three phones, so phones do not show twice.
+- Image slot sizes stay as drawn. Shauna protects client data in the images herself (rejected: shrinking
+  the in situ and screenshot slots).
+- Deploy rule changed (Shauna): portfolio now ships by default like shauna-digital. Push finished, checked
+  work to `main` unless she says to hold. Supersedes "never push to main without approval".

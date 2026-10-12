@@ -1,28 +1,25 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
-updated 2026-10-09 (short session: reopened the Waikīkī canvas, verified state, no code changes)
+updated 2026-10-11 (design session: project detail template on the canvas, no code changes)
 
 ## Hosting (since 2026-10-07)
-- THIS repo = shauna.dev only (Netlify "byshauna"). Push to `main` = prod deploy. Never without Shauna's OK.
+- THIS repo = shauna.dev only (Netlify "byshauna"). Push to `main` = prod deploy. Default is to ship finished, checked work (Shauna, 2026-10-11).
 - shauna.digital is a separate repo `../shauna-digital` (Netlify "shauna-digital"): home, services, results,
   stories, about, contact, /links, /card. Edits to links/card here do NOT reach shauna.digital.
 - shauna.digital/work/* 301s to shauna.dev. No blog on shauna.digital; old posts stay here.
 
-## State (verified 2026-10-09)
-- origin/main == 5bbf0f4 (Shauna's README + .github/screenshot.jpg commit, 2026-10-09). It sits on top of
-  edee71d, so LIVE is still: Dusk theme (day/dusk switch), composer demo, Hawaiʻi 311 card, header fix.
-- redesign-v2 == origin/redesign-v2 == b3d49a1 (in sync). main has 1 commit (5bbf0f4) that redesign-v2
-  lacks; redesign-v2 has 2 (handoff + Direction C icons) that main lacks. Before branching for the
-  homepage build, merge main in: `cd ~/Desktop/claudecode/shauna.digital/portfolio && git merge origin/main`
-- Git housekeeping (2026-10-09): a fetch from the Cowork VM left .git/objects/maintenance.lock (moved to
-  .git/stale-maintenance-lock-20261009) and ~45 .git/objects/*/tmp_obj_* files. Both are harmless; delete
-  on the Mac when convenient: `cd ~/Desktop/claudecode/shauna.digital/portfolio && rm -f .git/stale-maintenance-lock-* && find .git/objects -name 'tmp_obj_*' -delete`
-- check-ui: all 6 checks pass on source (re-run 2026-10-09). Its dist/ step needs a build, which fails in the Cowork VM
+## State (verified 2026-10-11)
+- main and redesign-v2 are the same commit and both pushed (2026-10-11: origin/main merged into
+  redesign-v2, then main fast-forwarded). Site code is unchanged, so LIVE is still: Dusk theme (day/dusk
+  switch), composer demo, Hawaiʻi 311 card, header fix. Direction C icon SVGs are in design/, not wired in.
+- Git housekeeping done 2026-10-11 (stale maintenance locks and tmp_obj files removed).
+- check-ui: all 6 checks pass on source (re-run 2026-10-11). Its dist/ step needs a build, which fails in the Cowork VM
   (rollup linux module); run on the Mac: `cd ~/Desktop/claudecode/shauna.digital/portfolio && npm run build`
 - Still TEMPORARY in netlify.toml: /work and /work/ -> /#work. Other case studies are the OLD design.
 
 ## NEW: Waikīkī homepage (designed, NOT built)
-Design file: https://claude.ai/artifact/CRouzXr7KHiGQ6yNnwELaD, page "shauna.dev", row "Homepage option ·
-Waikīkī painting": desktop board, phone board, and a SCROLL BEHAVIOUR spec board under the desktop one.
+Design file: https://claude.ai/artifact/CRouzXr7KHiGQ6yNnwELaD, its own page "Waikīkī homepage" (the canvas
+now opens on it; moved there 2026-10-09): desktop board, phone board, SCROLL BEHAVIOUR spec board, and the
+Direction C nav icons board, plus a status sticky. Earlier homepage rounds stay on the "shauna.dev" page.
 The boards are the spec; their current Tweak defaults are the chosen settings. Summary:
 - Hero = Shauna's own Waikīkī painting (hers, OK to use), animated in layers: inpainted base, water
   ripple (SVG feTurbulence), 4 boats (drift/bob/rock), palm crown (sway + displacement bend + flutter).
@@ -47,16 +44,38 @@ The boards are the spec; their current Tweak defaults are the chosen settings. S
 - Nav icons, Direction C: design/icons-direction-c/ (SVG, currentColor). They replace the same-named
   entries in src/data/icons-v2.json when this ships.
 
+## NEW: Project detail template (designed, NOT built; 2026-10-11)
+One simple, image-led page for EVERY project (replaces the long story-style case study). Little text, lots
+of image slots, so Shauna can maintain it per project. Design file: same canvas.
+- Waikīkī page: `Project-detail` + `Project-detail-phone`, grey WIREFRAME (layout only), right of the
+  homepage boards. Blue dashed tags are template notes, not page content.
+- shauna.digital page: `Project-detail-digital` + `Project-detail-digital-phone`, same layout in that site's
+  style (header, footer, fonts and accent Tweaks copied from Story-rescue), at the bottom under /card.
+  Placeholder images and text kept on purpose.
+- Order: back link, title, one-line summary. HERO = device group on a full-width grey band (Tweak:
+  Browser + phone (default), Browser + tablet, Three phones); screens kept small to protect client data.
+  Facts row Role, Type, Year, Tools. Challenge + Solution, 1 to 2 sentences each. Phone mockups (1 to 3).
+  In situ (1 full + 2 half, or 1). Screens (2, 4 or 6, one caption each). Next project. Footer
+  (.digital also keeps the "Have a problem like this?" CTA).
+- Plan: refine the layout in the wireframe; restyle to Waikīkī only if that direction goes live.
+- Old long case study boards (Case-rescue, Case-blocks on the "shauna.dev" page) are reference only now.
+- Answered 2026-10-11: (a) it REPLACES the .digital "Project story page" (Story-rescue boards are marked
+  superseded on the canvas). (b) Phone mockups is OPTIONAL, skipped when the hero is Three phones (tagged
+  on all 4 boards). (c) Image slot sizes stay; Shauna handles client-data protection in the images herself.
+
 ## Queued: "Paint a theme" (approved 2026-10-07)
 Curated gallery of Shauna's paintings that re-themes the whole site. Step 0 (Dusk) is live. Remaining
 plan is in DECISIONS 2026-10-07. Needs Shauna's paintings (ask where they are).
 
-## Next (in order; Shauna to confirm item 1, still unanswered as of 2026-10-09)
-1. Build the Waikīkī homepage on a preview branch from the canvas boards; preview before prod.
-2. Paint a theme (above). 3. Rebuild other case studies in v2, then drop the /work redirect.
-4. 808alerts.com card + résumé line (read ../808-alert/CLAUDE.md). TMK Reports OFF until Shauna says fixed.
-5. Collaboration section: drafted, ON HOLD. 6. Optional Hawaiʻi 311 case study (no 62% finding).
-7. Client portal off app.threadhawaii.com (own task). AEO-PLAN-2026-09-17.md untracked, unstarted.
+## Next (in order; as of 2026-10-11)
+1. Drop one real project's images into the template to test the slot counts; then build it (both sites:
+   .dev case studies and the .digital Results stories, replacing the story page).
+2. Build the Waikīkī homepage on a preview branch. Shauna 2026-10-11: "not yet". Hold.
+3. Paint a theme (above). 4. Rebuild case studies on the new project detail template, then drop the
+   /work redirect.
+5. 808alerts.com card + résumé line (read ../808-alert/CLAUDE.md). TMK Reports OFF until Shauna says fixed.
+6. Collaboration section: drafted, ON HOLD. 7. Optional Hawaiʻi 311 case study (no 62% finding).
+8. Client portal off app.threadhawaii.com (own task). AEO-PLAN-2026-09-17.md untracked, unstarted.
 
 ## Done, for reference
 - Business card: LOCKED, at the printer (v2, QR -> https://shauna.digital/card, which must never move).
