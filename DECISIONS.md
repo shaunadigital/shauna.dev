@@ -171,6 +171,9 @@ Locked reasoning. Append new decisions; don't rewrite history.
   business site and /links. The retired shaunagits/shauna.dev repo stays retired and gets
   ARCHIVED on GitHub at cutover. Domain cutover happens LAST, in one planned step, with
   Shauna's go-ahead; shauna.digital/work/* redirects to shauna.dev/work/* so shared links survive.
+- REPO MOVE (2026-10-14): the portfolio now lives in `shaunagits/shauna.dev` (private), replacing the
+  retired link-page code, which is kept as the `retired-links-page` branch. `portfolio-2026` was deleted.
+  Private because the repo holds working notes; the live site is the public portfolio.
 - Order: design .digital homepage → build .dev (branch, preview) → build .digital (new repo,
   preview) → domain cutover → résumé + job-facing extras → Shauna applies. UI quality check
   (contrast/em dash) waits until the sites are ready to ship.

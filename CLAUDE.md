@@ -91,6 +91,7 @@ Astro static site. Goal: personal brand
 
 ## Deploy
 - Netlify, auto-deploys on push to `main`. Preview via Netlify CLI before promoting.
+- Repo: `shaunagits/shauna.dev` (private). Moved here on 2026-10-14 from `shaunagits/portfolio-2026`, which was deleted; history and branches came across intact.
 - Netlify project is "byshauna" (id f63775ef-f653-4328-bf37-d5270d1882f2) on the PERSONAL
   account shauna.coy@gmail.com — NOT the AAO account, which has no portfolio site.
 - Default is to ship: push finished, checked work to `main` unless Shauna says to hold (changed 2026-10-11; was "never without approval"). See DEPLOY.md.
