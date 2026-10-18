@@ -1,11 +1,12 @@
 ---
+import LogoS from './LogoS.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container">
     <div class="foot-top">
       <div>
-        <div class="foot-logo">Shauna<span>.</span></div>
+        <div class="foot-logo"><LogoS class="foot-mark" /><span>Shauna Arnold</span></div>
         <p>Designer &amp; developer building websites, web apps, and AI tools from Hawai&#699;i.</p>
       </div>
       <div class="foot-col">
@@ -40,8 +41,9 @@ const year = new Date().getFullYear();
 <style>
   .footer { background: var(--primary-deep); color: var(--on-dark); padding: 4.5rem 0 2.5rem; position: relative; z-index: 2; }
   .foot-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid var(--on-dark-line); }
-  .foot-logo { font-family: var(--font-display); font-size: 1.875rem; font-weight: 600; }
-  .foot-logo span { color: var(--accent); }
+  /* Wordmark: System 2 (Archivo caps) next to the S mark, same as the v2 header and footer. */
+  .foot-logo { display: flex; align-items: center; gap: 12px; font-family: 'Archivo', system-ui, sans-serif; font-size: 1.375rem; font-weight: 800; font-stretch: 112%; font-variation-settings: 'wdth' 112; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+  .foot-logo :global(.foot-mark) { height: 32px; width: auto; color: var(--on-dark); }
   .foot-top p { color: var(--on-dark-2); margin-top: 1rem; max-width: 34ch; font-size: 0.94rem; }
   .foot-col .mono { color: var(--on-dark-3); margin-bottom: 1.125rem; }
   .foot-col a { display: flex; align-items: center; gap: 10px; color: var(--on-dark); font-size: 0.94rem; margin-bottom: 0.75rem; transition: color 0.2s; }

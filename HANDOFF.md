@@ -56,3 +56,5 @@ updated 2026-10-18, end of session (4 case studies on the template; smooth scrol
 ## Flags
 - No em/en dashes in customer-facing copy. Title Case on buttons. Fonts are Google Fonts (CSP allows them).
 - Never `pkill -f` from the cloud shell: the pattern matches the shell's own command and kills it (exit 144).
+
+- Wordmark follow-up (2026-10-18, second session): the blog footer (old Footer.astro) uses the caps lockup (Layout.astro loads Archivo 800 wdth), and the homepage "I'm Shauna." and "Notes from Waikīkī" use the caps style instead of the script. Branch logo-system-2-footers is retired.
