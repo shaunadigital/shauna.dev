@@ -1,0 +1,16 @@
+---
+/** A real check run, shown as terminal output. Failing lines read white, passing lines blue. */
+interface Props { run: string; label: string; class?: string }
+const { run, label, class: cls } = Astro.props;
+const lines = run.replace(/\n+$/, '').split('\n').map((l) => ({
+  l, bad: l.startsWith('✗') || l.startsWith('    ') || /failed/.test(l), ok: l.startsWith('✓') || /All checks passed/.test(l), cmd: l.startsWith('$'),
+}));
+---
+<pre class:list={['term', cls]} tabindex="0" aria-label={label}>{lines.map((x) => <span class:list={[x.bad && 'bad', x.ok && 'ok', x.cmd && 'cmd']}>{x.l + '\n'}</span>)}</pre>
+<style>
+  .term { margin: 0; padding: 20px 22px; border-radius: 14px; background: var(--deep); color: var(--term-text); font-family: var(--font-label); font-size: var(--text-small); line-height: 1.65; white-space: pre-wrap; overflow-x: auto; }
+  .term .bad { color: var(--white); }
+  .term .ok { color: var(--term-ok); }
+  .term .cmd { color: var(--term-dim); }
+  @media (max-width: 759px) { .term { padding: 14px; font-size: var(--text-label); border-radius: 12px; } }
+</style>

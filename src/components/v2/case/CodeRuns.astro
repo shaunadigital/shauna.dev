@@ -1,0 +1,22 @@
+---
+/** Block: tokens and code. Real output, each run labelled with what it shows. Two side by side; one on phones per row. */
+import Term from './Term.astro';
+interface Run { run: string; label: string; title: string; text: string }
+interface Props { runs: Run[] }
+const { runs } = Astro.props;
+---
+<div class="runs">
+  {runs.map((r) => (
+    <figure class="run">
+      <Term run={r.run} label={r.label} />
+      <figcaption><strong>{r.title}</strong> {r.text}</figcaption>
+    </figure>
+  ))}
+</div>
+<style>
+  .runs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .run { display: flex; flex-direction: column; gap: 14px; }
+  .run figcaption { font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
+  .run strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 979px) { .runs { grid-template-columns: 1fr; } }
+</style>

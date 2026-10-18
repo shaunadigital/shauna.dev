@@ -1,0 +1,19 @@
+---
+/** Block: numbered list. The problem, the rules, or what's next. Three to six short items. */
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<ol class="nl">{items.map((t, i) => <li><span class="nl-n">{String(i + 1).padStart(2, '0')}</span><span class="nl-t">{t}</span></li>)}</ol>
+<style>
+  .nl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--space-6); }
+  .nl li { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .nl-n { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.14em; color: var(--accent-text); }
+  .nl-t { font-family: var(--font-display); font-size: var(--text-lead); font-weight: 500; line-height: 1.25; }
+  @media (max-width: 759px) {
+    .nl { grid-template-columns: 1fr; gap: 0; }
+    .nl li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding-block: var(--space-3); }
+    .nl li:last-child { border-bottom: 1px solid var(--line); }
+    .nl-n { padding-top: 3px; }
+    .nl-t { font-size: var(--text-body-l); }
+  }
+</style>

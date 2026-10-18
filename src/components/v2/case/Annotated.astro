@@ -1,0 +1,38 @@
+---
+/**
+ * Block: annotated screen. A real screen with numbered markers that match the list beside it.
+ * Every marker points at something you can see. Markers are positioned in % of the image.
+ * An item without a marker (marker: false) is the conclusion, drawn in ink.
+ */
+interface Item { t: string; d: string; marker?: { x: number; y: number } | false }
+interface Props { img: string; alt: string; w: number; h: number; caption?: string; items: Item[] }
+const { img, alt, w, h, caption, items } = Astro.props;
+---
+<div class="an">
+  <ol class="an-list">
+    {items.map((it, i) => (
+      <li><span class:list={['an-n', it.marker === false && 'an-n--ink']}>{i + 1}</span><span><strong>{it.t}</strong> {it.d}</span></li>
+    ))}
+  </ol>
+  <figure class="an-fig">
+    <div class="an-shot">
+      <img src={img} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+      {items.map((it, i) => it.marker && <span class="an-m" style={`left:${it.marker.x}%;top:${it.marker.y}%`} aria-hidden="true">{i + 1}</span>)}
+    </div>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+</div>
+<style>
+  .an { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
+  .an-list { display: flex; flex-direction: column; gap: 20px; }
+  .an-list li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; font-size: var(--text-body); line-height: 1.55; }
+  .an-list strong { font-weight: 600; }
+  .an-n, .an-m { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--white); display: flex; align-items: center; justify-content: center; font-family: var(--font-label); font-size: var(--text-small); font-weight: 500; }
+  .an-n--ink { background: var(--ink); color: var(--on-ink); }
+  .an-fig { display: flex; flex-direction: column; gap: 14px; }
+  .an-shot { position: relative; }
+  .an-shot img { width: 100%; height: auto; border-radius: var(--radius-card); border: 1px solid var(--line-soft); box-shadow: 0 30px 60px -32px rgba(var(--shadow-rgb), 0.45); }
+  .an-m { position: absolute; transform: translate(-50%, -50%); border: 3px solid var(--white); }
+  .an-fig figcaption { font-size: var(--text-small); color: var(--muted); }
+  @media (max-width: 979px) { .an { display: flex; flex-direction: column-reverse; gap: var(--space-5); } }
+</style>
