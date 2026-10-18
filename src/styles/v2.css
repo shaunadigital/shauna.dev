@@ -22,8 +22,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
-.label { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
-.meta { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.label { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
+.meta { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-caps-wide); text-transform: uppercase; color: var(--muted); }
 .muted { color: var(--muted); }
 .arrow { color: var(--accent); /* graphic */ }
 .text-link { font-size: var(--text-body); font-weight: 500; border-bottom: 1px solid var(--ink); padding-bottom: 2px; align-self: flex-start; transition: color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
@@ -48,8 +48,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .btn--plain:hover, .btn--plain:focus-visible { box-shadow: none; }
 .btn--ink { --shape: var(--ink); }
 
-.h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-tight); text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* The logo wordmark (tokens.json "wordmark"): Archivo caps. Where it is used, set only size and colour. */
+.wordmark { font-family: var(--font-body); font-weight: var(--wordmark-weight); font-stretch: var(--wordmark-stretch); font-variation-settings: 'wdth' var(--wordmark-wdth); text-transform: uppercase; letter-spacing: var(--tracking-wordmark); line-height: 1; white-space: nowrap; }

@@ -309,7 +309,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
 
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-8); align-items: end; padding-block: var(--space-9) var(--space-8); border-bottom: 1px solid var(--line); }
-  .hero h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-xl); line-height: 1.02; letter-spacing: -0.03em; margin: var(--space-4) 0 var(--space-5); text-wrap: balance; max-width: 20ch; }
+  .hero h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-xl); line-height: 1.02; letter-spacing: var(--tracking-tighter); margin: var(--space-4) 0 var(--space-5); text-wrap: balance; max-width: 20ch; }
   .lead { font-size: var(--text-body-l); max-width: 62ch; }
   .toc ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
   .toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--text-small); transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
@@ -339,7 +339,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .sw-art { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
   .tbl-cap { margin-bottom: var(--space-3); }
   .tbl { width: 100%; border-collapse: collapse; font-size: var(--text-body); }
-  .tbl th { text-align: left; font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 12px 12px 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tbl th { text-align: left; font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-caps-wide); text-transform: uppercase; color: var(--muted); padding: 12px 12px 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .tbl td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
   .num { font-family: var(--font-label); }
   .aa { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: var(--text-body); }
@@ -351,11 +351,11 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .tok { font-family: var(--font-label); font-size: var(--text-small); color: var(--accent-text); white-space: nowrap; width: 160px; }
   .spec { font-family: var(--font-label); font-size: var(--text-small); color: var(--muted); width: 280px; }
   .ty { display: block; line-height: 1.15; }
-  .ty-display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; }
+  .ty-display { font-family: var(--font-display); font-weight: 500; letter-spacing: var(--tracking-tight); }
   .ty-body { font-family: var(--font-body); line-height: 1.5; }
   .ty-hero { font-family: var(--font-hero); font-weight: 400; line-height: 1.25; }
   .ty-script { font-family: var(--font-script); font-weight: 400; line-height: 1; }
-  .ty-label { font-family: var(--font-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .ty-label { font-family: var(--font-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 
   /* spacing */
   .spaces { display: grid; gap: 10px; }
@@ -397,7 +397,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .axis { stroke: var(--muted); stroke-width: 1; opacity: 0.35; }
   .bez { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
   .pt { fill: var(--ink); }
-  .play { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; }
+  .play { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-wider); text-transform: uppercase; }
   .play:hover { border-color: var(--ink); }
   .track { position: relative; height: 18px; margin-top: var(--space-3); border-radius: 9px; background: var(--paper); }
   .ball { position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
@@ -413,8 +413,8 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .st-focus { outline: 3px solid var(--accent); outline-offset: 3px; }
   .st-dis { color: var(--muted); border-color: var(--line); box-shadow: none; }
   .lp { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-top: var(--space-4); }
-  .pill { display: inline-block; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--accent-tint); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
-  .xr-demo { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; }
+  .pill { display: inline-block; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--accent-tint); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
+  .xr-demo { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-caps-wide); text-transform: uppercase; }
   .xr-sw { width: 26px; height: 16px; border-radius: 8px; background: var(--line); position: relative; }
   .xr-sw::after { content: ''; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); }
   .wc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-5); align-items: center; }

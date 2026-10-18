@@ -32,6 +32,13 @@ switch is in the header and the first visit follows the system setting. To stay 
 - Every `font-size` is a `--text-*` token. The only exceptions are print sizes (pt) and
   type inside a scaled illustration (cqw). Need a new size? Add a token, don't type a number.
 
+## Letter-spacing and the wordmark (2026-10-18)
+- Every letter-spacing is a `--tracking-*` token or 0: tighter (-0.03em), tight (-0.02em), snug (-0.01em), loose (0.02em),
+  wordmark (0.04em), wide (0.06em), wider (0.08em), caps (0.1em), caps-wide (0.12em), label (0.14em). check:ui enforces it.
+- The logo wordmark (System 2) is the `.wordmark` class in v2.css: Archivo 800, width 112, caps, `--tracking-wordmark`.
+  Where it is used, set only size and colour. Values live in tokens.json "wordmark". shauna.digital uses the same system
+  ("SHAUNA.DIGITAL").
+
 ## Space and layout
 - 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96.
 - Desktop: 12 columns, 32px gutters, 64px margins. Phone: one column, 20px margins.

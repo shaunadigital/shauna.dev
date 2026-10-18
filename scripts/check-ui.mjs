@@ -47,6 +47,16 @@ for (const f of srcFiles) {
     }
   });
 }
+// Letter-spacing: every value is a --tracking-* token or 0 (tokens.json "tracking"). Added 2026-10-18.
+for (const f of srcFiles) {
+  const s = readFileSync(f, 'utf8');
+  s.split('\n').forEach((l, i) => {
+    for (const m of l.matchAll(/letter-spacing:\s*([^;}"]+)/g)) {
+      const v = m[1].trim();
+      if (!v.startsWith('var(--tracking-') && !/^(0|normal)$/.test(v)) raw.push(`${f.replace(root, '')}:${i + 1} letter-spacing ${v} is not a tracking token`);
+    }
+  });
+}
 check('Colour, typography, and spacing come from shared tokens', raw);
 
 // 3. Buttons: Title Case, no em dashes in any copy

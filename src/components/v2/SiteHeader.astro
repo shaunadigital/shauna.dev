@@ -16,7 +16,7 @@ const items = [
 <header class:list={["sh", overHero && "sh--over"]} data-over={overHero ? "" : undefined}>
   <div class="sh-in">
     <a href="/" class="sh-brand" aria-label="Shauna Arnold, home">
-      <LogoS class="sh-mark" /><span class="sh-name">Shauna Arnold</span>
+      <LogoS class="sh-mark" /><span class="sh-name wordmark">Shauna Arnold</span>
     </a>
     <nav class="sh-nav" aria-label="Main navigation">
       {items.map((i) => (
@@ -75,7 +75,7 @@ const items = [
   .sh-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; }
   .sh-brand :global(.sh-mark) { height: 26px; width: auto; color: var(--accent); /* graphic */ }
   /* Wordmark: System 2 (Archivo caps), chosen by Shauna 2026-10-18. Mark about 1.5x the cap height. */
-  .sh-name { font-family: var(--font-body); font-size: var(--text-body-l); font-weight: 800; font-stretch: 112%; font-variation-settings: 'wdth' 112; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+  .sh-name { font-size: var(--text-body-l); }
   .sh-nav { display: flex; align-items: center; gap: 24px; font-size: var(--text-small); font-weight: 500; }
   .sh-nav > a:not(.btn) { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 2px solid transparent; transition: border-color var(--dur-base) var(--ease); }
   .sh-nav > a:not(.btn):hover, .sh-nav > a[aria-current='page'] { border-color: var(--accent); }

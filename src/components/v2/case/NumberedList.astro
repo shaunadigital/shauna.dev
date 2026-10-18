@@ -7,7 +7,7 @@ const { items } = Astro.props;
 <style>
   .nl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--space-6); }
   .nl li { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--line); }
-  .nl-n { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.14em; color: var(--accent-text); }
+  .nl-n { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); color: var(--accent-text); }
   .nl-t { font-family: var(--font-display); font-size: var(--text-lead); font-weight: 500; line-height: 1.25; }
   @media (max-width: 759px) {
     .nl { grid-template-columns: 1fr; gap: 0; }

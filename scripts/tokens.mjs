@@ -9,6 +9,8 @@ for (const [k, v] of Object.entries(t.art)) lines.push(`  --${k}: ${v};`, `  --$
 for (const [k, v] of Object.entries(t.font)) lines.push(`  --font-${k}: ${v};`);
 t.space.forEach((v, i) => lines.push(`  --space-${i + 1}: ${v}px;`));
 for (const [k, v] of Object.entries(t.radius)) lines.push(`  --radius-${k}: ${v}px;`);
+for (const [k, v] of Object.entries(t.tracking)) if (!k.startsWith('$')) lines.push(`  --tracking-${k}: ${v};`);
+lines.push(`  --wordmark-weight: ${t.wordmark.weight};`, `  --wordmark-stretch: ${t.wordmark.width}%;`, `  --wordmark-wdth: ${t.wordmark.width};`);
 for (const [k, v] of Object.entries(t.type)) if (!k.startsWith('$')) lines.push(`  --text-${k}: ${v.size};`);
 lines.push(`  --ease: ${t.motion.ease};`, `  --dur-fast: ${t.motion.fast};`, `  --dur-base: ${t.motion.base};`, `  --dur-slow: ${t.motion.slow};`, '}');
 // Dusk: the same roles at night. Only the overridden colours are re-declared.
