@@ -16,6 +16,12 @@ updated 2026-10-11 (design session: project detail template on the canvas, no co
   (rollup linux module); run on the Mac: `cd ~/Desktop/claudecode/shauna.digital/portfolio && npm run build`
 - Still TEMPORARY in netlify.toml: /work and /work/ -> /#work. Other case studies are the OLD design.
 
+## NEW: /lab/token-morph (live 2026-10-18)
+Token Morph Demo: one mini hero + one design system card that morph between generated design systems.
+Static page at public/lab/token-morph/index.html (not an Astro page; no data-system="v2", so check-ui skips it).
+Source of truth is ../design-systems/token-demo/index.html; copy changes here, then push. Not linked from
+the site yet (Shauna: likely a homepage feature or teaser after the Waikīkī relaunch). Used by the Substack post.
+
 ## NEW: Waikīkī homepage (designed, NOT built)
 Design file: https://claude.ai/artifact/CRouzXr7KHiGQ6yNnwELaD, its own page "Waikīkī homepage" (the canvas
 now opens on it; moved there 2026-10-09): desktop board, phone board, SCROLL BEHAVIOUR spec board, and the
