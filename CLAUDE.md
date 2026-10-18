@@ -17,9 +17,10 @@ Astro static site. Goal: personal brand
 + a lasting record of work first; freelance/FTE second. The work is the hero.
 
 ## Design system (source of truth: tokens/tokens.json + DESIGN.md)
-Updated 2026-10-18 with Shauna's approval. Two systems still exist in the code during the migration:
-- **v2 (current):** pages on `src/layouts/LayoutV2.astro` (`/`, `/system`, `/resume`, `/work/rescue-platform`,
-  `/work/ui-checks`, `/work/composer`). Every value comes from `tokens/tokens.json`;
+Updated 2026-10-18 with Shauna's approval (case study list updated the same day, approved). Two systems still exist in the code during the migration:
+- **v2 (current):** pages on `src/layouts/LayoutV2.astro` (`/`, `/system`, `/resume`, `/work/composer` and
+  the four case studies: `/work/ui-checks`, `/work/rescue-platform`, `/work/outreach-app`,
+  `/work/retail-brand-programs`). Every value comes from `tokens/tokens.json`;
   `scripts/tokens.mjs` generates `src/styles/tokens.css` before every build. The rules are in DESIGN.md,
   and `npm run build` runs `scripts/check-ui.mjs`, which fails the build when a v2 page breaks them.
 - **Palette (Waikīkī, 2026-10-18):** white paper, ink #0B1416, one accent (Deep End #0263AC) as
@@ -30,7 +31,7 @@ Updated 2026-10-18 with Shauna's approval. Two systems still exist in the code d
   Vujahday Script (the "Shauna" signature). Every font-size is a `--text-*` token.
 - **Icons:** `src/data/icons-v2.json` via `src/components/v2/Icon.astro` (Direction C nav icons, currentColor).
 - **Old (being retired):** `src/layouts/Layout.astro` + `src/styles/global.css` (black, white, teal; Fraunces,
-  Inter, JetBrains Mono). Still used by `/blog` and `/work/[slug]`. Don't add to it; move pages to v2.
+  Inter, JetBrains Mono). Still used by `/blog` only. Don't add to it; move pages to v2.
 
 ## Structure / conventions
 - Homepage: `src/pages/index.astro` (Waikīkī painting, `src/components/v2/WaikikiArt.astro`). Design source:
@@ -38,7 +39,10 @@ Updated 2026-10-18 with Shauna's approval. Two systems still exist in the code d
   The previous v2 homepage is parked in `_home-v2.astro`.
 - Header and footer: `src/components/v2/SiteHeader.astro` (transparent over the painting with a Menu pill,
   solid once it is covered) and `SiteFooter.astro`.
-- Old case studies generate from `src/pages/work/[slug].astro` + `src/data/projects.json` (old system).
+- Case studies use the template in `src/components/v2/case/` (CaseStudy frame + CaseSection and the
+  picked blocks), one page per study in `src/pages/work/`. The old `/work/[slug]` page was removed
+  2026-10-18; its URLs 301 to the new pages (netlify.toml). `projects.json` is only read by the unused
+  old `Work.astro`.
 - Elements that carry `.container` (old system) must NOT use the `padding` shorthand; use padding-block.
 - /card is the business card's QR target and is PRINTED: the route must never move (it lives on
   shauna.digital now; shauna.digital/card).

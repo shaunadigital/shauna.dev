@@ -53,12 +53,12 @@ updated 2026-10-18 (all 4 case studies on the template; old /work/[slug] page re
 5. Expressive layer section; Token Morph post generator; Paint a theme.
 
 ## Open questions for Shauna
-- CLAUDE.md still says old case studies generate from /work/[slug] + projects.json and lists the v2
-  pages; needs her OK to update (asked 2026-10-18).
 - PetReady: decided to keep Outreach as 03; PetReady's token cleanup (~900 hard-coded colours in 30
   files) can become a section of UI Checks once done.
 
 ## Flags
+- Decided 2026-10-18: rescue status stays "Live. Foster app in pilot."; the two Outreach screen notes
+  (sync pill, follow-up count) are OK for now.
 - Headless Chromium (no GPU) cannot keep up with the painting's filters at full rate; the frame governor
   steps it down. Real browsers were not checked from the cloud session: look at it on the Mac and a phone.
 - No em/en dashes in customer-facing copy. Title Case on buttons. Fonts are Google Fonts (CSP allows them).
