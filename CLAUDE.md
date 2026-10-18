@@ -108,3 +108,7 @@ Astro static site. Goal: personal brand
 - PLANNED (decided 2026-07-16, not started): migrate email DreamHost -> Google Workspace.
   See HANDOFF.md "Open" for the step order. Claude must NOT edit live DNS or touch billing —
   supply the exact Namecheap records for Shauna to apply. Web hosting (Netlify) is unaffected.
+
+## Commits
+
+Commit as Shauna Arnold <8376913+shaunagits@users.noreply.github.com>, never as Claude, and never add Co-Authored-By or "Generated with" lines. Before every push, check `git log -1 --format='%an'`. `.claude/settings.json` sets this automatically.
