@@ -1,4 +1,5 @@
 ---
+import LogoS from '../LogoS.astro';
 const index = [
   { label: 'Selected Work', href: '/#work' },
   { label: 'System', href: '/system/' },
@@ -17,7 +18,7 @@ const elsewhere = [
   <div class="sf-in">
     <div class="sf-grid">
       <div>
-        <div class="sf-name">Shauna<span>.</span></div>
+        <div class="sf-name"><LogoS class="sf-mark" /><span>Shauna Arnold</span></div>
         <p class="sf-line">Product designer and developer based in Hawaiʻi. I design and build software around the way people actually work.</p>
       </div>
       <nav class="sf-col" aria-labelledby="sf-i"><div class="sf-lbl" id="sf-i">Index</div>{index.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
@@ -30,8 +31,9 @@ const elsewhere = [
   .sf { background: var(--deep); color: var(--white); }
   .sf-in { max-width: var(--max); margin: 0 auto; padding: 72px clamp(20px, calc(17.5vw - 112px), 140px) 40px; }
   .sf-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(var(--white-rgb), 0.16); }
-  .sf-name { font-family: var(--font-script); font-size: var(--text-display-l); font-weight: 400; line-height: 1.1; }
-  .sf-name span { color: var(--accent); /* graphic */ }
+  /* Wordmark: System 2 (Archivo caps) next to the S mark, same as the header. */
+  .sf-name { display: flex; align-items: center; gap: 12px; font-family: var(--font-body); font-size: var(--text-lead); font-weight: 800; font-stretch: 112%; font-variation-settings: 'wdth' 112; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+  .sf-name :global(.sf-mark) { height: 32px; width: auto; color: var(--white); /* graphic */ }
   .sf-line { margin-top: 16px; max-width: 300px; font-size: var(--text-body); line-height: 1.6; color: rgba(var(--white-rgb), 0.8); }
   .sf-col { display: flex; flex-direction: column; gap: 12px; }
   .sf-col .sf-lbl { margin-bottom: 6px; }
