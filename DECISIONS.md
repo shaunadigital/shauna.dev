@@ -405,3 +405,12 @@ Locked reasoning. Append new decisions; don't rewrite history.
   so the name reads the same everywhere (Shauna, answering the header session's question). The script
   stays for the About heading and the Notes line, where it reads as a signature, not a logo.
 
+
+## 2026-10-18 (late): Tokens everywhere, blog on v2
+- Letter-spacing is a token scale (`tracking` in tokens.json) and the wordmark is one `.wordmark` class
+  driven by `wordmark` tokens; check:ui rejects any other letter-spacing. Shauna: "All of them".
+- /blog moved onto LayoutV2 with v2 tokens; its MDX components live in src/components/blog/ and are
+  covered by check:ui. Table status colours map to tokens: positive = accent-text, negative = koa,
+  warn = muted (there is no red or amber in the palette). The old system (Layout.astro, global.css, Nav,
+  Footer, old homepage sections, projects.json) is deleted; git history has it.
+- The blog CTA is "Work With Me" to shauna.digital/contact/ (the old /#contact anchor no longer exists).

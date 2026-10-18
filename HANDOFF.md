@@ -1,5 +1,5 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
-updated 2026-10-18, end of session (4 case studies on the template; smooth scroll at the top of the homepage)
+updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark tokens; shauna.digital tokenized)
 
 ## Hosting
 - THIS repo = shauna.dev (GitHub `shaunagits/shauna.dev`, private; Netlify "byshauna"). Push to `main` =
@@ -32,22 +32,26 @@ updated 2026-10-18, end of session (4 case studies on the template; smooth scrol
   header over the painting (white, small shadow) and footer (mark in accent-line). The script signatures
   there were retired 2026-10-18 (Shauna). Vujahday Script remains only in the About heading ("I'm Shauna.")
   and the "Notes from Waikīkī" line on the homepage.
-- Old system still used only by /blog (Layout.astro, global.css, Nav, Footer). Work.astro, ProjectCard,
-  ProjectFrame and projects.json are unused. LogoS is SHARED: the v2 SiteHeader uses it, keep it. /work -> /#work 302 stays (there is no /work page).
+- Every page is v2 now (23 pages, all in check:ui). The old system is deleted. LogoS is SHARED (v2 header and footer).
+  Blog components: src/components/blog/ (BlogTable, BlogCallout, Callout, Checklist, ProcessSteps, TLDRBox).
+- Tokens: letter-spacing scale (`--tracking-*`) and `.wordmark` (System 2) come from tokens.json; check:ui
+  rejects raw letter-spacing. /work -> /#work 302 stays (there is no /work page).
+- shauna.digital is tokenized too (its own tokens/tokens.json, generator and check-ui; see its README).
 
 ## Next (in order)
-1. Move /blog (index + [slug]) onto LayoutV2 and add both to check:ui, so the checks cover every page.
-2. Then delete the old system: Layout.astro, global.css, Nav, Footer, Work, ProjectCard, ProjectFrame,
-   projects.json, and the old homepage parts (About, Hero, Contact, Services, ServiceCards) if nothing
-   imports them. Keep LogoS (v2 header). Keep BlogCallout and BlogTable (wordpress-vs-custom-build.mdx uses them).
-3. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
-4. Token Morph (Oct 17-18): no page mentions it yet; place its ship date when it gets a section.
-5. Expressive layer section; Token Morph post generator; Paint a theme.
+1. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
+2. Token Morph (Oct 17-18): no page mentions it yet; place its ship date when it gets a section.
+3. Expressive layer section; Token Morph post generator; Paint a theme.
+4. CLAUDE.md still says the old system is "Still used by /blog only"; update that line with Shauna's OK.
+5. The post "How this site's design system works" describes the old black/white/teal system. Rewrite or
+   retire it (Shauna's call).
 - faf-app (not this repo): ghost-classes.py only reads design-system.css, index.css and App.css, so it
   reports 148 ghost classes; counting every css file gives 4. Worth fixing in that repo's own session.
 
 ## Open questions for Shauna
-- None open.
+- Update the CLAUDE.md design-system line now that the old system is gone?
+- Rewrite or retire the outdated design-system blog post?
+- Blog is not in the site nav. Add a Writing link?
 
 ## Decided this session (details in DECISIONS)
 - Rescue status stays "Live. Foster app in pilot." Outreach screen notes (sync pill, follow-up count) OK
