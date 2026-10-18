@@ -28,18 +28,18 @@ const swatches = [
   ['sand', 'Alternate section surface'],
   ['ink', 'Text and dark surfaces · shared'],
   ['muted', 'Secondary text'],
-  ['teal-text', 'Labels and links · shared'],
-  ['reef', 'Accent graphics · shared'],
+  ['accent-text', 'Labels and links · shared'],
+  ['accent', 'Accent graphics · shared'],
   ['koa', 'Warm accent, shadows and marks'],
 ] as const;
-const pairs = [['ink', 'paper'], ['muted', 'paper'], ['teal-text', 'paper'], ['muted', 'sand'], ['koa', 'paper'], ['reef', 'paper']] as const;
+const pairs = [['ink', 'paper'], ['muted', 'paper'], ['accent-text', 'paper'], ['muted', 'sand'], ['koa', 'paper'], ['accent', 'paper']] as const;
 const artSw = [['sky', 'sky'], ['lagoon', 'lagoon'], ['art-sand', 'sand'], ['palm', 'palm']] as const;
 
 const sample = 'Drawn by hand, shipped in code';
-const fam = (k: string) => (k === 'label' ? 'label' : ['body-l', 'body', 'small'].includes(k) ? 'body' : 'display');
-const famName = { display: 'Funnel Display', body: 'Archivo', label: 'Space Grotesk' };
+const fam = (k: string) => (k === 'label' ? 'label' : k === 'script' ? 'script' : ['hero', 'index', 'statement'].includes(k) ? 'hero' : ['body-l', 'body', 'small'].includes(k) ? 'body' : 'display');
+const famName = { display: 'Funnel Display', body: 'Archivo', label: 'Space Grotesk', hero: 'Boldonse', script: 'Vujahday Script' };
 const types = Object.entries(tokens.type as Record<string, any>).filter(([k]) => !k.startsWith('$')).map(([k, v]) => ({
-  t: k, f: fam(k), s: fam(k) === 'display' ? sample : 'Design systems, built end to end.',
+  t: k, f: fam(k), s: fam(k) === 'script' ? 'Shauna.' : ['display', 'hero'].includes(fam(k)) ? sample : 'Design systems, built end to end.',
   spec: `${famName[fam(k)]} · ${v.px}px · ${v.use}`,
 }));
 const space = tokens.space as number[];
@@ -60,7 +60,7 @@ const ic = icons as Record<string, string>;
 
 // A short, real excerpt of tokens.json (the file is longer).
 const tokenExcerpt = JSON.stringify({
-  color: Object.fromEntries(['ink', 'muted', 'teal-text', 'reef', 'koa', 'paper', 'sand'].map((k) => [k, c[k]])),
+  color: Object.fromEntries(['ink', 'muted', 'accent-text', 'accent', 'koa', 'paper', 'sand'].map((k) => [k, c[k]])),
   font: { display: 'Funnel Display', body: 'Archivo', label: 'Space Grotesk' },
   space: '[' + space.join(', ') + ']',
   radius: tokens.radius,
@@ -90,8 +90,8 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   <!-- 01 Colour -->
   <section class="sec wrap" id="colour" aria-labelledby="colour-h">
     <div class="sec-head">
-      <div><p class="label">01 · Colour</p><h2 class="h2" id="colour-h" data-xray="heading">Warm paper, ink, and two accents.</h2></div>
-      <p class="muted">Ink, reef and teal-text are shared with shauna.digital, so the two sites read as one family. shauna.dev adds warm paper and koa, both taken from the painting.</p>
+      <div><p class="label">01 · Colour</p><h2 class="h2" id="colour-h" data-xray="heading">White paper, ink, and one deep blue.</h2></div>
+      <p class="muted">The accent is Deep End, the blue of the water in my Waikīkī painting. It is dark enough for text (6.2:1 on white), so one colour does links, labels and graphics. Trade Wind, Frond and Pink Palace come from the same painting and stay in the artwork.</p>
     </div>
     <ul class="sw-grid">
       {swatches.map(([k, d]) => (
@@ -132,8 +132,8 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   <section class="sec sec--sand" id="type" aria-labelledby="type-h">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="label">02 · Type</p><h2 class="h2" id="type-h">Three typefaces, ten sizes.</h2></div>
-        <p class="muted">Funnel Display carries the voice, Archivo does the reading, and Space Grotesk labels and measures things. Every size is a token, and the build fails on any other.</p>
+        <div><p class="label">02 · Type</p><h2 class="h2" id="type-h">Five typefaces, fourteen sizes.</h2></div>
+        <p class="muted">Funnel Display carries the voice, Archivo does the reading, and Space Grotesk labels and measures things. Boldonse is for the homepage’s big lines and Vujahday Script signs my name. Every size is a token, and the build fails on any other.</p>
       </div>
       <table class="tbl tbl--type">
         <thead><tr><th>Token</th><th>Sample</th><th>Spec</th></tr></thead>
@@ -243,7 +243,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
           </div>
         </div>
         <div class="card">
-          <div class="card-row"><p class="meta">Label + pill</p><p class="meta">label · teal-text</p></div>
+          <div class="card-row"><p class="meta">Label + pill</p><p class="meta">label · accent-text</p></div>
           <p class="label">01 · Lead case study</p>
           <div class="lp"><p class="pill">Product designer + developer</p>
           <span class="xr-demo" aria-hidden="true"><span class="xr-sw"></span>X-ray</span></div>
@@ -343,31 +343,33 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .tbl td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
   .num { font-family: var(--font-label); }
   .aa { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: var(--text-body); }
-  .use { display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: var(--font-label); font-size: var(--text-label); color: var(--teal-text); background: var(--reef-tint); }
+  .use { display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: var(--font-label); font-size: var(--text-label); color: var(--accent-text); background: var(--accent-tint); }
   .use--warn { color: var(--koa); background: var(--koa-tint); }
 
   /* type */
   .tbl--type td { padding-block: 22px; }
-  .tok { font-family: var(--font-label); font-size: var(--text-small); color: var(--teal-text); white-space: nowrap; width: 160px; }
+  .tok { font-family: var(--font-label); font-size: var(--text-small); color: var(--accent-text); white-space: nowrap; width: 160px; }
   .spec { font-family: var(--font-label); font-size: var(--text-small); color: var(--muted); width: 280px; }
   .ty { display: block; line-height: 1.15; }
   .ty-display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; }
   .ty-body { font-family: var(--font-body); line-height: 1.5; }
+  .ty-hero { font-family: var(--font-hero); font-weight: 400; line-height: 1.25; }
+  .ty-script { font-family: var(--font-script); font-weight: 400; line-height: 1; }
   .ty-label { font-family: var(--font-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 
   /* spacing */
   .spaces { display: grid; gap: 10px; }
   .spaces li { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; }
   .sp-l { font-family: var(--font-label); font-size: var(--text-small); color: var(--muted); }
-  .bar { height: 12px; border-radius: 3px; background: var(--reef); max-width: 100%; }
+  .bar { height: 12px; border-radius: 3px; background: var(--accent); max-width: 100%; }
   .grid-demo { position: relative; height: 220px; border: 1px solid var(--line-soft); border-radius: 10px; overflow: hidden; padding-inline: 4.4%; }
   .cols { position: absolute; inset: 0 4.4%; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.2%; }
-  .cols span { background: var(--reef-tint); border-inline: 1px solid var(--reef-line); }
+  .cols span { background: var(--accent-tint); border-inline: 1px solid var(--accent-line); }
   .blocks { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.2%; padding-top: 28px; row-gap: 32px; }
   .blocks span { height: 64px; border-radius: 8px; }
   .b-ink { grid-column: span 7; background: var(--ink); }
   .b-muted { grid-column: 9 / span 4; background: var(--muted); height: 40px !important; align-self: end; }
-  .b-reef { grid-column: span 4; background: var(--reef); }
+  .b-reef { grid-column: span 4; background: var(--accent); }
   .grid-l { display: flex; justify-content: space-between; margin-top: var(--space-3); }
 
   /* icons */
@@ -375,13 +377,13 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .ic-rescue { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
   .ic-rescue li, .ic-dev li { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .ic-tile { width: 72px; height: 72px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
-    background-color: var(--card); background-image: linear-gradient(var(--reef-tint) 1px, transparent 1px), linear-gradient(90deg, var(--reef-tint) 1px, transparent 1px); background-size: 6px 6px; }
+    background-color: var(--card); background-image: linear-gradient(var(--accent-tint) 1px, transparent 1px), linear-gradient(90deg, var(--accent-tint) 1px, transparent 1px); background-size: 6px 6px; }
   .ic-tile :global(svg) { width: 30px; height: 30px; }
   .ic-l { font-size: var(--text-small); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
   .sel-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
   .cons { position: relative; width: 192px; height: 192px; margin: 0 auto var(--space-6); border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
-    background-image: linear-gradient(var(--reef-tint) 1px, transparent 1px), linear-gradient(90deg, var(--reef-tint) 1px, transparent 1px); background-size: 8px 8px; }
-  .cons-pad { position: absolute; inset: 16px; border: 1px dashed var(--reef); }
+    background-image: linear-gradient(var(--accent-tint) 1px, transparent 1px), linear-gradient(90deg, var(--accent-tint) 1px, transparent 1px); background-size: 8px 8px; }
+  .cons-pad { position: absolute; inset: 16px; border: 1px dashed var(--accent); }
   .cons-ic { position: absolute; inset: 16px; display: grid; place-items: center; }
   .cons-ic :global(svg) { width: 100%; height: 100%; }
   .specs div { display: grid; grid-template-columns: 1fr 1.6fr; padding: 10px 0; border-top: 1px solid var(--line); font-size: var(--text-small); }
@@ -393,12 +395,12 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   /* motion */
   .curve { width: 100%; height: auto; display: block; }
   .axis { stroke: var(--muted); stroke-width: 1; opacity: 0.35; }
-  .bez { fill: none; stroke: var(--reef); stroke-width: 3; stroke-linecap: round; }
+  .bez { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
   .pt { fill: var(--ink); }
   .play { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; }
   .play:hover { border-color: var(--ink); }
   .track { position: relative; height: 18px; margin-top: var(--space-3); border-radius: 9px; background: var(--paper); }
-  .ball { position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--reef); }
+  .ball { position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
   .is-playing .ball { animation: travel calc(var(--dur-base) * 4) var(--ease) forwards; }
   @keyframes travel { to { left: calc(100% - 15px); } }
 
@@ -407,11 +409,11 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .states { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-4); }
   .states > div { display: flex; flex-direction: column; gap: 10px; }
   .st-l { font-size: var(--text-small); color: var(--muted); }
-  .st-hover { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--reef); }
-  .st-focus { outline: 3px solid var(--reef); outline-offset: 3px; }
+  .st-hover { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--accent); }
+  .st-focus { outline: 3px solid var(--accent); outline-offset: 3px; }
   .st-dis { color: var(--muted); border-color: var(--line); box-shadow: none; }
   .lp { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-top: var(--space-4); }
-  .pill { display: inline-block; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--reef-tint); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-text); }
+  .pill { display: inline-block; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--accent-tint); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
   .xr-demo { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; }
   .xr-sw { width: 26px; height: 16px; border-radius: 8px; background: var(--line); position: relative; }
   .xr-sw::after { content: ''; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); }
@@ -421,8 +423,8 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .wc-t { font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.2; }
   .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding-top: var(--space-4); }
   .tabbar li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--text-small); color: var(--muted); }
-  .tabbar li.sel { color: var(--teal-text); font-weight: 600; }
-  .tabbar li.sel :global(svg) { color: var(--reef); /* graphic */ }
+  .tabbar li.sel { color: var(--accent-text); font-weight: 600; }
+  .tabbar li.sel :global(svg) { color: var(--accent); /* graphic */ }
 
   /* guidance */
   .guide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }

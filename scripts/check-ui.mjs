@@ -24,10 +24,10 @@ const themes = { day: { ...tokens.color, ...tokens.art }, dusk: { ...tokens.colo
 const lowPairs = Object.entries(themes).flatMap(([name, all]) => tokens.contrast.pairs.map(([f, b]) => [f, b, ratio(all[f], all[b])])
   .filter(([, , r]) => r < 4.5).map(([f, b, r]) => `${name}: ${f} on ${b} is ${r.toFixed(2)}:1`));
 const srcFiles = walk(join(root, 'src')).filter((p) => /src\/(styles\/v2\.css|components\/v2\/|layouts\/LayoutV2|pages\/(index|system|resume|work\/rescue-platform|work\/ui-checks|work\/composer)\.astro)/.test(p));
-// --reef (3.73:1) is for graphics only: logo mark, accent period, arrows. Mark those lines `/* graphic */`.
+// --accent (3.73:1) is for graphics only: logo mark, accent period, arrows. Mark those lines `/* graphic */`.
 const reefText = srcFiles.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => [l, i + 1])
-  .filter(([l]) => /(^|[^-])color:\s*var\(--reef\)/.test(l) && !l.includes('/* graphic */'))
-  .map(([, n]) => `${f.replace(root, '')}:${n} uses --reef for text (mark graphic uses with /* graphic */)`));
+  .filter(([l]) => /(^|[^-])color:\s*var\(--accent\)/.test(l) && !l.includes('/* graphic */'))
+  .map(([, n]) => `${f.replace(root, '')}:${n} uses --accent for text (mark graphic uses with /* graphic */)`));
 check('Text contrast stays at or above 4.5:1 in day and dusk, including interactive states', [...lowPairs, ...reefText]);
 
 // 2. Tokens only: no raw colour literals in v2 style code

@@ -1,66 +1,441 @@
 ---
 /**
- * Under-construction homepage (2026-10-11). shauna.dev is being rewritten as a personal
- * portfolio, so the homepage is just the painting: the watercolour loop, the dusk tint and
- * the pause button, with one line of copy. Work, System, Résumé and the case studies stay
- * live at their own addresses. The full v2 homepage is parked in _home-v2.astro.
+ * Homepage: the Waikīkī painting (v3, 2026-10-18). Built from the canvas "shauna.dev +
+ * shauna.digital homepages", page "Waikīkī homepage": boards Home4-waikiki (desktop),
+ * Home4-waikiki-phone and Home2-waikiki-scroll (the scroll spec). The board's Tweak defaults are
+ * the chosen settings: headline right over the sky, painted ink, torn paper edge, chips hidden,
+ * "One accent + one" palette, Magazine intro with the highlighter line.
+ * One change from the board, by decision (2026-10-18): Selected Work is the four shauna.dev case
+ * studies, not all ten projects. Every project page lives on shauna.digital, linked at the end.
+ * The old under-construction page is in git history (b019a08); the v2 homepage is _home-v2.astro.
  */
+import { getCollection } from 'astro:content';
 import LayoutV2 from '../layouts/LayoutV2.astro';
+import WaikikiArt from '../components/v2/WaikikiArt.astro';
 import Icon from '../components/v2/Icon.astro';
----
-<LayoutV2 bare title="Shauna Arnold · Designer and developer in Hawaiʻi" description="Shauna Arnold designs and builds software in Hawaiʻi. This site is being repainted. For project work, visit shauna.digital.">
-  <link slot="head" rel="preload" as="image" href="/media/hero-poster.jpg" />
 
-  <section class="hero" aria-labelledby="hero-h">
-    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/media/hero-poster.jpg"
-      aria-label="Watercolour of an outrigger canoe on a white-sand beach, with palms overhead, two small islands offshore and seagulls flying past behind the palms.">
-      <source src="/media/hero-720.mp4" type="video/mp4" media="(max-width: 760px)" />
-      <source src="/media/hero-1280.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-dusk" aria-hidden="true"></div>
-    <div class="hero-copy">
-      <p class="hero-pill">Shauna Arnold · Hawaiʻi</p>
-      <h1 id="hero-h">Something new is on the way.</h1>
-      <p class="hero-note">This site is being repainted. For project work, visit shauna.digital.</p>
-      <a href="https://shauna.digital/contact/" class="btn hero-cta">Work With Me<Icon name="nav-external" size={16} /><span class="sr-only">(opens shauna.digital)</span></a>
+const RESUME = '/shauna-arnold-resume.pdf';
+const LINKEDIN = 'https://www.linkedin.com/in/shaunaarnold/';
+const EMAIL = 'mailto:hello@shauna.digital';
+
+const work = [
+  { n: '01', name: 'Rescue platform', href: '/work/rescue-platform/', tags: ['Design systems', 'Product UI', 'Mobile'],
+    thumb: '/images/v2/rescue-home.jpg', browser: '/images/v2/rescue-admin-dashboard.webp', phone: '/images/v2/rescue-home.jpg',
+    alt: 'Rescue platform: the admin dashboard and the foster app home' },
+  { n: '02', name: 'This site’s system', href: '/system/', tags: ['Design tokens', 'UI checks', 'Icons'], swatches: true },
+  { n: '03', name: 'Outreach app', href: '/work/aao-ecosystem/', tags: ['Mobile', 'Maps', 'Product UI'],
+    thumb: '/images/v2/outreach-field-app.jpg', browser: '/images/v2/outreach-website.jpg', phone: '/images/v2/outreach-field-app.jpg',
+    alt: 'Outreach: the public website and the field app home' },
+  { n: '04', name: 'Retail Brand Programs', href: '/work/nike-retail/', tags: ['Retail', 'Programs', 'Brand'],
+    thumb: '/images/project-nike-4x3.jpg', photo: '/images/project-nike-4x3.jpg', alt: 'A retail store build' },
+];
+
+const toolkit = [
+  { t: 'Design systems', u: 'Rescue platform, Client portal', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/>' },
+  { t: 'Product UI', u: '7 projects', icon: '<rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M7 13h6M7 16h4"/>' },
+  { t: 'Icon sets', u: 'Rescue platform', icon: '<path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.3l6-.7z"/>' },
+  { t: 'Accessibility', u: 'Every project', icon: '<circle cx="12" cy="4.5" r="2"/><path d="M4 8.5c2.6.8 5.3 1.2 8 1.2s5.4-.4 8-1.2M12 9.7V15m0 0-3.5 6M12 15l3.5 6"/>' },
+  { t: 'Astro', u: 'shauna.digital, shauna.dev', icon: '<path d="M12 2.5c3 2.6 4.5 6 4.5 10l-2 3h-5l-2-3c0-4 1.5-7.4 4.5-10z"/><circle cx="12" cy="10" r="1.8"/><path d="M9.5 18.5 8 21.5M14.5 18.5 16 21.5M12 18.5v3"/>' },
+  { t: 'React', u: 'Rescue platform, PetReady', icon: '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>' },
+  { t: 'Supabase', u: 'Rescue, Outreach', dark: true },
+  { t: 'Claude Code', u: 'Every build', icon: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15.5H17"/>' },
+];
+const marquee = ['Claude Code', 'Astro', 'React', 'Supabase', 'Netlify', 'Vercel', 'Design tokens', 'Accessibility', 'Icon design', 'Prototyping'];
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 2);
+const now = 'Designing systems, drawing icons, and writing the code that ships them.';
+const hl = (s: string) => `<mark class="hl">${s}</mark>`;
+---
+<LayoutV2 headerOverHero title="Shauna Arnold · Product designer + developer in Hawaiʻi">
+  <link slot="head" rel="preload" as="image" href="/images/waikiki/painting.webp" fetchpriority="high" />
+  <!-- Scale the painting to the window before first paint, so nothing jumps. -->
+  <script slot="head" is:inline>(function(){var w=document.documentElement.clientWidth||innerWidth;document.documentElement.style.setProperty('--s',String(w>=760?w/1440:w/390));})();</script>
+
+  <section class="wk-hero" data-hero aria-labelledby="hero-h">
+    <div class="wk-art" data-wk-art>
+      <WaikikiArt variant="desktop" />
+      <WaikikiArt variant="phone" />
     </div>
-    <button type="button" class="hero-pause" data-pause aria-pressed="false" aria-label="Pause background animation"><span aria-hidden="true">❚❚</span></button>
+    <svg width="0" height="0" class="wk-defs" aria-hidden="true" focusable="false">
+      <filter id="gouache" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="8" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.4 0 0 0 1.75" result="mask" />
+        <feComposite in="rough" in2="mask" operator="in" />
+      </filter>
+    </svg>
+    <p class="sr-only">Painting of Waikīkī from above, by Shauna: a palm in the foreground, pink hotels and high-rises along the beach, sailboats on deep blue water and Diamond Head beyond.</p>
+    <div class="wk-copy">
+      <p class="wk-pill" data-xray="label">Design systems, drawn by hand · Hawaiʻi</p>
+      <h1 id="hero-h" class="wk-h1" data-xray="hero">Product designer + developer.</h1>
+      <div class="wk-ctas">
+        <a href={EMAIL} class="btn btn--fill">Email Me</a>
+        <a href={RESUME} class="btn btn--plain"><Icon name="nav-resume" size={16} />Résumé (PDF)</a>
+        <a href={LINKEDIN} class="wk-link hide-sm">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <button type="button" class="wk-pause" data-pause aria-pressed="false" aria-label="Pause the painting">
+      <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
+      <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+    </button>
   </section>
+
+  <div class="wk-sheet">
+    <picture class="wk-edge" aria-hidden="true">
+      <source media="(max-width: 759px)" srcset="/images/waikiki/torn-edge-phone.webp" />
+      <img src="/images/waikiki/torn-edge.webp" alt="" decoding="async" />
+    </picture>
+    <div class="wk-paper">
+
+      <section class="wrap wk-intro" aria-label="About my work">
+        <p class="wk-statement" data-xray="statement">I love designing and building software, <span class="soft">especially the systems that make products work better and feel more considered.</span></p>
+        <p class="wk-lately">Lately: <Fragment set:html={hl('rescue software')} />, <Fragment set:html={hl('field tools')} /> and <Fragment set:html={hl('AI workflows')} />. Before that: <Fragment set:html={hl('a decade with Nike and Apple')} />.</p>
+        <a href="#work" class="text-link">See the Work ↓</a>
+      </section>
+
+      <section class="wrap wk-work" id="work" aria-labelledby="work-h">
+        <div class="wk-head"><h2 id="work-h" class="wk-h2" data-xray="display-l">Selected work.</h2><span class="meta">4 case studies</span></div>
+        <ol class="wk-rows">
+          {work.map((w) => (
+            <li>
+              <a class="w-row" href={w.href}>
+                <span class="w-n">{w.n}</span>
+                {w.swatches
+                  ? <span class="w-thumb w-thumb--sw" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                  : <span class="w-thumb" aria-hidden="true"><img src={w.thumb} alt="" loading="lazy" decoding="async" /></span>}
+                <span class="w-name">{w.name}</span>
+                <span class="w-tags">{w.tags.map((t) => <span class="w-tag">{t}</span>)}</span>
+                <span class="w-prev" aria-hidden="true">
+                  {w.browser && (<>
+                    <span class="w-br"><span class="w-bar"><i></i><i></i><i></i></span><img src={w.browser} alt="" loading="lazy" decoding="async" /></span>
+                    <span class="w-ph"><img src={w.phone} alt="" loading="lazy" decoding="async" /></span>
+                  </>)}
+                  {w.photo && <img class="w-photo" src={w.photo} alt="" loading="lazy" decoding="async" />}
+                  {w.swatches && (
+                    <span class="w-sw">
+                      <span style="background:var(--accent)"><b>accent</b></span><span style="background:var(--trade-wind)"><b>trade-wind</b></span>
+                      <span style="background:var(--frond)"><b>frond</b></span><span style="background:var(--pink-palace)"><b>pink-palace</b></span>
+                    </span>
+                  )}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <a class="wk-more" href="https://shauna.digital/projects/">Every project, on shauna.digital <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="wk-tools" aria-labelledby="tools-h">
+        <div class="wrap wk-tools-in">
+          <h2 id="tools-h" class="wk-h2 wk-tools-h">Toolkit.</h2>
+          <ul class="wk-cards">
+            {toolkit.map((k, i) => k.dark ? (
+              <li class="tk tk--dark">
+                <span class="tk-lbl">Used in</span>
+                <span class="tk-t">{k.u}</span>
+                <span class="tk-db"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg>{k.t}</span>
+              </li>
+            ) : (
+              <li class:list={['tk', i % 2 ? 'tk--b' : 'tk--a']}>
+                <span class="tk-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={k.icon} /></span>
+                <span class="tk-t">{k.t}<span class="tk-u">Used in · {k.u}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="wk-marq" role="img" aria-label={`Also: ${marquee.join(', ')}`}>
+          <div class="wk-marq-in" aria-hidden="true">
+            {[...marquee, ...marquee].map((m, i) => <span class="mq">{m}<i class:list={[i % 2 ? 'mq-b' : 'mq-a']}></i></span>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap wk-notes" aria-labelledby="notes-h">
+        <div class="wk-head"><h2 id="notes-h" class="wk-h2">Notes.</h2><a href="/blog/" class="btn">All Posts</a></div>
+        <div class="wk-posts">
+          {posts.map((p, i) => (
+            <a href={`/blog/${p.id}/`} class:list={['post', i === 0 ? 'post--lead' : 'post--side']}>
+              <span class="post-img" aria-hidden="true"><img src="/images/waikiki/painting-1200.jpg" alt="" loading="lazy" decoding="async" /><span class="post-cat">{i === 0 ? `Latest · ${p.data.category}` : p.data.category}</span><span class="post-stamp">{`0${i + 1}`}</span></span>
+              {i === 0 && <span class="post-sig">Notes from Waikīkī</span>}
+              <span class="post-t">{p.data.title}{i === 0 && <span class="post-go" aria-hidden="true">↗</span>}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="wrap wk-about-wrap" id="about" aria-labelledby="about-h">
+        <div class="wk-about">
+          <div class="wk-about-txt">
+            <h2 id="about-h" class="wk-h2">I’m <span class="sig">Shauna<span class="dot">.</span></span></h2>
+            <p class="wk-about-p">Designer + developer in Hawaiʻi.</p>
+            <p class="now"><span class="now-lbl"><i></i>Now · </span>{now}</p>
+            <div class="wk-ctas">
+              <a href={EMAIL} class="btn btn--fill">Email Me</a>
+              <a href={RESUME} class="btn btn--plain"><Icon name="nav-resume" size={16} />Résumé (PDF)</a>
+              <a href={LINKEDIN} class="wk-link">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <img class="wk-photo" src="/images/waikiki/shauna.jpg" alt="Shauna smiling, wearing tortoiseshell glasses and a brown blazer." loading="lazy" decoding="async" width="720" height="720" />
+        </div>
+      </section>
+    </div>
+  </div>
 </LayoutV2>
 
 <script>
-  // Reduced motion: show the poster frame instead of the loop. Otherwise offer a pause button.
-  const v = document.querySelector<HTMLVideoElement>('.hero-video');
-  const b = document.querySelector<HTMLButtonElement>('.hero-pause');
+  // The painting, per the scroll spec (board Home2-waikiki-scroll, decided Oct 7):
+  // - it scrolls at half speed (a transform, updated in one rAF loop), so the page and its torn
+  //   edge slide over it;
+  // - one "calm" dial eases from 1 to 0.15 as the edge travels and scales every sway, bob,
+  //   ripple and bend;
+  // - once the painting is covered, or paused, or off screen, the loop stops (the SVG filters are
+  //   the heaviest thing on the page);
+  // - reduced motion: a still picture that scrolls with the page.
+  const root = document.documentElement;
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const artWrap = document.querySelector<HTMLElement>('[data-wk-art]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-pause]');
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
-  const apply = () => { if (!v) return; if (rm.matches) { v.pause(); v.removeAttribute('autoplay'); } };
-  apply(); rm.addEventListener('change', apply);
-  b?.addEventListener('click', () => {
-    if (!v) return;
-    const paused = !v.paused; paused ? v.pause() : v.play();
-    b.setAttribute('aria-pressed', String(paused));
-    b.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
-    b.querySelector('span')!.textContent = paused ? '▶' : '❚❚';
-  });
+  const phoneQ = matchMedia('(max-width: 759px)');
+  if (hero && artWrap) {
+    let userPaused = false, calm = 1, last = 0, raf = 0, coverY = 1;
+    // Frame governor: the filters are expensive. If frames start running long (a slow phone, a
+    // busy laptop), draw less often: 30 fps, then 15, then 7.5. It never speeds back up mid-visit.
+    let step = 33, prev = 0, slow = 0;
+    const size = () => {
+      const w = root.clientWidth;
+      root.style.setProperty('--s', String(w >= 760 ? w / 1440 : w / 390));
+      coverY = Math.max(1, hero.offsetHeight);
+    };
+    const art = () => artWrap.querySelector<HTMLElement>(phoneQ.matches ? '[data-wa="m"]' : '[data-wa="d"]')!;
+    const q = (el: Element, k: string) => el.querySelector(`[data-k="${k}"]`);
+    // Keyframe tracks from the boards, eased between keys like their splines.
+    const ease = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2;
+    const track = (t: number, dur: number, keys: number[], vals: number[]) => {
+      const p = ((t % dur) + dur) % dur / dur;
+      let i = 0; while (i < keys.length - 2 && p > keys[i + 1]) i++;
+      const f = (p - keys[i]) / (keys[i + 1] - keys[i]);
+      return vals[i] + (vals[i + 1] - vals[i]) * ease(Math.min(1, Math.max(0, f)));
+    };
+    const wave = (t: number, dur: number, a: number, b: number) => track(t, dur, [0, 0.5, 1], [a, b, a]);
+    const draw = (now: number) => {
+      const t = now / 1000, el = art(), phone = phoneQ.matches;
+      const k = calm;
+      const crown = el.querySelector<HTMLElement>('.wa-crown');
+      if (crown) crown.style.transform = `rotate(${track(t, 9, [0, 0.4, 1], [-0.4, 0.7, -0.4]) * k}deg)`;
+      q(el, 'bend')?.setAttribute('scale', String(track(t, 6.5, [0, 0.35, 0.55, 0.8, 1], phone ? [-10, 18, 6, 20, -10] : [-14, 24, 8, 26, -14]) * k));
+      q(el, 'flutter')?.setAttribute('scale', String(wave(t, 2.8, -10, 12) * k));
+      q(el, 'wd')?.setAttribute('scale', String(wave(t, 3.5, 2, 6) * k));
+      q(el, 'wt')?.setAttribute('baseFrequency', `${wave(t, 5, 0.012, 0.016)} ${wave(t, 5, 0.02, 0.026)}`);
+      q(el, 'rd')?.setAttribute('scale', String(wave(t, 8, 5, 9) * k));
+      q(el, 'rt')?.setAttribute('baseFrequency', `${wave(t, 12, 0.006, 0.007)} ${wave(t, 12, 0.04, 0.047)}`);
+      el.querySelectorAll<HTMLElement>('.wa-boat').forEach((b) => {
+        const dl = +b.dataset.dl!, tt = t + dl;
+        b.style.transform = `translate(${wave(tt, +b.dataset.dd!, 0, 9) * k}px, ${wave(tt, +b.dataset.bd!, 0, -4) * k}px) rotate(${wave(tt, +b.dataset.rd!, -3.5, 3.5) * k}deg)`;
+      });
+    };
+    const still = () => rm.matches;
+    const loop = (now: number) => {
+      raf = 0;
+      const y = Math.max(0, scrollY);
+      const covered = y >= coverY;
+      // Half-speed drift: the painting moves down by half of what the page scrolled.
+      artWrap.style.setProperty('--wa-y', `${Math.min(y, coverY) / 2}px`);
+      const target = 1 - 0.85 * Math.min(1, y / coverY);
+      calm += (target - calm) * 0.12;
+      if (prev && now - prev > step * 2.5) { if (++slow > 8 && step < 130) { step *= 2; slow = 0; } } else slow = Math.max(0, slow - 1);
+      prev = now;
+      if (!userPaused && !covered && now - last >= step) { draw(now); last = now; }
+      if (!userPaused && !covered && !document.hidden) raf = requestAnimationFrame(loop);
+    };
+    const kick = () => { if (!raf && !still()) { prev = 0; raf = requestAnimationFrame(loop); } };
+    const setStill = () => {
+      root.classList.toggle('wk-still', still());
+      if (still()) { artWrap.style.setProperty('--wa-y', '0px'); if (raf) cancelAnimationFrame(raf); raf = 0; } else kick();
+    };
+    // While paused the drift still follows the scroll; only the motion stops.
+    addEventListener('scroll', () => {
+      if (still()) return;
+      if (userPaused || scrollY >= coverY) artWrap.style.setProperty('--wa-y', `${Math.min(Math.max(0, scrollY), coverY) / 2}px`);
+      kick();
+    }, { passive: true });
+    addEventListener('resize', () => { size(); kick(); });
+    document.addEventListener('visibilitychange', kick);
+    rm.addEventListener('change', setStill);
+    phoneQ.addEventListener('change', kick);
+    btn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      btn.setAttribute('aria-pressed', String(userPaused));
+      btn.setAttribute('aria-label', userPaused ? 'Play the painting' : 'Pause the painting');
+      kick();
+    });
+    size(); setStill();
+  }
 </script>
 
 <style>
-  /* The painting fills the window. Same video, dusk wash and pause button as the v2 hero. */
-  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
-  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-  .hero-dusk { display: none; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--dusk-high) 0%, var(--dusk-high) 30%, var(--dusk-low) 78%); mix-blend-mode: multiply; pointer-events: none; }
-  :global([data-theme='dusk']) .hero-dusk { display: block; }
-  :global([data-theme='dusk']) .hero-video { filter: brightness(0.86) saturate(0.9); }
-  .hero-copy { position: absolute; left: 50%; top: 18vh; width: min(660px, calc(100% - 40px)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-  .hero-pill { padding: 7px 14px; border-radius: 100px; background: rgba(var(--on-ink-rgb), 0.6); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
-  .hero h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-xl); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; text-shadow: 0 0 28px rgba(var(--haze-rgb), 0.9), 0 0 6px rgba(var(--haze-rgb), 0.6); }
-  .hero-note { max-width: 420px; padding: 8px 16px; border-radius: 12px; background: rgba(var(--on-ink-rgb), 0.6); font-size: var(--text-body-l); line-height: 1.5; }
-  .hero-pause { position: absolute; right: var(--gutter); bottom: 28px; width: 44px; height: 44px; border-radius: 22px; background: rgba(var(--card-rgb), 0.75); border: 1px solid rgba(var(--ink-rgb), 0.15); font-size: var(--text-label); letter-spacing: -1px; }
-  .hero-pause:hover { background: var(--card); }
-  @media (max-width: 760px) {
-    .hero-video { object-position: 53% center; }
-    .hero-copy { top: 12vh; gap: 16px; }
-    .hero-pill { letter-spacing: 0.08em; }
-    .hero-pause { bottom: 20px; }
+  /* ---- Hero: the painting window ---------------------------------------------------------- */
+  .wk-hero { position: relative; height: calc(990px * var(--s, 1)); z-index: 0; }
+  .wk-art { position: absolute; left: 0; top: 0; width: 100%; height: calc(1300px * var(--s, 1)); overflow: hidden; z-index: 0; }
+  .wk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .wk-copy { position: absolute; z-index: 2; left: 51.1%; top: 136px; width: min(640px, 44.4%); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+  .wk-pill { padding: 7px 14px; border-radius: var(--radius-pill); background: rgba(var(--card-rgb), 0.85); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+  .wk-h1 { font-family: var(--font-hero); font-weight: 400; font-size: var(--text-hero); line-height: 1.22; color: var(--ink); text-wrap: pretty; filter: url(#gouache); }
+  .wk-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: var(--space-2); }
+  .wk-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; font-size: var(--text-body); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; white-space: nowrap; }
+  .wk-link:hover { color: var(--accent-text); }
+  .wk-pause { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(190px * var(--s, 1) + 28px); width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: rgba(var(--card-rgb), 0.75); border: 1px solid rgba(var(--ink-rgb), 0.15); }
+  .wk-pause svg { fill: var(--ink); }
+  .wk-pause .i-play, .wk-pause[aria-pressed='true'] .i-pause { display: none; }
+  .wk-pause[aria-pressed='true'] .i-play { display: block; }
+  :global(.wk-still) .wk-pause { display: none; }
+
+  /* ---- The sheet: torn paper edge, then the page --------------------------------------------- */
+  .wk-sheet { position: relative; z-index: 1; }
+  .wk-edge img { display: block; width: 100%; height: calc(120px * var(--s, 1)); max-width: none; }
+  .wk-paper { background: var(--paper); margin-top: calc(-10px * var(--s, 1)); }
+  :global([data-theme='dusk']) .wk-edge img { filter: brightness(0.08) saturate(0.6); }
+
+  .wk-intro { display: flex; flex-direction: column; gap: var(--space-7); padding-top: var(--space-5); padding-bottom: var(--space-9); }
+  .wk-statement { max-width: 1080px; font-family: var(--font-hero); font-weight: 400; font-size: var(--text-statement); line-height: 1.35; color: var(--ink); text-wrap: pretty; }
+  .soft { color: var(--muted); }
+  .wk-lately { max-width: 900px; padding-top: 28px; border-top: 1px solid var(--line); font-size: var(--text-lead); line-height: 1.6; color: var(--muted); }
+  .wk-lately :global(.hl) { color: var(--ink); background: linear-gradient(transparent 60%, rgba(var(--accent-rgb), 0.2) 60%); padding: 0 2px; }
+
+  .wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); }
+  .wk-h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-display-l); line-height: 1.05; letter-spacing: -0.02em; }
+
+  /* ---- Selected work: the index --------------------------------------------------------------- */
+  .wk-work { padding-top: var(--space-9); padding-bottom: var(--space-9); display: flex; flex-direction: column; gap: 40px; }
+  .wk-rows { border-bottom: 1px solid var(--line); }
+  .w-row { position: relative; display: grid; grid-template-columns: 48px 64px minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); min-height: 92px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .w-n { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; color: var(--muted); transition: color var(--dur-base) var(--ease); }
+  .w-thumb { width: 64px; height: 64px; border-radius: var(--radius-md); overflow: hidden; background: var(--sand); border: 1px solid var(--line-soft); }
+  .w-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .w-thumb--sw { display: grid; grid-template-columns: 1fr 1fr; }
+  .w-thumb--sw span:nth-child(1) { background: var(--accent); } .w-thumb--sw span:nth-child(2) { background: var(--trade-wind); }
+  .w-thumb--sw span:nth-child(3) { background: var(--frond); } .w-thumb--sw span:nth-child(4) { background: var(--pink-palace); }
+  .w-name { font-family: var(--font-hero); font-weight: 400; font-size: var(--text-index); line-height: 1.15; transition: color var(--dur-base) var(--ease), transform var(--dur-slow) var(--ease); }
+  .w-tags { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+  .w-tag { padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid rgba(var(--ink-rgb), 0.2); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; transition: background var(--dur-base) var(--ease); }
+  a.w-row:hover .w-name, a.w-row:focus-visible .w-name { color: var(--accent-text); transform: translateX(16px); }
+  a.w-row:hover .w-n, a.w-row:focus-visible .w-n { color: var(--accent-text); }
+  a.w-row:hover .w-tag, a.w-row:focus-visible .w-tag { background: rgba(var(--accent-rgb), 0.10); }
+  /* The hovered row's preview floats over the list's right side (desktop only). */
+  .w-prev { position: absolute; z-index: 3; right: 120px; bottom: 30px; width: 440px; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--sand); transform: rotate(-1.5deg);
+    box-shadow: 0 40px 80px -30px rgba(var(--shadow-rgb), 0.5), 6px -6px 0 0 var(--accent); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-slow) var(--ease), visibility var(--dur-slow); }
+  a.w-row:hover .w-prev, a.w-row:focus-visible .w-prev { opacity: 1; visibility: visible; }
+  .w-br { position: absolute; left: 6%; top: 14%; width: 60%; border-radius: 10px; overflow: hidden; background: var(--card); border: 1px solid var(--line-soft); box-shadow: 0 24px 48px -26px rgba(var(--shadow-rgb), 0.45); }
+  .w-bar { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: var(--chrome-bar); border-bottom: 1px solid var(--line-soft); }
+  .w-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--chrome-dot); }
+  .w-br img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
+  .w-ph { position: absolute; left: 70%; top: 8%; width: 20%; aspect-ratio: 9 / 19.5; padding: 5px; border-radius: 24px; background: var(--ink); box-shadow: 0 24px 48px -24px rgba(var(--shadow-rgb), 0.55); }
+  .w-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 19px; }
+  .w-photo { width: 100%; height: 100%; object-fit: cover; }
+  .w-sw { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .w-sw span { display: flex; align-items: flex-end; padding: 14px 10px; }
+  .w-sw b { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.06em; padding: 3px 6px; border-radius: 4px; background: var(--card); color: var(--ink); }
+  .wk-more { align-self: flex-start; font-size: var(--text-body-l); font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+  .wk-more:hover { color: var(--accent-text); border-color: var(--accent-text); }
+
+  /* ---- Toolkit -------------------------------------------------------------------------------- */
+  .wk-tools { padding-top: var(--space-9); display: flex; flex-direction: column; gap: 56px; overflow: hidden; }
+  .wk-tools-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: start; }
+  .wk-tools-h { grid-column: 1 / span 4; position: sticky; top: 96px; }
+  .wk-cards { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--space-5); padding-top: var(--space-3); }
+  .tk { position: relative; min-height: 196px; padding: 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); }
+  .tk--a { box-shadow: 6px -6px 0 0 var(--accent); transform: rotate(-1.5deg); }
+  .tk--b { box-shadow: 6px -6px 0 0 var(--live); transform: rotate(1.5deg); }
+  .tk-ic { width: 52px; height: 52px; border-radius: var(--radius-card); background: rgba(var(--accent-rgb), 0.10); display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .tk-t { font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.1; display: flex; flex-direction: column; gap: 6px; }
+  .tk-u { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+  .tk--dark { background: var(--deep); color: var(--white); border-color: var(--deep); box-shadow: 10px -10px 0 0 var(--accent); transform: translateY(-8px); }
+  .tk-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(var(--white-rgb), 0.7); }
+  .tk-db { font-family: var(--font-display); font-size: var(--text-body); color: rgba(var(--white-rgb), 0.75); display: flex; align-items: center; gap: var(--space-2); }
+  .wk-marq { background: var(--deep); color: var(--white); padding: 26px 0; overflow: hidden; white-space: nowrap; transform: rotate(-1.5deg); margin: 24px -20px 0; }
+  .wk-marq-in { display: inline-flex; font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1; animation: wk-marq 48s linear infinite; }
+  .mq { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; }
+  .mq i { width: 10px; height: 10px; border-radius: 50%; }
+  .mq-a { background: var(--accent-line); } .mq-b { background: var(--live); }
+  @keyframes wk-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---- Notes ------------------------------------------------------------------------------------ */
+  .wk-notes { padding-top: 120px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 40px; }
+  .wk-posts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+  .post { display: flex; flex-direction: column; gap: 18px; padding: 18px 18px 22px; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
+    box-shadow: 0 1px 0 rgba(var(--shadow-rgb), 0.05), 0 30px 60px -32px rgba(var(--shadow-rgb), 0.45); transition: box-shadow var(--dur-slow) var(--ease); }
+  .post--lead { grid-column: 1 / span 7; transform: rotate(-1.5deg); }
+  .post--side { grid-column: 8 / span 5; transform: rotate(1.5deg) translateY(16px); }
+  a.post:hover { box-shadow: 0 1px 0 rgba(var(--shadow-rgb), 0.05), 0 40px 70px -30px rgba(var(--shadow-rgb), 0.55); }
+  .post-img { position: relative; height: 420px; border-radius: 6px; overflow: hidden; background: var(--sand); }
+  .post-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .post--lead .post-img img { object-position: 72% 45%; transform: scale(1.9); }
+  .post--side .post-img img { object-position: 18% 30%; transform: scale(2.2); }
+  .post-cat { position: absolute; left: 20px; top: 20px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--white); color: var(--deep); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .post-stamp { position: absolute; right: 18px; top: 18px; width: 58px; height: 68px; background: var(--accent); border: 4px solid var(--white); outline: 1px solid rgba(var(--shadow-rgb), 0.15); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.12em; color: var(--white); transform: rotate(4deg); }
+  .post--side .post-stamp { background: var(--live); }
+  .post-sig { font-family: var(--font-script); font-size: var(--text-title); line-height: 1; color: var(--accent-text); }
+  .post-t { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; font-size: var(--text-title); line-height: 1.18; }
+  .post--lead .post-t { font-size: var(--text-heading); line-height: 1.12; }
+  .post-go { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: var(--text-lead); box-shadow: 6px -6px 0 0 var(--accent); }
+
+  /* ---- About ------------------------------------------------------------------------------------ */
+  .wk-about-wrap { padding-bottom: 120px; }
+  .wk-about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; padding: var(--space-8); border-radius: 24px; background: var(--sand); overflow: hidden; }
+  .wk-about-txt { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 28px; }
+  .sig { font-family: var(--font-script); font-weight: 400; font-size: var(--text-script); line-height: 0.8; letter-spacing: 0; vertical-align: -0.08em; }
+  .dot { color: var(--accent); /* graphic */ }
+  .wk-about-p { font-size: var(--text-lead); line-height: 1.6; color: var(--muted); }
+  .now { font-size: var(--text-body); line-height: 1.6; }
+  .now-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+  .now-lbl i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--live); margin-right: var(--space-2); vertical-align: 1px; }
+  .wk-photo { grid-column: 9 / span 4; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); transform: rotate(1.5deg); box-shadow: 6px -6px 0 0 var(--accent); }
+
+  /* ---- Smaller screens ------------------------------------------------------------------------- */
+  @media (max-width: 1100px) {
+    .wk-copy { top: 112px; }
+    .wk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .w-prev { display: none; }
   }
+  @media (max-width: 900px) {
+    .wk-tools-in { display: flex; flex-direction: column; gap: 28px; }
+    .wk-tools-h { position: static; }
+    .wk-posts { grid-template-columns: 1fr; gap: 40px; }
+    .post--lead, .post--side { grid-column: auto; }
+    .post--side { transform: rotate(1.5deg); }
+    .wk-about { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: var(--space-5); padding: 28px 22px; }
+    .wk-photo { width: 132px; }
+  }
+  @media (max-width: 759px) {
+    .wk-hero { height: calc(820px * var(--s, 1)); }
+    .wk-art { height: calc(980px * var(--s, 1)); }
+    .wk-copy { left: 18px; right: 18px; width: auto; top: 96px; align-items: center; text-align: center; gap: 14px; }
+    .wk-pill { letter-spacing: 0.1em; }
+    .wk-h1 { text-wrap: balance; }
+    .wk-ctas { justify-content: center; gap: 10px; }
+    .wk-pause { right: 20px; bottom: calc(180px * var(--s, 1) + 20px); }
+    .wk-edge img { height: calc(100px * var(--s, 1)); }
+    .wk-paper { margin-top: calc(-8px * var(--s, 1)); }
+    .wk-intro { gap: var(--space-5); padding-bottom: 56px; }
+    .wk-lately { font-size: var(--text-body-l); padding-top: 20px; }
+    .wk-work { padding-top: 56px; padding-bottom: 72px; gap: 28px; }
+    .w-row { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; row-gap: 8px; }
+    .w-n { display: none; }
+    .w-tags { grid-column: 2; justify-content: flex-start; }
+    .w-tag { padding: 4px 10px; letter-spacing: 0.1em; }
+    .w-thumb { width: 48px; height: 48px; grid-row: span 2; align-self: start; }
+    .wk-cards { gap: 22px var(--space-4); padding-top: var(--space-2); }
+    .tk { min-height: 0; padding: var(--space-4); gap: var(--space-3); }
+    .tk-ic { width: 40px; height: 40px; border-radius: var(--radius-md); }
+    .wk-notes { padding-top: 72px; padding-bottom: 72px; }
+    .wk-notes .wk-head .btn { min-height: 44px; }
+    .post { padding: 12px 12px 16px; gap: 14px; }
+    .post-img { height: 220px; }
+    .post--lead .post-t { font-size: var(--text-title); }
+    .post-go { width: 44px; height: 44px; }
+    .wk-about-wrap { padding-bottom: 72px; }
+    .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wk-marq-in { animation: none; } }
 </style>

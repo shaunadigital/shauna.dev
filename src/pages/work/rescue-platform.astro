@@ -29,7 +29,7 @@ const parts = [
   ['Message row', 'Photo, name, one line and a time. Nothing else.'],
 ];
 const tokenRows = [
-  ['color.ink', '#0B1416', 'ink'], ['color.accent', '#2C8C99', 'reef'], ['color.accent.text', '#1F6A75', 'teal-text'], ['icon.tile.selected', '#E2F0F1', 'reef-tint'],
+  ['color.ink', '#0B1416', 'ink'], ['color.accent', '#2C8C99', 'rescue'], ['color.accent.text', '#1F6A75', 'rescue-text'], ['icon.tile.selected', '#E2F0F1', 'rescue-tint'],
   ['icon.stroke', '1.8 idle, 2.0 selected', ''], ['motion.select', '320ms', ''], ['motion.curve', tokens.motion.ease, ''],
 ];
 const access = [['44px', 'Every tap target is at least 44 pixels.'], ['Labels', 'Every icon has a text label.'], ['AA', 'All text meets WCAG AA contrast.']];
@@ -220,7 +220,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   .sysline { display: flex; align-items: center; gap: var(--space-7); margin-top: var(--space-7); padding: 20px 28px; border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--line-soft); }
   .sysline ul { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); }
   .sysline li { display: flex; align-items: baseline; gap: 10px; color: var(--muted); }
-  .sl-n { font-family: var(--font-display); font-size: var(--text-title); color: var(--teal-text); }
+  .sl-n { font-family: var(--font-display); font-size: var(--text-title); color: var(--accent-text); }
 
   .sec { padding-block: var(--space-9); }
   .sec--sand { background: var(--sand); }
@@ -229,7 +229,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   .sec-head .h2, .two .h2 { margin-top: var(--space-3); }
   .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-7); }
   .numlist li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line); font-size: var(--text-body-l); }
-  .nl-n { font-family: var(--font-label); font-size: var(--text-small); color: var(--teal-text); padding-top: 4px; }
+  .nl-n { font-family: var(--font-label); font-size: var(--text-small); color: var(--accent-text); padding-top: 4px; }
 
   .dec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
   .dec { display: flex; flex-direction: column; gap: 22px; padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--line-soft); }
@@ -269,7 +269,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   .code-note { margin-top: var(--space-4); }
   .access { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: var(--space-6); align-items: baseline; margin-top: var(--space-7); padding: 28px; border-radius: var(--radius-card); background: var(--sand); }
   .access > div { display: flex; align-items: baseline; gap: 12px; }
-  .ac-k { font-family: var(--font-display); font-size: var(--text-lead); color: var(--teal-text); }
+  .ac-k { font-family: var(--font-display); font-size: var(--text-lead); color: var(--accent-text); }
 
   .nextcs { background: var(--sand); padding-block: var(--space-8) var(--space-9); }
   .nextcs-in { display: grid; grid-template-columns: 1fr auto; gap: var(--space-6); align-items: center; }
@@ -306,14 +306,14 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   .audit-h { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.15; }
   .audit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
   .audit-grid li { display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; }
-  .audit-v { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.1; color: var(--teal-text); }
+  .audit-v { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.1; color: var(--accent-text); }
   .audit-rule { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--text-body-l); max-width: 900px; }
   .mig { display: grid; gap: var(--space-3); padding: var(--space-6); }
   .mig-lane { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-4); align-items: center; }
   .mig-track { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
   .mig-cell { height: 28px; border-radius: 6px; }
   .mig-old { background: var(--muted); }
-  .mig-new { background: var(--reef); }
+  .mig-new { background: var(--accent); }
   .mig-nums span { text-align: center; }
   .mig-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); }
   .mig-notes strong { font-weight: 600; display: block; margin-bottom: 4px; }

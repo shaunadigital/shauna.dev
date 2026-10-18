@@ -18,16 +18,16 @@ img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
-::selection { background: var(--reef); color: var(--on-ink); }
-:focus-visible { outline: 3px solid var(--reef); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: var(--on-ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
-.label { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-text); }
+.label { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
 .meta { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .muted { color: var(--muted); }
-.arrow { color: var(--reef); /* graphic */ }
+.arrow { color: var(--accent); /* graphic */ }
 .text-link { font-size: var(--text-body); font-weight: 500; border-bottom: 1px solid var(--ink); padding-bottom: 2px; align-self: flex-start; transition: color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
-.text-link:hover { color: var(--teal-text); border-color: var(--teal-text); }
+.text-link:hover { color: var(--accent-text); border-color: var(--accent-text); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Buttons: outlined pill with a same-shape offset behind; on hover the shape slides home. */
@@ -35,11 +35,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px;
   border: 1px solid var(--ink); border-radius: 100px; background: var(--card); color: var(--ink);
   font-size: var(--text-body); font-weight: 500; white-space: nowrap;
-  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--reef));
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
   transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
 }
-.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--reef)); }
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
 .btn--koa { --shape: var(--koa); }
+/* Filled: ink at rest with the accent shape behind; on hover the shape slides home and fills it. */
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+/* Plain: a quiet outlined pill with no shape behind it (the second of two buttons). */
+.btn--plain { border-width: 1.5px; box-shadow: none; }
+.btn--plain:hover, .btn--plain:focus-visible { box-shadow: none; }
 .btn--ink { --shape: var(--ink); }
 
 .h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }

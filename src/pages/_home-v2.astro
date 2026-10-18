@@ -20,7 +20,7 @@ const tiles = [
 ] as const;
 const tabs = [['tab-home', 'Home', true], ['tab-messages', 'Messages', false], ['tab-events', 'Events', false], ['tab-notes', 'Notes', false]] as const;
 const swatches = [
-  ['--sky', '#83BDDF', 'Painted sky'], ['--lagoon', '#24C0CB', 'Shallow water'], ['--reef', '#2C8C99', 'Primary accent'],
+  ['--sky', '#83BDDF', 'Painted sky'], ['--lagoon', '#24C0CB', 'Shallow water'], ['--accent', '#2C8C99', 'Primary accent'],
   ['--sand', '#EDE6DD', 'Warm surface'], ['--palm', '#5E6B3A', 'Fronds'], ['--koa', '#A65F35', 'Canoe outrigger'], ['--ink', '#0B1416', 'Text'],
 ];
 const spaces = [4, 8, 16, 24, 32, 48, 64];
@@ -282,12 +282,12 @@ const steps = [
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 12px; justify-items: center; }
   .tiles li { display: flex; flex-direction: column; gap: 8px; align-items: center; }
   .tile { position: relative; width: 72px; height: 72px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 12px; background-color: var(--card);
-    background-image: linear-gradient(rgba(var(--reef-rgb), 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--reef-rgb), 0.14) 1px, transparent 1px); background-size: 12px 12px; background-position: -1px -1px; }
-  .tile-ring { position: absolute; inset: 20px; border: 1px dashed rgba(var(--reef-rgb), 0.45); border-radius: 50%; }
+    background-image: linear-gradient(rgba(var(--accent-rgb), 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent-rgb), 0.14) 1px, transparent 1px); background-size: 12px 12px; background-position: -1px -1px; }
+  .tile-ring { position: absolute; inset: 20px; border: 1px dashed rgba(var(--accent-rgb), 0.45); border-radius: 50%; }
   .tile-l { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); }
   .tabbar { display: flex; justify-content: space-around; align-items: center; }
   .tabbar li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--text-label); color: var(--muted); }
-  .tabbar li.sel { color: var(--teal-text); font-weight: 600; }
+  .tabbar li.sel { color: var(--accent-text); font-weight: 600; }
   .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .stat { padding: 22px; }
   .stat-big { font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.15; }
@@ -306,7 +306,7 @@ const steps = [
   .wplate :global(.wp) { position: absolute; right: 7%; top: 20%; width: 23%; }
   .wtext { display: flex; flex-direction: column; gap: 10px; }
   .wtext h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.15; }
-  .wcard:hover h3 { color: var(--teal-text); }
+  .wcard:hover h3 { color: var(--accent-text); }
   .wba { font-family: var(--font-display); font-size: var(--text-body-l); }
 
   /* System */
@@ -326,13 +326,13 @@ const steps = [
   .t-lab { font-family: var(--font-label); font-size: var(--text-body-l); }
   .spaces { display: flex; flex-direction: column; gap: 9px; }
   .spaces li { display: flex; align-items: center; gap: 12px; }
-  .bar { height: 12px; border-radius: 3px; background: var(--reef); flex: none; }
+  .bar { height: 12px; border-radius: 3px; background: var(--accent); flex: none; }
   .sp-l { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); }
   .sc-p { font-size: var(--text-small); line-height: 1.55; }
   .states { display: flex; gap: 14px; flex-wrap: wrap; padding: 14px 6px 0; }
   .states .btn { cursor: default; }
   .states .st-hover { background: var(--ink); color: var(--on-ink); box-shadow: none; }
-  .states .st-focus { outline: 3px solid var(--reef); outline-offset: 3px; }
+  .states .st-focus { outline: 3px solid var(--accent); outline-offset: 3px; }
 
   /* Built */
   .built { padding-bottom: 112px; }
@@ -342,7 +342,7 @@ const steps = [
   .build-links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
   .bsteps { margin-top: 12px; }
   .bsteps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line-soft); }
-  .bn { font-family: var(--font-label); font-size: var(--text-small); color: var(--teal-text); }
+  .bn { font-family: var(--font-label); font-size: var(--text-small); color: var(--accent-text); }
   .bt { font-family: var(--font-display); font-size: var(--text-lead); margin-bottom: 6px; }
   .bsteps p { font-size: var(--text-body); }
   .bsteps p + p { margin-top: 10px; }

@@ -29,11 +29,11 @@ const { variant = 'bar' } = Astro.props;
   .tt { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(var(--ink-rgb), 0.2); border-radius: var(--radius-pill); color: var(--ink);
     transition: background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
   .tt:hover { border-color: var(--ink); }
-  .tt[aria-pressed='true'] { background: var(--reef-tint); border-color: var(--reef); color: var(--teal-text); }
+  .tt[aria-pressed='true'] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-text); }
   .tt--menu { display: inline-flex; gap: 8px; width: auto; min-height: 44px; height: auto; padding: 0 14px; margin-top: 12px; align-self: flex-start;
     font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
   .tt-state { color: var(--muted); }
-  .tt[aria-pressed='true'] .tt-state { color: var(--teal-text); }
+  .tt[aria-pressed='true'] .tt-state { color: var(--accent-text); }
   /* The sun sets below the horizon; a moon and one star come out. */
   .tt-sun, .tt-moon, .tt-star { transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease); }
   .tt-moon, .tt-star { opacity: 0; transform: translateY(3px); }

@@ -358,3 +358,24 @@ Locked reasoning. Append new decisions; don't rewrite history.
   the in situ and screenshot slots).
 - Deploy rule changed (Shauna): portfolio now ships by default like shauna-digital. Push finished, checked
   work to `main` unless she says to hold. Supersedes "never push to main without approval".
+
+## 2026-10-18: Two sites, two jobs; Waikīkī homepage live
+- shauna.digital holds every project page (it is for clients). shauna.dev is the design-systems portfolio
+  (for hiring): 3 or 4 deep case studies plus the System page, and links to shauna.digital/projects for the
+  rest. Reason (Shauna + Claude): showing the same projects on both made the second site redundant.
+  Rejected: a shared project template rendered on both sites (shared code breaks once the looks drift), and
+  one merged site (wrong signal for a full-time application while Shauna also takes clients).
+- Case studies on shauna.dev: rescue platform (built), this site's system, Outreach app, Retail Brand Programs.
+  PetReady offered as a swap for Outreach (open question). The case study template is the blocks board
+  (Case-blocks), restyled in the Waikīkī look; the lighter Waikiki-project board is not used.
+- Waikīkī v3 homepage built from Home4-waikiki + phone + the scroll spec, with the board's Tweak defaults.
+  One change by decision: Selected Work lists the 4 case studies, not 10 projects.
+- The painting's motion runs from one rAF loop (not CSS/SMIL) so a single calm dial can scale it and it
+  can stop when covered. A frame governor halves the update rate when frames run long.
+- The palm's bend, flutter and wind are ONE SVG filter. Reason: chained filters (url() url(), or url() plus
+  brightness()) dropped the crown at large sizes and at dusk in Chromium. Dusk is overlays, not filters.
+- Tokens renamed to roles: reef -> accent, teal-text -> accent-text, reef-tint/-line -> accent-tint/-line.
+  Values moved to the Waikīkī palette site-wide (paper white, accent #0263AC, band #EEF4FA). The rescue
+  app's own teal moved to art tokens rescue/rescue-text/rescue-tint so its case study art keeps its colour.
+- Direction C nav icons wired into src/data/icons-v2.json (all 8 drawn in the folder).
+
