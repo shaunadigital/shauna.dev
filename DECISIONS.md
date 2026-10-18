@@ -379,3 +379,26 @@ Locked reasoning. Append new decisions; don't rewrite history.
   app's own teal moved to art tokens rescue/rescue-text/rescue-tint so its case study art keeps its colour.
 - Direction C nav icons wired into src/data/icons-v2.json (all 8 drawn in the folder).
 
+## 2026-10-18 (later): All four case studies on the template; smooth scroll at the top
+- PetReady question closed: Outreach stays case study 03 (Shauna took the recommendation). PetReady's token
+  cleanup can become a section of UI Checks once it is done.
+- Case study URLs renamed to match their names: /work/outreach-app and /work/retail-brand-programs, with
+  301s from aao-ecosystem, nike-retail and apple-retail. Reason: one page per study on the template, so the
+  generated /work/[slug] page had nothing left to do. Rejected: static pages at the old slugs (they would
+  collide with the dynamic route while it existed, and the old names no longer match the cards).
+- Rescue audit numbers are TODAY's counts from faf-app/scripts/ui-audit.sh against the UI-AUDIT.md
+  baseline (hex 304 -> 80, inline 1,901 -> 774, fontSize 679 -> 184). Reason: re-measured rather than
+  quoting the August figures (149 hex), which understated the work. Ghost classes are left out because the
+  script under-reads the CSS (148 reported, 4 real); ghost tokens (0) are quoted instead.
+- Client names stay off case studies (the rescue and the outreach nonprofit are unnamed). Nike and Apple
+  are named on Retail Brand Programs because they were employers and the résumé names them.
+- The rescue's three decision sketches carry over: Decisions gained an optional `art` field rather than a
+  rescue-only block. Annotated gained `narrow` for tall phone screenshots. Reason: keep one block set.
+- Rescue status stays "Live. Foster app in pilot." (Shauna, after a flag that no foster has used it yet.)
+  The two Outreach screen notes read from the screenshot (sync pill, follow-up badge) are OK for now (Shauna).
+- Homepage scroll: the painting's filter redraws pause while the page scrolls and resume 160ms after, on
+  a clock that pauses with them. The half-speed drift moved to a CSS scroll-driven animation (JS fallback).
+  Reason: measured, the redraws were the whole cost (still painting = 60 fps, animated = ~5 fps in the test
+  browser). Rejected: lowering the frame governor further (still janks, and dulls the painting at rest) and
+  dropping the effects on scroll-capable devices (loses the piece). See _docs/findings/2026-10-18-homepage-scroll.md.
+
