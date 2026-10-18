@@ -5,10 +5,13 @@ import Footer from '../../components/Footer.astro';
 import ProjectFrame from '../../components/ProjectFrame.astro';
 import projects from '../../data/projects.json';
 
+// Retired 2026-10-18: these live on shauna.digital now (netlify.toml redirects them there).
 export function getStaticPaths() {
-  return projects.map((p, i) => ({
+  const RETIRED = ['gradient', 'client-portal', 'launchkit'];
+  const live = projects.filter((p) => !RETIRED.includes(p.id));
+  return live.map((p, i) => ({
     params: { slug: p.id },
-    props: { project: p, next: projects[(i + 1) % projects.length] },
+    props: { project: p, next: live[(i + 1) % live.length] },
   }));
 }
 

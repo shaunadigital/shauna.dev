@@ -77,6 +77,23 @@
   status = 301
   force = true
 
+# Retired case studies (2026-10-18): their project pages live on shauna.digital.
+[[redirects]]
+  from = "/work/gradient/*"
+  to = "https://shauna.digital/projects/recruiting-pipeline/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/client-portal/*"
+  to = "https://shauna.digital/projects/client-portal/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/launchkit/*"
+  to = "https://shauna.digital/projects/"
+  status = 301
+  force = true
+
 # TEMPORARY (2026-10-07): homepage v2 links to pages still being built.
 # 302 so nothing caches them; delete each rule when its page ships.
 [[redirects]]
