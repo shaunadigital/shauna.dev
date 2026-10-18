@@ -199,7 +199,13 @@ const hl = (s: string) => `<mark class="hl">${s}</mark>`;
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const phoneQ = matchMedia('(max-width: 759px)');
   if (hero && artWrap) {
-    let userPaused = false, calm = 1, last = 0, raf = 0, coverY = 1;
+    let userPaused = false, calm = 1, last = 0, raf = 0, coverY = 1, scrollEnd = 0, clock = 0, tick = 0;
+    // Smooth scrolling (2026-10-18): redrawing the water and palm filters is the heaviest thing on
+    // the page, and doing it while the page scrolls made the top of the page stutter. So the
+    // painting holds its pose while you scroll and picks up again 160ms after you stop, and the
+    // half-speed drift runs on the compositor (CSS scroll-driven animation) where the browser has it.
+    const cssDrift = CSS.supports('animation-timeline: scroll()');
+    const setDrift = (y: number) => { if (!cssDrift) artWrap.style.transform = `translate3d(0, ${Math.min(Math.max(0, y), coverY) / 2}px, 0)`; };
     // Frame governor: the filters are expensive. If frames start running long (a slow phone, a
     // busy laptop), draw less often: 30 fps, then 15, then 7.5. It never speeds back up mid-visit.
     let step = 33, prev = 0, slow = 0;
@@ -241,23 +247,28 @@ const hl = (s: string) => `<mark class="hl">${s}</mark>`;
       const y = Math.max(0, scrollY);
       const covered = y >= coverY;
       // Half-speed drift: the painting moves down by half of what the page scrolled.
-      artWrap.style.setProperty('--wa-y', `${Math.min(y, coverY) / 2}px`);
+      setDrift(y);
       const target = 1 - 0.85 * Math.min(1, y / coverY);
       calm += (target - calm) * 0.12;
-      if (prev && now - prev > step * 2.5) { if (++slow > 8 && step < 130) { step *= 2; slow = 0; } } else slow = Math.max(0, slow - 1);
+      const scrolling = now < scrollEnd;
+      if (prev && !scrolling && now - prev > step * 2.5) { if (++slow > 8 && step < 130) { step *= 2; slow = 0; } } else slow = Math.max(0, slow - 1);
       prev = now;
-      if (!userPaused && !covered && now - last >= step) { draw(now); last = now; }
+      // The painting's own clock only runs while it is moving, so it resumes where it stopped.
+      if (tick && !scrolling && !userPaused) clock += Math.min(100, now - tick);
+      tick = now;
+      if (!userPaused && !covered && !scrolling && now - last >= step) { draw(clock); last = now; }
       if (!userPaused && !covered && !document.hidden) raf = requestAnimationFrame(loop);
     };
-    const kick = () => { if (!raf && !still()) { prev = 0; raf = requestAnimationFrame(loop); } };
+    const kick = () => { if (!raf && !still()) { prev = 0; tick = 0; raf = requestAnimationFrame(loop); } };
     const setStill = () => {
       root.classList.toggle('wk-still', still());
-      if (still()) { artWrap.style.setProperty('--wa-y', '0px'); if (raf) cancelAnimationFrame(raf); raf = 0; } else kick();
+      if (still()) { artWrap.style.transform = ''; if (raf) cancelAnimationFrame(raf); raf = 0; } else kick();
     };
     // While paused the drift still follows the scroll; only the motion stops.
     addEventListener('scroll', () => {
       if (still()) return;
-      if (userPaused || scrollY >= coverY) artWrap.style.setProperty('--wa-y', `${Math.min(Math.max(0, scrollY), coverY) / 2}px`);
+      scrollEnd = performance.now() + 160;
+      if (userPaused || scrollY >= coverY) setDrift(scrollY);
       kick();
     }, { passive: true });
     addEventListener('resize', () => { size(); kick(); });
@@ -277,7 +288,15 @@ const hl = (s: string) => `<mark class="hl">${s}</mark>`;
 <style>
   /* ---- Hero: the painting window ---------------------------------------------------------- */
   .wk-hero { position: relative; height: calc(990px * var(--s, 1)); z-index: 0; }
-  .wk-art { position: absolute; left: 0; top: 0; width: 100%; height: calc(1300px * var(--s, 1)); overflow: hidden; z-index: 0; }
+  .wk-art { position: absolute; left: 0; top: 0; width: 100%; height: calc(1300px * var(--s, 1)); overflow: hidden; z-index: 0; will-change: transform; }
+  /* Half-speed drift on the compositor: down by half the hero's height over the first hero-height
+     of scroll, then held. Browsers without scroll-driven animations get the same drift from JS. */
+  @keyframes wk-drift { to { transform: translate3d(0, calc(495px * var(--s, 1)), 0); } }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wk-art { animation: wk-drift linear both; animation-timeline: scroll(root); animation-range: 0 calc(990px * var(--s, 1)); }
+    }
+  }
   .wk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
   .wk-copy { position: absolute; z-index: 2; left: 51.1%; top: 136px; width: min(640px, 44.4%); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
   .wk-pill { padding: 7px 14px; border-radius: var(--radius-pill); background: rgba(var(--card-rgb), 0.85); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
