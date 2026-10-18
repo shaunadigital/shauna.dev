@@ -25,59 +25,12 @@ const { steps } = Astro.props;
 </div>
 
 <style>
-  .process-steps {
-    margin: 2rem 0;
-  }
-
-  .step {
-    display: flex;
-    gap: 1rem;
-  }
-
-  .step-left {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .step-number {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--accent-ink);
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .step-line {
-    width: 1px;
-    flex: 1;
-    background: rgba(var(--primary-rgb), 0.25);
-    margin: 4px 0;
-    min-height: 24px;
-  }
-
-  .step-content {
-    padding-bottom: 1.5rem;
-    padding-top: 4px;
-  }
-
-  .step-title {
-    margin: 0 0 4px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--c-text);
-  }
-
-  .step-desc {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--c-text-muted);
-  }
+  .process-steps { margin-block: var(--space-6); }
+  .step { display: flex; gap: var(--space-4); }
+  .step-left { display: flex; flex-direction: column; align-items: center; }
+  .step-number { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-family: var(--font-label); font-size: var(--text-small); font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-line { width: 1px; flex: 1; background: var(--accent-line); margin-block: var(--space-1); min-height: 24px; }
+  .step-content { padding-block: var(--space-1) var(--space-5); }
+  .step-title { margin: 0 0 var(--space-1); font-size: var(--text-body); font-weight: 600; }
+  .step-desc { margin: 0; font-size: var(--text-small); line-height: 1.6; color: var(--muted); }
 </style>

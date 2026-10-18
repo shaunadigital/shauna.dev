@@ -1,8 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
+import LayoutV2 from '../../layouts/LayoutV2.astro';
 
 const all = await getCollection('blog');
 const newestFirst = (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf();
@@ -10,138 +8,45 @@ const newestFirst = (a, b) => b.data.publishedDate.valueOf() - a.data.publishedD
 // Pinned posts lead, lowest `featured` first; everything else follows by date.
 // Set `featured: 1` in a post's frontmatter to take the top slot. Because this
 // breaks the date order on purpose, pinned posts carry a "Featured" marker in
-// the list — without it an older post sitting above a newer one reads as a bug.
+// the list; without it an older post sitting above a newer one reads as a bug.
 const posts = [
   ...all
     .filter((p) => p.data.featured !== undefined)
     .sort((a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0)),
   ...all.filter((p) => p.data.featured === undefined).sort(newestFirst),
 ];
+const fmt = (d) => new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+  .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<Layout
-  title="Writing · Shauna"
-  description="Writing about web apps, design, and building digital products."
->
-  <Nav />
+<LayoutV2 title="Writing · Shauna Arnold" description="Writing about web apps, design, and building digital products.">
+  <div class="wrap bl">
+    <p class="label">Writing</p>
+    <h1 class="bl-h">From My Desk</h1>
 
-  <main class="blog-index">
-    <div class="blog-container">
-      <p class="blog-eyebrow">Writing</p>
-      <h1 class="blog-heading">From My Desk</h1>
-
-      <ul class="post-list">
-        {posts.map((post) => {
-          const d = post.data.publishedDate;
-          const formattedDate = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
-            .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-          return (
-            <li class="post-item">
-              <a href={`/blog/${post.id}`} class="post-link">
-                <p class="post-category">
-                  {post.data.featured !== undefined
-                    ? `Featured · ${post.data.category}`
-                    : post.data.category}
-                </p>
-                <h2 class="post-title">{post.data.title}</h2>
-                <p class="post-description">{post.data.description}</p>
-                <p class="post-meta">{formattedDate} &middot; {post.data.readTime}</p>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </main>
-
-  <Footer />
-</Layout>
+    <ul class="bl-list">
+      {posts.map((post) => (
+        <li>
+          <a href={`/blog/${post.id}`} class="bl-link">
+            <p class="label">{post.data.featured !== undefined ? `Featured · ${post.data.category}` : post.data.category}</p>
+            <h2 class="bl-title">{post.data.title}</h2>
+            <p class="bl-desc">{post.data.description}</p>
+            <p class="meta">{fmt(post.data.publishedDate)} · {post.data.readTime}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</LayoutV2>
 
 <style>
-  /* ---- Blog index layout ---- */
-  .blog-index {
-    padding-top: calc(80px + var(--section-py));
-    padding-bottom: var(--section-py);
-  }
-
-  .blog-container {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 var(--container-px);
-  }
-
-  .blog-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--c-accent);
-    margin-bottom: 1rem;
-  }
-
-  .blog-heading {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--c-text);
-    margin-bottom: 2rem;
-  }
-
-  /* ---- Post list ---- */
-  .post-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .post-item {
-    border-top: 1px solid var(--c-border);
-  }
-
-  .post-item:last-child {
-    border-bottom: 1px solid var(--c-border);
-  }
-
-  .post-link {
-    display: block;
-    padding: 1.25rem 0;
-    transition: opacity var(--transition-fast);
-  }
-
-  .post-link:hover {
-    opacity: 0.7;
-  }
-
-  .post-category {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--c-accent);
-    margin-bottom: 0.25rem;
-  }
-
-  .post-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    color: var(--c-text);
-    margin-bottom: 0.25rem;
-  }
-
-  .post-description {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--c-text-muted);
-    margin-bottom: 0.5rem;
-  }
-
-  .post-meta {
-    font-size: 0.8125rem;
-    color: var(--c-text-muted);
-  }
+  .bl { max-width: calc(760px + 2 * var(--gutter)); padding-block: var(--space-9); }
+  .bl-h { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-l); line-height: 1.05; letter-spacing: var(--tracking-tight); margin-block: var(--space-3) var(--space-7); }
+  .bl-list { list-style: none; }
+  .bl-list li { border-top: 1px solid var(--line); }
+  .bl-list li:last-child { border-bottom: 1px solid var(--line); }
+  .bl-link { display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-5); }
+  .bl-title { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.2; letter-spacing: var(--tracking-snug); transition: color var(--dur-base) var(--ease); }
+  .bl-link:hover .bl-title { color: var(--accent-text); }
+  .bl-desc { font-size: var(--text-body); line-height: 1.55; color: var(--muted); }
 </style>

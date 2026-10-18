@@ -1,179 +1,56 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
+import LayoutV2 from '../../layouts/LayoutV2.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-
 const d = post.data.publishedDate;
 const formattedDate = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
   .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<Layout
-  title={`${post.data.title} · Shauna`}
-  description={post.data.description}
->
-  <Nav />
+<LayoutV2 title={`${post.data.title} · Shauna Arnold`} description={post.data.description}>
+  <div class="wrap bp">
+    <a href="/blog/" class="bp-back"><span aria-hidden="true">←</span> All Writing</a>
 
-  <main class="blog-post">
-    <div class="blog-container">
-      <a href="/blog" class="back-link">&larr; Back to all posts</a>
+    <p class="label">{post.data.category}</p>
+    <h1 class="bp-title">{post.data.title}</h1>
+    <p class="meta">{formattedDate} · {post.data.readTime}</p>
 
-      <!-- hero image: /images/blog-webapps-vs-native.webp -->
+    <article class="prose">
+      <Content />
+    </article>
 
-      <p class="blog-eyebrow">{post.data.category}</p>
-      <h1 class="blog-title">{post.data.title}</h1>
-      <p class="blog-meta">{formattedDate} &middot; {post.data.readTime}</p>
-
-      <article class="blog-content">
-        <Content />
-      </article>
-
-      <div class="blog-cta">
-        <a href="/#contact" class="btn btn-primary">Get in touch</a>
-      </div>
+    <div class="bp-cta">
+      <p class="bp-cta-line">Have a project like this in mind?</p>
+      <a href="https://shauna.digital/contact/" class="btn btn--fill">Work With Me<span class="sr-only">(opens shauna.digital)</span></a>
     </div>
-  </main>
-
-  <Footer />
-</Layout>
+  </div>
+</LayoutV2>
 
 <style>
-  /* ---- Blog post layout ---- */
-  .blog-post {
-    padding-top: calc(80px + var(--section-py));
-    padding-bottom: var(--section-py);
-  }
+  .bp { max-width: calc(700px + 2 * var(--gutter)); padding-block: var(--space-8) var(--space-9); }
+  .bp-back { display: inline-flex; gap: var(--space-2); font-size: var(--text-small); font-weight: 500; color: var(--muted); margin-bottom: var(--space-7); transition: color var(--dur-base) var(--ease); }
+  .bp-back:hover { color: var(--ink); }
+  .bp-title { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-l); line-height: 1.08; letter-spacing: var(--tracking-tight); text-wrap: balance; margin-block: var(--space-3) var(--space-4); }
 
-  .blog-container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 var(--container-px);
-  }
+  /* Prose: the markdown body of a post */
+  .prose { margin-top: var(--space-7); font-size: var(--text-body-l); line-height: 1.75; }
+  .prose :global(h2) { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.2; letter-spacing: var(--tracking-snug); margin-block: var(--space-7) var(--space-4); }
+  .prose :global(p) { margin-bottom: var(--space-5); }
+  .prose :global(strong) { font-weight: 600; }
+  .prose :global(a) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(a:hover) { color: var(--ink); }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin-block: var(--space-7); }
+  .prose :global(ul) { list-style: none; margin-bottom: var(--space-5); }
+  .prose :global(ul:not([class]) > li) { position: relative; padding-left: var(--space-5); margin-bottom: var(--space-3); }
+  .prose :global(ul:not([class]) > li::before) { content: ''; position: absolute; left: 4px; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-  .back-link {
-    display: inline-block;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--c-text-muted);
-    margin-bottom: 3rem;
-    transition: color var(--transition-fast);
-  }
-
-  .back-link:hover {
-    color: var(--c-text);
-  }
-
-  .blog-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--c-accent);
-    margin-bottom: 1rem;
-  }
-
-  .blog-title {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--c-text);
-    margin-bottom: 1rem;
-  }
-
-  .blog-meta {
-    font-size: 0.8125rem;
-    color: var(--c-text-muted);
-    margin-bottom: 3rem;
-  }
-
-  /* ---- Blog content prose ---- */
-  .blog-content {
-    font-size: 1.125rem;
-    line-height: 1.8;
-    color: var(--c-text);
-  }
-
-  .blog-content :global(h2) {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: var(--c-text);
-    margin-top: 3rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .blog-content :global(p) {
-    margin-bottom: 1.5rem;
-    color: var(--c-text-muted);
-  }
-
-  .blog-content :global(strong) {
-    color: var(--c-text);
-    font-weight: 600;
-  }
-
-  .blog-content :global(a) {
-    color: var(--c-accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color var(--transition-fast);
-  }
-
-  .blog-content :global(a:hover) {
-    color: var(--c-gold);
-  }
-
-  .blog-content :global(hr) {
-    border: none;
-    border-top: 1px solid var(--c-border);
-    margin: 2.5rem 0;
-  }
-
-  .blog-content :global(ul) {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 1.5rem;
-  }
-
-  .blog-content :global(li) {
-    position: relative;
-    padding-left: 1.25rem;
-    margin-bottom: 0.75rem;
-    color: var(--c-text-muted);
-    line-height: 1.7;
-  }
-
-  .blog-content :global(li::before) {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.75em;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--c-accent);
-  }
-
-  /* ---- CTA ---- */
-  .blog-cta {
-    margin-top: 3rem;
-    padding-top: 3rem;
-    border-top: 1px solid var(--c-border);
-  }
+  .bp-cta { margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .bp-cta-line { font-family: var(--font-display); font-weight: 500; font-size: var(--text-lead); }
 </style>

@@ -1,0 +1,12 @@
+---
+---
+
+<aside class="blog-callout">
+  <slot />
+</aside>
+
+<style>
+  .blog-callout { border-left: 3px solid var(--accent); background: var(--accent-tint); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5); font-size: var(--text-body); line-height: 1.7; }
+  .blog-callout :global(strong), .blog-callout :global(b) { color: var(--accent-text); }
+  .blog-callout :global(p) { margin-bottom: 0; }
+</style>

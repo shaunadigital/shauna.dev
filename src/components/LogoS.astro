@@ -12,7 +12,7 @@
  *
  * animate: streaks stream in from the left on load, one-shot and staggered
  * top to bottom. Off by default so any other use of the mark stays static.
- * prefers-reduced-motion is handled globally (global.css kills all animation).
+ * prefers-reduced-motion is handled globally (v2.css reduced-motion rule).
  */
 interface Props { class?: string; animate?: boolean }
 const { class: className, animate = false } = Astro.props;
