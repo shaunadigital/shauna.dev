@@ -12,82 +12,38 @@ Recalled memories (Netlify account, Formspree, hosting topology, working style) 
 ## What this is
 Live at **shauna.dev**, the personal portfolio (since 2026-10-07). shauna.digital is a
 separate business site in ../shauna-digital with its own Netlify project; it is not this repo. The
-link-in-bio page lives here too, at `src/pages/links.astro` + `src/data/links.json`.
+link-in-bio page (/links) and /card live there now, not here.
 Astro static site. Goal: personal brand
 + a lasting record of work first; freelance/FTE second. The work is the hero.
 
-## Design system (source of truth: src/styles/global.css :root)
-- Palette is STRICTLY black + white + one teal accent (plus shades of those).
-  White paper (--paper #FFFFFF), black ink (--ink #0B1416 — a hue-shifted near-black,
-  NOT pure #000000), grey --ink-soft for muted text.
-  Change the theme from the :root token block only — everything references it.
-- ONE accent used sparingly: --primary / --accent = #2C8C99 (teal).
-  Dark bands (About, Footer, case-study next-project) use --primary-deep = black.
-- Text on the accent fill uses --on-accent (WHITE) — the accent is dark enough for it.
-- Two teal shades, on purpose: --primary (#2C8C99) for fills, underlines and large text;
-  --accent-ink (#1F6A75) for SMALL teal text on white. #2C8C99 on white is only 3.95:1
-  and fails AA at small sizes; --accent-ink is 6.2:1. Don't use --primary for small labels.
-- Type: Fraunces (display), Inter (body), JetBrains Mono (labels/meta). Sentence case.
-- Logo: the "S" logomark (src/components/LogoS.astro) in the nav, teal at rest. Same
-  artwork as the favicon (public/favicon.svg), but viewBox-trimmed to its ink bounds
-  (1237x1185+136+166 of a 1500x1500 canvas — the raw file is ~20% padding, so a CSS
-  height on it would lie) and fill="currentColor" instead of a hardcoded #2C8C99, so it
-  inherits .nav-logo's colour and flips to white on the teal footer bar for free.
-  NOTE: the svg is rendered by a child component, so it never receives Nav.astro's scope
-  attribute — its size rule MUST be `:global(.nav-mark)` or it silently computes to
-  height:0 and the logo disappears.
-  The "Shauna." wordmark (black/white with a teal accent period) is retained in the
-  FOOTER — it's where the full name now lives.
-- The nav mark carries no name, so the hero reintroduces it: the eyebrow reads
-  "Hi, I'm Shauna · Product designer + developer" (role wrapped in .nb so it wraps as a
-  unit on phones). Set 2026-09-29.
-- Buttons: all three share one "offset shape" gesture — outlined pill at rest with a solid
-  shape of the SAME silhouette offset up-right behind it; on hover/focus the shape slides
-  home and the button takes that fill. The shape is a zero-blur box-shadow, NOT a
-  pseudo-element — it inherits border-radius so it can never drift from the button. Offset
-  is --btn-offset (7px page, 5px nav). They differ only by shape colour:
-    .btn-primary  — TEAL shape → fills teal, white label.
-    .btn (2nd'ry) — INK shape → fills ink, white label. Ink (not teal) so the accent stays
-      exclusive to the primary and the two don't compete side by side. (An earlier hollow
-      teal ring was dropped — it needed a --paper knockout that only worked on white.)
-    .nav-cta      — uses the primary treatment; on the teal footer bar its shape swaps
-      teal→ink and the label knockout follows the bar colour, so it stays visible.
-- Nav: translucent white by default; swaps to a teal bar with white logo/links (and the CTA
-  inverted to a white pill) once you reach the FOOTER. Keyed to the footer coming into view,
-  not to overlapping a dark section — the nav is fixed to the top and a short desktop footer
-  never physically reaches it. Do not re-add mid-page flips; Shauna rejected that.
-- Motion: respect prefers-reduced-motion (global.css already guards it).
+## Design system (source of truth: tokens/tokens.json + DESIGN.md)
+Updated 2026-10-18 with Shauna's approval. Two systems still exist in the code during the migration:
+- **v2 (current):** pages on `src/layouts/LayoutV2.astro` (`/`, `/system`, `/resume`, `/work/rescue-platform`,
+  `/work/ui-checks`, `/work/composer`). Every value comes from `tokens/tokens.json`;
+  `scripts/tokens.mjs` generates `src/styles/tokens.css` before every build. The rules are in DESIGN.md,
+  and `npm run build` runs `scripts/check-ui.mjs`, which fails the build when a v2 page breaks them.
+- **Palette (Waikīkī, 2026-10-18):** white paper, ink #0B1416, one accent (Deep End #0263AC) as
+  `--accent` / `--accent-text`, a pale blue band (`--sand` #EEF4FA), `--live` #E26D7E for small dots only.
+  Day and dusk themes from the same roles (dusk overrides in tokens.json). Art tokens (trade-wind, frond,
+  pink-palace, rescue*) are for artwork and swatches, never text.
+- **Type:** Funnel Display (display), Archivo (body), Space Grotesk (labels), Boldonse (homepage big lines),
+  Vujahday Script (the "Shauna" signature). Every font-size is a `--text-*` token.
+- **Icons:** `src/data/icons-v2.json` via `src/components/v2/Icon.astro` (Direction C nav icons, currentColor).
+- **Old (being retired):** `src/layouts/Layout.astro` + `src/styles/global.css` (black, white, teal; Fraunces,
+  Inter, JetBrains Mono). Still used by `/blog` and `/work/[slug]`. Don't add to it; move pages to v2.
 
 ## Structure / conventions
-- Homepage sections are components: Nav, Hero, Work, About, ServiceCards, Contact, Footer.
-- Hero (Shauna's copy, 2026-09-29): H1 "I design software people can trust, and I build it
-  too." WITH a trailing period; "build" keeps the accent em + animated underline. Two
-  subhead paragraphs (.hero-subhead, then .hero-subhead--2). CTAs: "See My Work" (primary,
-  #work) then "Work With Me" (secondary, #contact). Her draft had em dashes; they were
-  swapped for commas (no em dashes in customer-facing copy).
-- Work is DATA-DRIVEN from src/data/projects.json. Each project has an id, frame, tint,
-  role/timeline/scope, problem/whatIDid/outcome, stats, tools.
-- Media treatments live in ONE place: src/components/ProjectFrame.astro. Both the homepage
-  card (ProjectCard) and the case-study hero (work/[slug].astro) render it, so the two can
-  never show different screenshots. Add treatments there, not in either consumer.
-  frame = "browser" | "photo" | "combo" | "triptych":
-    browser  — single image in browser chrome (uses `image`)
-    photo    — single framed image (uses `image`)
-    combo    — website in browser chrome + overlapping phone (`laptopImage` + `phoneImage`)
-    triptych — three phones, centre raised (`phoneImages` array; empty slots render
-               "screen N" placeholders, ready for screenshots)
-- Case studies generate from src/pages/work/[slug].astro (one page per project).
-  To add a project: add a JSON entry — the card AND case-study page appear automatically.
-- Elements that carry .container must NOT use the `padding` shorthand — its 0 inline values
-  override .container's horizontal padding (Astro scoped selectors outrank .container) and
-  the content goes flush to the viewport edge. Use padding-block / padding-top instead.
-- /card (src/pages/card.astro + src/data/card.json) is the business card's QR target and is
-  PRINTED: the route must never move. It mirrors the card in card font set B (Funnel Display /
-  Archivo / Space Grotesk, loaded on that page only). card.json also builds /shauna-arnold.vcf.
-  Change card copy there, and keep it identical to the printed card.
-- Blog (src/content/blog + src/pages/blog) is untouched by the redesign. Keep it intact.
-- Icon set: custom line icons (outline default, solid = active). Use OFFICIAL GitHub/
-  LinkedIn marks in production; custom set for everything else.
+- Homepage: `src/pages/index.astro` (Waikīkī painting, `src/components/v2/WaikikiArt.astro`). Design source:
+  canvas CRouzXr7KHiGQ6yNnwELaD, page "Waikīkī homepage" (Home4-waikiki boards + the scroll spec).
+  The previous v2 homepage is parked in `_home-v2.astro`.
+- Header and footer: `src/components/v2/SiteHeader.astro` (transparent over the painting with a Menu pill,
+  solid once it is covered) and `SiteFooter.astro`.
+- Old case studies generate from `src/pages/work/[slug].astro` + `src/data/projects.json` (old system).
+- Elements that carry `.container` (old system) must NOT use the `padding` shorthand; use padding-block.
+- /card is the business card's QR target and is PRINTED: the route must never move (it lives on
+  shauna.digital now; shauna.digital/card).
+- The LogoS svg is rendered by a child component, so size rules for it must be `:global(...)`.
+- Copy: no em dashes in customer-facing copy, Title Case on buttons (check:ui enforces both on v2 pages).
 
 ## Deploy
 - Netlify, auto-deploys on push to `main`. Preview via Netlify CLI before promoting.
@@ -100,14 +56,11 @@ Astro static site. Goal: personal brand
 - WEB hosting: Netlify (apex A -> 75.2.60.5; www CNAME -> byshauna.netlify.app; Server: Netlify).
 - DNS: Namecheap (nameservers dns1/dns2.registrar-servers.com). So DNS records are edited in
   Namecheap, NOT in Netlify or DreamHost.
-- EMAIL: DreamHost (MX -> mx1/mx2.dreamhost.com; SPF include:mailchannels.net). DreamHost is
-  NOT serving the website — its only live role for this domain is email. Do NOT cancel the
-  DreamHost piece without first confirming/migrating @shauna.digital email, or mail breaks.
-- Domain registrar: likely Namecheap (registrar-servers.com nameservers) — confirm in the
-  registrar dashboard before any domain change.
-- PLANNED (decided 2026-07-16, not started): migrate email DreamHost -> Google Workspace.
-  See HANDOFF.md "Open" for the step order. Claude must NOT edit live DNS or touch billing —
-  supply the exact Namecheap records for Shauna to apply. Web hosting (Netlify) is unaffected.
+- EMAIL: Google Workspace since 2026-10-06 (SPF, DKIM and DMARC pass). DreamHost can be dropped later;
+  remove its SPF/DKIM entries when it goes.
+- Domain registrar: likely Namecheap (registrar-servers.com nameservers). Confirm in the registrar
+  dashboard before any domain change. Claude must NOT edit live DNS or touch billing: supply the exact
+  Namecheap records for Shauna to apply.
 
 ## Commits
 
