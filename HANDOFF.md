@@ -22,8 +22,7 @@ updated 2026-10-18 (Waikīkī homepage live; case study template built; UI Check
   site-wide. New: live, trade-wind, frond, pink-palace, rescue*, fonts hero (Boldonse) + script (Vujahday),
   type sizes hero/script/index/statement. check-ui: all 6 checks pass.
 - Direction C nav icons are wired in. Footer wordmark is the script signature.
-- Selected Work rows: 01 Rescue platform (/work/rescue-platform/, the blocks template), 02 This site's
-  system (/system/), 03 Outreach app and 04 Retail Brand Programs (both still the OLD /work/[slug] design).
+- Outreach app and Retail Brand Programs still link to the OLD /work/[slug] design until rebuilt.
 - Old pages not restyled: /blog (old Layout), /work/[slug] case studies. /work -> /#work redirect stays.
 - The under-construction page is in git history (b019a08). _home-v2.astro is the parked v2 homepage.
 
