@@ -424,3 +424,6 @@ Locked reasoning. Append new decisions; don't rewrite history.
   donations, instant replies vs a 3.6-day median. Each page links to the other.
 - The rescue's public website is live (Shauna confirmed), so both pages keep that claim.
 - Writing link added to the header and footer; the design-system blog post rewritten for the Waikīkī system.
+- (later) Foster phone screens replaced with the real foster app (Home, Messages, Vacation cover), run on made-up
+  data with no connection to the live database. The Fur-Angel logo stays on them; page copy stays generic
+  (Shauna). The harness that renders them lives outside both repos (cloud session only).
