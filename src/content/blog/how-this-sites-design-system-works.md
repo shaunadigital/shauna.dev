@@ -1,77 +1,75 @@
 ---
 title: "How this site's design system works"
 category: "Process"
-description: "Black, white, and one teal. The palette sounds simple. This is the system underneath it: three color literals, two teals for a reason, and components that cannot drift."
+description: "White paper, near-black ink, one blue. Every value lives in one token file, and the build refuses to ship a page that breaks the rules."
 readTime: "5 min read"
-publishedDate: 2026-07-24
+publishedDate: 2026-10-18
 ---
 
-This site looks simple on purpose: white paper, near-black ink, one teal accent. People assume simple means easy. It is the opposite. When a design has three colors and two typefaces, every decision is load-bearing, and there is nowhere for a lazy choice to hide.
+This site runs on one rule: if a value isn't in the token file, it doesn't ship. Not a guideline in a doc. The build checks every page and fails when something drifts.
 
-So here is the system underneath the simplicity, and the reasoning behind the parts of it I fought with.
-
----
-
-## Three numbers drive every color
-
-The entire palette derives from three RGB triplets in one token block: the primary teal, the ink, and the paper. Every line, shadow, tint, and hover state on this site is computed from those three values. They are the only color literals in the stylesheet.
-
-That constraint is not aesthetic minimalism. It is drift prevention. The moment a stylesheet accumulates one-off hex values, the palette stops being a decision and becomes an archaeology project. With three literals, retheming this entire site is a one-line change, and I know that because I retheme it every time I second-guess the accent. Which is often.
+Here is the system under the painting, and the parts of it I fought with.
 
 ---
 
-## The black is not black
+## One file holds every value
 
-The ink color is #0B1416, not #000000. To the eye it reads as black, at an 18.65 to 1 contrast ratio against the paper. But it is pulled toward the same hue family as the teal, around 192 degrees.
+Every colour, font size, letter-spacing step, space, radius and animation timing lives in one file, `tokens.json`. A small script turns it into CSS before every build. Pages never type a hex code or a pixel size. They ask for a role: ink, muted, accent, a step on the type scale.
 
-The earlier version used pure black with neutral greys, and something felt off that took me a while to name: the teal read as applied, like a sticker on top of the design, rather than native to it. Pure black and neutral grey share no hue with the accent, so the accent never looked like it belonged. Shifting the neutrals toward the brand hue fixed it. Nobody will ever consciously notice, which is the point.
-
----
-
-## Why there are two teals
-
-The accent is #2C8C99. It is a good teal. It also fails accessibility standards in a specific, sneaky way: on white, it measures 3.95 to 1, which passes WCAG AA for large text and fails it for small text.
-
-A lot of sites ship that failure. The fix here is a second, darker teal, #1F6A75, at 6.2 to 1, used exclusively for small teal text: labels, meta lines, inline links. The bright teal handles fills, underlines, and large type. The rule is encoded in the tokens themselves, so the wrong shade in the wrong role looks wrong in code review, not just in an audit.
-
-This is my favorite kind of design decision, where the accessibility constraint made the design better. The two shades give the accent a quiet hierarchy it did not have before.
+That sounds strict because it is. The moment a stylesheet collects one-off values, the palette stops being a decision and becomes an archaeology project. With one file, changing the accent is one line. I know because I changed it this month, from the old teal to the blue you see now, and nothing else had to move.
 
 ---
 
-## Buttons that cannot come apart
+## The palette is a swim at Waikīkī
 
-The buttons share one gesture: an outlined pill with a solid shape of the same silhouette offset up and to the right, and on hover the shape slides home and fills the button.
+White paper. Near-black ink, #0B1416. One accent, a deep ocean blue I call Deep End, #0263AC. A pale blue band for sections that need to sit back. A coral pink for small live dots, and nothing else.
 
-The obvious implementation is a pseudo-element. I rejected it, because a pseudo-element is a second element, and two elements can disagree: border radius changes on one and not the other, and the shape drifts from the button by a pixel. Instead the shape is a zero-blur box-shadow. A box-shadow inherits the element's border radius by definition, so the silhouette literally cannot drift. There is no stacking-context management, no z-index, nothing to maintain.
-
-I also tested the inverse animation, where the button travels to the shape. It flickers: if the button moves out from under a fast-moving cursor, hover ends, the button moves back, hover begins, forever. The shape travels instead. Flicker-proof by construction.
+The ink is not pure black. It carries a trace of blue, so the accent looks like it belongs to the page instead of sitting on top of it. Nobody will consciously notice. That's the point.
 
 ---
 
-## One component, one truth
+## One blue does both jobs
 
-Every project on this site renders its media through a single component, whether it appears as a card on the homepage or as the hero of its case study. Both consumers call the same code with the same data.
+The old teal had a problem. It looked good, but on white it measured under 4.5 to 1, so it failed for small text. I had to keep a second, darker teal just for labels and links, plus a rule about which one went where.
 
-That means the homepage and the case study cannot show different screenshots of the same project. Not "should not." Cannot. And because the work section is data-driven, adding a project to this site is one JSON entry: the card and the full case-study page generate from it automatically.
-
-The general principle: wherever two parts of a site must agree, do not write a guideline asking them to agree. Make disagreement impossible.
+Deep End measures 6.2 to 1 on white. It passes for small text and still reads as bright on a button. One blue, no exceptions to remember. Picking the colour for its contrast first made the whole system simpler.
 
 ---
 
-## What got rejected
+## Dusk is the same roles at night
 
-Systems are defined by their refusals, so, honestly:
+The site has a day theme and a dusk theme. Dusk is not a second design. It's the same roles with different values: paper goes dark, ink goes light, the accent lifts so it still passes contrast.
 
-A hollow teal ring for the secondary button. It needed a paper-colored knockout to fake the ring, which only worked on white backgrounds. A component that silently requires a specific background is a trap for future me. Cut.
-
-A nav that flips color over every dark section. It flipped mid-page at About and flipped back, and it read as a glitch, not a feature. Now it flips exactly once, when the footer enters view. One flip is intentional. Two is a bug you shipped on purpose.
+That only works because no component knows what colour it is. A card asks for "card" and "ink," and the theme answers. The one trap is text on a solid ink fill. Ink turns light at dusk, so that text uses its own role, "on ink," which flips with it.
 
 ---
 
-## Why I work this way
+## The build checks itself
 
-I design and build these things as one person, and that changed how I think about both halves. When the same head holds the data model and the UI, the design decisions and the implementation decisions turn out to be the same decisions. The screens told me what the schema wanted to be. The box-shadow told me what the hover gesture could be.
+Every build runs a script that reads the finished pages and the styles behind them. It fails the build when:
 
-A design system for one is still a design system. The discipline is the same at any scale: fewer decisions, held longer, enforced by the code instead of by memory.
+1. Any text pair drops under 4.5 to 1, in day or dusk.
+2. A style uses a colour, font size or letter-spacing that isn't a token.
+3. A button isn't in Title Case, or any copy has an em dash.
+4. An image has no alt text, or a control has no label.
+5. Something that isn't a link or button moves on hover.
 
-If you want to see the system rather than read about it, the source for this site is public on my GitHub, reasoning documents included.
+I wrote these after catching the same mistakes more than once. A rule I have to remember is a rule I'll eventually break. A rule the build enforces is just how the site works. The full story is in the [UI Checks case study](/work/ui-checks/).
+
+---
+
+## Buttons that can't come apart
+
+Every button is an outlined pill with a solid shape of the same outline sitting just behind it. On hover, the shape slides home and fills the button.
+
+The obvious way to build that is a second element. I didn't, because two elements can disagree. Change the corner radius on one and the shape drifts a pixel off the button. The shape is a box-shadow instead, and a shadow always takes the element's own corners. It can't drift.
+
+The shape moves, not the button. I tried it the other way. If the button slides out from under a fast cursor, hover ends, it slides back, hover starts again, and it flickers forever.
+
+---
+
+## See it instead of reading about it
+
+Two ways. The [System page](/system/) shows every token, type step and icon on one page. And the X-ray switch in the header lays the tokens and components over whatever page you're on, so you can see what each part is made of.
+
+A design system for one person is still a design system. Fewer decisions, held longer, enforced by the code instead of by memory.

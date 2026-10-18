@@ -10,7 +10,7 @@ Tokens live in `tokens/tokens.json`; `src/styles/tokens.css` is generated from i
 - Text uses `--ink`, `--muted` or `--accent-text` (and `--on-ink` on an ink fill). `--accent` passes
   for text by day (6.2:1) but keep text on `--accent-text`, so the two can split again later.
 - `--live` and the art palette (trade-wind, frond, pink-palace, sky, lagoon, art-sand, palm) are graphics and
-  swatches only. Never text, buttons or states. `--rescue*` is the rescue app's own teal, for its case study art.
+  swatches only. Never text, buttons or states. `--rescue*` is the rescue app's own purple (faf-app design-system.css), for its case study art.
 - Koa is for small marks only.
 - No raw hex or rgb values in component styles. Add a token instead.
 

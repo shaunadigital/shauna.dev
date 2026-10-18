@@ -5,6 +5,9 @@
  * from the canvas in src/data/case-rescue-art.json, recoloured to tokens. Facts confirmed by Shauna.
  * The foster restyle date is from the faf git history: 7 rounds on 2026-09-24, 11:41 to 14:17 HST
  * (af40508 to ac8d46d). Audit counts re-measured 2026-10-18 (see `audit` below).
+ * Colours (2026-10-18): the app's own purple from faf-app design-system.css, the Sep 24 foster redesign
+ * values (--fr-text #1E1530, --fr-purple #7A2FB0, --fr-purple-deep #6E2A9E, --fr-tint #F1E8FA), as the
+ * --rescue* art tokens. Phone screens are the anonymised ones shared with shauna.digital/projects/rescue-platform.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
@@ -33,7 +36,7 @@ const parts = [
   ['Message row', 'Photo, name, one line and a time. Nothing else.'],
 ];
 const tokenRows = [
-  ['color.ink', '#0B1416', 'ink'], ['color.accent', '#2C8C99', 'rescue'], ['color.accent.text', '#1F6A75', 'rescue-text'], ['icon.tile.selected', '#E2F0F1', 'rescue-tint'],
+  ['color.ink', '#1E1530', 'rescue-ink'], ['color.accent', '#7A2FB0', 'rescue'], ['color.accent.text', '#6E2A9E', 'rescue-text'], ['icon.tile.selected', '#F1E8FA', 'rescue-tint'],
   ['icon.stroke', '1.8 idle, 2.0 selected', ''], ['motion.select', '320ms', ''], ['motion.curve', tokens.motion.ease, ''],
 ];
 const rounds = [1, 2, 3, 4, 5, 6, 7];
@@ -46,16 +49,16 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   kind="Case study · Design system"
   line="The rescue ran on six tools that didn’t talk to each other. I designed one set of icons, colours and components, then built them into its website, admin app and foster app."
   facts={[
-    { k: 'Role', v: 'Design and code, start to finish' },
-    { k: 'Shipped', v: '2026. The restyle, Sep 24' },
+    { k: 'Role', v: 'Design and development, start to finish' },
+    { k: 'Timeline', v: 'April 2026 to now. Foster restyle, Sep 24' },
     { k: 'Where', v: 'Website, admin app, foster app' },
     { k: 'Status', v: 'Live. Foster app in pilot.' },
   ]}
   tags={['Design systems', 'Icons', 'Tokens']}
   results={[
-    { v: '950+', label: 'dogs in one place' },
+    { v: '956', label: 'dog records moved into one place' },
     { v: '1,775', label: 'donations tracked' },
-    { v: 'Instant', label: 'replies to applicants. It used to take 3.6 days.' },
+    { v: 'Instant', label: 'replies to applicants. It used to take a median of 3.6 days.' },
   ]}
   system="The system · 3 apps · 9 icons · 4 core components · 1 set of tokens"
   next={{ n: '03', name: 'Outreach app', href: '/work/outreach-app/' }}
@@ -95,9 +98,9 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
     <div class="comp">
       <div class="comp-art">
         <div class="phones">
-          <div class="ph ph-1"><span class="badge">02</span><PhoneFrame src="/images/v2/rescue-home.jpg" alt="Foster app home: each dog in care with what is due and a Mark given button" /></div>
-          <div class="ph ph-2"><span class="badge">03</span><PhoneFrame src="/images/v2/rescue-cover-request.jpg" alt="Vacation cover request: the dates, drop-off details and an I can help button" /></div>
-          <div class="ph ph-3"><span class="badge">04</span><PhoneFrame src="/images/v2/rescue-messages.jpg" alt="Messages: rescue updates, requests from other fosters, and conversations" /></div>
+          <div class="ph ph-1"><span class="badge">02</span><PhoneFrame src="/images/v2/rescue-home.webp" alt="Foster app home: the foster’s dog, a preventative due today with a one-tap Mark given, and what’s coming up" /></div>
+          <div class="ph ph-2"><span class="badge">03</span><PhoneFrame src="/images/v2/rescue-cover-request.webp" alt="Vacation cover request: the dog, the dates and drop-off notes, with I can help and Not this time" /></div>
+          <div class="ph ph-3"><span class="badge">04</span><PhoneFrame src="/images/v2/rescue-messages.webp" alt="Foster app messages: the rescue, a group chat for fosters, a cover chat, and announcements" /></div>
         </div>
         <div class="frag frag--tab" aria-hidden="true" set:html={art.tabbar} />
       </div>
@@ -110,7 +113,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
       <div class="card">
         <p class="meta tk-cap">Token values</p>
         <ul class="tk-rows">
-          {tokenRows.map(([n, v, sw]) => <li>{sw ? <span class="tk-sw" style={`background:var(--${sw})`}></span> : <span class="tk-sw tk-sw--none"></span>}<span class="tk-n">{n}</span><span class="tk-v">{v}</span></li>)}
+          {tokenRows.map(([n, v, sw]) => <li>{sw ? <span class="tk-sw" style={`background:${v}`}></span> : <span class="tk-sw tk-sw--none"></span>}<span class="tk-n">{n}</span><span class="tk-v">{v}</span></li>)}
         </ul>
       </div>
       <div>
@@ -152,6 +155,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
 
   <CaseSection id="next-steps" title="What I’d do next." layout="side">
     <NumberedList items={next} />
+    <a class="text-link xlink" href="https://shauna.digital/projects/rescue-platform/">See the Whole Project on shauna.digital <span aria-hidden="true">↗</span></a>
   </CaseSection>
 </CaseStudy>
 
@@ -194,6 +198,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   .tk { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: start; }
   .tk-cap { margin-bottom: 12px; }
   .tk-rows li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--text-body); }
+  /* Swatches show the app's literal value (the hex beside it), so they read the same at dusk. */
   .tk-sw { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); flex: none; }
   .tk-sw--none { border-color: transparent; }
   .tk-n { font-family: var(--font-label); }
@@ -202,6 +207,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   .code-top { padding: 14px 20px; border-bottom: 1px solid rgba(var(--white-rgb), 0.1); font-family: var(--font-label); font-size: var(--text-small); color: var(--term-dim); }
   .code pre { padding: 20px; font-family: var(--font-label); font-size: var(--text-small); line-height: 1.6; white-space: pre-wrap; }
   .code-note { margin-top: var(--space-4); }
+  .xlink { display: inline-block; margin-top: var(--space-6); }
 
   .mig { display: grid; gap: var(--space-3); padding: var(--space-6); }
   .mig-lane { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-4); align-items: center; }

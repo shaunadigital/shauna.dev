@@ -414,3 +414,13 @@ Locked reasoning. Append new decisions; don't rewrite history.
   warn = muted (there is no red or amber in the palette). The old system (Layout.astro, global.css, Nav,
   Footer, old homepage sections, projects.json) is deleted; git history has it.
 - The blog CTA is "Work With Me" to shauna.digital/contact/ (the old /#contact anchor no longer exists).
+
+## 2026-10-18 (night): Rescue case study synced with shauna.digital
+- The rescue case study uses the app's own purple, not teal (Shauna: "Recolor to purple"). Values from faf-app
+  design-system.css, Sep 24 foster redesign: ink #1E1530, accent #7A2FB0, accent text #6E2A9E, tile #F1E8FA.
+  The teal was this site's old brand colour, never the app's.
+- Both sites show the same anonymised foster screens (the purple "Dog Rescue" set). Facts match: April 2026 to
+  now, design and development start to finish, live with the foster app in pilot, 956 dog records, 1,775
+  donations, instant replies vs a 3.6-day median. Each page links to the other.
+- The rescue's public website is live (Shauna confirmed), so both pages keep that claim.
+- Writing link added to the header and footer; the design-system blog post rewritten for the Waikīkī system.

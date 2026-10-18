@@ -64,12 +64,14 @@
   --frond-rgb: 37, 70, 29;
   --pink-palace: #F3B2B5;
   --pink-palace-rgb: 243, 178, 181;
-  --rescue: #2C8C99;
-  --rescue-rgb: 44, 140, 153;
-  --rescue-text: #1F6A75;
-  --rescue-text-rgb: 31, 106, 117;
-  --rescue-tint: #E6F2F3;
-  --rescue-tint-rgb: 230, 242, 243;
+  --rescue: #7A2FB0;
+  --rescue-rgb: 122, 47, 176;
+  --rescue-text: #6E2A9E;
+  --rescue-text-rgb: 110, 42, 158;
+  --rescue-tint: #F1E8FA;
+  --rescue-tint-rgb: 241, 232, 250;
+  --rescue-ink: #1E1530;
+  --rescue-ink-rgb: 30, 21, 48;
   --font-display: 'Funnel Display', system-ui, sans-serif;
   --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
   --font-label: 'Space Grotesk', system-ui, sans-serif;
@@ -166,10 +168,10 @@
   --dusk-high-rgb: 44, 58, 110;
   --dusk-low: #8C6A86;
   --dusk-low-rgb: 140, 106, 134;
-  --rescue: #4FB3C1;
-  --rescue-rgb: 79, 179, 193;
-  --rescue-text: #7FC9D3;
-  --rescue-text-rgb: 127, 201, 211;
-  --rescue-tint: #16353B;
-  --rescue-tint-rgb: 22, 53, 59;
+  --rescue: #B98AE0;
+  --rescue-rgb: 185, 138, 224;
+  --rescue-text: #CDB0EC;
+  --rescue-text-rgb: 205, 176, 236;
+  --rescue-tint: #2A1C38;
+  --rescue-tint-rgb: 42, 28, 56;
 }

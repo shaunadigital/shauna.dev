@@ -38,20 +38,20 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
   rejects raw letter-spacing. /work -> /#work 302 stays (there is no /work page).
 - shauna.digital is tokenized too (its own tokens/tokens.json, generator and check-ui; see its README).
 
+- Rescue platform synced with shauna.digital/projects/rescue-platform (2026-10-18): same facts, numbers, phone
+  screens and cross-links. Case study art and token table use the app's real purple (faf-app design-system.css,
+  Sep 24 foster redesign values); its art uses --card and --on-ink so it reads at dusk. The facts and screens
+  are shared: change both pages together. Writing is in the header and footer; the design-system post is rewritten.
+
 ## Next (in order)
 1. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
 2. Token Morph (Oct 17-18): no page mentions it yet; place its ship date when it gets a section.
 3. Expressive layer section; Token Morph post generator; Paint a theme.
-4. CLAUDE.md still says the old system is "Still used by /blog only"; update that line with Shauna's OK.
-5. The post "How this site's design system works" describes the old black/white/teal system. Rewrite or
-   retire it (Shauna's call).
 - faf-app (not this repo): ghost-classes.py only reads design-system.css, index.css and App.css, so it
   reports 148 ghost classes; counting every css file gives 4. Worth fixing in that repo's own session.
 
 ## Open questions for Shauna
-- Update the CLAUDE.md design-system line now that the old system is gone?
-- Rewrite or retire the outdated design-system blog post?
-- Blog is not in the site nav. Add a Writing link?
+- None open.
 
 ## Decided this session (details in DECISIONS)
 - Rescue status stays "Live. Foster app in pilot." Outreach screen notes (sync pill, follow-up count) OK

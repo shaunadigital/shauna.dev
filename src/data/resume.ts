@@ -34,10 +34,10 @@ export const resume = {
     projects: [
       {
         name: 'Rescue operations platform',
-        href: 'https://shauna.digital/results/rescue-platform/',
-        text: 'for a 501(c)(3) animal rescue: an admin app in production use and a foster-facing mobile app in final testing, both on one tokenized design system.',
+        href: 'https://shauna.digital/projects/rescue-platform/',
+        text: 'for a 501(c)(3) animal rescue: a public website, an admin app in production use and a foster-facing mobile app in a pilot, all on one tokenized design system.',
         points: [
-          'Ran a measured UI audit of the admin app and fixed it in batches: cut hardcoded hex colors in components roughly in half, drove undefined (“ghost”) classes and tokens to zero, and converted hundreds of inline styles to system classes, re-measuring after every batch.',
+          'Ran a measured UI audit of the admin app and fixed it in batches: cut hardcoded hex colors in components from 304 to 80, drove undefined (“ghost”) classes and tokens to zero, and converted hundreds of inline styles to system classes, re-measuring after every batch.',
           'Rolled a full visual redesign across the foster app in seven rounds behind an opt-in switch: new tokens lived beside the old ones, each screen opted in when it was ready, and no untouched screen moved.',
           'Replaced two bands of desktop navigation with one top bar after comparing alternatives in Claude Design, matching the phone’s bottom-nav grammar so the pattern reads the same on every device.',
           'Locked a rule after finding the same field labeled three different ways on three screens: any vocabulary used on more than one surface is one exported source, never a hand-typed copy.',

@@ -9,6 +9,7 @@ const path = Astro.url.pathname;
 const items = [
   { label: 'Work', href: '/#work', icon: 'nav-work' },
   { label: 'System', href: '/system/', icon: 'nav-system' },
+  { label: 'Writing', href: '/blog/', icon: 'nav-writing' },
   { label: 'About', href: '/#about', icon: 'nav-about' },
   { label: 'Résumé', href: '/resume/', icon: 'nav-resume' },
 ] as const;
@@ -103,6 +104,9 @@ const items = [
   .sh--over:not(.is-solid) .sh-toggle { display: inline-flex; width: auto; gap: 10px; height: 46px; padding: 0 20px; border: 1px solid rgba(var(--white-rgb), 0.55); background: rgba(var(--shadow-rgb), 0.32); backdrop-filter: blur(10px); color: var(--white); font-size: var(--text-body); font-weight: 600; }
   .sh--over:not(.is-solid) .sh-toggle .sh-toggle-l { display: inline; }
   .sh--over:has(.sh-toggle.is-open) .sh-toggle { background: var(--card); color: var(--ink); border-color: rgba(var(--ink-rgb), 0.13); }
+  /* Five links plus the toggles: between the phone menu and wide screens, drop the link icons and tighten. */
+  @media (max-width: 1279px) { .sh-nav { gap: 18px; } .sh-nav > a:not(.btn) :global(svg) { display: none; } }
+  @media (max-width: 1079px) { .sh-nav { gap: 12px; } }
   @media (max-width: 979px) {
     .sh:not(.sh--over) { background: var(--card); }
     .sh--over.is-solid { background: var(--card); }
