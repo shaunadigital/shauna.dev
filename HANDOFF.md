@@ -28,6 +28,12 @@ updated 2026-10-18 (all 4 case studies on the template; old /work/[slug] page re
 - Old page not restyled: /blog (old Layout). /work -> /#work redirect stays (there is no /work page).
 - The under-construction page is in git history (b019a08). _home-v2.astro is the parked v2 homepage.
 
+## Header wordmark (2026-10-18)
+- Solid header name is now System 2 (Shauna's pick): Archivo 800, caps, wdth 112, +0.04em, mark about 1.5x cap
+  height (26px desktop, 22px phone). Archivo's Google Fonts link now loads wdth 100..125 and wght 400..800.
+- Unchanged on purpose: the white script signature over the Waikīkī painting and the footer signature (asked
+  Shauna whether they should switch too). Logo files: content-planning/substack/branding/systems/.
+
 ## Case study template (built 2026-10-18)
 - `src/components/v2/case/`: CaseStudy (frame: Intro, Hero slot, Results, Next) + CaseSection and the
   picked blocks NumberedList, CodeRuns (Term), Annotated, Decisions, A11yStrip. Canvas boards

@@ -72,9 +72,10 @@ const items = [
 <style>
   .sh { position: sticky; top: 0; z-index: 50; background: rgba(var(--paper-rgb), 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(var(--ink-rgb), 0.08); }
   .sh-in { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); height: 76px; display: flex; align-items: center; justify-content: space-between; }
-  .sh-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; }
-  .sh-brand :global(.sh-mark) { height: 30px; width: auto; color: var(--accent); /* graphic */ }
-  .sh-name { font-family: var(--font-display); font-size: var(--text-lead); font-weight: 600; white-space: nowrap; }
+  .sh-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  .sh-brand :global(.sh-mark) { height: 26px; width: auto; color: var(--accent); /* graphic */ }
+  /* Wordmark: System 2 (Archivo caps), chosen by Shauna 2026-10-18. Mark about 1.5x the cap height. */
+  .sh-name { font-family: var(--font-body); font-size: var(--text-body-l); font-weight: 800; font-stretch: 112%; font-variation-settings: 'wdth' 112; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
   .sh-nav { display: flex; align-items: center; gap: 24px; font-size: var(--text-small); font-weight: 500; }
   .sh-nav > a:not(.btn) { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 2px solid transparent; transition: border-color var(--dur-base) var(--ease); }
   .sh-nav > a:not(.btn):hover, .sh-nav > a[aria-current='page'] { border-color: var(--accent); }
@@ -107,8 +108,8 @@ const items = [
     .sh:not(.sh--over) { background: var(--card); }
     .sh--over.is-solid { background: var(--card); }
     .sh-in { height: 64px; }
-    .sh-name { font-size: var(--text-body-l); }
-    .sh-brand :global(.sh-mark) { height: 26px; }
+    .sh-name { font-size: var(--text-body); }
+    .sh-brand :global(.sh-mark) { height: 22px; }
     .sh-nav { display: none; }
     .sh-toggle { display: inline-flex; }
     .sh-menu { inset: 64px 0 0 0; }
