@@ -401,4 +401,7 @@ Locked reasoning. Append new decisions; don't rewrite history.
   Reason: measured, the redraws were the whole cost (still painting = 60 fps, animated = ~5 fps in the test
   browser). Rejected: lowering the frame governor further (still janks, and dulls the painting at rest) and
   dropping the effects on scroll-capable devices (loses the piece). See _docs/findings/2026-10-18-homepage-scroll.md.
+- Wordmark: the System 2 caps wordmark replaces the script signature over the painting and in the footer,
+  so the name reads the same everywhere (Shauna, answering the header session's question). The script
+  stays for the About heading and the Notes line, where it reads as a signature, not a logo.
 

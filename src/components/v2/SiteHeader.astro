@@ -16,7 +16,7 @@ const items = [
 <header class:list={["sh", overHero && "sh--over"]} data-over={overHero ? "" : undefined}>
   <div class="sh-in">
     <a href="/" class="sh-brand" aria-label="Shauna Arnold, home">
-      <LogoS class="sh-mark" /><span class="sh-name">Shauna Arnold</span><span class="sh-sig" aria-hidden="true">Shauna<span>.</span></span>
+      <LogoS class="sh-mark" /><span class="sh-name">Shauna Arnold</span>
     </a>
     <nav class="sh-nav" aria-label="Main navigation">
       {items.map((i) => (
@@ -93,12 +93,11 @@ const items = [
     transition: background var(--dur-slow) var(--ease), border-color var(--dur-slow) var(--ease), backdrop-filter var(--dur-slow) var(--ease); }
   .sh--over.is-solid { background: rgba(var(--paper-rgb), 0.94); backdrop-filter: blur(8px); border-bottom-color: rgba(var(--ink-rgb), 0.08); }
   .sh--over:has(.sh-toggle.is-open) { background: var(--paper); }
-  /* Over the Waikīkī painting (board Home4-waikiki): a white signature with a tight shadow and a
-     single glass Menu pill. The full bar comes back once the painting is covered (is-solid). */
-  .sh-sig, .sh-toggle-l { display: none; }
-  .sh--over:not(.is-solid):not(:has(.sh-toggle.is-open)) .sh-name { display: none; }
-  .sh--over:not(.is-solid):not(:has(.sh-toggle.is-open)) .sh-sig { display: inline; font-family: var(--font-script); font-size: var(--text-display-l); line-height: 1; color: var(--white); text-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.45); }
-  .sh-sig span { color: var(--pink-palace); }
+  /* Over the Waikīkī painting (board Home4-waikiki): the same System 2 wordmark in white with a tight
+     shadow, and a single glass Menu pill. The full bar comes back once the painting is covered
+     (is-solid). The script signature that used to sit here was retired 2026-10-18 (Shauna). */
+  .sh-toggle-l { display: none; }
+  .sh--over:not(.is-solid):not(:has(.sh-toggle.is-open)) .sh-name { color: var(--white); text-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.45); }
   .sh--over:not(.is-solid):not(:has(.sh-toggle.is-open)) .sh-brand :global(.sh-mark) { color: var(--white); filter: drop-shadow(0 1px 1.5px rgba(var(--shadow-rgb), 0.4)); }
   .sh--over:not(.is-solid) .sh-nav { display: none; }
   .sh--over:not(.is-solid) .sh-toggle { display: inline-flex; width: auto; gap: 10px; height: 46px; padding: 0 20px; border: 1px solid rgba(var(--white-rgb), 0.55); background: rgba(var(--shadow-rgb), 0.32); backdrop-filter: blur(10px); color: var(--white); font-size: var(--text-body); font-weight: 600; }

@@ -28,8 +28,10 @@ updated 2026-10-18, end of session (4 case studies on the template; smooth scrol
   Old URLs aao-ecosystem, nike-retail, apple-retail 301 to the new ones; /work/[slug].astro is deleted.
 - Rescue audit re-measured 2026-10-18 with faf-app/scripts/ui-audit.sh (faf-app 68c8d5d), baseline from
   faf/UI-AUDIT.md: hex 304 -> 80, inline styles 1,901 -> 774, fontSize 679 -> 184, ghost tokens 0.
-- Header: solid header name is System 2 (Archivo 800 caps, wdth 112) from another session today; the white
-  script signature over the painting and the footer signature are unchanged on purpose.
+- Wordmark: System 2 (Archivo 800 caps, wdth 112, S mark about 1.5x cap height) everywhere: solid header,
+  header over the painting (white, small shadow) and footer (mark in accent-line). The script signatures
+  there were retired 2026-10-18 (Shauna). Vujahday Script remains only in the About heading ("I'm Shauna.")
+  and the "Notes from Waikīkī" line on the homepage.
 - Old system still used only by /blog (Layout.astro, global.css, Nav, Footer). Work.astro, ProjectCard,
   ProjectFrame and projects.json are unused. LogoS is SHARED: the v2 SiteHeader uses it, keep it. /work -> /#work 302 stays (there is no /work page).
 
@@ -45,8 +47,7 @@ updated 2026-10-18, end of session (4 case studies on the template; smooth scrol
   reports 148 ghost classes; counting every css file gives 4. Worth fixing in that repo's own session.
 
 ## Open questions for Shauna
-- Header (asked by the header-wordmark session): should the white script signature over the painting and
-  the footer signature switch to System 2 as well?
+- None open.
 
 ## Decided this session (details in DECISIONS)
 - Rescue status stays "Live. Foster app in pilot." Outreach screen notes (sync pill, follow-up count) OK
