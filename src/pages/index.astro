@@ -375,7 +375,7 @@ const hl = (s: string) => `<mark class="hl">${s}</mark>`;
   .post-cat { position: absolute; left: 20px; top: 20px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--white); color: var(--deep); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
   .post-stamp { position: absolute; right: 18px; top: 18px; width: 58px; height: 68px; background: var(--accent); border: 4px solid var(--white); outline: 1px solid rgba(var(--shadow-rgb), 0.15); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.12em; color: var(--white); transform: rotate(4deg); }
   .post--side .post-stamp { background: var(--live); }
-  .post-sig { font-family: var(--font-script); font-size: var(--text-title); line-height: 1; color: var(--accent-text); }
+  .post-sig { font-family: var(--font-body); font-size: var(--text-small); font-weight: 800; font-stretch: 112%; font-variation-settings: 'wdth' 112; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; color: var(--accent-text); }
   .post-t { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; font-size: var(--text-title); line-height: 1.18; }
   .post--lead .post-t { font-size: var(--text-heading); line-height: 1.12; }
   .post-go { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: var(--text-lead); box-shadow: 6px -6px 0 0 var(--accent); }
@@ -384,7 +384,8 @@ const hl = (s: string) => `<mark class="hl">${s}</mark>`;
   .wk-about-wrap { padding-bottom: 120px; }
   .wk-about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; padding: var(--space-8); border-radius: 24px; background: var(--sand); overflow: hidden; }
   .wk-about-txt { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 28px; }
-  .sig { font-family: var(--font-script); font-weight: 400; font-size: var(--text-script); line-height: 0.8; letter-spacing: 0; vertical-align: -0.08em; }
+  /* Wordmark style (System 2, Shauna 2026-10-18): Archivo caps, same as the header and footer. */
+  .sig { font-family: var(--font-body); font-weight: 800; font-stretch: 112%; font-variation-settings: 'wdth' 112; text-transform: uppercase; letter-spacing: 0.04em; }
   .dot { color: var(--accent); /* graphic */ }
   .wk-about-p { font-size: var(--text-lead); line-height: 1.6; color: var(--muted); }
   .now { font-size: var(--text-body); line-height: 1.6; }
