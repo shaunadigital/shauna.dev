@@ -1,5 +1,5 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
-updated 2026-10-18 (Waikīkī homepage live; case study template built; UI Checks is case study 01)
+updated 2026-10-18 (all 4 case studies on the template; old /work/[slug] page removed)
 
 ## Hosting
 - THIS repo = shauna.dev (GitHub `shaunagits/shauna.dev`, private; Netlify "byshauna"). Push to `main` =
@@ -22,8 +22,10 @@ updated 2026-10-18 (Waikīkī homepage live; case study template built; UI Check
   site-wide. New: live, trade-wind, frond, pink-palace, rescue*, fonts hero (Boldonse) + script (Vujahday),
   type sizes hero/script/index/statement. check-ui: all 6 checks pass.
 - Direction C nav icons are wired in. Footer wordmark is the script signature.
-- Outreach app and Retail Brand Programs still link to the OLD /work/[slug] design until rebuilt.
-- Old pages not restyled: /blog (old Layout), /work/[slug] case studies. /work -> /#work redirect stays.
+- All 4 case studies are on the template: /work/ui-checks, /work/rescue-platform, /work/outreach-app,
+  /work/retail-brand-programs. Old URLs (aao-ecosystem, nike-retail, apple-retail) 301 to the new ones.
+  /work/[slug].astro is deleted; projects.json is now only read by the unused old Work.astro.
+- Old page not restyled: /blog (old Layout). /work -> /#work redirect stays (there is no /work page).
 - The under-construction page is in git history (b019a08). _home-v2.astro is the parked v2 homepage.
 
 ## Case study template (built 2026-10-18)
@@ -34,14 +36,19 @@ updated 2026-10-18 (Waikīkī homepage live; case study template built; UI Check
 - Retired 2026-10-18: /work/gradient, /work/client-portal, /work/launchkit (301 to shauna.digital).
 
 ## Next (in order)
-1. Rescue platform onto the template (it is a hand-built v2 page now). Re-measure the audit numbers first.
-2. Outreach app and Retail Brand Programs on the template (content: projects.json + resume.ts; Nike/Apple
-   photos are in public/images). Then the old /work/[slug] page and the /work redirect can go.
+1. DONE 2026-10-18: Rescue, Outreach, Retail on the template. Rescue audit re-measured with
+   faf-app/scripts/ui-audit.sh (68c8d5d): hex 304 -> 80, inline styles 1,901 -> 774, fontSize 679 -> 184,
+   ghost tokens 0. NOTE: the script reports 148 ghost classes because ghost-classes.py only reads
+   design-system.css/index.css/App.css; the ds-apx-* classes live in src/styles/admin-applications.css.
+   Counting every css file gives 4. Fix belongs in faf-app (not touched from here).
+2. Delete the old system (Layout.astro, global.css, Work.astro, ProjectFrame, projects.json) once /blog moves.
 3. Move /blog onto LayoutV2 and extend check:ui to every page. 4. "Ship fast" dates: UI Checks Oct 6;
    foster restyle 7 rounds on Sep 24, 11:41 to 14:17 HST (faf FOSTER-DESIGN-STATE.md); Token Morph Oct 17-18.
 5. Expressive layer section; Token Morph post generator; Paint a theme.
 
 ## Open questions for Shauna
+- CLAUDE.md still says old case studies generate from /work/[slug] + projects.json and lists the v2
+  pages; needs her OK to update (asked 2026-10-18).
 - PetReady: decided to keep Outreach as 03; PetReady's token cleanup (~900 hard-coded colours in 30
   files) can become a section of UI Checks once done.
 

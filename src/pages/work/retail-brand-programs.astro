@@ -1,0 +1,104 @@
+---
+/**
+ * Case study 04: retail brand programs for Nike (2008 to 2014) and Apple (2016).
+ * On the case study template (src/components/v2/case/), 2026-10-18. Replaces /work/nike-retail and
+ * /work/apple-retail (old system, 301 in netlify.toml). Every fact is from src/data/resume.ts and
+ * projects.json. Nike and Apple are named because they were employers, as on the résumé.
+ */
+import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedList from '../../components/v2/case/NumberedList.astro';
+
+const programs = [
+  'The UT Austin Gregory Gym “Victory” shop, serving 10,000 students a day. It won NABO’s “Reffie” award.',
+  'The Macy’s Herald Square environment refresh, credited with a 38% year-over-year sales increase.',
+  'Flagship redesigns for Nike San Francisco and Nike Atlanta.',
+  'Specialty store builds up to 6,000 square feet.',
+];
+const photos = [
+  { src: '/images/nike-lenox-mannequins.jpg', w: 1600, h: 1067, alt: 'Suspended athlete mannequins over a reclaimed-wood floor in a Nike store', cap: 'Suspended athlete mannequins beside an athlete honor wall.' },
+  { src: '/images/nike-lenox-gold-hoop.jpg', w: 1600, h: 1066, alt: 'A gold-rimmed basketball hoop with a chain net', cap: 'A gold-rimmed hoop with a chain net, a signature store detail.' },
+];
+const bridge = [
+  ['Brand guidelines', 'A token file and DESIGN.md'],
+  ['Execution standards', 'Checks that fail the build'],
+  ['Designers, agencies, vendors, crews', 'People and Claude, building from the same rules'],
+];
+---
+<CaseStudy
+  title="A design system, before I wrote software."
+  description="Six years of retail brand programs for Nike across North America, including the 200-page guidelines that kept thousands of stores on brand, then retail brand work for Apple."
+  n="04"
+  kind="Case study · Brand systems"
+  line="I wrote the 200-page Retail Brand Marketing Guidelines that Nike used across North America, then led the programs that put them into stores. It is the same job I do in code now."
+  facts={[
+    { k: 'Role', v: 'Project Specialist, Retail Brand Marketing' },
+    { k: 'Shipped', v: 'Nike 2008 to 2014. Apple 2016' },
+    { k: 'Where', v: '5,000+ retail locations, North America' },
+    { k: 'Status', v: 'Guidelines used across North America' },
+  ]}
+  tags={['Retail', 'Programs', 'Brand']}
+  results={[
+    { v: '200 pages', label: 'of retail brand guidelines, used across North America' },
+    { v: '$10M+', label: 'annual portfolio, across 5,000+ retail locations' },
+    { v: '38%', label: 'more sales year over year after the Macy’s Herald Square refresh' },
+  ]}
+  system="The program · 6 years · up to 6,000 sq ft builds · designers, agencies, vendors and construction"
+  next={{ n: '01', name: 'UI Checks', href: '/work/ui-checks/' }}
+>
+  <div slot="hero" class="hero-art">
+    <img class="hero-photo" src="/images/project-nike-4x3.jpg" width="1600" height="1200" alt="A Nike store floor built like a basketball court, with college banners and a scoreboard" decoding="async" />
+  </div>
+
+  <CaseSection id="guidelines" title="The guidelines were the system." lede="Every store, shop and fixture across North America had to read as one brand, built by different designers, agencies, vendors and construction crews. The guidelines set the visual and execution standards they all built from." layout="side">
+    <ul class="bridge">
+      {bridge.map(([then, now]) => <li><span class="b-then">{then}</span><span class="b-arrow" aria-hidden="true">→</span><span class="b-now">{now}</span></li>)}
+    </ul>
+    <p class="bridge-note">Then, and now. The tools changed. The job didn’t.</p>
+  </CaseSection>
+
+  <CaseSection id="programs" title="Programs I owned, design through execution." tone="band">
+    <NumberedList items={programs} />
+  </CaseSection>
+
+  <CaseSection id="stores" title="Built to the standard, store by store.">
+    <div class="gallery">
+      {photos.map((p) => (
+        <figure>
+          <img src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" />
+          <figcaption>{p.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </CaseSection>
+
+  <CaseSection id="apple" title="Then Apple." layout="side">
+    <div class="apple">
+      <p class="prose">As a 2D/3D Producer in Marketing Operations, I directed retail brand work from creative development through production and field installation, for Apple Stores, Target, Best Buy and Amazon.</p>
+      <img src="/images/project-apple.jpg" width="1200" height="750" alt="Headphones and a phone in a glass display case in a store" loading="lazy" decoding="async" />
+    </div>
+  </CaseSection>
+</CaseStudy>
+
+<style>
+  .hero-art { position: absolute; inset: 0; }
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bridge { display: flex; flex-direction: column; }
+  .bridge li { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.4fr); gap: var(--space-4); align-items: baseline; padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .bridge li:last-child { border-bottom: 1px solid var(--line); }
+  .b-then { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .b-arrow { color: var(--accent-text); }
+  .b-now { font-family: var(--font-display); font-size: var(--text-lead); font-weight: 500; line-height: 1.25; }
+  .bridge-note { margin-top: var(--space-4); font-size: var(--text-body); color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .gallery figure, .apple { display: flex; flex-direction: column; gap: var(--space-3); }
+  .gallery img, .apple img { width: 100%; height: auto; border-radius: var(--radius-card); }
+  .gallery figcaption { font-size: var(--text-small); color: var(--muted); }
+  .apple { gap: var(--space-5); }
+  .prose { font-size: var(--text-body-l); line-height: 1.6; }
+  @media (max-width: 759px) {
+    .gallery { grid-template-columns: 1fr; }
+    .bridge li { grid-template-columns: 1fr; gap: 4px; }
+    .b-arrow { display: none; }
+  }
+</style>

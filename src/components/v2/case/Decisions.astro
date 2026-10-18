@@ -1,12 +1,16 @@
 ---
-/** Block: decisions. What was chosen, next to what wasn't, with a one-line reason. Two or three. */
-interface D { t: string; not: string }
+/**
+ * Block: decisions. What was chosen, next to what wasn't, with a one-line reason. Two or three.
+ * Optional `art`: an SVG/HTML sketch of the options, shown above the text (trusted, from src/data).
+ */
+interface D { t: string; not: string; art?: string }
 interface Props { items: D[] }
 const { items } = Astro.props;
 ---
 <div class="dc">
   {items.map((d, i) => (
     <div class:list={['dc-card', i % 2 ? 'dc-card--b' : 'dc-card--a']}>
+      {d.art && <div class="dc-art" aria-hidden="true" set:html={d.art} />}
       <span class="dc-tag">Chosen</span>
       <h3>{d.t}</h3>
       <p><span class="dc-not">Not chosen:</span> {d.not}</p>
@@ -18,9 +22,12 @@ const { items } = Astro.props;
   .dc-card { padding: 28px; border-radius: 20px; border: 1px solid var(--ink); background: var(--card); display: flex; flex-direction: column; gap: 14px; }
   .dc-card--a { box-shadow: 6px -6px 0 0 var(--accent); }
   .dc-card--b { box-shadow: 6px -6px 0 0 var(--live); }
+  .dc-art { min-height: 190px; overflow: hidden; padding-bottom: var(--space-4); margin-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+  .dc-art > :global(div) { min-height: 0 !important; }
+  .dc-art :global(svg) { max-width: 100%; }
   .dc-tag { align-self: flex-start; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--accent); color: var(--white); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
   .dc-card h3 { font-family: var(--font-display); font-size: var(--text-lead); font-weight: 600; line-height: 1.2; }
   .dc-card p { font-size: var(--text-body); line-height: 1.55; color: var(--muted); }
   .dc-not { color: var(--ink); font-weight: 500; }
-  @media (max-width: 759px) { .dc-card { padding: 20px; } }
+  @media (max-width: 759px) { .dc-card { padding: 20px; } .dc-art { min-height: 0; } }
 </style>

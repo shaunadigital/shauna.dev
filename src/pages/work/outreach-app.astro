@@ -1,0 +1,111 @@
+---
+/**
+ * Case study 03: the outreach field app, website and store for a volunteer nonprofit.
+ * On the case study template (src/components/v2/case/), 2026-10-18. Replaces /work/aao-ecosystem
+ * (old system, 301 in netlify.toml). Facts from src/data/resume.ts, projects.json and the
+ * shauna.digital project record (src/data/results.ts, outreach-field-app). No client name.
+ * Screens are demo data. Annotation markers sit on what you can see in each screenshot.
+ */
+import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedList from '../../components/v2/case/NumberedList.astro';
+import Annotated from '../../components/v2/case/Annotated.astro';
+import Decisions from '../../components/v2/case/Decisions.astro';
+import BrowserFrame from '../../components/v2/BrowserFrame.astro';
+import PhoneFrame from '../../components/v2/PhoneFrame.astro';
+
+const problem = [
+  'Field records lived in six spreadsheets, with no history for each case.',
+  'There was no way to flag an urgent situation.',
+  'Supporters had no simple way to donate online, and the site didn’t work well on phones.',
+  'Apart from one-time donations, there was no steady income.',
+];
+const next = [
+  'Write the field app’s parts down as a kit, the way the rescue platform’s are, so new screens start from it.',
+  'Share one token file between the website and the app, so the two can’t drift apart.',
+];
+---
+<CaseStudy
+  title="Built for the way outreach really works."
+  description="A phone-first field app, a new website and an online store for a volunteer nonprofit that feeds and cares for the pets of unhoused owners."
+  n="03"
+  kind="Case study · Product UI"
+  line="A volunteer nonprofit ran its monthly outreach to unhoused pet owners on six spreadsheets and a dated website. I designed and built a phone-first field app, a new website and an online store, all in one visual language."
+  facts={[
+    { k: 'Role', v: 'Design and code, end to end' },
+    { k: 'Shipped', v: 'Since 2025, in phases' },
+    { k: 'Where', v: 'Field app, website, online store' },
+    { k: 'Status', v: 'Live. Used every month.' },
+  ]}
+  tags={['Mobile', 'Maps', 'Product UI']}
+  results={[
+    { v: '6 → 1', label: 'spreadsheets replaced by one field app' },
+    { v: '2 grants', label: '2026 disaster-relief applications backed by the app’s grant-report export' },
+    { v: '12 → 6', label: 'website pages, with online donations built in' },
+  ]}
+  system="The work · 3 live products · 1 visual language · phone first"
+  next={{ n: '04', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/' }}
+>
+  <div slot="hero" class="hero-art">
+    <BrowserFrame class="hero-browser" src="/images/v2/outreach-website.jpg" alt="The public website: From Homeless to Home, with donate buttons and dog photos" label="Public website" loading="eager" />
+    <PhoneFrame class="hero-phone" src="/images/v2/outreach-field-app.jpg" alt="The field app home: a Give button, food given today and this month, and a map of recent visits" loading="eager" />
+  </div>
+
+  <CaseSection id="problem" title="Six spreadsheets and a dated website." layout="side">
+    <NumberedList items={problem} />
+  </CaseSection>
+
+  <CaseSection id="field" title="One job, first and biggest." lede="On outreach day a volunteer has a bag of food, a phone and a line of people. The home screen is built for that moment.">
+    <Annotated
+      img="/images/v2/outreach-field-app.jpg" w={780} h={1688} narrow
+      alt="The field app home screen, with numbered markers"
+      caption="The field app home. Demo data."
+      items={[
+        { t: 'Give comes first.', d: 'The app was redesigned around the one workflow volunteers run all day, so it is the biggest thing on the screen.', marker: { x: 5, y: 20 } },
+        { t: 'Follow-ups carry a count.', d: 'Medical needs a badge, so nothing waits unseen behind a tap.', marker: { x: 36, y: 31.5 } },
+        { t: 'The numbers it reports on, in view all day.', d: 'Food given and dogs fed, for today and the month, add up as volunteers log each visit.', marker: { x: 5, y: 46 } },
+        { t: 'Sync you can read at a glance.', d: 'Volunteers can see that their records have landed before they move on.', marker: { x: 68, y: 2.6 } },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="calls" title="Three calls that shaped it." tone="band">
+    <Decisions items={[
+      { t: 'Situations, not intake to adoption.', not: 'the flow standard rescue software assumes. These animals live long term with their owners, so the records follow a situation over time.' },
+      { t: 'Redesigned around one workflow.', not: 'a menu of every record type. Everything else sits one tap below Give.' },
+      { t: 'Released in phases.', not: 'one big switch-over. Each phase went to production on its own.' },
+    ]} />
+  </CaseSection>
+
+  <CaseSection id="site" title="One visual language, website to field app." lede="The art direction comes from the organization’s brand guidelines and lives in shared components, so the website and the app read as one thing.">
+    <Annotated
+      img="/images/v2/outreach-website.jpg" w={1600} h={1000}
+      alt="The public website homepage, with numbered markers"
+      caption="The public website, rebuilt from 12 pages to 6."
+      items={[
+        { t: 'A signature headline highlight.', d: 'One mark, used the same way wherever a headline needs it.', marker: { x: 34, y: 58 } },
+        { t: 'The same button grammar as the app.', d: 'An ink edge and a solid shadow, on Donate here and on Give in the field.', marker: { x: 5.8, y: 83.5 } },
+        { t: 'Photo treatments from shared components.', d: 'Frames, corners and layering are set once, not styled photo by photo.', marker: { x: 78.8, y: 31.5 } },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="store" title="And a store with nothing to pack." layout="side">
+    <p class="prose">An online store for merch that is printed and shipped on demand, so the nonprofit has a steady source of income with no stock and no shipping to manage.</p>
+  </CaseSection>
+
+  <CaseSection id="next-steps" title="What I’d do next." layout="side">
+    <NumberedList items={next} />
+  </CaseSection>
+</CaseStudy>
+
+<style>
+  .hero-art { position: absolute; inset: 0; }
+  .hero-art :global(.hero-browser) { position: absolute; left: 6%; top: 12%; width: 64%; transform: rotate(-1deg); }
+  .hero-art :global(.hero-phone) { position: absolute; right: 9%; top: 9%; width: 18%; transform: rotate(2deg); }
+  .prose { font-size: var(--text-body-l); line-height: 1.6; }
+  @media (max-width: 979px) {
+    .hero-art :global(.hero-browser) { left: 5%; top: 10%; width: 82%; }
+    .hero-art :global(.hero-phone) { right: 6%; top: auto; bottom: 6%; width: 30%; }
+  }
+</style>

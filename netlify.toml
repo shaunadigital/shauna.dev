@@ -94,6 +94,23 @@
   status = 301
   force = true
 
+# Old case study URLs (2026-10-18): moved onto the case study template under new names.
+[[redirects]]
+  from = "/work/aao-ecosystem/*"
+  to = "/work/outreach-app/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/nike-retail/*"
+  to = "/work/retail-brand-programs/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/apple-retail/*"
+  to = "/work/retail-brand-programs/"
+  status = 301
+  force = true
+
 # TEMPORARY (2026-10-07): homepage v2 links to pages still being built.
 # 302 so nothing caches them; delete each rule when its page ships.
 [[redirects]]
