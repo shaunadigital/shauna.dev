@@ -14,8 +14,9 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
 - v3 run DONE: `eval/fixtures/with-v3/DESIGN.md` adds a Components section (card 400, dialog 480, menu 240, sidebar
   280x640, composer 720; spacing in tokens). 50/50 passed and size spread fell to near zero (eval/README.md). The page
   now has a third overlay state, "Plus Component Specs", and a System v3 column.
-- OPEN: the Components section is only in the eval fixture. Add it to the live DESIGN.md? Claude drafted the specs;
-  Shauna should review the sizes first.
+- DONE (Shauna OK 2026-10-19): live DESIGN.md has a short Components rule (spec every shared component before Claude
+  builds it) pointing to the v3 fixture as worked examples. The five specs themselves stay in the fixture, since the
+  site has no dialog, sidebar or chat composer.
 - CaseSection: `.csx-head, .csx-body { min-width: 0; }` so wide blocks (the eval table) can scroll inside on phones.
 
 ## Hosting

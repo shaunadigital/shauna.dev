@@ -57,6 +57,12 @@ switch is in the header and the first visit follows the system setting. To stay 
 - Accent shape for the main action, ink for the rest. `.btn--fill` (ink fill, accent shape) for Email Me;
   `.btn--plain` (no shape) for the quiet second button.
 
+## Components
+- Tokens and rules keep type, colour and corners consistent, but not size and spacing. Before Claude builds a shared
+  component, give it a spec here: width, padding, the gaps between its parts, and which tokens it uses. (2026-10-19:
+  in the UI Checks eval, specs cut the size drift across ten builds of each component to almost zero.
+  Worked examples for a card, dialog, menu, sidebar and composer: eval/fixtures/with-v3/DESIGN.md.)
+
 ## Icons
 - 24px grid, 2px padding. Rescue set: 1.8 outline, filled when selected.
   shauna.dev set: solid ink with paper cut-outs.
