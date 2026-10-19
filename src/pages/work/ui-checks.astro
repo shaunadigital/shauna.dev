@@ -89,19 +89,19 @@ const rules = [
     />
   </CaseSection>
 
-  <CaseSection id="eval" title="Then I ran it 150 times." lede="I asked fresh Claude sessions for five components, ten times each. One group got three lines of brand notes. The other got my DESIGN.md and tokens. The same checks scored every build." tone="band">
+  <CaseSection id="eval" title="Then I ran it 200 times." lede="I asked fresh Claude sessions for five components, ten times each, in four groups: three lines of brand notes, then three versions of my DESIGN.md and tokens. The same checks scored every build." tone="band">
     <div class="ev">
       <div class="ev-tw">
       <p class="meta" id="ev-cap">Builds that passed every check, out of 10</p>
-      <table class="ev-table" aria-describedby="ev-cap">
-        <thead><tr><th scope="col">Component</th><th scope="col">Brand notes only</th><th scope="col">System v1</th><th scope="col">System v2</th></tr></thead>
+      <div class="ev-scroll"><table class="ev-table" aria-describedby="ev-cap">
+        <thead><tr><th scope="col">Component</th><th scope="col">Brand notes only</th><th scope="col">System v1</th><th scope="col">System v2</th><th scope="col">System v3</th></tr></thead>
         <tbody>
           {comps.map((c) => (
-            <tr><th scope="row">{c.name}</th><td>{R.without[c.k]}</td><td class:list={[R.with[c.k] < 10 && 'ev-low']}>{R.with[c.k]}</td><td>{R['with-v2'][c.k]}</td></tr>
+            <tr><th scope="row">{c.name}</th><td>{R.without[c.k]}</td><td class:list={[R.with[c.k] < 10 && 'ev-low']}>{R.with[c.k]}</td><td>{R['with-v2'][c.k]}</td><td>{R['with-v3'][c.k]}</td></tr>
           ))}
         </tbody>
-        <tfoot><tr><th scope="row">Out of 50</th><td>{total('without')}</td><td>{total('with')}</td><td>{total('with-v2')}</td></tr></tfoot>
-      </table>
+        <tfoot><tr><th scope="row">Out of 50</th><td>{total('without')}</td><td>{total('with')}</td><td>{total('with-v2')}</td><td>{total('with-v3')}</td></tr></tfoot>
+      </table></div>
       </div>
 
       <div class="ev-ov" id="ev-ov" data-state="without">
@@ -109,7 +109,8 @@ const rules = [
           <p>Each picture is ten builds of one component, stacked see-through.</p>
           <div class="seg" role="group" aria-label="Show builds" data-toggle="ev-ov">
             <button type="button" data-value="without" aria-pressed="true">Brand Notes Only</button>
-            <button type="button" data-value="with" aria-pressed="false">With the System</button>
+            <button type="button" data-value="with" aria-pressed="false">Tokens and Rules</button>
+            <button type="button" data-value="v3" aria-pressed="false">Plus Component Specs</button>
           </div>
         </div>
         <ul class="ev-grid">
@@ -117,15 +118,16 @@ const rules = [
             <li class={`ev-${c.k}`}>
               <div class="ev-stack">
                 <img class="is-without" src={`/images/v2/eval/overlay-${c.k}-without.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds from brand notes only, stacked: sizes, corners and colours differ, so the layers blur`} loading="lazy" decoding="async" />
-                <img class="is-with" src={`/images/v2/eval/overlay-${c.k}-with.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with the system, stacked: type, colour and corners line up`} loading="lazy" decoding="async" />
+                <img class="is-with" src={`/images/v2/eval/overlay-${c.k}-with.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with tokens and rules (v2), stacked: type, colour and corners line up, sizes still drift`} loading="lazy" decoding="async" />
+                <img class="is-v3" src={`/images/v2/eval/overlay-${c.k}-v3.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with component specs (v3), stacked: the layers line up almost exactly`} loading="lazy" decoding="async" />
               </div>
               <p class="meta">{c.name}</p>
             </li>
           ))}
         </ul>
-        <p class="ev-note">The system made type, colour and corners consistent. Widths and spacing inside the dialog, sidebar and composer still vary, because my rules don’t describe those components yet. That’s the next layer of the system.</p>
+        <p class="ev-note">Tokens and rules made type, colour and corners consistent, but widths and spacing still drifted, because my rules didn’t describe the components themselves. Version 3 adds a short Components section with the size and spacing of each one, all in tokens. Every build still passed, and now the stacks line up.</p>
       </div>
-      <p class="ev-method muted">Claude Sonnet 5.5 in Claude Code, a clean session for every build with no settings or memory, the same prompt and the same copy for every group. Scored on Oct 19, 2026. All 150 builds and their scores are saved with this site’s code.</p>
+      <p class="ev-method muted">Claude Sonnet 5.5 in Claude Code, a clean session for every build with no settings or memory, the same prompt and the same copy for every group. Scored on Oct 19, 2026. All 200 builds and their scores are saved with this site’s code.</p>
     </div>
   </CaseSection>
 
@@ -188,6 +190,8 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .hero-card { position: absolute; right: 7%; top: 16%; width: 30%; height: auto; border-radius: 14px; background: var(--card); box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.55), 6px -6px 0 0 var(--accent); transform: rotate(2deg); }
   .ev { display: flex; flex-direction: column; gap: var(--space-7); }
   .ev-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius-card); overflow: hidden; font-size: var(--text-body); }
+  .ev-scroll { overflow-x: auto; border-radius: var(--radius-card); }
+  .ev-scroll .ev-table { min-width: 560px; }
   .ev-tw { display: flex; flex-direction: column; gap: var(--space-3); }
   .ev-table th, .ev-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--line-soft); }
   .ev-table thead th { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
@@ -204,7 +208,8 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .ev-grid .ev-composer { grid-column: span 4; }
   .ev-stack { display: grid; border-radius: var(--radius-card); overflow: hidden; background: var(--white); border: 1px solid var(--line-soft); }
   .ev-stack img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity var(--dur-slow) var(--ease); }
-  [data-state='without'] .is-with, [data-state='with'] .is-without, [data-state='original'] .is-new, [data-state='new'] .is-original { opacity: 0; }
+  .ev-stack img { opacity: 0; }
+  [data-state='without'] .is-without, [data-state='with'] .is-with, [data-state='v3'] .is-v3, [data-state='original'] .is-original, [data-state='new'] .is-new { opacity: 1; }
   .ev-note { margin-top: var(--space-5); max-width: 760px; font-size: var(--text-body-l); line-height: 1.6; }
   .ev-method { max-width: 760px; font-size: var(--text-small); line-height: 1.6; }
   .gap { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
@@ -216,6 +221,8 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .prod { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
   @media (max-width: 979px) {
     .ev-grid { grid-template-columns: 1fr; }
+    .ev-bar .seg { align-self: stretch; flex-direction: column; border-radius: var(--radius-card); }
+    .ev-bar .seg button { border-radius: var(--radius-md); }
     .ev-grid li, .ev-grid .ev-composer { grid-column: auto; }
     .rb-pair { grid-template-columns: 1fr; }
     .ev-table th, .ev-table td { padding: 12px 10px; }

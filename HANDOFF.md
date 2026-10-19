@@ -10,9 +10,13 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
   10 stacked builds per component), "The sidebar found a gap in my rules." (the v2 rule), "Then I changed the brand."
   (real rebrand test: token values swapped on real builds; images in public/images/v2/eval/). Third result: 50/50.
 - /lab/token-morph is no longer linked from the case study (kept live, unfeatured, until the generator is rebuilt).
-- OPEN: add the v2 rule to the live DESIGN.md and teach check:ui to skip `[data-user-content]`? (Shauna to approve.)
-- Finding for later: the overlays show widths and spacing still vary for dialog, sidebar and composer, because DESIGN.md
-  has no component specs. Next layer of the system; a good v3 run.
+- DONE (Shauna OK): the v2 rule is in the live DESIGN.md (Buttons) and check:ui skips `[data-user-content]`.
+- v3 run DONE: `eval/fixtures/with-v3/DESIGN.md` adds a Components section (card 400, dialog 480, menu 240, sidebar
+  280x640, composer 720; spacing in tokens). 50/50 passed and size spread fell to near zero (eval/README.md). The page
+  now has a third overlay state, "Plus Component Specs", and a System v3 column.
+- OPEN: the Components section is only in the eval fixture. Add it to the live DESIGN.md? Claude drafted the specs;
+  Shauna should review the sizes first.
+- CaseSection: `.csx-head, .csx-body { min-width: 0; }` so wide blocks (the eval table) can scroll inside on phones.
 
 ## Hosting
 - THIS repo = shauna.dev (GitHub `shaunagits/shauna.dev`, private; Netlify "byshauna"). Push to `main` =

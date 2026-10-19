@@ -9,7 +9,7 @@
    320
   ],
   "dialog": [
-   488,
+   528,
    324
   ],
   "sidebar": [
@@ -58,6 +58,103 @@
    "dialog": 10,
    "sidebar": 10,
    "composer": 10
+  },
+  "with-v3": {
+   "card": 10,
+   "menu": 10,
+   "dialog": 10,
+   "sidebar": 10,
+   "composer": 10
+  }
+ },
+ "spread": {
+  "without": {
+   "card": [
+    8,
+    14
+   ],
+   "menu": [
+    9,
+    90
+   ],
+   "dialog": [
+    0,
+    2
+   ],
+   "sidebar": [
+    0,
+    66
+   ],
+   "composer": [
+    32,
+    16
+   ]
+  },
+  "with": {
+   "card": [
+    6,
+    8
+   ],
+   "menu": [
+    19,
+    23
+   ],
+   "dialog": [
+    0,
+    19
+   ],
+   "sidebar": [
+    3,
+    37
+   ],
+   "composer": [
+    12,
+    46
+   ]
+  },
+  "with-v2": {
+   "card": [
+    0,
+    4
+   ],
+   "menu": [
+    6,
+    7
+   ],
+   "dialog": [
+    0,
+    16
+   ],
+   "sidebar": [
+    4,
+    24
+   ],
+   "composer": [
+    24,
+    50
+   ]
+  },
+  "with-v3": {
+   "card": [
+    0,
+    8
+   ],
+   "menu": [
+    0,
+    5
+   ],
+   "dialog": [
+    0,
+    0
+   ],
+   "sidebar": [
+    0,
+    0
+   ],
+   "composer": [
+    0,
+    4
+   ]
   }
  }
 }
