@@ -24,9 +24,11 @@ switch is in the header and the first visit follows the system setting. To stay 
 - check:ui tests every contrast pair in both themes.
 
 ## Type
-- Funnel Display for headlines, Archivo for reading, Space Grotesk for labels and data.
-  Boldonse (`--font-hero`) for the homepage's big lines only; Vujahday Script (`--font-script`) only
-  for the "Shauna" signature.
+- Two families (2026-10-18). Unbounded (`--font-display`, `--font-hero`): Light 300 in capitals for
+  headlines, case study titles and project names; Medium 500 in mixed case for small titles (lead and
+  title sizes). Never Unbounded Light below about 22px. Archivo (`--font-body`, `--font-label`) for reading,
+  for labels in spaced capitals, and for the wordmark. JetBrains Mono (`--font-mono`) only for code.
+  Vujahday Script (`--font-script`) only as the System page's specimen.
 - Fourteen sizes, all tokens (`--text-*`): script 88, display-xl 70, hero 48, display-l 52, heading 46,
   index 44, statement 32, intro 32, title 28, lead 22, body-l 18, body 16, small 14, label 12. Display sizes are fluid.
 - Every `font-size` is a `--text-*` token. The only exceptions are print sizes (pt) and

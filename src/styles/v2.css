@@ -48,7 +48,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .btn--plain:hover, .btn--plain:focus-visible { box-shadow: none; }
 .btn--ink { --shape: var(--ink); }
 
-.h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-tight); text-wrap: balance; }
+.h2 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-tight); text-wrap: balance; text-transform: uppercase; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

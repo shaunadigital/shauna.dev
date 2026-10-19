@@ -74,7 +74,7 @@ const { title, description, n, kind, line, facts, tags, results, system, next } 
   .cs-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
   .cs-title { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 22px; }
   .cs-kind { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
-  .cs-title h1 { font-family: var(--font-hero); font-weight: 400; font-size: var(--text-hero); line-height: 1.24; text-wrap: pretty; }
+  .cs-title h1 { font-family: var(--font-hero); font-weight: 300; font-size: var(--text-hero); line-height: 1.24; text-wrap: pretty; text-transform: uppercase; }
   .cs-line { max-width: 720px; font-size: var(--text-lead); line-height: 1.5; color: var(--muted); }
   .cs-facts { grid-column: 9 / span 4; display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--space-5); }
   .cs-facts div { padding-top: var(--space-3); border-top: 1px solid var(--line); }
@@ -89,14 +89,14 @@ const { title, description, n, kind, line, facts, tags, results, system, next } 
   .cs-results { padding-block: var(--space-9) var(--space-6); display: flex; flex-direction: column; gap: 28px; }
   .cs-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: var(--space-5); }
   .cs-fig { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .cs-fig-v { font-family: var(--font-hero); font-size: var(--text-hero); line-height: 1.15; color: var(--accent-text); }
+  .cs-fig-v { font-family: var(--font-hero); font-size: var(--text-hero); line-height: 1.15; color: var(--accent-text); font-weight: 300; }
   .cs-fig-l { font-size: var(--text-body-l); line-height: 1.5; color: var(--muted); }
   .cs-system { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-caps-wide); text-transform: uppercase; color: var(--muted); }
 
   .cs-next { margin-block: 120px 112px; padding-block: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--space-5); }
   .cs-next-link { display: flex; flex-direction: column; gap: var(--space-3); }
   .cs-next-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
-  .cs-next-name { font-family: var(--font-hero); font-size: var(--text-index); line-height: 1.15; transition: color var(--dur-base) var(--ease); }
+  .cs-next-name { font-family: var(--font-hero); font-size: var(--text-index); line-height: 1.15; transition: color var(--dur-base) var(--ease); font-weight: 300; text-transform: uppercase; }
   a.cs-next-link:hover .cs-next-name { color: var(--accent-text); }
   .cs-next-go { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: var(--text-lead); box-shadow: 6px -6px 0 0 var(--accent); transition: box-shadow var(--dur-slow) var(--ease), background var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
   a.cs-next-go:hover { box-shadow: 0 0 0 0 var(--accent); background: var(--ink); color: var(--on-ink); }

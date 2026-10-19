@@ -37,7 +37,7 @@ const artSw = [['sky', 'sky'], ['lagoon', 'lagoon'], ['art-sand', 'sand'], ['pal
 
 const sample = 'Drawn by hand, shipped in code';
 const fam = (k: string) => (k === 'label' ? 'label' : k === 'script' ? 'script' : ['hero', 'index', 'statement'].includes(k) ? 'hero' : ['body-l', 'body', 'small'].includes(k) ? 'body' : 'display');
-const famName = { display: 'Funnel Display', body: 'Archivo', label: 'Space Grotesk', hero: 'Boldonse', script: 'Vujahday Script' };
+const famName = { display: 'Unbounded', body: 'Archivo', label: 'Archivo', hero: 'Unbounded Light', script: 'Vujahday Script' };
 const types = Object.entries(tokens.type as Record<string, any>).filter(([k]) => !k.startsWith('$')).map(([k, v]) => ({
   t: k, f: fam(k), s: fam(k) === 'script' ? 'Shauna.' : ['display', 'hero'].includes(fam(k)) ? sample : 'Design systems, built end to end.',
   spec: `${famName[fam(k)]} · ${v.px}px · ${v.use}`,
@@ -61,7 +61,7 @@ const ic = icons as Record<string, string>;
 // A short, real excerpt of tokens.json (the file is longer).
 const tokenExcerpt = JSON.stringify({
   color: Object.fromEntries(['ink', 'muted', 'accent-text', 'accent', 'koa', 'paper', 'sand'].map((k) => [k, c[k]])),
-  font: { display: 'Funnel Display', body: 'Archivo', label: 'Space Grotesk' },
+  font: { display: 'Unbounded', body: 'Archivo', label: 'Archivo', mono: 'JetBrains Mono' },
   space: '[' + space.join(', ') + ']',
   radius: tokens.radius,
   motion: { ease: tokens.motion.ease, base: tokens.motion.base },
@@ -132,8 +132,8 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   <section class="sec sec--sand" id="type" aria-labelledby="type-h">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="label">02 · Type</p><h2 class="h2" id="type-h">Five typefaces, fourteen sizes.</h2></div>
-        <p class="muted">Funnel Display carries the voice, Archivo does the reading, and Space Grotesk labels and measures things. Boldonse is for the homepage’s big lines and Vujahday Script signs my name. Every size is a token, and the build fails on any other.</p>
+        <div><p class="label">02 · Type</p><h2 class="h2" id="type-h">Two typefaces, fourteen sizes.</h2></div>
+        <p class="muted">Unbounded carries the voice: Light in capitals for headlines, Medium for small titles. Archivo does everything else, from reading to labels in spaced capitals to the wordmark. JetBrains Mono is only for code. Every size is a token, and the build fails on any other.</p>
       </div>
       <table class="tbl tbl--type">
         <thead><tr><th>Token</th><th>Sample</th><th>Spec</th></tr></thead>
@@ -309,7 +309,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
 
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-8); align-items: end; padding-block: var(--space-9) var(--space-8); border-bottom: 1px solid var(--line); }
-  .hero h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-xl); line-height: 1.02; letter-spacing: var(--tracking-tighter); margin: var(--space-4) 0 var(--space-5); text-wrap: balance; max-width: 20ch; }
+  .hero h1 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-display-xl); line-height: 1.02; letter-spacing: var(--tracking-tighter); margin: var(--space-4) 0 var(--space-5); text-wrap: balance; max-width: 20ch; text-transform: uppercase; }
   .lead { font-size: var(--text-body-l); max-width: 62ch; }
   .toc ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
   .toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--text-small); transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
@@ -351,9 +351,9 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .tok { font-family: var(--font-label); font-size: var(--text-small); color: var(--accent-text); white-space: nowrap; width: 160px; }
   .spec { font-family: var(--font-label); font-size: var(--text-small); color: var(--muted); width: 280px; }
   .ty { display: block; line-height: 1.15; }
-  .ty-display { font-family: var(--font-display); font-weight: 500; letter-spacing: var(--tracking-tight); }
+  .ty-display { font-family: var(--font-display); font-weight: 300; letter-spacing: var(--tracking-tight); }
   .ty-body { font-family: var(--font-body); line-height: 1.5; }
-  .ty-hero { font-family: var(--font-hero); font-weight: 400; line-height: 1.25; }
+  .ty-hero { font-family: var(--font-hero); font-weight: 300; line-height: 1.25; }
   .ty-script { font-family: var(--font-script); font-weight: 400; line-height: 1; }
   .ty-label { font-family: var(--font-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 

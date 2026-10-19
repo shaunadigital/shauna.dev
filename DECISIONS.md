@@ -430,3 +430,9 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - (later) Admin dashboard (App Design Board, mockup B) and the outreach field app (AAO board, Oct 18) replace the
   older shots on both sites. Logos stay, copy stays generic; the outreach screens use made-up names and a
   made-up place (Noelani, Uncle Kimo, Aunty Lehua, Harbor Park) in place of the board's.
+
+## 2026-10-18 (night): Two typefaces
+- Unbounded + Archivo replace Funnel Display, Boldonse and Space Grotesk (Shauna: the five fonts didn't pair;
+  she liked shauna.digital's How it works). Unbounded Light in capitals for headlines, case study titles and
+  project names; Unbounded Medium for small titles; Archivo for reading, labels and the wordmark; JetBrains
+  Mono only for code. Long numbered-list lines are Archivo, since Unbounded Medium was heavy in sentences.

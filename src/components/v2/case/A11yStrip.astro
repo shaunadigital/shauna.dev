@@ -8,7 +8,7 @@ const { items } = Astro.props;
 <style>
   .ax { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
   .ax-f { display: flex; flex-direction: column; gap: var(--space-2); }
-  .ax-v { font-family: var(--font-hero); font-size: var(--text-statement); line-height: 1.2; color: var(--accent-line); }
+  .ax-v { font-family: var(--font-hero); font-size: var(--text-statement); line-height: 1.2; color: var(--accent-line); font-weight: 300; }
   .ax-l { font-size: var(--text-body); line-height: 1.5; color: rgba(var(--white-rgb), 0.78); }
   @media (max-width: 759px) { .ax { grid-template-columns: 1fr; gap: 20px; } }
 </style>

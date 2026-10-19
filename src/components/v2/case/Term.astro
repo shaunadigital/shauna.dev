@@ -8,7 +8,7 @@ const lines = run.replace(/\n+$/, '').split('\n').map((l) => ({
 ---
 <pre class:list={['term', cls]} tabindex="0" aria-label={label}>{lines.map((x) => <span class:list={[x.bad && 'bad', x.ok && 'ok', x.cmd && 'cmd']}>{x.l + '\n'}</span>)}</pre>
 <style>
-  .term { margin: 0; padding: 20px 22px; border-radius: 14px; background: var(--deep); color: var(--term-text); font-family: var(--font-label); font-size: var(--text-small); line-height: 1.65; white-space: pre-wrap; overflow-x: auto; }
+  .term { margin: 0; padding: 20px 22px; border-radius: 14px; background: var(--deep); color: var(--term-text); font-family: var(--font-mono); font-size: var(--text-small); line-height: 1.65; white-space: pre-wrap; overflow-x: auto; }
   .term .bad { color: var(--white); }
   .term .ok { color: var(--term-ok); }
   .term .cmd { color: var(--term-dim); }

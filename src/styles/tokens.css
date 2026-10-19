@@ -72,10 +72,11 @@
   --rescue-tint-rgb: 241, 232, 250;
   --rescue-ink: #1E1530;
   --rescue-ink-rgb: 30, 21, 48;
-  --font-display: 'Funnel Display', system-ui, sans-serif;
+  --font-display: 'Unbounded', system-ui, sans-serif;
   --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
-  --font-label: 'Space Grotesk', system-ui, sans-serif;
-  --font-hero: 'Boldonse', system-ui, sans-serif;
+  --font-label: 'Archivo', system-ui, sans-serif;
+  --font-hero: 'Unbounded', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-script: 'Vujahday Script', cursive;
   --space-1: 4px;
   --space-2: 8px;

@@ -28,8 +28,9 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
   Day and dusk themes from the same roles (dusk overrides in tokens.json). Art tokens (trade-wind, frond,
   pink-palace, rescue*) are for artwork and swatches, never text. `--rescue*` is the rescue app's own purple
   (faf-app design-system.css), for its case study art.
-- **Type:** Funnel Display (display), Archivo (body), Space Grotesk (labels), Boldonse (homepage big lines),
-  Vujahday Script (the "Shauna" signature). Every font-size is a `--text-*` token.
+- **Type (2026-10-18, Shauna):** Unbounded (Light 300 in capitals for headlines, Medium 500 for small titles)
+  and Archivo (body, labels in spaced capitals, the wordmark). JetBrains Mono for code only. Every font-size
+  is a `--text-*` token.
 - **Icons:** `src/data/icons-v2.json` via `src/components/v2/Icon.astro` (Direction C nav icons, currentColor).
 - **Old system: deleted 2026-10-18** (Layout.astro, global.css, Nav, Footer, the old homepage sections,
   projects.json). Git history has it. Blog post components live in `src/components/blog/`.
