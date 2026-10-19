@@ -427,3 +427,6 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - (later) Foster phone screens replaced with the real foster app (Home, Messages, Vacation cover), run on made-up
   data with no connection to the live database. The Fur-Angel logo stays on them; page copy stays generic
   (Shauna). The harness that renders them lives outside both repos (cloud session only).
+- (later) Admin dashboard (App Design Board, mockup B) and the outreach field app (AAO board, Oct 18) replace the
+  older shots on both sites. Logos stay, copy stays generic; the outreach screens use made-up names and a
+  made-up place (Noelani, Uncle Kimo, Aunty Lehua, Harbor Park) in place of the board's.
