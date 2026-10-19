@@ -105,23 +105,29 @@ const rules = [
       </div>
 
       <div class="ev-ov" id="ev-ov" data-state="without">
-        <p class="ev-intro">Each picture is ten builds of one component, stacked see-through.</p>
         <div class="ev-bar">
           <div class="seg" role="group" aria-label="Show builds" data-toggle="ev-ov">
-            <button type="button" data-value="without" aria-pressed="true"><span class="lg">Brand Notes Only</span><span class="sm">Brand Notes</span></button>
+            <button type="button" data-value="without" aria-pressed="true"><span class="lg">Brand Notes Only</span><span class="sm">Notes</span></button>
             <button type="button" data-value="with" aria-pressed="false"><span class="lg">Tokens and Rules</span><span class="sm">Rules</span></button>
-            <button type="button" data-value="v3" aria-pressed="false"><span class="lg">Plus Component Specs</span><span class="sm">Plus Specs</span></button>
+            <button type="button" data-value="v3" aria-pressed="false"><span class="lg">Plus Component Specs</span><span class="sm">Specs</span></button>
           </div>
+          <p class="ev-total" aria-live="polite"><strong><span class="st st-without">{total('without')}</span><span class="st st-with">{total('with-v2')}</span><span class="st st-v3">{total('with-v3')}</span> / 50</strong> <span class="lg">builds passed every check</span><span class="sm">passed</span></p>
         </div>
+        <p class="ev-intro">Each picture is ten builds of one component, stacked see-through. Where they agree, it looks sharp. Where they drift, it blurs.</p>
         <ul class="ev-grid">
           {comps.map((c) => (
             <li class={`ev-${c.k}`}>
+              <div class="ev-tile-h">
+                <span class="ev-name">{c.name}</span>
+                <span class="ev-count st st-without" data-ok={String(R.without[c.k] === 10)}>{R.without[c.k]} / 10</span>
+                <span class="ev-count st st-with" data-ok={String(R['with-v2'][c.k] === 10)}>{R['with-v2'][c.k]} / 10</span>
+                <span class="ev-count st st-v3" data-ok={String(R['with-v3'][c.k] === 10)}>{R['with-v3'][c.k]} / 10</span>
+              </div>
               <div class="ev-stack">
                 <img class="is-without" src={`/images/v2/eval/overlay-${c.k}-without.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds from brand notes only, stacked: sizes, corners and colours differ, so the layers blur`} loading="lazy" decoding="async" />
                 <img class="is-with" src={`/images/v2/eval/overlay-${c.k}-with.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with tokens and rules (v2), stacked: type, colour and corners line up, sizes still drift`} loading="lazy" decoding="async" />
                 <img class="is-v3" src={`/images/v2/eval/overlay-${c.k}-v3.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with component specs (v3), stacked: the layers line up almost exactly`} loading="lazy" decoding="async" />
               </div>
-              <p class="meta">{c.name}</p>
             </li>
           ))}
         </ul>
@@ -197,10 +203,17 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .ev-table td { font-variant-numeric: tabular-nums; }
   .ev-table tfoot th, .ev-table tfoot td { font-weight: 600; border-bottom: 0; }
   .ev-low { color: var(--accent-text); font-weight: 600; }
-  .ev-ov { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-4); row-gap: var(--space-5); }
-  .ev-ov > .ev-grid, .ev-ov > .ev-note { grid-column: 1 / -1; }
-  .ev-intro { font-size: var(--text-body-l); }
-  .ev-bar { display: flex; }
+  .ev-ov { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6); border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--line-soft); }
+  .ev-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); background: var(--card); }
+  .ev-total { font-size: var(--text-body); color: var(--muted); }
+  .ev-total strong { font-family: var(--font-hero); font-weight: 300; font-size: var(--text-hero); color: var(--ink); margin-right: var(--space-2); }
+  .ev-intro { font-size: var(--text-body); color: var(--muted); }
+  .st { display: none; }
+  [data-state='without'] .st-without, [data-state='with'] .st-with, [data-state='v3'] .st-v3 { display: inline; }
+  .ev-tile-h { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .ev-name { font-size: var(--text-body); font-weight: 600; }
+  .ev-count { padding: 2px 10px; border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--sand); color: var(--ink); }
+  .ev-count[data-ok='true'] { background: var(--accent-tint); color: var(--accent-text); }
   .sm { display: none; }
   .seg { align-self: flex-start; display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--line-soft); }
   .seg button { min-height: 44px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; cursor: pointer; transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
@@ -208,7 +221,7 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .ev-grid { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
   .ev-grid li { grid-column: span 2; display: flex; flex-direction: column; gap: var(--space-3); }
   .ev-grid .ev-composer { grid-column: span 4; }
-  .ev-stack { display: grid; border-radius: var(--radius-card); overflow: hidden; background: var(--white); border: 1px solid var(--line-soft); }
+  .ev-stack { display: grid; border-radius: var(--radius-md); overflow: hidden; background: var(--white); border: 1px solid var(--line-soft); }
   .ev-stack img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity var(--dur-slow) var(--ease); }
   .ev-stack img { opacity: 0; }
   [data-state='without'] .is-without, [data-state='with'] .is-with, [data-state='v3'] .is-v3, [data-state='original'] .is-original, [data-state='new'] .is-new { opacity: 1; }
@@ -223,12 +236,19 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .prod { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
   @media (max-width: 979px) {
     .ev-grid { grid-template-columns: 1fr; }
-    .ev-ov { grid-template-columns: minmax(0, 1fr); }
+    .ev-ov { padding: var(--space-4); }
+    .ev-bar { padding-block: var(--space-2); }
     .lg { display: none; }
     .sm { display: inline; }
     /* The toggles stay on screen while the pictures they change scroll under them. */
-    .ev-bar, .rb .seg { position: sticky; top: 84px; z-index: 5; }
-    .ev-bar .seg, .rb .seg { align-self: stretch; width: 100%; box-shadow: 0 8px 24px -12px rgba(var(--shadow-rgb), 0.35); }
+    .ev-bar, .rb .seg { position: sticky; top: 76px; z-index: 5; }
+    .ev-bar .seg, .rb .seg { align-self: stretch; width: 100%; }
+    .rb .seg { box-shadow: 0 8px 24px -12px rgba(var(--shadow-rgb), 0.35); }
+    .ev-bar { box-shadow: 0 12px 16px -16px rgba(var(--shadow-rgb), 0.4); }
+    .ev-total strong { font-size: var(--text-lead); }
+    .ev-bar { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: var(--space-2); }
+    .ev-total { white-space: nowrap; }
+    .seg button { white-space: nowrap; }
     .seg button { flex: 1 1 0; padding: 0 var(--space-2); }
     .ev-grid li, .ev-grid .ev-composer { grid-column: auto; }
     .rb-pair { gap: var(--space-3); }
