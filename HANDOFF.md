@@ -17,6 +17,9 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
 - DONE (Shauna OK 2026-10-19): live DESIGN.md has a short Components rule (spec every shared component before Claude
   builds it) pointing to the v3 fixture as worked examples. The five specs themselves stay in the fixture, since the
   site has no dialog, sidebar or chat composer.
+- Phones (2026-10-19): the overlay and rebrand toggles stick under the header while the pictures scroll, short
+  labels on phones (`.lg`/`.sm` spans), rebrand cards side by side, table fits at 320px. Token Morph lab pages: the
+  Generate button floats at the bottom on phones (copy this back to design-systems/token-demo if editing there).
 - CaseSection: `.csx-head, .csx-body { min-width: 0; }` so wide blocks (the eval table) can scroll inside on phones.
 
 ## Hosting

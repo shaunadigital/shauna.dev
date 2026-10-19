@@ -94,7 +94,7 @@ const rules = [
       <div class="ev-tw">
       <p class="meta" id="ev-cap">Builds that passed every check, out of 10</p>
       <div class="ev-scroll"><table class="ev-table" aria-describedby="ev-cap">
-        <thead><tr><th scope="col">Component</th><th scope="col">Brand notes only</th><th scope="col">System v1</th><th scope="col">System v2</th><th scope="col">System v3</th></tr></thead>
+        <thead><tr><th scope="col">Component</th><th scope="col"><span class="lg">Brand notes only</span><span class="sm">Notes</span></th><th scope="col"><span class="lg">System </span>v1</th><th scope="col"><span class="lg">System </span>v2</th><th scope="col"><span class="lg">System </span>v3</th></tr></thead>
         <tbody>
           {comps.map((c) => (
             <tr><th scope="row">{c.name}</th><td>{R.without[c.k]}</td><td class:list={[R.with[c.k] < 10 && 'ev-low']}>{R.with[c.k]}</td><td>{R['with-v2'][c.k]}</td><td>{R['with-v3'][c.k]}</td></tr>
@@ -105,12 +105,12 @@ const rules = [
       </div>
 
       <div class="ev-ov" id="ev-ov" data-state="without">
+        <p class="ev-intro">Each picture is ten builds of one component, stacked see-through.</p>
         <div class="ev-bar">
-          <p>Each picture is ten builds of one component, stacked see-through.</p>
           <div class="seg" role="group" aria-label="Show builds" data-toggle="ev-ov">
-            <button type="button" data-value="without" aria-pressed="true">Brand Notes Only</button>
-            <button type="button" data-value="with" aria-pressed="false">Tokens and Rules</button>
-            <button type="button" data-value="v3" aria-pressed="false">Plus Component Specs</button>
+            <button type="button" data-value="without" aria-pressed="true"><span class="lg">Brand Notes Only</span><span class="sm">Brand Notes</span></button>
+            <button type="button" data-value="with" aria-pressed="false"><span class="lg">Tokens and Rules</span><span class="sm">Rules</span></button>
+            <button type="button" data-value="v3" aria-pressed="false"><span class="lg">Plus Component Specs</span><span class="sm">Plus Specs</span></button>
           </div>
         </div>
         <ul class="ev-grid">
@@ -191,15 +191,17 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .ev { display: flex; flex-direction: column; gap: var(--space-7); }
   .ev-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius-card); overflow: hidden; font-size: var(--text-body); }
   .ev-scroll { overflow-x: auto; border-radius: var(--radius-card); }
-  .ev-scroll .ev-table { min-width: 560px; }
   .ev-tw { display: flex; flex-direction: column; gap: var(--space-3); }
   .ev-table th, .ev-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--line-soft); }
   .ev-table thead th { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
   .ev-table td { font-variant-numeric: tabular-nums; }
   .ev-table tfoot th, .ev-table tfoot td { font-weight: 600; border-bottom: 0; }
   .ev-low { color: var(--accent-text); font-weight: 600; }
-  .ev-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
-  .ev-bar p { font-size: var(--text-body-l); }
+  .ev-ov { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-4); row-gap: var(--space-5); }
+  .ev-ov > .ev-grid, .ev-ov > .ev-note { grid-column: 1 / -1; }
+  .ev-intro { font-size: var(--text-body-l); }
+  .ev-bar { display: flex; }
+  .sm { display: none; }
   .seg { align-self: flex-start; display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--line-soft); }
   .seg button { min-height: 44px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; cursor: pointer; transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
   .seg button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
@@ -210,7 +212,7 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .ev-stack img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity var(--dur-slow) var(--ease); }
   .ev-stack img { opacity: 0; }
   [data-state='without'] .is-without, [data-state='with'] .is-with, [data-state='v3'] .is-v3, [data-state='original'] .is-original, [data-state='new'] .is-new { opacity: 1; }
-  .ev-note { margin-top: var(--space-5); max-width: 760px; font-size: var(--text-body-l); line-height: 1.6; }
+  .ev-note { max-width: 760px; font-size: var(--text-body-l); line-height: 1.6; }
   .ev-method { max-width: 760px; font-size: var(--text-small); line-height: 1.6; }
   .gap { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
   .gap-rule { margin-top: var(--space-3); padding: var(--space-5); border-radius: var(--radius-card); background: var(--deep); color: var(--term-text); font-family: var(--font-mono); font-size: var(--text-small); line-height: 1.7; white-space: pre-wrap; }
@@ -221,11 +223,20 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
   .prod { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
   @media (max-width: 979px) {
     .ev-grid { grid-template-columns: 1fr; }
-    .ev-bar .seg { align-self: stretch; flex-direction: column; border-radius: var(--radius-card); }
-    .ev-bar .seg button { border-radius: var(--radius-md); }
+    .ev-ov { grid-template-columns: minmax(0, 1fr); }
+    .lg { display: none; }
+    .sm { display: inline; }
+    /* The toggles stay on screen while the pictures they change scroll under them. */
+    .ev-bar, .rb .seg { position: sticky; top: 84px; z-index: 5; }
+    .ev-bar .seg, .rb .seg { align-self: stretch; width: 100%; box-shadow: 0 8px 24px -12px rgba(var(--shadow-rgb), 0.35); }
+    .seg button { flex: 1 1 0; padding: 0 var(--space-2); }
     .ev-grid li, .ev-grid .ev-composer { grid-column: auto; }
-    .rb-pair { grid-template-columns: 1fr; }
-    .ev-table th, .ev-table td { padding: 12px 10px; }
+    .rb-pair { gap: var(--space-3); }
+    .rb-pair figcaption { font-size: var(--text-small); }
+    .ev-table { font-size: var(--text-small); }
+    .ev-table th, .ev-table td { padding: 10px 6px; }
+    .ev-table th:first-child, .ev-table td:first-child { padding-left: 12px; }
+    .ev-table thead th { letter-spacing: var(--tracking-loose); }
     .hero-art :global(.hero-term) { left: 6%; top: 8%; width: 88%; max-height: 62%; overflow: hidden; }
     .hero-card { top: auto; bottom: 6%; width: 46%; }
   }
