@@ -93,6 +93,9 @@ const items = [
   .sh--over { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; border-bottom-color: transparent;
     transition: background var(--dur-slow) var(--ease), border-color var(--dur-slow) var(--ease), backdrop-filter var(--dur-slow) var(--ease); }
   .sh--over.is-solid { background: rgba(var(--paper-rgb), 0.94); backdrop-filter: blur(8px); border-bottom-color: rgba(var(--ink-rgb), 0.08); }
+  /* A backdrop-filter makes the header the box a fixed child sizes against, so with it on, the open menu
+     was only as tall as the bar (every page but the top of the homepage). Drop it while the menu is open. */
+  .sh:has(.sh-toggle.is-open) { backdrop-filter: none; background: var(--paper); }
   .sh--over:has(.sh-toggle.is-open) { background: var(--paper); }
   /* Over the Waikīkī painting (board Home4-waikiki): the same System 2 wordmark in white with a tight
      shadow, and a single glass Menu pill. The full bar comes back once the painting is covered
