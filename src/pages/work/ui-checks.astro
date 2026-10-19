@@ -39,10 +39,10 @@ const rules = [
 ---
 <CaseStudy
   title="Can a design system check itself?"
-  description="Turning design-system rules into automated UI checks, then testing them on Claude: every check passed, a review found the blind spot, and the fix went into the system."
+  description="How I turned my design system rules into checks that run on every build, then tested them on Claude. Every check passed, my review found what they missed, and the fix went into the system."
   n="01"
   kind="Case study · Quality"
-  line="My rules are written for people and for Claude. Then they become a build step: if a page breaks one, the site won’t build, whoever wrote it."
+  line="I write my rules for people and for Claude. Then they become part of the build, so if a page breaks one, the site won’t build. It doesn’t matter who wrote the page."
   facts={[
     { k: 'Role', v: 'Rules, checks and the fixes' },
     { k: 'Shipped', v: 'Oct 6, 2026, in one day' },
@@ -63,31 +63,31 @@ const rules = [
     <img class="hero-card" src="/images/v2/checks/claude-card-run3.jpg" width="960" height="912" alt="The second card Claude built: the same content on type tokens, with no hover lift" decoding="async" />
   </div>
 
-  <CaseSection id="rules" title="Six rules a machine can hold me to." lede="Each rule lives in DESIGN.md in plain words, and again in a script that runs after every build." layout="side">
+  <CaseSection id="rules" title="Six rules a machine can hold me to." lede="Each rule is written in plain words in DESIGN.md, and again as a script that runs after every build." layout="side">
     <NumberedList items={rules} />
   </CaseSection>
 
-  <CaseSection id="runs" title="It stops me, too." lede="Real runs from building this site. A failure isn’t always a bug: sometimes it’s a decision a person has to make, then write down." tone="band">
+  <CaseSection id="runs" title="It stops me, too." lede="These are real runs from building this site. A failure isn’t always a bug. Sometimes it’s a decision someone has to make, and then write down." tone="band">
     <CodeRuns runs={[
-      { run: runFirst, label: 'Check output: three files used the old accent as text', title: 'The first run failed.', text: 'The logo mark and the little arrows used the old accent, which was too light for text. They are graphics, where 3:1 is enough, so they became a marked exception in the code.' },
-      { run: runHover, label: 'Check output: icon tiles on the System page moved on hover', title: 'A new rule caught old work.', text: 'The moment the hover rule existed, it found icon tiles on my own System page that lifted when you pointed at them, but couldn’t be clicked.' },
+      { run: runFirst, label: 'Check output: three files used the old accent as text', title: 'The first run failed.', text: 'The logo mark and the little arrows used the old accent, which was too light for text. They’re graphics, and graphics only need 3:1, so I marked them as an exception in the code.' },
+      { run: runHover, label: 'Check output: icon tiles on the System page moved on hover', title: 'A new rule caught old work.', text: 'As soon as the hover rule existed, it caught icon tiles on my own System page. They lifted when you pointed at them, but you couldn’t click them.' },
     ]} />
   </CaseSection>
 
-  <CaseSection id="claude" title="What happens when Claude uses the system?" lede="A fresh Claude session saw only DESIGN.md and built a “Book a session” card. Every check passed. I reviewed it anyway.">
+  <CaseSection id="claude" title="What happens when Claude uses the system?" lede="I gave a fresh Claude session only DESIGN.md and asked for a “Book a session” card. Every check passed. I reviewed it anyway.">
     <Annotated
       img="/images/v2/checks/claude-card-run1.jpg" w={880} h={852}
       alt="The first card Claude built: a label, heading, price, list, icon and two buttons"
       caption="Run 1: the card that passed every check. The offer is made up for the test."
       items={[
         { t: 'Every font size typed by hand.', d: 'The rules named seven sizes but never made them tokens, so nothing could check them. The site itself had 32 sizes across 108 declarations.', marker: { x: 86, y: 21 } },
-        { t: 'The whole card lifted on hover,', d: 'promising a click it couldn’t keep. No rule covered that.', marker: { x: 95, y: 5 } },
-        { t: 'I fixed the system, not the card.', d: `A type scale where every size is a token (${typeCount} now) and a hover rule, both enforced by the build. A new session, same request, passed everything.`, marker: false },
+        { t: 'The whole card lifted on hover,', d: 'which promised a click it couldn’t keep. No rule covered that.', marker: { x: 95, y: 5 } },
+        { t: 'I fixed the system, not the card.', d: `I made every size a token (${typeCount} now) and added a hover rule, and the build enforces both. A new session got the same request and passed everything.`, marker: false },
       ]}
     />
   </CaseSection>
 
-  <CaseSection id="morph" title="Then I let the system restyle itself." lede="Token Morph generates a whole design system and restyles the same screen with it. Each of its eleven styles, from Swiss to Bauhaus to Scandi soft, is a set of guidelines, never fixed colours. The rules hold every time: text and buttons are forced to AA contrast, and 500 generations in a row ran clean." tone="band">
+  <CaseSection id="morph" title="Then I let the system restyle itself." lede="Token Morph builds a whole new design system and restyles the same screen with it. It has eleven styles, from Swiss to Scandi soft, and each one is a set of guidelines, not fixed colours. The rules still hold every time. Text and buttons are always forced to AA contrast, and 500 generations in a row ran clean." tone="band">
     <ul class="morph">
       {morphs.map((m) => (
         <li>
@@ -98,14 +98,14 @@ const rules = [
     </ul>
     <div class="morph-cta">
       <a class="btn btn--fill" href="/lab/token-morph/">Try the Demo</a>
-      <p class="muted">Press G to generate a new system. Each one has its own seed number.</p>
+      <p class="muted">Press G for a new system. Each one gets its own seed number.</p>
     </div>
   </CaseSection>
 
   <CaseSection id="calls" title="Two calls the checks forced.">
     <Decisions items={[
-      { t: 'Mark graphics as graphics.', not: 'lowering the contrast bar for everything. Marks get 3:1 with a comment in the code; text keeps 4.5:1.' },
-      { t: 'Fix the system, not the card.', not: 'patching Claude’s card. The gap was in the rules, so the fix went into tokens and a check, where it can’t come back.' },
+      { t: 'Mark graphics as graphics.', not: 'lowering the contrast bar for everything. Marks get 3:1 with a comment in the code, and text keeps 4.5:1.' },
+      { t: 'Fix the system, not the card.', not: 'patching Claude’s card. The gap was in my rules, so the fix went into the tokens and a check, where it can’t come back.' },
     ]} />
   </CaseSection>
 
@@ -119,7 +119,7 @@ const rules = [
 
   <CaseSection id="product" title="The same idea, on a real app." layout="side">
     <div class="prod">
-      <p>For the rescue’s admin app I wrote a script that counts where the app breaks its own rules: hardcoded colours, names nothing defines, one-off styles. Then I fixed it in batches and re-ran the count after each one.</p>
+      <p>I did the same thing for the rescue’s admin app. I wrote a script that counts every place the app breaks its own rules, like hardcoded colours and one-off styles. Then I fixed them in batches and re-ran the count after each one.</p>
       <a class="text-link" href="/work/rescue-platform/">Read the Rescue Case Study →</a>
     </div>
   </CaseSection>

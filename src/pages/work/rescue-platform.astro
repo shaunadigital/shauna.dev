@@ -21,8 +21,8 @@ import tokens from '../../../tokens/tokens.json';
 
 const problem = [
   'Dogs, fosters, applications and donations lived in six separate tools.',
-  'Public listings were updated by hand, so they were often out of date.',
-  'Each app looked a little different. Nothing felt like one rescue.',
+  'The public listings were updated by hand, so they were often out of date.',
+  'Each app looked a little different, so nothing felt like one rescue.',
 ];
 // Measured with faf-app/scripts/ui-audit.sh: baseline from UI-AUDIT.md, now = run on 2026-10-18 (68c8d5d).
 const audit = [
@@ -34,7 +34,7 @@ const parts = [
   ['Tab bar', 'Four places to go. The one you’re on sits on a soft tile, and its accent moves once.'],
   ['Care card', 'One dog, what’s due, and one button: Mark Given.'],
   ['Request card', 'A clear ask, the dates, and one button: I Can Help.'],
-  ['Message row', 'Photo, name, one line and a time. Nothing else.'],
+  ['Message row', 'A photo, a name, one line and a time. That’s it.'],
 ];
 const tokenRows = [
   ['color.ink', '#1E1530', 'rescue-ink'], ['color.accent', '#7A2FB0', 'rescue'], ['color.accent.text', '#6E2A9E', 'rescue-text'], ['icon.tile.selected', '#F1E8FA', 'rescue-tint'],
@@ -48,7 +48,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   description="The icon set, components and tokens I designed and built for an animal rescue’s website, admin app and foster app."
   n="02"
   kind="Case study · Design system"
-  line="The rescue ran on six tools that didn’t talk to each other. I designed one set of icons, colours and components, then built them into its website, admin app and foster app."
+  line="The rescue ran on six tools that didn’t talk to each other. I designed one set of icons, colours and components and built it into the website, the admin app and the foster app."
   facts={[
     { k: 'Role', v: 'Design and development, start to finish' },
     { k: 'Timeline', v: 'April 2026 to now. Foster restyle, Sep 24' },
@@ -74,21 +74,21 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
     <NumberedList items={problem} />
   </CaseSection>
 
-  <CaseSection id="audit" title="I measured the drift before fixing it." lede="Before redesigning anything, I wrote a script that counts every place the admin app breaks its own rules. Then I fixed it in batches and re-ran the count after each one." tone="band">
+  <CaseSection id="audit" title="I measured the drift before fixing it." lede="Before I redesigned anything, I wrote a script that counts every place the admin app breaks its own rules. Then I fixed things in batches and re-ran the count after each one." tone="band">
     <ul class="audit-grid">{audit.map(([k, v, d]) => <li class="card"><span class="meta">{k}</span><span class="audit-v">{v}</span><p class="muted">{d}</p></li>)}</ul>
-    <p class="audit-rule"><span class="nl-n">Ghosts</span> The script also finds tokens the code uses but nothing defines, which silently switch a style off. Once, that hid missing borders across 37 files. It has stayed at zero since.</p>
-    <p class="audit-rule"><span class="nl-n">Rule</span> One field was labelled three different ways on three screens. Now any word used on more than one screen comes from one shared source, never a hand-typed copy.</p>
+    <p class="audit-rule"><span class="nl-n">Ghosts</span> The script also finds tokens the code uses but nothing defines. Those quietly switch a style off. Once, that hid missing borders across 37 files. It’s stayed at zero since.</p>
+    <p class="audit-rule"><span class="nl-n">Rule</span> One field was labelled three different ways on three screens. Now any word that shows up on more than one screen comes from one shared source, never a hand-typed copy.</p>
   </CaseSection>
 
-  <CaseSection id="calls" title="Three calls that shaped it." lede="I designed every option on screen before choosing. These are the ones that changed the system.">
+  <CaseSection id="calls" title="Three calls that shaped it." lede="I designed every option on screen before I chose. These are the calls that changed the system.">
     <Decisions items={[
       { art: art.dec1, t: 'Icons drawn from the logo.', not: 'a cleaner set that could have been any app. The logo’s house and paw make the app feel like the rescue’s own.' },
-      { art: art.dec2, t: 'A paw and a clock for Waiting.', not: 'a paw with a halo, which read like a pet that had passed.' },
-      { art: art.dec3, t: 'One page for today’s care.', not: 'four tabs, which hid what’s due behind a tap.' },
+      { art: art.dec2, t: 'A paw and a clock for Waiting.', not: 'a paw with a halo, which looked like a pet that had passed.' },
+      { art: art.dec3, t: 'One page for today’s care.', not: 'four tabs, which hid what was due behind a tap.' },
     ]} />
   </CaseSection>
 
-  <CaseSection id="icons" title="Drawn for the work fosters actually do." lede="Medicine, vet visits, transport, waiting for a home. Stock icon packs don’t have these, so I drew them. One grid, one stroke, one accent.">
+  <CaseSection id="icons" title="Drawn for the work fosters actually do." lede="Medicine, vet visits, transport and waiting for a home. Stock icon packs don’t cover those, so I drew them, all on the same grid and stroke, with a single accent colour.">
     <div class="iconset">
       <div class="frag frag--cons" aria-hidden="true" set:html={art.cons} />
       <div class="frag frag--right" set:html={art.iconright} />
@@ -109,7 +109,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
     </div>
   </CaseSection>
 
-  <CaseSection id="tokens" title="Set once. Used in all three apps." lede="Colour, type, spacing and motion are defined once. The website, admin app and foster app all use them, so one change shows up everywhere.">
+  <CaseSection id="tokens" title="Set once. Used in all three apps." lede="Colour, type, spacing and motion are set once, and all three apps use them, so one change shows up everywhere.">
     <div class="tk">
       <div class="card">
         <p class="meta tk-cap">Token values</p>
@@ -128,7 +128,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
 <CareCard dog={dog} due={dose}
   action="Mark Given" />`}</pre>
         </div>
-        <p class="muted code-note">I built the components with Claude Code, so the design and the app use the same parts.</p>
+        <p class="muted code-note">I built the components with Claude Code, so the design and the app share the same parts.</p>
       </div>
     </div>
   </CaseSection>
@@ -141,7 +141,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
     ]} />
   </CaseSection>
 
-  <CaseSection id="migration" title="Seven rounds in under three hours, and nothing broke." lede="The foster app’s full restyle shipped on Sep 24, behind an opt-in switch. New tokens lived beside the old ones, and each screen switched over when it was ready." tone="band">
+  <CaseSection id="migration" title="Seven rounds in under three hours, and nothing broke." lede="The foster app’s full restyle shipped on Sep 24 behind an opt-in switch. The new tokens lived beside the old ones, and each screen switched over when it was ready." tone="band">
     <div class="mig card" role="img" aria-label="Seven rounds: old and new tokens run side by side while screens move to the new system one round at a time">
       <div class="mig-lane"><span class="meta mig-l">Old tokens</span><div class="mig-track">{rounds.map((r) => <span class="mig-cell mig-old" style={`opacity:${1 - r * 0.12}`}></span>)}</div></div>
       <div class="mig-lane"><span class="meta mig-l">New tokens</span><div class="mig-track">{rounds.map((r) => <span class="mig-cell mig-new" style={`opacity:${0.22 + r * 0.11}`}></span>)}</div></div>
