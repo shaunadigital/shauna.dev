@@ -43,9 +43,11 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
   Sep 24 foster redesign values); its art uses --card and --on-ink so it reads at dusk. The facts and screens
   are shared: change both pages together. Writing is in the header and footer; the design-system post is rewritten.
 
+- Token Morph (/lab/token-morph) now has a section in the UI Checks case study (three real generations
+  and a Try the Demo button). The demo can't be embedded live: the site's headers deny framing.
+
 ## Next (in order)
 1. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
-2. Token Morph (Oct 17-18): no page mentions it yet; place its ship date when it gets a section.
 3. Expressive layer section; Token Morph post generator; Paint a theme.
 - faf-app (not this repo): ghost-classes.py only reads design-system.css, index.css and App.css, so it
   reports 148 ghost classes; counting every css file gives 4. Worth fixing in that repo's own session.

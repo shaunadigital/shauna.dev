@@ -22,6 +22,12 @@ import run2 from '../../data/check-runs/run2.txt?raw';
 import tokens from '../../../tokens/tokens.json';
 
 const typeCount = Object.keys(tokens.type).filter((k) => !k.startsWith('$')).length;
+// Three real generations from /lab/token-morph (captured 2026-10-18): screen plus its design system card.
+const morphs = [
+  { name: 'Neo-brutalism', c: '14.4', src: '/images/v2/token-morph/neo-brutalism.webp', alt: 'Neo-brutalism system: pink screen, capital headline with a pink accent word, square buttons, and its design system card' },
+  { name: 'Scandi soft', c: '16.2', src: '/images/v2/token-morph/scandi-soft.webp', alt: 'Scandi soft system: pale green screen, serif headline with an underlined accent word, rounded buttons, and its design system card' },
+  { name: 'Bauhaus', c: '15.3', src: '/images/v2/token-morph/bauhaus.webp', alt: 'Bauhaus system: pale blue screen, large headline with a highlighted accent word, pill buttons with hard shadows, and its design system card' },
+];
 const rules = [
   'Text contrast 4.5:1 or more, day and dusk',
   'Colour, type and spacing come from tokens',
@@ -81,6 +87,21 @@ const rules = [
     />
   </CaseSection>
 
+  <CaseSection id="morph" title="Then I let the system restyle itself." lede="Token Morph generates a whole design system and restyles the same screen with it. Each of its eleven styles, from Swiss to Bauhaus to Scandi soft, is a set of guidelines, never fixed colours. The rules hold every time: text and buttons are forced to AA contrast, and 500 generations in a row ran clean." tone="band">
+    <ul class="morph">
+      {morphs.map((m) => (
+        <li>
+          <img src={m.src} width="1200" height="1300" alt={m.alt} loading="lazy" decoding="async" />
+          <p class="meta">{m.name} · contrast {m.c}:1</p>
+        </li>
+      ))}
+    </ul>
+    <div class="morph-cta">
+      <a class="btn btn--fill" href="/lab/token-morph/">Try the Demo</a>
+      <p class="muted">Press G to generate a new system. Each one has its own seed number.</p>
+    </div>
+  </CaseSection>
+
   <CaseSection id="calls" title="Two calls the checks forced.">
     <Decisions items={[
       { t: 'Mark graphics as graphics.', not: 'lowering the contrast bar for everything. Marks get 3:1 with a comment in the code; text keeps 4.5:1.' },
@@ -108,8 +129,13 @@ const rules = [
   .hero-art { position: absolute; inset: 0; }
   .hero-art :global(.hero-term) { position: absolute; left: 7%; top: 13%; width: 52%; box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.6); transform: rotate(-1.5deg); }
   .hero-card { position: absolute; right: 7%; top: 16%; width: 30%; height: auto; border-radius: 14px; background: var(--card); box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.55), 6px -6px 0 0 var(--accent); transform: rotate(2deg); }
+  .morph { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .morph li { display: flex; flex-direction: column; gap: var(--space-3); }
+  .morph img { width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 30px 60px -36px rgba(var(--shadow-rgb), 0.45); }
+  .morph-cta { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
   .prod { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
   @media (max-width: 979px) {
+    .morph { grid-template-columns: 1fr; gap: var(--space-7); }
     .hero-art :global(.hero-term) { left: 6%; top: 8%; width: 88%; max-height: 62%; overflow: hidden; }
     .hero-card { top: auto; bottom: 6%; width: 46%; }
   }

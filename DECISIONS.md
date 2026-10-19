@@ -440,3 +440,6 @@ Locked reasoning. Append new decisions; don't rewrite history.
   56, section headings and project names 46, smaller headings 28). Page titles had been 48, 52 and 70; section
   headings 46 and 52; small titles mixed Medium and Regular. Toolkit card titles, the blog closing line and the
   résumé role line are Archivo. One label style. Twelve type sizes, down from fourteen.
+- (later) Token Morph goes in the UI Checks case study (Shauna picked option 1): "Then I let the system restyle itself", with three
+  real generations (Neo-brutalism, Scandi soft, Bauhaus) and a Try the Demo button to /lab/token-morph. Images, not a live
+  embed: the site's security headers deny framing, and they stay that way.
