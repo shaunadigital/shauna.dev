@@ -443,3 +443,9 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - (later) Token Morph goes in the UI Checks case study (Shauna picked option 1): "Then I let the system restyle itself", with three
   real generations (Neo-brutalism, Scandi soft, Bauhaus) and a Try the Demo button to /lab/token-morph. Images, not a live
   embed: the site's security headers deny framing, and they stay that way.
+
+## 2026-10-18 (night): Blog split between the two sites
+- shauna.dev keeps personal and portfolio writing: the design system post, why I design in Claude, and one stray dog article.
+- The two stray dog essays merged into "What ends a stray dog problem, and how Hawaiʻi could do it". Bhutan wording: about 150,000 across the partnership since 2009, 61,680 in the 2022 to 2023 push, $58 per animal. The city's spay and neuter rules were still not adopted when checked in October 2026.
+- The two short personal posts were removed (Shauna). Their URLs 301 to /blog/.
+- The eight business explainers moved to shauna.digital/blog, rewritten in Shauna's voice. Old URLs 301 there (netlify.toml).

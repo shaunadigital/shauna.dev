@@ -46,6 +46,8 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
 - Token Morph (/lab/token-morph) now has a section in the UI Checks case study (three real generations
   and a Try the Demo button). The demo can't be embedded live: the site's headers deny framing.
 
+- Blog (2026-10-18 night): 3 posts here; the 8 business explainers live on shauna.digital/blog; old URLs 301 (DECISIONS).
+
 ## Next (in order)
 1. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
 3. Expressive layer section; Token Morph post generator; Paint a theme.
