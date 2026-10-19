@@ -436,3 +436,7 @@ Locked reasoning. Append new decisions; don't rewrite history.
   she liked shauna.digital's How it works). Unbounded Light in capitals for headlines, case study titles and
   project names; Unbounded Medium for small titles; Archivo for reading, labels and the wordmark; JetBrains
   Mono only for code. Long numbered-list lines are Archivo, since Unbounded Medium was heavy in sentences.
+- (later) Same cleanup as shauna.digital: every heading is Unbounded Light in capitals at three sizes (page titles
+  56, section headings and project names 46, smaller headings 28). Page titles had been 48, 52 and 70; section
+  headings 46 and 52; small titles mixed Medium and Regular. Toolkit card titles, the blog closing line and the
+  résumé role line are Archivo. One label style. Twelve type sizes, down from fourteen.

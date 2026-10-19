@@ -93,7 +93,7 @@ const pdf = '/shauna-arnold-resume.pdf';
   .rs { padding-block: var(--space-8) var(--space-9); max-width: 1120px; }
   .rs-top { padding-bottom: var(--space-7); border-bottom: 1px solid var(--line); }
   .rs-name { font-family: var(--font-display); font-weight: 300; font-size: var(--text-display-xl); line-height: 1.02; letter-spacing: var(--tracking-tighter); margin-top: var(--space-3); text-transform: uppercase; }
-  .rs-role { font-family: var(--font-display); font-size: var(--text-title); margin-top: var(--space-2); }
+  .rs-role { font-family: var(--font-body); font-size: var(--text-lead); margin-top: var(--space-2); font-weight: 400; }
   .rs-dot { color: var(--accent); /* graphic */ }
   .rs-contact { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-4); font-size: var(--text-body); color: var(--muted); }
   .rs-contact a { color: var(--accent-text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
@@ -103,7 +103,7 @@ const pdf = '/shauna-arnold-resume.pdf';
   .rs-body { max-width: 760px; }
   .rs-body p + p { margin-top: var(--space-3); }
   .rs-job + .rs-job { margin-top: var(--space-6); }
-  .rs-job h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-lead); line-height: 1.2; }
+  .rs-job h3 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1.2; text-transform: uppercase; }
   .rs-sep { color: var(--muted); font-weight: 400; }
   .rs-when { margin: var(--space-1) 0 var(--space-3); }
   .rs-note { font-style: italic; color: var(--muted); font-size: var(--text-body); }
@@ -131,7 +131,7 @@ const pdf = '/shauna-arnold-resume.pdf';
     .rs { padding: 0; max-width: none; }
     .rs-top { padding-bottom: 8pt; }
     .rs-name { font-size: 22pt; margin-top: 0; }
-    .rs-role { font-size: 11pt; margin-top: 2pt; }
+    .rs-role { font-size: var(--text-lead); margin-top: 2pt; font-family: var(--font-body); font-weight: 400; }
     .rs-contact { font-size: 8.4pt; margin-top: 4pt; gap: 2pt 12pt; }
     .rs-contact a { text-decoration: none; }
     .rs-sec { display: block; padding-block: 8pt; }
@@ -139,7 +139,7 @@ const pdf = '/shauna-arnold-resume.pdf';
     .rs-body { max-width: none; }
     .rs-body p + p { margin-top: 3pt; }
     .rs-job + .rs-job { margin-top: 7pt; }
-    .rs-job h3 { font-size: 10.5pt; break-after: avoid; }
+    .rs-job h3 { font-size: var(--text-step); break-after: avoid; font-family: var(--font-display); font-weight: 300; text-transform: uppercase; }
     .rs-h + .rs-body, .rs-h + .rs-body > .rs-job:first-child > h3 { break-before: avoid; }
     .rs-when { font-size: 7.4pt; margin: 1pt 0 3pt; }
     .rs-note { font-size: 8.4pt; }
