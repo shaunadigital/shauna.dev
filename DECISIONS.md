@@ -449,3 +449,7 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - The two stray dog essays merged into "What ends a stray dog problem, and how Hawaiʻi could do it". Bhutan wording: about 150,000 across the partnership since 2009, 61,680 in the 2022 to 2023 push, $58 per animal. The city's spay and neuter rules were still not adopted when checked in October 2026.
 - The two short personal posts were removed (Shauna). Their URLs 301 to /blog/.
 - The eight business explainers moved to shauna.digital/blog, rewritten in Shauna's voice. Old URLs 301 there (netlify.toml).
+
+## 2026-10-18 (late): Token Morph pages, case study audit
+- Post generator at /lab/token-morph/, screen demo at /lab/token-morph/screens/ (approved Token Morph next steps). Both pages got two fixes from a 400-generation headless check: the design card name shrinks instead of clipping, and long signature values wrap.
+- Case studies audited against the repos. Composer: six top-bar state labels, so the copy now says Attaching shows as chips. Rescue numbers could not be checked against faf-app (no access; Shauna: fine for now).

@@ -46,16 +46,21 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
 - Token Morph (/lab/token-morph) now has a section in the UI Checks case study (three real generations
   and a Try the Demo button). The demo can't be embedded live: the site's headers deny framing.
 
+- Token Morph (2026-10-18 late): the post generator is now /lab/token-morph/ and the screen demo moved to
+  /lab/token-morph/screens/ (each links to the other). Composer case study: "Seven states" line now explains
+  that Attaching shows as file chips (the top-bar label has six states).
+
 - Blog (2026-10-18 night): 3 posts here; the 8 business explainers live on shauna.digital/blog; old URLs 301 (DECISIONS).
 
 ## Next (in order)
 1. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
-3. Expressive layer section; Token Morph post generator; Paint a theme.
+3. Expressive layer section; Paint a theme. (Token Morph post generator shipped 2026-10-18.)
 - faf-app (not this repo): ghost-classes.py only reads design-system.css, index.css and App.css, so it
   reports 148 ghost classes; counting every css file gives 4. Worth fixing in that repo's own session.
 
 ## Open questions for Shauna
-- None open.
+- UI Checks case study: "Try the Demo" now opens the post generator, but its three images are screen-demo
+  captures. Point the button at /lab/token-morph/screens/, or swap in post images? (asked 2026-10-18, no answer yet)
 
 ## Decided this session (details in DECISIONS)
 - Rescue status stays "Live. Foster app in pilot." Outreach screen notes (sync pill, follow-up count) OK
