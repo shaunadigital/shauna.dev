@@ -60,7 +60,7 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
 
 ## Open questions for Shauna
 - UI Checks case study: "Try the Demo" now opens the post generator, but its three images are screen-demo
-  captures. Point the button at /lab/token-morph/screens/, or swap in post images? (asked 2026-10-18, no answer yet)
+  captures. Point the button at /lab/token-morph/screens/, or swap in post images? TABLED by Shauna 2026-10-18; leave as is for now.
 
 ## Decided this session (details in DECISIONS)
 - Rescue status stays "Live. Foster app in pilot." Outreach screen notes (sync pill, follow-up count) OK
