@@ -121,3 +121,25 @@
   from = "/work"
   to = "/#work"
   status = 302
+
+# Blog cleanup (2026-10-18): the two stray dog essays merged into one; two short personal posts removed.
+[[redirects]]
+  from = "/blog/what-the-world-has-learned-about-stray-dogs"
+  to = "/blog/what-ends-stray-dog-problems-and-how-hawaii-could-do-it/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-it-would-take-to-scale-spay-and-neuter-in-hawaii"
+  to = "/blog/what-ends-stray-dog-problems-and-how-hawaii-could-do-it/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/running-a-remote-design-practice-from-hawaii"
+  to = "/blog/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/why-i-only-take-a-few-projects-at-a-time"
+  to = "/blog/"
+  status = 301
+  force = true
