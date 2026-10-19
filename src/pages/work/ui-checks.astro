@@ -22,12 +22,14 @@ import run2 from '../../data/check-runs/run2.txt?raw';
 import tokens from '../../../tokens/tokens.json';
 
 const typeCount = Object.keys(tokens.type).filter((k) => !k.startsWith('$')).length;
-// Three real generations from /lab/token-morph (captured 2026-10-18): screen plus its design system card.
-const morphs = [
-  { name: 'Neo-brutalism', c: '14.4', src: '/images/v2/token-morph/neo-brutalism.webp', alt: 'Neo-brutalism system: pink screen, capital headline with a pink accent word, square buttons, and its design system card' },
-  { name: 'Scandi soft', c: '16.2', src: '/images/v2/token-morph/scandi-soft.webp', alt: 'Scandi soft system: pale green screen, serif headline with an underlined accent word, rounded buttons, and its design system card' },
-  { name: 'Bauhaus', c: '15.3', src: '/images/v2/token-morph/bauhaus.webp', alt: 'Bauhaus system: pale blue screen, large headline with a highlighted accent word, pill buttons with hard shadows, and its design system card' },
+// The eval (2026-10-19): 150 fresh Claude sessions, scored by the same checks. Source of every number: eval/results.json.
+import evalData from '../../../eval/results.json';
+const comps = [
+  { k: 'card', name: 'Card' }, { k: 'dialog', name: 'Dialog' }, { k: 'menu', name: 'Menu' },
+  { k: 'sidebar', name: 'Sidebar' }, { k: 'composer', name: 'Chat composer' },
 ];
+const R = evalData.results;
+const total = (g) => comps.reduce((n, c) => n + R[g][c.k], 0);
 const rules = [
   'Text contrast 4.5:1 or more, day and dusk',
   'Colour, type and spacing come from tokens',
@@ -53,7 +55,7 @@ const rules = [
   results={[
     { v: `32 → ${typeCount}`, label: 'font sizes on this site, now each one a token' },
     { v: String(checks.length), label: 'checks that fail the build, for people and for Claude' },
-    { v: '1 review', label: 'found what every passing check missed, and the system changed' },
+    { v: `${total('with-v2')}/50`, label: `fresh Claude builds passed every check with the system. From brand notes alone, ${total('without')} did` },
   ]}
   system={`The system · 1 token file · ${typeCount} type sizes · 2 themes · ${checks.length} checks`}
   next={{ n: '02', name: 'Rescue platform', href: '/work/rescue-platform/' }}
@@ -87,18 +89,73 @@ const rules = [
     />
   </CaseSection>
 
-  <CaseSection id="morph" title="Then I let the system restyle itself." lede="Token Morph builds a whole new design system and restyles the same screen with it. It has eleven styles, from Swiss to Scandi soft, and each one is a set of guidelines, not fixed colours. The rules still hold every time. Text and buttons are always forced to AA contrast, and 500 generations in a row ran clean." tone="band">
-    <ul class="morph">
-      {morphs.map((m) => (
-        <li>
-          <img src={m.src} width="1200" height="1300" alt={m.alt} loading="lazy" decoding="async" />
-          <p class="meta">{m.name} · contrast {m.c}:1</p>
-        </li>
-      ))}
-    </ul>
-    <div class="morph-cta">
-      <a class="btn btn--fill" href="/lab/token-morph/">Try the Demo</a>
-      <p class="muted">Press G for a new system. Each one gets its own seed number.</p>
+  <CaseSection id="eval" title="Then I ran it 150 times." lede="I asked fresh Claude sessions for five components, ten times each. One group got three lines of brand notes. The other got my DESIGN.md and tokens. The same checks scored every build." tone="band">
+    <div class="ev">
+      <div class="ev-tw">
+      <p class="meta" id="ev-cap">Builds that passed every check, out of 10</p>
+      <table class="ev-table" aria-describedby="ev-cap">
+        <thead><tr><th scope="col">Component</th><th scope="col">Brand notes only</th><th scope="col">System v1</th><th scope="col">System v2</th></tr></thead>
+        <tbody>
+          {comps.map((c) => (
+            <tr><th scope="row">{c.name}</th><td>{R.without[c.k]}</td><td class:list={[R.with[c.k] < 10 && 'ev-low']}>{R.with[c.k]}</td><td>{R['with-v2'][c.k]}</td></tr>
+          ))}
+        </tbody>
+        <tfoot><tr><th scope="row">Out of 50</th><td>{total('without')}</td><td>{total('with')}</td><td>{total('with-v2')}</td></tr></tfoot>
+      </table>
+      </div>
+
+      <div class="ev-ov" id="ev-ov" data-state="without">
+        <div class="ev-bar">
+          <p>Each picture is ten builds of one component, stacked see-through.</p>
+          <div class="seg" role="group" aria-label="Show builds" data-toggle="ev-ov">
+            <button type="button" data-value="without" aria-pressed="true">Brand Notes Only</button>
+            <button type="button" data-value="with" aria-pressed="false">With the System</button>
+          </div>
+        </div>
+        <ul class="ev-grid">
+          {comps.map((c) => (
+            <li class={`ev-${c.k}`}>
+              <div class="ev-stack">
+                <img class="is-without" src={`/images/v2/eval/overlay-${c.k}-without.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds from brand notes only, stacked: sizes, corners and colours differ, so the layers blur`} loading="lazy" decoding="async" />
+                <img class="is-with" src={`/images/v2/eval/overlay-${c.k}-with.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with the system, stacked: type, colour and corners line up`} loading="lazy" decoding="async" />
+              </div>
+              <p class="meta">{c.name}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="ev-note">The system made type, colour and corners consistent. Widths and spacing inside the dialog, sidebar and composer still vary, because my rules don’t describe those components yet. That’s the next layer of the system.</p>
+      </div>
+      <p class="ev-method muted">Claude Sonnet 5.5 in Claude Code, a clean session for every build with no settings or memory, the same prompt and the same copy for every group. Scored on Oct 19, 2026. All 150 builds and their scores are saved with this site’s code.</p>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="gap" title="The sidebar found a gap in my rules." layout="side">
+    <div class="gap">
+      <p>With the system, 40 of 50 builds passed. All ten failures were sidebars, for the same reason. The chat titles sit inside buttons, and my rules said button labels use Title Case. Claude kept “Q3 budget review” the way the person typed it, which is right for a chat title, and the check flagged it. My rules didn’t say what happens to text a person wrote.</p>
+      <p>So I wrote one new rule, below, and ran all fifty again. Every sidebar used the new marker, and all 50 builds passed.</p>
+      <pre class="gap-rule"><code>Title Case is for labels the interface writes: buttons, menu items, tabs.
+Text a person wrote (chat titles, file names) keeps the case they typed.
+Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="rebrand" title="Then I changed the brand." lede="I swapped the token values on real builds from the test. All ten system cards followed the new brand. None of the ten brand-notes cards changed." tone="band">
+    <div class="rb" id="rb" data-state="original">
+      <div class="seg" role="group" aria-label="Brand" data-toggle="rb">
+        <button type="button" data-value="original" aria-pressed="true">Original Brand</button>
+        <button type="button" data-value="new" aria-pressed="false">New Brand</button>
+      </div>
+      <div class="rb-pair">
+        {[['without', 'Brand notes only', 'values typed by hand'], ['with', 'With the system', 'values from tokens']].map(([k, label, how]) => (
+          <figure>
+            <div class="ev-stack">
+              <img class="is-original" src={`/images/v2/eval/rebrand-${k}-original.webp`} width="960" height="1360" alt={`${label}: the booking card in the original brand, white with a blue accent`} loading="lazy" decoding="async" />
+              <img class="is-new" src={`/images/v2/eval/rebrand-${k}-new.webp`} width="960" height="1360" alt={k === 'with' ? 'With the system: the same card in the new brand, dark with a coral accent, a serif title and square corners' : 'Brand notes only: the same card after the brand change, still white and blue on the new dark page'} loading="lazy" decoding="async" />
+            </div>
+            <figcaption><strong>{label}</strong> <span class="muted">· {how}</span></figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </CaseSection>
 
@@ -129,14 +186,52 @@ const rules = [
   .hero-art { position: absolute; inset: 0; }
   .hero-art :global(.hero-term) { position: absolute; left: 7%; top: 13%; width: 52%; box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.6); transform: rotate(-1.5deg); }
   .hero-card { position: absolute; right: 7%; top: 16%; width: 30%; height: auto; border-radius: 14px; background: var(--card); box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.55), 6px -6px 0 0 var(--accent); transform: rotate(2deg); }
-  .morph { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-  .morph li { display: flex; flex-direction: column; gap: var(--space-3); }
-  .morph img { width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 30px 60px -36px rgba(var(--shadow-rgb), 0.45); }
-  .morph-cta { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+  .ev { display: flex; flex-direction: column; gap: var(--space-7); }
+  .ev-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius-card); overflow: hidden; font-size: var(--text-body); }
+  .ev-tw { display: flex; flex-direction: column; gap: var(--space-3); }
+  .ev-table th, .ev-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--line-soft); }
+  .ev-table thead th { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+  .ev-table td { font-variant-numeric: tabular-nums; }
+  .ev-table tfoot th, .ev-table tfoot td { font-weight: 600; border-bottom: 0; }
+  .ev-low { color: var(--accent-text); font-weight: 600; }
+  .ev-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+  .ev-bar p { font-size: var(--text-body-l); }
+  .seg { align-self: flex-start; display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--line-soft); }
+  .seg button { min-height: 44px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; cursor: pointer; transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
+  .seg button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
+  .ev-grid { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+  .ev-grid li { grid-column: span 2; display: flex; flex-direction: column; gap: var(--space-3); }
+  .ev-grid .ev-composer { grid-column: span 4; }
+  .ev-stack { display: grid; border-radius: var(--radius-card); overflow: hidden; background: var(--white); border: 1px solid var(--line-soft); }
+  .ev-stack img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity var(--dur-slow) var(--ease); }
+  [data-state='without'] .is-with, [data-state='with'] .is-without, [data-state='original'] .is-new, [data-state='new'] .is-original { opacity: 0; }
+  .ev-note { margin-top: var(--space-5); max-width: 760px; font-size: var(--text-body-l); line-height: 1.6; }
+  .ev-method { max-width: 760px; font-size: var(--text-small); line-height: 1.6; }
+  .gap { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
+  .gap-rule { margin-top: var(--space-3); padding: var(--space-5); border-radius: var(--radius-card); background: var(--deep); color: var(--term-text); font-family: var(--font-mono); font-size: var(--text-small); line-height: 1.7; white-space: pre-wrap; }
+  .rb { display: flex; flex-direction: column; gap: var(--space-6); }
+  .rb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .rb-pair figure { display: flex; flex-direction: column; gap: var(--space-3); }
+  .rb-pair figcaption { font-size: var(--text-body); }
   .prod { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
   @media (max-width: 979px) {
-    .morph { grid-template-columns: 1fr; gap: var(--space-7); }
+    .ev-grid { grid-template-columns: 1fr; }
+    .ev-grid li, .ev-grid .ev-composer { grid-column: auto; }
+    .rb-pair { grid-template-columns: 1fr; }
+    .ev-table th, .ev-table td { padding: 12px 10px; }
     .hero-art :global(.hero-term) { left: 6%; top: 8%; width: 88%; max-height: 62%; overflow: hidden; }
     .hero-card { top: auto; bottom: 6%; width: 46%; }
   }
 </style>
+
+<script>
+  // Two-state toggles (overlay and rebrand): aria-pressed on the buttons, data-state on the target.
+  document.querySelectorAll('[data-toggle]').forEach((group) => {
+    const target = document.getElementById(group.dataset.toggle);
+    const buttons = group.querySelectorAll('button[data-value]');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      target.dataset.state = b.dataset.value;
+    }));
+  });
+</script>

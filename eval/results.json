@@ -1,0 +1,63 @@
+{
+ "sizes": {
+  "card": [
+   468,
+   624
+  ],
+  "menu": [
+   288,
+   320
+  ],
+  "dialog": [
+   488,
+   324
+  ],
+  "sidebar": [
+   336,
+   688
+  ],
+  "composer": [
+   768,
+   236
+  ],
+  "rebrand-without-original": [
+   960,
+   1360
+  ],
+  "rebrand-without-new": [
+   960,
+   1360
+  ],
+  "rebrand-with-original": [
+   960,
+   1360
+  ],
+  "rebrand-with-new": [
+   960,
+   1360
+  ]
+ },
+ "results": {
+  "without": {
+   "card": 0,
+   "menu": 0,
+   "dialog": 0,
+   "sidebar": 0,
+   "composer": 4
+  },
+  "with": {
+   "card": 10,
+   "menu": 10,
+   "dialog": 10,
+   "sidebar": 0,
+   "composer": 10
+  },
+  "with-v2": {
+   "card": 10,
+   "menu": 10,
+   "dialog": 10,
+   "sidebar": 10,
+   "composer": 10
+  }
+ }
+}

@@ -1,6 +1,19 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark tokens; shauna.digital tokenized)
 
+## 2026-10-19: UI Checks eval (LIVE)
+- New: `eval/` at the repo root. 300 real Claude Code sessions (Sonnet 5.5, --safe-mode, clean folder each), scored by
+  `eval/score.mjs` against DESIGN.md. Controlled run (`eval/runs/`, same copy for every build): brand notes only 4/50,
+  DESIGN.md v1 + tokens 40/50 (all 10 failures = sidebar chat titles vs the Title Case rule), v2 with one new rule 50/50.
+  Method, results, cost: `eval/README.md`. Numbers on the page come from `eval/results.json`.
+- /work/ui-checks: the Token Morph section is gone. New sections: "Then I ran it 150 times." (table + overlay toggle of
+  10 stacked builds per component), "The sidebar found a gap in my rules." (the v2 rule), "Then I changed the brand."
+  (real rebrand test: token values swapped on real builds; images in public/images/v2/eval/). Third result: 50/50.
+- /lab/token-morph is no longer linked from the case study (kept live, unfeatured, until the generator is rebuilt).
+- OPEN: add the v2 rule to the live DESIGN.md and teach check:ui to skip `[data-user-content]`? (Shauna to approve.)
+- Finding for later: the overlays show widths and spacing still vary for dialog, sidebar and composer, because DESIGN.md
+  has no component specs. Next layer of the system; a good v3 run.
+
 ## Hosting
 - THIS repo = shauna.dev (GitHub `shaunagits/shauna.dev`, private; Netlify "byshauna"). Push to `main` =
   prod deploy. Default is to ship finished, checked work (Shauna, 2026-10-11).
