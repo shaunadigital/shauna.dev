@@ -132,7 +132,7 @@ const rules = [
   <CaseSection id="gap" title="The sidebar found a gap in my rules." layout="side">
     <div class="gap">
       <p>With the system, 40 of 50 builds passed. All ten failures were sidebars, for the same reason. The chat titles sit inside buttons, and my rules said button labels use Title Case. Claude kept “Q3 budget review” the way the person typed it, which is right for a chat title, and the check flagged it. My rules didn’t say what happens to text a person wrote.</p>
-      <p>So I wrote one new rule, below, and ran all fifty again. Every sidebar used the new marker, and all 50 builds passed.</p>
+      <p>So I wrote one new rule, below, and ran all fifty again. Every sidebar used the new marker, and all 50 builds passed. The rule is in DESIGN.md now, and check:ui reads the marker.</p>
       <pre class="gap-rule"><code>Title Case is for labels the interface writes: buttons, menu items, tabs.
 Text a person wrote (chat titles, file names) keeps the case they typed.
 Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre>

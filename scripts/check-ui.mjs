@@ -64,7 +64,9 @@ const small = new Set(['a', 'an', 'and', 'the', 'of', 'to', 'with', 'for', 'in',
 const btnProblems = [];
 for (const { p, html } of pages) {
   for (const m of html.matchAll(/<(a|button|span)\b[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)) {
-    const label = m[2].replace(/<span class="sr-only"[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    // Text a person wrote keeps its own case (DESIGN.md, Buttons): skip anything marked data-user-content.
+    if (/data-user-content/.test(m[0].slice(0, m[0].indexOf('>') + 1))) continue;
+    const label = m[2].replace(/<(\w+)\b[^>]*data-user-content[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<span class="sr-only"[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     const words = label.split(' ').filter((w) => /[a-zA-Zé]/.test(w));
     words.forEach((w, i) => { if ((i === 0 || !small.has(w.toLowerCase())) && w[0] !== w[0].toUpperCase()) btnProblems.push(`${p}: "${label}"`); });
   }
