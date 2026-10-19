@@ -143,3 +143,45 @@
   to = "/blog/"
   status = 301
   force = true
+
+# Business explainers moved to shauna.digital/blog (2026-10-18).
+[[redirects]]
+  from = "/blog/how-much-does-a-website-cost"
+  to = "https://shauna.digital/blog/how-much-does-a-website-cost/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/wordpress-vs-custom-build"
+  to = "https://shauna.digital/blog/wordpress-vs-custom-build/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-is-a-cms-and-do-you-need-one"
+  to = "https://shauna.digital/blog/what-is-a-cms-and-do-you-need-one/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/web-app-vs-native-app"
+  to = "https://shauna.digital/blog/web-app-vs-native-app/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-can-ai-actually-do-for-your-small-business"
+  to = "https://shauna.digital/blog/what-can-ai-actually-do-for-your-small-business/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-to-prepare-before-hiring-a-web-designer"
+  to = "https://shauna.digital/blog/what-to-prepare-before-hiring-a-web-designer/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-happens-after-you-fill-out-my-contact-form"
+  to = "https://shauna.digital/blog/what-happens-after-you-fill-out-my-contact-form/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-a-digital-project-actually-looks-like"
+  to = "https://shauna.digital/blog/what-a-digital-project-actually-looks-like/"
+  status = 301
+  force = true
