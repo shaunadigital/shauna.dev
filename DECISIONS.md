@@ -486,3 +486,4 @@ Locked reasoning. Append new decisions; don't rewrite history.
   (clients can type what they see). Rejected: one shared name, name plus descriptor (unreadable at header size), and
   SHAUNA DIGITAL without the period (reads as a surname). The .digital period is pulled in and takes the S colour.
 - Dark footers use a lighter mark colour token, mark-on-deep (#9CC3EA here, #5FB3BF on shauna.digital).
+- 2026-10-20 (night): The stray dog article is renamed "Hawaiʻi's Stray Dog Solution" (Shauna). URL unchanged; title, pins card and shauna.digital/links row updated.

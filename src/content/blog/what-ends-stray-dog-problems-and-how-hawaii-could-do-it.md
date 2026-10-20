@@ -1,5 +1,5 @@
 ---
-title: "What ends a stray dog problem, and how Hawaiʻi could do it"
+title: "Hawaiʻi's Stray Dog Solution"
 category: "Community"
 description: "Four countries tried to fix the same problem, and only publicly funded sterilization at full scale worked. Here's what that would take in Hawaiʻi, model by model, and the one constraint that isn't money."
 readTime: "20 min read"

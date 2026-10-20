@@ -42,7 +42,7 @@ export const pinItems: PinItem[] = [
   { title: 'Why I design in Claude, not Figma', kind: 'Note', sector: 'Process', pins: ['coffee', 'paradise'],
     line: 'A mockup is a second copy of the product, and a second copy can’t fail a build.',
     href: '/blog/why-i-design-in-claude/', cta: 'Read the Post →' },
-  { title: 'What ends a stray dog problem', kind: 'Note', sector: 'Community', pins: ['dog', 'honu'],
+  { title: 'Hawaiʻi\'s Stray Dog Solution', kind: 'Note', sector: 'Community', pins: ['dog', 'honu'],
     line: 'Four countries tried. Only publicly funded sterilization at full scale worked.',
     href: '/blog/what-ends-stray-dog-problems-and-how-hawaii-could-do-it/', cta: 'Read the Post →' },
   { title: 'PetReady Hawaiʻi', kind: 'Project', sector: 'Web app', pins: ['web-app', 'carrier'],
