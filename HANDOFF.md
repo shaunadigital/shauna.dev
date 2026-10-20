@@ -37,7 +37,7 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
 - THIS repo = shauna.dev (GitHub `shaunagits/shauna.dev`, private; Netlify "byshauna"). Push to `main` =
   prod deploy. Default is to ship finished, checked work (Shauna, 2026-10-11).
 - shauna.digital is a separate repo (`shaunagits/shauna.digital`, Netlify "shauna-digital").
-- The Mac copy lives at ~/Desktop/claudecode/shauna.digital/portfolio (NOT the empty shauna.dev folder).
+- No Mac copy since 2026-10-19 (deleted; everything was on GitHub). Work from a fresh clone of shaunagits/shauna.dev.
   On 2026-10-18 it was at 1b37efc, many commits behind GitHub, with an UNCOMMITTED edit to HANDOFF.md, so
   a plain pull will stop. Keep GitHub's version: `cd ~/Desktop/claudecode/shauna.digital/portfolio && git
   stash && git pull` (the stash keeps the old local edit, in case it is wanted).

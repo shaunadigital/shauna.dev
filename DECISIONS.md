@@ -453,3 +453,18 @@ Locked reasoning. Append new decisions; don't rewrite history.
 ## 2026-10-18 (late): Token Morph pages, case study audit
 - Post generator at /lab/token-morph/, screen demo at /lab/token-morph/screens/ (approved Token Morph next steps). Both pages got two fixes from a 400-generation headless check: the design card name shrinks instead of clipping, and long signature values wrap.
 - Case studies audited against the repos. Composer: six top-bar state labels, so the copy now says Attaching shows as chips. Rescue numbers could not be checked against faf-app (no access; Shauna: fine for now).
+
+## 2026-10-19 to 20: The eval, and "Design Systems That AI Follows"
+- The UI Checks case study is now "Design Systems That AI Follows" (URL /work/ui-checks kept). Story: when many teams
+  use AI on one product it drifts; a written, tested design system is what holds it together. Plain language throughout.
+- Proof is a real eval, not a mock-up: fresh Claude sessions (Sonnet 5.5, safe mode) build components and a 12-screen
+  app; a scorer checks every build against DESIGN.md. Every number on the page reads from eval/results.json.
+- Compared against a standard DESIGN.md (the open format), not just brand notes, because "a design system made for AI"
+  is the honest baseline. At component level they tied with v1 (40/50); at product scale only the tested system held
+  (24/24, 7 button styles vs 16).
+- Each rule added to the system came from a failed test (user-content Title Case, component sizes, screens rule).
+  The live DESIGN.md points to the eval fixtures instead of pasting Harbor-specific rules, since those describe the
+  test app, not this site.
+- The scorer was corrected twice (motion judged by duration values; "as" and other small words in Title Case) and
+  every score uses the final version. The page says so.
+- Rescue client stays unnamed.
