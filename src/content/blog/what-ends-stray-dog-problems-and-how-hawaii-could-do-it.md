@@ -275,6 +275,8 @@ With a funded city program, west side clinic days and a trained volunteer corps,
 
 If you want to do one thing this week, send testimony to CSD@honolulu.gov asking for reimbursement rates clinics can actually accept.
 
+I'm gathering this research in one place at [countdownproject.org](https://countdownproject.org), to make the case for change in Hawaiʻi.
+
 ---
 
 ## How I checked this
