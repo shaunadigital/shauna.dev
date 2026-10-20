@@ -17,7 +17,7 @@ Astro static site. Goal: personal brand
 + a lasting record of work first; freelance/FTE second. The work is the hero.
 
 ## Design system (source of truth: tokens/tokens.json + DESIGN.md)
-Updated 2026-10-18 with Shauna's approval (case study list and the end of the old system the same day, approved). One system:
+Updated 2026-10-18 with Shauna's approval (case study list and the end of the old system the same day, approved); homepage and header notes updated 2026-10-20 (approved). One system:
 - **v2:** every page is on `src/layouts/LayoutV2.astro` (`/`, `/system`, `/resume`, `/blog` and its posts,
   `/work/composer` and the four case studies: `/work/ui-checks`, `/work/rescue-platform`, `/work/outreach-app`,
   `/work/retail-brand-programs`). Every value comes from `tokens/tokens.json`;
@@ -25,6 +25,7 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
   and `npm run build` runs `scripts/check-ui.mjs`, which fails the build when any page breaks them.
 - **Palette (Waikīkī, 2026-10-18):** white paper, ink #0B1416, one accent (Deep End #0263AC) as
   `--accent` / `--accent-text`, a pale blue band (`--sand` #EEF4FA), `--live` #E26D7E for small dots only.
+  The homepage pins card uses `--felt-light` / `--felt` / `--felt-deep` and `--pin-shadow` (2026-10-20).
   Day and dusk themes from the same roles (dusk overrides in tokens.json). Art tokens (trade-wind, frond,
   pink-palace, rescue*) are for artwork and swatches, never text. `--rescue*` is the rescue app's own purple
   (faf-app design-system.css), for its case study art.
@@ -36,11 +37,14 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
   projects.json). Git history has it. Blog post components live in `src/components/blog/`.
 
 ## Structure / conventions
-- Homepage: `src/pages/index.astro` (Waikīkī painting, `src/components/v2/WaikikiArt.astro`). Design source:
-  canvas CRouzXr7KHiGQ6yNnwELaD, page "Waikīkī homepage" (Home4-waikiki boards + the scroll spec).
+- Homepage: `src/pages/index.astro` (2026-10-20): the enamel pins hero (`src/components/v2/PinsHero.astro`, pins
+  data in `src/data/pins.ts`, art in `public/images/pins/`), then Selected work, Toolkit, the wave line, Notes and
+  About. Design source: canvas CRouzXr7KHiGQ6yNnwELaD, page "shauna.dev homepage · live vs new", board
+  "NEW · THE FULL PAGE". The Waikīkī painting homepage it replaced is in git history (WaikikiArt.astro is unused).
   The previous v2 homepage is parked in `_home-v2.astro`.
-- Header and footer: `src/components/v2/SiteHeader.astro` (transparent over the painting with a Menu pill,
-  solid once it is covered) and `SiteFooter.astro`.
+- Header and footer: `src/components/v2/SiteHeader.astro` (on the homepage it sits inside the top of the pins card:
+  logo, X-ray, theme, Work With Me and a Menu pill; the full solid bar returns once the card scrolls away) and
+  `SiteFooter.astro`.
 - Case studies use the template in `src/components/v2/case/` (CaseStudy frame + CaseSection and the
   picked blocks), one page per study in `src/pages/work/`. The old `/work/[slug]` page was removed
   2026-10-18; its URLs 301 to the new pages (netlify.toml).
