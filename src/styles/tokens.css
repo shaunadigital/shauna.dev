@@ -44,6 +44,14 @@
   --shadow-rgb: 11, 20, 22;
   --live: #E26D7E;
   --live-rgb: 226, 109, 126;
+  --felt-light: #F4F8FC;
+  --felt-light-rgb: 244, 248, 252;
+  --felt: #E3EDF7;
+  --felt-rgb: 227, 237, 247;
+  --felt-deep: #D3E2EF;
+  --felt-deep-rgb: 211, 226, 239;
+  --pin-shadow: #0E2A44;
+  --pin-shadow-rgb: 14, 42, 68;
   --sky: #83BDDF;
   --sky-rgb: 131, 189, 223;
   --lagoon: #24C0CB;
@@ -105,6 +113,7 @@
   --wordmark-stretch: 112%;
   --wordmark-wdth: 112;
   --text-script: clamp(3.75rem, 6.1vw, 5.5rem);
+  --text-pins: clamp(1.875rem, 5.7vw, 5.25rem);
   --text-hero: clamp(1.5rem, 3.34vw, 3rem);
   --text-display-xl: clamp(2rem, 4vw, 3.5rem);
   --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
@@ -161,6 +170,14 @@
   --shadow-rgb: 0, 0, 0;
   --live: #EE8D9A;
   --live-rgb: 238, 141, 154;
+  --felt-light: #1C2A36;
+  --felt-light-rgb: 28, 42, 54;
+  --felt: #16222D;
+  --felt-rgb: 22, 34, 45;
+  --felt-deep: #101A23;
+  --felt-deep-rgb: 16, 26, 35;
+  --pin-shadow: #000000;
+  --pin-shadow-rgb: 0, 0, 0;
   --haze: #0E1820;
   --haze-rgb: 14, 24, 32;
   --dusk-high: #2C3A6E;

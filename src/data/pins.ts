@@ -1,0 +1,57 @@
+// The homepage pins (2026-10-20). Each item is a case study, a note or a project, and owns two
+// enamel pins (public/images/pins/<name>.svg, copied from shauna.digital where they were drawn).
+// No pin is used twice. Picking a pin up and letting go opens its card, which links to the item.
+// Case studies and notes stay on shauna.dev; projects that only live on shauna.digital link there.
+export type PinKind = 'Case study' | 'Note' | 'Project';
+
+/** Dot colour on each pin's card, per kind (the same values as the accent, live and trade-wind tokens). */
+export const PIN_KIND_COLOR: Record<PinKind, string> = {
+  'Case study': '#0263AC',
+  'Note': '#E26D7E',
+  'Project': '#5193CF',
+};
+
+export type PinItem = {
+  title: string;
+  kind: PinKind;
+  sector: string;
+  line: string;
+  href: string;
+  cta: string;
+  img?: string;
+  alt?: string;
+  pins: [string, string];
+};
+
+export const pinItems: PinItem[] = [
+  { title: 'Design Systems That AI Follows', kind: 'Case study', sector: 'Design systems', pins: ['cursor', 'bolt'],
+    line: 'Fresh Claude sessions built 24 of 24 screens on the system, with 7 button styles instead of 32.',
+    href: '/work/ui-checks/', cta: 'See the Case Study →', img: '/images/v2/eval/wall-tested.webp', alt: 'Twelve screens of one app built by separate Claude sessions' },
+  { title: 'Rescue platform', kind: 'Case study', sector: 'Product UI', pins: ['dashboard', 'website'],
+    line: 'Hard-coded colors cut from 304 to 80 across the admin and foster apps.',
+    href: '/work/rescue-platform/', cta: 'See the Case Study →', img: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', alt: 'Rescue admin dashboard' },
+  { title: 'Outreach app', kind: 'Case study', sector: 'Mobile', pins: ['mobile-app', 'bowl'],
+    line: 'Field app reports that backed 2 grant applications.',
+    href: '/work/outreach-app/', cta: 'See the Case Study →', img: '/images/v2/outreach-website.jpg', alt: 'Outreach public website' },
+  { title: 'Retail Brand Programs', kind: 'Case study', sector: 'Brand', pins: ['shaka', 'sun'],
+    line: 'The 200-page guidelines Nike used across North America.',
+    href: '/work/retail-brand-programs/', cta: 'See the Case Study →', img: '/images/project-nike-4x3.jpg', alt: 'A Nike retail store build' },
+  { title: 'How this site’s design system works', kind: 'Note', sector: 'Process', pins: ['s', 'plumeria'],
+    line: 'Every value lives in one token file, and the build refuses to ship a page that breaks the rules.',
+    href: '/blog/how-this-sites-design-system-works/', cta: 'Read the Post →' },
+  { title: 'Why I design in Claude, not Figma', kind: 'Note', sector: 'Process', pins: ['coffee', 'paradise'],
+    line: 'A mockup is a second copy of the product, and a second copy can’t fail a build.',
+    href: '/blog/why-i-design-in-claude/', cta: 'Read the Post →' },
+  { title: 'What ends a stray dog problem', kind: 'Note', sector: 'Community', pins: ['dog', 'honu'],
+    line: 'Four countries tried. Only publicly funded sterilization at full scale worked.',
+    href: '/blog/what-ends-stray-dog-problems-and-how-hawaii-could-do-it/', cta: 'Read the Post →' },
+  { title: 'PetReady Hawaiʻi', kind: 'Project', sector: 'Web app', pins: ['web-app', 'carrier'],
+    line: 'A dated plan for bringing a dog or cat to Hawaiʻi without quarantine.',
+    href: 'https://petreadyhawaii.com', cta: 'Visit PetReady →' },
+  { title: 'Midnights', kind: 'Project', sector: 'Games', pins: ['wave', 'hibiscus'],
+    line: 'A small hub of browser games.',
+    href: 'https://games.shauna.digital', cta: 'Play the Games →' },
+];
+
+/** Pins that open the "Say hello" card instead of an item. One is picked for each drop. */
+export const contactPins = ['lehua', 'ukulele', 'moon', 'leaf', 'game', 'automation', 'code', 'portal', 'chat'];

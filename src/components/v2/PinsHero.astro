@@ -1,0 +1,831 @@
+---
+/**
+ * shauna.dev homepage hero (2026-10-20): the enamel pins, ported from shauna.digital's HeroGlass
+ * (where they were the business hero from 2026-10-15 to 2026-10-20) onto this site's tokens.
+ * Design: canvas "shauna.dev + shauna.digital homepages", page "shauna.dev homepage · live vs new",
+ * board "NEW · THE FULL PAGE". The pins are case studies, notes and projects (src/data/pins.ts).
+ *
+ * - Headline letters fade in at random, then pins are thrown in from the left and pile on the
+ *   floor line, stopping at the lead paragraph (desktop) or under it (phone).
+ * - Each piece is an enamel pin: every project has two of its own (`pins` in results.ts), plus one
+ *   contact pin (picked from CONTACTS each drop) for the "Say hello" card. No design shows twice.
+ *   Art: public/images/pins/ (how to make more: scripts/pins/README.md).
+ * - Physics: Matter.js. Pins are flat shapes (convex hulls, the key is two parts) with more friction
+ *   than the old round tokens, so they tumble and stop instead of rolling.
+ * - Hover: letters near the cursor ease apart. Picking a pin up lifts it off the board (it floats over the
+ *   others, follows with a little lag and leans as it moves); let go to drop or throw it, or let go
+ *   of a slow pin above the floor and it pins itself there ("Drop again" clears).
+ * - Motion: a quick scroll jolts the pile, a fast cursor swipe shoves pins, a tap on the sand thumps
+ *   it, pins knock headline letters, an idle pile hops now and then. Phones: "Tilt to Play" turns on
+ *   tilt (gravity follows the phone) and shake (scatters the pile).
+ * - Reduce Motion: no letter animation, no hover spacing, no motion effects, pins start settled.
+ * - Keyboard / screen readers: the "Selected work" list holds the same project links and shows
+ *   itself when focused.
+ */
+import { pinItems, PIN_KIND_COLOR, contactPins } from '../../data/pins';
+
+const RESUME = '/shauna-arnold-resume.pdf';
+const CTA = 'https://shauna.digital/contact/';
+// Every case study, note and project owns two pins; letting go of one opens its card.
+const projects = pinItems.map((r) => ({ title: r.title, sector: r.sector, kind: r.kind, pins: r.pins, line: r.line, href: r.href, cta: r.cta, img: r.img ?? '', alt: r.alt ?? '' }));
+
+// The zigzag (Shauna, 2026-10-20): left, right, left, with room around each line for the pins.
+const rows = [
+  { l: 'Product', r: '' },
+  { l: '', r: 'designer +' },
+  { l: 'developer.', r: '', accentL: true },
+];
+// Spaces become no-break spaces so each phrase stays on one line and keeps its width.
+const split = (w: string) => w.split('').map((c) => ({ c: c === ' ' ? '\u00a0' : c, d: (0.15 + Math.random() * 0.45).toFixed(2) }));
+const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contacts: contactPins });
+---
+<section class="hg" aria-labelledby="hg-title">
+  <div class="hg-card" data-hg>
+    <div class="hg-top" data-hg-top></div>
+    <h1 class="hg-h1" id="hg-title" aria-label="Product designer + developer.">
+      {rows.map((row) => (
+        <span class="hg-row" aria-hidden="true">
+          <span class:list={['hg-w', { 'hg-acc': row.accentL }]}>{split(row.l).map((ch) => <span class="hg-l" style={`--d:${ch.d}s`}>{ch.c}</span>)}</span>
+          <span class:list={['hg-w', { 'hg-acc': row.accent }]}>{split(row.r).map((ch) => <span class="hg-l" style={`--d:${ch.d}s`}>{ch.c}</span>)}</span>
+        </span>
+      ))}
+    </h1>
+
+    <div class="hg-lead-wrap">
+      <div class="hg-lead-box hg-up" data-solid>
+        <p class="hg-lead">I love designing and building software, especially the systems that make products work better and feel more considered.</p>
+        <div class="hg-ctas">
+          <a href="mailto:hello@shauna.digital" class="btn btn--fill">Email Me</a>
+          <a href={RESUME} class="btn btn--plain">Résumé (PDF)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hg-rule" data-floor></div>
+    <div class="hg-foot">
+      <span class="hg-up hg-f1"><span class="hg-k">Based in:</span> Honolulu <span data-hst></span> HST</span>
+      <span class="hg-up hg-f2 hg-mid"><span class="hg-k hg-hint">Pick up a pin · drop it to pin it</span><button type="button" class="hg-drop hg-tilt" data-tilt hidden>Tilt to Play</button><button type="button" class="hg-drop" data-drop>Drop Again</button></span>
+      <a class="hg-up hg-f3" href="mailto:hello@shauna.digital"><span class="hg-k">Email me:</span> hello@shauna.digital</a>
+    </div>
+
+    <canvas class="hg-cv" aria-hidden="true"></canvas>
+
+    <div class="hg-pop" role="dialog" aria-labelledby="hg-pop-title" hidden data-pop>
+      <div class="hg-pop-top">
+        <span class="hg-pop-kind"><span class="hg-dot" data-pop-dot></span><span data-pop-kind></span></span>
+        <button type="button" class="hg-x" aria-label="Close" data-pop-close>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <img class="hg-pop-img" alt="" data-pop-img hidden />
+      <p class="hg-pop-title" id="hg-pop-title" data-pop-title></p>
+      <p class="hg-pop-line" data-pop-line></p>
+      <span class="hg-pop-links">
+        <a class="hg-pop-link" data-pop-link href="/#work">See the Work →</a>
+        <a class="hg-pop-link hg-pop-mail" data-pop-mail href="mailto:hello@shauna.digital" hidden>Email Me</a>
+      </span>
+    </div>
+
+    <nav class="hg-work" aria-label="Selected work">
+      <p class="hg-k">Case studies, notes and projects</p>
+      <ul>{projects.map((p) => <li><a href={p.href}>{p.title}</a></li>)}</ul>
+    </nav>
+  </div>
+  <script type="application/json" id="hg-data" set:html={data} />
+</section>
+
+<script>
+  // Enamel pins on sand. Physics is Matter.js 0.20, engine settings from the reference
+  // (awakeagency.dev), body settings tuned for flat pins (CHIP): rigid bodies that collide with each
+  // other, the floor, the walls and the headline and paragraph blocks, slide off text tops toward
+  // open floor, and get thrown in from the left on a ballistic arc. Internally a pin is still a "chip".
+  import Matter from 'matter-js';
+  const { Engine, Bodies, Body, Composite, Query, Events, Vertices } = Matter;
+
+  const card = document.querySelector('[data-hg]') as HTMLElement | null;
+  const cv = card?.querySelector('canvas') as HTMLCanvasElement | null;
+  const dataEl = document.getElementById('hg-data');
+  if (card && cv && dataEl) {
+    const { projects, colors, cta, contacts } = JSON.parse(dataEl.textContent || '{}');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = cv.getContext('2d')!;
+    // Canvas can't use CSS variables, so read the tokens once (tokens/tokens.json via tokens.css).
+    const tok = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const C = { ink: tok('--ink'), paper: tok('--card'), accentInk: tok('--accent-text'), pinShadow: tok('--pin-shadow-rgb') };
+    const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+    const STEP = 1000 / 60; // Matter's base step: velocities are px per step
+
+    // Honolulu clock
+    const hstEl = card.querySelector('[data-hst]') as HTMLElement;
+    const tick = () => { try { hstEl.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' }); } catch { /* old browsers */ } };
+    tick(); setInterval(tick, 15000);
+
+
+    const engine = Engine.create({ enableSleeping: false, positionIterations: 14, velocityIterations: 10 });
+    const world = engine.world;
+    // Flat enamel pins: a small metal bounce, then they grip and stop (the reference's round coins
+    // used friction .04 so they rolled; pins should not).
+    const CHIP = { restitution: 0.14, friction: 0.45, frictionStatic: 0.9, frictionAir: 0.02, slop: 0.02, density: 0.0016 };
+
+    // The pins (art 200 x 200, centred). Outlines are convex hulls of the art; the key is a ring plus
+    // a bar so it can hook. Pins with no HULL entry (portal = the key) are built in pinBody().
+    const HULL: Record<string, number[][]> = {"website":[[-88,33],[-88,-74],[-81,-85],[-74,-88],[73,-88],[84,-81],[87,-74],[87,33],[84,40],[80,44],[73,47],[-74,47],[-81,44],[-85,40]],"web-app":[[65,-78],[89,14],[89,17],[78,39],[70,45],[-71,45],[-79,39],[-90,17],[-90,14],[-66,-78],[-63,-84],[-54,-90],[53,-90],[59,-87]],"mobile-app":[[-60,78],[-60,-79],[-57,-87],[-50,-94],[-41,-98],[40,-98],[49,-94],[56,-87],[59,-79],[59,78],[55,87],[40,97],[-41,97],[-50,93]],"automation":[[-87,13],[-87,-14],[-54,-70],[-14,-87],[13,-87],[69,-54],[86,-14],[86,13],[69,53],[53,69],[12,86],[-13,86],[-54,69],[-70,53]],"dashboard":[[87,-28],[95,56],[95,63],[89,72],[83,75],[-84,75],[-94,68],[-95,53],[-69,-11],[-64,-17],[-10,-67],[-4,-70],[24,-69],[78,-39]],"game":[[-51,-66],[50,-66],[66,-61],[84,-38],[95,35],[95,48],[84,68],[69,75],[-70,75],[-88,65],[-96,48],[-93,10],[-85,-38],[-67,-61]],"dog":[[-48,-70],[47,-70],[66,-52],[70,-23],[66,-5],[48,30],[34,48],[18,58],[-8,61],[-27,54],[-49,30],[-67,-5],[-71,-23],[-63,-60]],"hibiscus":[[34,78],[-35,78],[-50,72],[-67,51],[-84,-2],[-85,-24],[-67,-50],[-24,-81],[5,-88],[23,-81],[66,-50],[82,-31],[83,-2],[65,53]],"s":[[85,-65],[93,30],[83,66],[63,82],[19,89],[-10,83],[-65,63],[-71,57],[-92,-27],[-94,-60],[-89,-68],[-47,-85],[34,-90],[61,-83]],"bolt":[[-60,13],[-58,6],[-15,-56],[8,-89],[12,-92],[15,-92],[18,-90],[60,-22],[61,-17],[53,-5],[-15,88],[-19,91],[-22,91],[-26,87]],"leaf":[[57,33],[10,86],[-39,49],[-58,32],[-73,-6],[-74,-22],[-69,-52],[-58,-68],[-36,-84],[-24,-86],[36,-81],[51,-73],[72,-38],[74,-3]],"wave":[[36,83],[-90,83],[-94,70],[-90,43],[-75,3],[-54,-28],[-13,-61],[22,-73],[42,-73],[71,-61],[82,-50],[93,-23],[93,-5],[85,14]],"code":[[-88,42],[-88,-44],[-77,-62],[-64,-68],[63,-68],[73,-64],[81,-57],[87,-43],[87,42],[81,56],[63,67],[-64,67],[-77,61],[-82,56]],"chat":[[87,-51],[87,20],[81,34],[69,43],[-42,79],[-49,77],[-82,34],[-88,20],[-88,-52],[-77,-70],[-64,-76],[63,-76],[73,-72],[81,-65]],"coffee":[[39,91],[-40,91],[-47,88],[-54,78],[-55,71],[-69,-54],[-70,-72],[-66,-76],[65,-76],[69,-72],[68,-54],[54,71],[53,78],[46,88]],"cursor":[[-54,63],[-54,-82],[-52,-85],[-47,-86],[-39,-80],[52,1],[66,14],[67,19],[43,71],[41,74],[27,81],[16,86],[10,87],[-50,67]],"sun":[[-94,1],[-82,-47],[-47,-82],[1,-94],[46,-82],[81,-47],[93,-2],[93,1],[81,46],[46,81],[1,93],[-2,93],[-47,81],[-81,47]],"plumeria":[[42,82],[-51,80],[-57,79],[-62,72],[-86,-16],[-86,-22],[-80,-29],[-4,-81],[9,-80],[77,-27],[83,-23],[85,-11],[60,71],[56,79]],"paradise":[[-52,83],[-85,-59],[-84,-59],[-29,-79],[25,-46],[26,-46],[76,12],[76,13],[-45,84],[-50,84]],"lehua":[[58,83],[-58,83],[-69,74],[-77,4],[-77,-21],[-60,-58],[-42,-74],[-22,-83],[2,-86],[41,-74],[59,-58],[76,-21],[76,4],[68,74]],"honu":[[86,8],[46,80],[44,82],[-45,82],[-86,7],[-85,-5],[-74,-26],[-65,-37],[-4,-81],[1,-82],[64,-37],[74,-27],[81,-15],[86,0]],"shaka":[[-86,-44],[-85,-51],[-79,-53],[80,-63],[85,-61],[86,-55],[85,-49],[50,22],[31,60],[28,62],[23,63],[-16,63],[-21,62],[-24,60]],"ukulele":[[-68,25],[37,-82],[56,-86],[67,-81],[72,-75],[75,-59],[-4,71],[-8,77],[-22,85],[-38,86],[-64,71],[-73,57],[-76,47],[-75,37]],"bowl":[[86,23],[81,35],[51,46],[11,49],[-22,49],[-51,46],[-71,41],[-85,32],[-86,24],[-69,-24],[-59,-31],[-8,-49],[21,-44],[67,-27]],"carrier":[[-72,-39],[-14,-66],[12,-70],[23,-68],[71,-45],[79,-34],[86,2],[81,39],[70,51],[-16,70],[-71,56],[-78,50],[-86,12],[-80,-26]],"moon":[[0,-82],[73,37],[60,56],[43,70],[23,79],[-7,82],[-23,79],[-45,69],[-72,40],[-82,9],[-79,-23],[-69,-45],[-40,-72],[-9,-82]]};
+    // Which pin comes next (2026-10-16, Shauna): every project has TWO pins of its own (`pins` in
+    // results.ts) and one contact pin opens the "Say hello" card; the contact pin is picked at random
+    // from CONTACTS for each drop and never swaps out. No design is ever on screen twice. A drop
+    // starts from `lineup`: every project at least once and the contact pin always, second pins to
+    // fill, shuffled. After that, swaps bring in a project with the fewest pins showing.
+    const CONTACTS: string[] = contacts;
+    const projPins = projects.flatMap((p: any) => (p.pins as string[]).map((pin, i) => ({ pin, p, i })));
+    let contact = CONTACTS[0];
+    let lineup: { pin: string; p: any | null }[] = [];
+    const shuffle = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let wantProject = true;
+    const any = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+    function nextPin(): { pin: string; p: any | null } {
+      const live = chips.filter((c) => !c.dying);
+      const shown = new Set(live.map((c) => c.pin));
+      while (lineup.length) { const q = lineup.shift()!; if (!shown.has(q.pin)) return q; }
+      if (!shown.has(contact)) return { pin: contact, p: null };
+      const free = projPins.filter((q) => !shown.has(q.pin));
+      if (!free.length) return { pin: contact, p: null };
+      const n = (p: any) => live.filter((c) => c.p === p).length;
+      const fewest = Math.min(...free.map((q) => n(q.p)));
+      const q = any(free.filter((r) => n(r.p) === fewest));
+      return { pin: q.pin, p: q.p };
+    }
+    const art = new Map<string, HTMLImageElement>();
+    for (const name of new Set([...projPins.map((q: any) => q.pin), ...CONTACTS] as string[])) { const im = new Image(); im.decoding = 'async'; im.onload = () => { sprites.clear(); wake(); }; im.src = `/images/pins/${name}.svg?v=8`; art.set(name, im); }
+    const WALL = { isStatic: true, friction: 0.3, frictionStatic: 0.4, restitution: 0.25 };
+    const SOLID = { isStatic: true, friction: 0.3, frictionStatic: 0.4, restitution: 0.2 };
+
+    let W = 0, H = 0, dpr = 1, floorY = 0, topY = 0, paraX = 0, ceilY = -400, small = false, S = 80, leftColR = 0, leftColB = 0, firstTop = 0;
+    let statics: Matter.Body[] = [];
+    let blocks: { l: number; r: number; t: number; b: number }[] = [];
+    let chips: any[] = [];
+    let glyphs: { el: HTMLElement; x: number; y: number; h: number; cur: number; last: number; oy: number; vy: number; tilt: number; lastY: number }[] = [];
+    let gBase = 2.5; const tiltG = { x: 0, y: 1 };
+    let drag: any = null, press: any = null, hover: any = null, sel: any = null;
+    const ptr = { x: -9999, y: -9999, inside: false, vx: 0, vy: 0, t: 0, fine: true };
+    let spawnTs: number[] = [];
+    let visible = true, raf = 0, last = 0, quiet = 0, pinned: any[] = [], lastTouch = performance.now();
+    const g = () => engine.gravity.y * engine.gravity.scale; // px / ms²
+
+    const rel = (el: HTMLElement) => {
+      let x = 0, y = 0, n: any = el;
+      while (n && n !== card) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    // Desktop: both pins of every project plus the contact pin. Phones: up to 14 dropped + 2 pinned,
+    // never more than there are designs (so no pin shows twice with fewer projects).
+    const count = () => (small ? Math.min(14, projPins.length - 1) : projPins.length + 1);
+
+    function measure() {
+      const wasSmall = small, oldS = S;
+      W = card!.offsetWidth; H = card!.offsetHeight; small = W < 760;
+      S = small ? 60 : Math.round(Math.min(92, Math.max(70, W / 17)));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv!.width = Math.round(W * dpr); cv!.height = Math.round(H * dpr);
+      gBase = Math.min(3.1, Math.max(1.9, (3.1 * H) / 1000)); engine.gravity.x = gBase * tiltG.x; engine.gravity.y = gBase * tiltG.y;
+      const fl = card!.querySelector<HTMLElement>('[data-floor]');
+      floorY = fl ? rel(fl).y - 1 : H - 60;
+      const topEl = card!.querySelector<HTMLElement>('[data-hg-top]');
+      topY = topEl ? rel(topEl).y + rel(topEl).h : 0;
+      // Text blocks are solid: each headline word, and the lead paragraph (desktop). On a phone the
+      // lead paragraph's bottom is the ceiling, so chips never cover the words.
+      blocks = []; paraX = W;
+      const lead = card!.querySelector<HTMLElement>('[data-solid]');
+      let ceil = -400;
+
+      if (!small) {
+        card!.querySelectorAll<HTMLElement>('.hg-w').forEach((el) => { const r = rel(el); if (r.w > 4) blocks.push({ l: r.x, r: r.x + r.w, t: r.y + r.h * 0.16, b: r.y + r.h * 0.9 }); });
+        // The lead paragraph is a wall from the top of the card down, so chips stop beside it and
+        // never land on it.
+        if (lead) { const r = rel(lead); blocks.push({ l: r.x - 8, r: W + 40, t: -400, b: r.y + r.h + 6 }); paraX = r.x - 8; }
+      } else if (lead) { const r = rel(lead); ceil = r.y + r.h + 14; }
+      ceilY = ceil;
+      const words = blocks.filter((k) => k.t > -400);
+      const leftCol = words.filter((k) => k.l < W / 3);
+      leftColR = leftCol.reduce((m, k) => Math.max(m, k.r), 0);
+      leftColB = leftCol.reduce((m, k) => Math.max(m, k.b), 0);
+      firstTop = words.reduce((m, k) => Math.min(m, k.t), Infinity);
+      if (statics.length) Composite.remove(world, statics);
+      const T = 400;
+      statics = [
+        Bodies.rectangle(-T / 2, H / 2, T, H * 3, WALL),
+        Bodies.rectangle(W + T / 2, H / 2, T, H * 3, WALL),
+        Bodies.rectangle(W / 2, ceil - T / 2, W + T * 2, T, WALL),
+        Bodies.rectangle(W / 2, floorY + T / 2, W + T * 2, T, SOLID),
+        ...blocks.map((k) => { const w = Math.max(2, k.r - k.l), h = Math.max(2, k.b - k.t); const b = Bodies.rectangle((k.l + k.r) / 2, (k.t + k.b) / 2, w, h, { ...SOLID, chamfer: { radius: Math.min(10, h / 2 - 0.5) } }); (b as any).isWord = k.t > -400; return b; }),
+      ];
+      // While a chip is being thrown in it passes the left wall; the wall only catches chips already inside.
+      (statics[0] as any).isLeftWall = true;
+      Composite.add(world, statics);
+      glyphs = Array.from(card!.querySelectorAll<HTMLElement>('.hg-l')).map((el) => { const r = rel(el); return { el, x: r.x + r.w / 2, y: r.y + r.h / 2, h: r.h, cur: 0, last: 0, oy: 0, vy: 0, tilt: 0, lastY: 0 }; });
+      sprites.clear();
+      if (chips.length && (wasSmall !== small || Math.abs(oldS - S) > 6)) { spawnAll(0); return; }
+      for (const c of chips) {
+        const { x, y } = c.body.position;
+        if (x < S / 2 || x > W - S / 2 || y > floorY - S / 2 || blocks.some((k) => x > k.l && x < k.r && y > k.t && y < k.b))
+          Body.setPosition(c.body, { x: Math.min(Math.max(x, S), (small ? W : paraX) - S), y: small ? ceil + S : floorY - S });
+      }
+      wake();
+    }
+
+    // A pin: drawn P px square (the art fills about 0.88 of that). The body is built at the origin so
+    // `off` (art centre to centre of mass) is known; drawing shifts the art back by it.
+    const P = () => S * 1.25;
+    function pinBody(pin: string) {
+      const k = P() / 200;
+      let body: Matter.Body;
+      if (pin === 'portal') {
+        const ring = Bodies.circle(-40 * k, -40 * k, 48 * k, CHIP);
+        const bar = Bodies.rectangle(39 * k, -27 * k, 88 * k, 56 * k, CHIP);
+        body = Body.create({ ...CHIP, parts: [ring, bar] });
+      } else {
+        const v = HULL[pin].map(([x, y]) => ({ x: x * k, y: y * k }));
+        const ctr = Vertices.centre(v);
+        body = Bodies.fromVertices(ctr.x, ctr.y, [v], CHIP);
+      }
+      return { body, off: { x: body.position.x, y: body.position.y } };
+    }
+    function makeChip(x: number, y: number) {
+      const { pin, p } = nextPin();
+      const { body, off } = pinBody(pin);
+      Body.setPosition(body, { x, y }); Body.setAngle(body, rnd(-0.6, 0.6));
+      const c = { body, off, pin, p, kind: p?.kind ?? '', alpha: 1, dying: 0, flying: false, home: 0, homeDir: 0, pinned: false, press: 0 };
+      Composite.add(world, body);
+      chips.push(c);
+      return c;
+    }
+    function removeChip(c: any) { Composite.remove(world, c.body); chips.splice(chips.indexOf(c), 1); if (pinned.includes(c)) pinned.splice(pinned.indexOf(c), 1); if (hover === c) hover = null; if (sel === c) closeCard(); }
+    // Pin in place: a slow pin let go above the floor sticks to the card. At most five; the oldest
+    // lets go when a sixth is pinned.
+    function pinIt(c: any) {
+      Body.setVelocity(c.body, { x: 0, y: 0 }); Body.setAngularVelocity(c.body, 0); Body.setStatic(c.body, true);
+      c.pinned = true; c.press = performance.now(); c.home = 0; pinned.push(c);
+      if (pinned.length > 5) unpin(pinned[0]);
+    }
+    function unpin(c: any) { if (!c.pinned) return; Body.setStatic(c.body, false); c.pinned = false; pinned.splice(pinned.indexOf(c), 1); wake(); }
+
+    // Throw a chip in from the left edge, just under the header, on an arc that would land at tx
+    // (the reference plans its throws the same way). Hitting words on the way changes the path.
+    function launch(c: any, tx: number) {
+      // Chips headed for the floor under the left-hand words come in low, under the headline;
+      // the rest come in high, just above the first word, and bounce off the words on the way.
+      // Phone: every chip comes in low from the left, just under the paragraph.
+      const low = tx < leftColR + S * 0.3 && leftColB > 0;
+      const a = g(), x0 = -S * 0.6;
+      const up = small ? rnd(6, 24) : low ? rnd(10, 30) : rnd(20, 60);
+      const y0 = small ? ceilY + S * 0.55 + up + rnd(0, 40)
+        : low ? leftColB + S * 0.7 + rnd(0, 20) : Math.min(topY + S * 0.6, firstTop - S * 0.65) + rnd(-6, 6);
+      const drop = floorY - S / 2 - (y0 - up);
+      const tUp = Math.sqrt((2 * up) / a), tDown = Math.sqrt((2 * Math.max(drop, 10)) / a), T = tUp + tDown;
+      Body.setPosition(c.body, { x: x0, y: y0 });
+      Body.setVelocity(c.body, { x: ((tx - x0) / T) * STEP, y: -a * tUp * STEP });
+      Body.setAngularVelocity(c.body, Math.max(-0.02, Math.min(0.02, ((tx - x0) / T / (S / 2)) * 0.55)) * STEP);
+      c.flying = true;
+      // No air drag in flight, so the pin really lands where the arc was aimed (the arc maths has no
+      // drag in it). Drag comes back on first touch.
+      c.air = true; c.body.frictionAir = 0;
+    }
+
+    function spawnAll(delay: number) {
+      spawnTs.forEach((t) => clearTimeout(t)); spawnTs = []; wantProject = true;
+      for (const c of chips.slice()) removeChip(c);
+      // Every project once and the contact pin always make it in; second pins fill what is left.
+      contact = any(CONTACTS);
+      const total = count() + (small ? 2 : 0);
+      const firsts = [...projPins.filter((q) => q.i === 0).map((q) => ({ pin: q.pin, p: q.p })), { pin: contact, p: null }];
+      const seconds = shuffle(projPins.filter((q) => q.i > 0).map((q) => ({ pin: q.pin, p: q.p })));
+      lineup = shuffle([...firsts, ...seconds.slice(0, Math.max(0, total - firsts.length))]);
+      // Phones (2026-10-15): the card is taller than the pile, so two pins start pinned in the open
+      // sand between the paragraph and the pile, pressed in just after the headline appears.
+      if (small) {
+        const top = ceilY + S * 0.9, bottom = floorY - S * 3.4;
+        const spots = bottom - top > S * 1.6 ? [[0.76, 0.22], [0.3, 0.7]] : bottom - top > S * 0.4 ? [[0.7, 0.5]] : [];
+        const place = () => { for (const [fx, fy] of spots) { const c = makeChip(W * fx, top + (bottom - top) * fy); Body.setAngle(c.body, rnd(-0.35, 0.35)); pinIt(c); } wake(); };
+        if (reduced || !delay) place(); else spawnTs.push(window.setTimeout(place, Math.max(300, delay * 0.6)));
+      }
+      const n = count(), right = small ? W : paraX;
+      // Reduce Motion (or an instant re-drop): lay the chips in loose rows on the floor and let them settle.
+      if (reduced || !delay) {
+        const per = Math.max(1, Math.floor((right - S) / (S * 1.3)));
+        for (let i = 0; i < n; i++) makeChip(S * 0.75 + (i % per) * S * 1.3 + rnd(-6, 6), floorY - S * 0.6 - Math.floor(i / per) * S * 1.15);
+        for (let k = 0; k < (reduced ? 600 : 1); k++) Engine.update(engine, STEP);
+        wake(); return;
+      }
+      // The first batch is aimed at spots along the floor, in random order, so it fills evenly.
+      const span = Math.max(S * 3, right - S * 1.9);
+      // Far spots fill first (roughly), so later throws fly over the pins already down instead of
+      // landing on them.
+      const gap = span / n;
+      const slots = Array.from({ length: n }, (_, i) => S * 0.7 + gap * (i + 0.5)).map((x) => ({ x, k: -x + rnd(-gap * 1.6, gap * 1.6) })).sort((a, b) => a.k - b.k).map((q) => q.x);
+      for (let i = 0; i < n; i++) spawnTs.push(window.setTimeout(() => { launch(makeChip(-S, topY), slots[i]); wake(); }, delay + i * 240));
+    }
+
+    // Like the reference: a chip resting on top of a text block (not on the floor) is nudged sideways
+    // toward the open middle for a while, so it slides off instead of staying up there.
+    function settle(now: number) {
+      for (const c of chips) {
+        const b = c.body, { x, y } = b.position;
+        if (c.flying && (x > S * 0.6 || b.velocity.x < 0)) { c.flying = false; c.home = now + 6000; }
+        if ((drag && drag.c === c) || c.pinned) continue;
+        const onFloor = y > floorY - S * 1.6;
+        if (!onFloor && b.speed < 1.2 && !c.home) c.home = now + 6000;
+        // Pins grip (high friction), so one sliding off a word top goes slick until it lands.
+        // ...and right after landing a pin skids a little before it grips, so it settles into place.
+        const slick = (!!c.home && !onFloor) || c.air || (c.landT && now - c.landT < 260);
+        if (slick !== !!c.slick) { c.slick = slick; for (const pt of b.parts) { pt.friction = slick ? 0.03 : CHIP.friction; pt.frictionStatic = slick ? 0.05 : CHIP.frictionStatic; } }
+        if (c.home) {
+          if (now > c.home || onFloor) { c.home = 0; c.homeDir = 0; continue; }
+          if (!c.homeDir) {
+            // Slide toward the nearer end of the word it sits on, unless that end is too close to the
+            // wall for a chip to drop past.
+            const k = blocks.find((q) => x > q.l - S / 2 && x < q.r + S / 2 && y < q.t);
+            if (k) c.homeDir = (x - k.l < k.r - x && k.l > S * 1.3) ? -1 : 1;
+            else c.homeDir = x < (small ? W : paraX) / 2 ? 1 : -1;
+          }
+          Body.applyForce(b, b.position, { x: c.homeDir * b.mass * g() * 0.3, y: 0 });
+        }
+      }
+    }
+
+    // Drawing: each pin's art is rasterised once per size into a sprite, plus a soft shadow sprite of
+    // its silhouette (the offset-shadow trick, since Safari has no ctx.filter). The pin turns; its
+    // shadow turns with it but always falls straight down.
+    const sprites = new Map<string, HTMLCanvasElement>();
+    const mk = (size: number) => { const c = document.createElement('canvas'); c.width = c.height = Math.ceil(size * dpr); const x = c.getContext('2d')!; x.scale(dpr, dpr); return [c, x] as const; };
+    function pinSprite(pin: string) {
+      const key = 'p:' + pin + ':' + S + ':' + dpr; let sp = sprites.get(key); if (sp) return sp;
+      const im = art.get(pin); if (!im || !im.complete || !im.naturalWidth) return null;
+      const [c, x] = mk(P()); x.drawImage(im, 0, 0, P(), P());
+      sprites.set(key, c); return c;
+    }
+    function shadowSprite(pin: string, tight: boolean) {
+      const key = 's:' + pin + ':' + S + ':' + dpr + ':' + tight; let sp = sprites.get(key); if (sp) return sp;
+      const art0 = pinSprite(pin); if (!art0) return null;
+      const pad = 20, [c, x] = mk(P() + pad * 2);
+      x.shadowColor = `rgba(${C.pinShadow}, ${tight ? 0.42 : 0.36})`; x.shadowBlur = (tight ? 3 : 9) * dpr; x.shadowOffsetX = 4000 * dpr;
+      x.drawImage(art0, pad - 4000, pad, P(), P());
+      sprites.set(key, c); return c;
+    }
+
+    function label(c: any) {
+      const txt = c.p ? c.p.kind + '  ·  ' + c.p.sector : 'Say hello';
+      ctx.font = '500 13px Archivo, sans-serif';
+      const w = ctx.measureText(txt).width + 28, h = 34, { x: bx, y: by } = c.body.position;
+      const x = Math.max(8, Math.min(W - w - 8, bx - w / 2)), y = by - S * 0.75 - h - 8;
+      ctx.beginPath();
+      if ((ctx as any).roundRect) (ctx as any).roundRect(x, y, w, h, 17); else ctx.rect(x, y, w, h);
+      ctx.fillStyle = C.ink; ctx.fill();
+      ctx.fillStyle = C.paper; ctx.fillText(txt, x + 14, y + 22);
+    }
+
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const now = performance.now(), p = P();
+      for (const c of chips) {
+        const { x, y } = c.body.position;
+        if (y < -S * 2) continue;
+        const sp = pinSprite(c.pin), sh = shadowSprite(c.pin, c.pinned);
+        if (!sp || !sh) continue;
+        // Pressing a pin in: a quick 8% squash back to flat.
+        const pr = c.press ? Math.max(0, 1 - (now - c.press) / 240) : 0;
+        // Lifted: bigger, with a softer shadow further below. Eases in and out.
+        c.lift = (c.lift || 0) + ((drag && drag.c === c ? 1 : 0) - (c.lift || 0)) * 0.22; if (c.lift < 0.005) c.lift = 0;
+        const L = c.lift;
+        const lift = ((hover === c || sel === c) && !drag ? 1.06 : 1) * (1 + 0.08 * pr) * (1 + 0.07 * L);
+        const shs = sh.width / dpr, a = c.body.angle, o = c.off;
+        ctx.save(); ctx.translate(x, y); ctx.scale(lift, lift);
+        ctx.globalAlpha = c.alpha;
+        ctx.save(); ctx.globalAlpha = c.alpha * (1 - 0.35 * L); ctx.translate(4 * L, (c.pinned ? 2 : 5) + 14 * L); ctx.rotate(a); ctx.scale(1 + 0.05 * L, 1 + 0.05 * L); ctx.drawImage(sh, -shs / 2 - o.x, -shs / 2 - o.y, shs, shs); ctx.restore();
+        ctx.save(); ctx.rotate(a); ctx.drawImage(sp, -p / 2 - o.x, -p / 2 - o.y, p, p); ctx.restore();
+        ctx.globalAlpha = 1;
+        if (sel === c) { ctx.lineWidth = 2; ctx.strokeStyle = C.accentInk; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(0, 0, p * 0.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
+        ctx.restore();
+      }
+      if (hover && !drag && pop.hidden && chips.includes(hover)) label(hover);
+    }
+
+    // Headline letters: they ease apart around the cursor (x) and bob when a pin knocks them (y).
+    function pushText() {
+      if (reduced) return false;
+      let moving = false;
+      const on = ptr.inside && !drag && ptr.fine;
+      for (const gl of glyphs) {
+        let target = 0;
+        if (on) { const dx = gl.x - ptr.x, dy = gl.y - ptr.y; if (Math.abs(dy) < gl.h * 0.7) target = (dx >= 0 ? 1 : -1) * 26 * Math.exp(-(dx * dx) / 7200); }
+        gl.cur += (target - gl.cur) * 0.18;
+        gl.vy = (gl.vy - gl.oy * 0.16) * 0.8; gl.oy += gl.vy;
+        if (Math.abs(gl.oy) < 0.04 && Math.abs(gl.vy) < 0.04) { gl.oy = 0; gl.vy = 0; }
+        if (Math.abs(gl.cur - gl.last) > 0.05 || Math.abs(gl.oy - gl.lastY) > 0.05) {
+          gl.el.style.translate = gl.cur.toFixed(2) + 'px ' + gl.oy.toFixed(2) + 'px';
+          gl.el.style.rotate = (gl.oy * gl.tilt).toFixed(2) + 'deg';
+          gl.last = gl.cur; gl.lastY = gl.oy; moving = true;
+        }
+      }
+      return moving;
+    }
+    // First touch after a throw: air drag back on, and the short landing skid starts.
+    Events.on(engine, 'collisionStart', (ev: any) => {
+      for (const pr of ev.pairs) for (const bd of [pr.bodyA.parent, pr.bodyB.parent]) {
+        const c = chips.find((q) => q.body === bd);
+        if (c && c.air) { c.air = false; c.landT = performance.now(); bd.frictionAir = CHIP.frictionAir; Body.setVelocity(bd, { x: bd.velocity.x * 0.5, y: bd.velocity.y }); }
+      }
+    });
+    // A pin that hits a headline word knocks the letters around the contact point.
+    Events.on(engine, 'collisionStart', (ev: any) => {
+      if (reduced) return;
+      for (const pr of ev.pairs) {
+        const a = pr.bodyA.parent, b = pr.bodyB.parent;
+        const word = (a as any).isWord ? a : (b as any).isWord ? b : null;
+        if (!word) continue;
+        const pin = word === a ? b : a, v = pin.velocity, sp = Math.hypot(v.x, v.y);
+        if (sp < 2.5) continue;
+        const pt = pr.collision?.supports?.[0] ?? pin.position;
+        for (const gl of glyphs) {
+          const dx = Math.abs(gl.x - pt.x);
+          if (dx > 46 || Math.abs(gl.y - pt.y) > gl.h) continue;
+          const f = 1 - dx / 46;
+          gl.vy += Math.max(-7, Math.min(7, (v.y >= 0 ? 1 : -1) * sp * 0.55)) * f;
+          gl.tilt = (gl.x < pt.x ? -1 : 1) * 0.9;
+        }
+      }
+    });
+
+    // Motion (2026-10-15): pushes from scrolling, the cursor, a tap on the sand, an idle hop, and tilt
+    // or shake on phones. All off with Reduce Motion and while a card is open; every push is capped.
+    const free = () => chips.filter((c) => !c.pinned && !c.dying && !(drag && drag.c === c));
+    const kick = (c: any, vx: number, vy: number, spin: number, cap = 16) => {
+      const b = c.body;
+      Body.setVelocity(b, { x: Math.max(-cap, Math.min(cap, b.velocity.x + vx)), y: Math.max(-cap, Math.min(cap, b.velocity.y + vy)) });
+      Body.setAngularVelocity(b, Math.max(-0.3, Math.min(0.3, b.angularVelocity + spin)));
+      c.home = 0;
+    };
+    const calm = () => reduced || !visible || !pop.hidden;
+    // The whole pile hops: strength 0..1 (scroll), more sideways for a shake.
+    function jolt(str: number, side = 1.5) {
+      if (calm()) return;
+      for (const c of free()) kick(c, rnd(-side, side) * (0.5 + str), -(3 + 8 * str) * rnd(0.6, 1), rnd(-0.12, 0.12) * str);
+      wake();
+    }
+    // A tap on empty sand thumps it: pins near the tap jump away from it.
+    function thump(x: number, y: number) {
+      if (calm()) return;
+      // Stronger (2026-10-18): a wider reach and a bigger jump, with a little lift for every pin in range.
+      const R = small ? 260 : 360;
+      for (const c of free()) {
+        const dx = c.body.position.x - x, dy = c.body.position.y - y, d = Math.hypot(dx, dy);
+        if (d > R) continue;
+        const f = 0.35 + 0.65 * (1 - d / R), n = Math.max(d, 1);
+        kick(c, (dx / n) * 14 * f, (dy / n) * 7 * f - 13 * f, rnd(-0.25, 0.25) * f, 22);
+      }
+      wake();
+    }
+
+    const setMask = (b: Matter.Body, m: number) => { b.collisionFilter.mask = m; for (const pt of b.parts) pt.collisionFilter.mask = m; };
+    // A held pin follows the pointer with a little lag, leans the way it is moving (up to about 23°)
+    // and rights itself while held. The grab point stays under the pointer as it turns.
+    function hold(dt: number) {
+      const b = drag.c.body, p = P();
+      const tx = Math.max(p * 0.3, Math.min(W - p * 0.3, ptr.x + drag.ox)), ty = Math.max(-p, Math.min(floorY - p * 0.35, ptr.y + drag.oy));
+      const k = 1 - Math.exp(-dt / 55);
+      const nx = b.position.x + (tx - b.position.x) * k, ny = b.position.y + (ty - b.position.y) * k;
+      const iv = STEP / Math.max(dt, 1);
+      drag.vx += ((nx - b.position.x) * iv - drag.vx) * 0.35; drag.vy += ((ny - b.position.y) * iv - drag.vy) * 0.35;
+      drag.base *= 1 - Math.min(1, dt / 700);
+      const want = drag.base + Math.max(-0.4, Math.min(0.4, drag.vx * 0.05));
+      const da = (want - b.angle) * (1 - Math.exp(-dt / 90));
+      const cs = Math.cos(da), sn = Math.sin(da), ox = drag.ox, oy = drag.oy;
+      drag.ox = ox * cs - oy * sn; drag.oy = ox * sn + oy * cs;
+      Body.setPosition(b, { x: nx, y: ny }); Body.setAngle(b, b.angle + da);
+    }
+
+    function loop(t: number) {
+      raf = 0;
+      if (!visible) return;
+      if (!statics.length) return; // pin art can load (and wake the loop) before measure() builds the walls
+      const dt = Math.min(STEP, last ? t - last : STEP);
+      last = t;
+      // A swapped pin fades out where it lies; a new one is thrown toward its gap.
+      for (const c of chips.slice()) {
+        if (!c.dying) continue;
+        c.alpha = Math.max(0, 1 - (t - c.dying) / 420);
+        if (c.alpha <= 0) { const gx = c.body.position.x; removeChip(c); const n = makeChip(-S, topY); launch(n, gx); }
+      }
+      if (drag) hold(dt);
+      settle(t);
+      // The left wall lets a pin in while it is being thrown (it starts outside the card).
+      for (const c of chips) if (!c.pinned) c.body.collisionFilter.group = c.flying ? -1 : 0;
+      (statics[0] as any).collisionFilter.group = -1;
+      for (let i = 0; i < 2; i++) Engine.update(engine, dt / 2);
+      // Flat pins should stop, not roll: a resting pin on the floor loses its spin quickly.
+      for (const c of chips) { const b = c.body; if (!c.pinned && b !== drag?.c.body && b.speed < 1.2 && b.position.y > floorY - S * 1.6) Body.setAngularVelocity(b, b.angularVelocity * 0.86); }
+      const pushing = pushText();
+      draw();
+      const now = performance.now();
+      const tilted = Math.abs(tiltG.x) > 0.05 || Math.abs(tiltG.y - 1) > 0.05;
+      const moving = !!drag || tilted || chips.some((c) => c.dying || c.flying || c.lift > 0 || (c.press && now - c.press < 260) || (!c.pinned && (c.body.speed > 0.04 || Math.abs(c.body.angularSpeed) > 0.002))) || spawnTs.length > 0 && chips.length < count();
+      quiet = moving || pushing ? 0 : quiet + 1;
+      if (quiet < 4) raf = requestAnimationFrame(loop); else last = 0;
+    }
+    function wake() { quiet = 0; if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } }
+
+    // Card: a project's card, or for the extras (dog, hibiscus, S, dashboard) a "Say hello" card.
+    const pop = card.querySelector('[data-pop]') as HTMLElement;
+    const popImg = pop.querySelector('[data-pop-img]') as HTMLImageElement;
+    const popLink = pop.querySelector('[data-pop-link]') as HTMLAnchorElement;
+    const popMail = pop.querySelector('[data-pop-mail]') as HTMLAnchorElement;
+    const popDot = pop.querySelector('[data-pop-dot]') as HTMLElement;
+    function openCard(c: any) {
+      const p = c.p; sel = c;
+      const set = (q: string, v: string) => { (pop.querySelector(q) as HTMLElement).textContent = v; };
+      if (p) {
+        set('[data-pop-kind]', p.kind + ' · ' + p.sector); popDot.hidden = false; popDot.style.background = colors[p.kind];
+        set('[data-pop-title]', p.title); set('[data-pop-line]', p.line);
+        popLink.href = p.href; popLink.textContent = p.cta; popMail.hidden = true;
+        if (p.img) { popImg.src = p.img; popImg.alt = p.alt; popImg.hidden = false; } else { popImg.hidden = true; popImg.removeAttribute('src'); }
+      } else {
+        set('[data-pop-kind]', 'Say hello'); popDot.hidden = true;
+        set('[data-pop-title]', 'Got a project in mind?'); set('[data-pop-line]', 'Tell me how your business runs and where it gets stuck. I’ll tell you what I’d build.');
+        popLink.href = cta; popLink.textContent = 'Get in Touch →'; popMail.hidden = false;
+        popImg.hidden = true; popImg.removeAttribute('src'); popImg.alt = '';
+      }
+      pop.hidden = false;
+      const cw = pop.offsetWidth, ch = pop.offsetHeight, { x, y } = c.body.position;
+      pop.style.left = Math.round(Math.max(12, Math.min(W - cw - 12, x - cw / 2))) + 'px';
+      pop.style.top = Math.round(Math.max(12, y - P() * 0.6 - ch - 10)) + 'px';
+      wake();
+    }
+    function closeCard() { pop.hidden = true; sel = null; wake(); }
+    pop.querySelector('[data-pop-close]')!.addEventListener('click', closeCard);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) closeCard(); });
+
+    // Pointer: press and release opens the card; press and move picks the pin up where you grabbed
+    // it (so it swings), and letting go throws it, or pins it in place if it is let go gently above
+    // the floor. A quick tap on empty sand thumps it; a fast mouse swipe shoves the pins it crosses.
+    const local = (e: PointerEvent) => { const r = card!.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    // Hit test (2026-10-18): an exact hit first; otherwise the nearest pin whose outline is within a
+    // finger's reach (22px on touch, 10px with a mouse), so pins are easy to grab on a phone.
+    const hit = (p: { x: number; y: number }, touch = false) => {
+      const found = Query.point(chips.map((c) => c.body), p);
+      if (found.length) return chips.find((c) => c.body === found[found.length - 1]) ?? null;
+      const reach = touch ? 22 : 10;
+      let best: any = null, bestD = reach;
+      for (const c of chips) {
+        if (c.dying) continue;
+        const bd = c.body.bounds;
+        const dx = Math.max(bd.min.x - p.x, 0, p.x - bd.max.x), dy = Math.max(bd.min.y - p.y, 0, p.y - bd.max.y);
+        const d = Math.hypot(dx, dy);
+        if (d <= bestD) { bestD = d; best = c; }
+      }
+      return best;
+    };
+    let tap: { x: number; y: number; t: number } | null = null;
+    card.addEventListener('pointerdown', (e) => {
+      lastTouch = performance.now();
+      const t = e.target as HTMLElement;
+      if (t.closest('a,button,[data-pop],.hg-work')) return;
+      const p = local(e); Object.assign(ptr, { x: p.x, y: p.y, inside: true });
+      const c = hit(p, e.pointerType !== 'mouse');
+      if (!c) { if (!pop.hidden) closeCard(); tap = { x: p.x, y: p.y, t: performance.now() }; return; }
+      press = { c, x: p.x, y: p.y };
+      try { card!.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    });
+    card.addEventListener('pointermove', (e) => {
+      const p = local(e), now = performance.now();
+      const mdt = Math.max(8, now - ptr.t); ptr.vx = (p.x - ptr.x) / mdt; ptr.vy = (p.y - ptr.y) / mdt; ptr.t = now;
+      ptr.x = p.x; ptr.y = p.y; ptr.inside = true; ptr.fine = e.pointerType === 'mouse';
+      if (tap && Math.hypot(p.x - tap.x, p.y - tap.y) > 10) tap = null;
+      if (press && !drag) {
+        const dx = p.x - press.x, dy = p.y - press.y;
+        if (dx * dx + dy * dy > 36) {
+          const c = press.c, b = c.body;
+          unpin(c); c.home = 0; c.flying = false;
+          // Lifted off the board: held still by us (not by physics), it floats over the other pins.
+          Body.setStatic(b, true); setMask(b, 0);
+          let a = b.angle % (Math.PI * 2); if (a > Math.PI) a -= Math.PI * 2; if (a < -Math.PI) a += Math.PI * 2;
+          Body.setAngle(b, a);
+          drag = { c, ox: b.position.x - press.x, oy: b.position.y - press.y, vx: 0, vy: 0, base: a };
+          chips.splice(chips.indexOf(c), 1); chips.push(c);
+          card!.style.cursor = 'grabbing'; if (!pop.hidden) closeCard(); press = null;
+        }
+      }
+      // A fast mouse swipe through the pile shoves the pins it crosses (slow moves just hover).
+      const sp = Math.hypot(ptr.vx, ptr.vy);
+      if (!drag && !press && ptr.fine && sp > 1.4 && !calm()) {
+        lastTouch = now;
+        for (const c of free()) {
+          if (now - (c.shoved || 0) < 140) continue;
+          if (Math.hypot(c.body.position.x - p.x, c.body.position.y - p.y) > P() * 0.5) continue;
+          const f = Math.min(1, (sp - 1.4) / 2); c.shoved = now;
+          kick(c, ptr.vx * 4 * f, ptr.vy * 4 * f - 2 * f, rnd(-0.06, 0.06) * f); wake();
+        }
+      }
+      if (!drag) { hover = hit(p); card!.style.cursor = hover ? 'grab' : ''; }
+      wake();
+    });
+    const release = (e: PointerEvent) => {
+      if (press && !drag) { const c = press.c; press = null; openCard(c); }
+      press = null;
+      if (tap && e.type === 'pointerup' && performance.now() - tap.t < 350) thump(tap.x, tap.y);
+      tap = null;
+      if (drag) {
+        const c = drag.c, b = c.body, cap = 10;
+        const vx = Math.max(-cap, Math.min(cap, drag.vx)), vy = Math.max(-cap, Math.min(cap, drag.vy));
+        drag = null; card!.style.cursor = '';
+        Body.setStatic(b, false); setMask(b, 0xFFFFFFFF);
+        // Let go gently, clear of the floor: it pins itself there. Otherwise it drops back onto the
+        // board carrying the (capped) speed it was moving at.
+        if (Math.hypot(vx, vy) < 2.5 && b.position.y < floorY - P() * 0.7) pinIt(c);
+        else { Body.setVelocity(b, { x: vx, y: vy }); Body.setAngularVelocity(b, Math.max(-0.05, Math.min(0.05, vx * 0.004))); }
+      }
+      try { card!.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+      wake();
+    };
+    card.addEventListener('pointerup', release);
+    card.addEventListener('pointercancel', release);
+    // Phones: a finger that lands on a pin holds the page still, so dragging the pin up or down picks
+    // it up instead of scrolling (which used to cancel the drag). Touches on the sand still scroll.
+    card.addEventListener('touchstart', (e) => {
+      const t0 = e.touches[0]; if (!t0 || (e.target as HTMLElement).closest('a,button,[data-pop],.hg-work')) return;
+      const r = card!.getBoundingClientRect();
+      if (hit({ x: t0.clientX - r.left, y: t0.clientY - r.top }, true)) e.preventDefault();
+    }, { passive: false });
+    card.addEventListener('pointerleave', () => { ptr.inside = false; hover = null; wake(); });
+
+    // Scroll: a quick flick of the page jolts the pile, like picking up a dish of pins.
+    let sy = window.scrollY, st = performance.now(), lastJolt = 0;
+    window.addEventListener('scroll', () => {
+      const now = performance.now(), v = Math.abs(window.scrollY - sy) / Math.max(16, now - st);
+      sy = window.scrollY; st = now;
+      if (v > 1.1 && now - lastJolt > 160) { lastJolt = now; lastTouch = now; jolt(Math.min(1, (v - 1.1) / 3)); }
+    }, { passive: true });
+
+    // Idle: after 8 s with nobody touching the hero, one resting pin hops now and then.
+    let lastHop = 0;
+    if (!reduced) setInterval(() => {
+      const now = performance.now();
+      if (document.hidden || calm() || drag || press || now - lastTouch < 8000 || now - lastHop < 9000) return;
+      const rest = free().filter((c) => !c.flying && c.body.speed < 0.1);
+      if (!rest.length) return;
+      lastHop = now; kick(rest[Math.floor(Math.random() * rest.length)], rnd(-1.5, 1.5), -rnd(6, 8), rnd(-0.14, 0.14)); wake();
+    }, 1000);
+
+    // Phones: "Tilt to Play" turns on tilt (gravity follows the phone) and shake (scatters the pile).
+    // iOS only allows the motion sensors after a tap and a yes, so the button is the way in.
+    const tiltBtn = card.querySelector('[data-tilt]') as HTMLButtonElement;
+    const DO: any = (window as any).DeviceOrientationEvent, DM: any = (window as any).DeviceMotionEvent;
+    if (!reduced && DO && matchMedia('(pointer: coarse)').matches) tiltBtn.hidden = false;
+    let beta0: number | null = null, lastShake = 0;
+    const portrait = () => ((screen.orientation && screen.orientation.angle) || (window as any).orientation || 0) === 0;
+    function onTilt(e: DeviceOrientationEvent) {
+      if (e.beta == null || e.gamma == null) return;
+      let x = 0, y = 1;
+      if (portrait() && pop.hidden) {
+        if (beta0 == null) beta0 = Math.max(20, Math.min(75, e.beta));
+        x = Math.max(-1, Math.min(1, Math.sin((e.gamma * Math.PI) / 180) * 1.5));
+        y = Math.max(-0.45, Math.min(1.3, 1 + (e.beta - beta0) / 40));
+      } else if (!pop.hidden) return;
+      if (Math.abs(x - tiltG.x) + Math.abs(y - tiltG.y) < 0.02) return;
+      tiltG.x = x; tiltG.y = y; engine.gravity.x = gBase * x; engine.gravity.y = gBase * y;
+      lastTouch = performance.now(); wake();
+    }
+    function onShake(e: DeviceMotionEvent) {
+      const a = e.acceleration, now = performance.now();
+      const m = a && a.x != null ? Math.hypot(a.x!, a.y!, a.z!) : 0;
+      if (m > 15 && now - lastShake > 600) { lastShake = now; lastTouch = now; jolt(1, 4); }
+    }
+    tiltBtn.addEventListener('click', async () => {
+      try {
+        if (typeof DO.requestPermission === 'function' && (await DO.requestPermission()) !== 'granted') return;
+        if (DM && typeof DM.requestPermission === 'function') await DM.requestPermission().catch(() => 'denied');
+      } catch { return; }
+      window.addEventListener('deviceorientation', onTilt);
+      window.addEventListener('devicemotion', onShake);
+      tiltBtn.hidden = true;
+      jolt(0.6);
+    });
+
+    // In-card header: Menu opens the site menu. The fixed site header only slides in once the WHOLE
+    // hero card has scrolled off screen, so it never sits on top of the sand card.
+
+    // Replay
+    card.querySelector('[data-drop]')!.addEventListener('click', () => {
+      closeCard();
+      card!.querySelectorAll<HTMLElement>('.hg-l').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+      spawnAll(reduced ? 0 : 900);
+    });
+
+    // Every few seconds (like the reference, about 3.2 s), one resting chip fades out and a new one
+    // is thrown in.
+    const swap = () => {
+      if (visible && !document.hidden && !drag && !press && pop.hidden && chips.length >= count()) {
+        const rest = chips.filter((c) => !c.dying && !c.flying && !c.pinned && c.pin !== contact && c !== hover && c.body.speed < 0.1);
+        if (rest.length) { rest[Math.floor(Math.random() * rest.length)].dying = performance.now(); wake(); }
+      }
+      window.setTimeout(swap, 3200 * (0.85 + 0.3 * Math.random()));
+    };
+    if (!reduced) window.setTimeout(swap, 6000);
+
+    // Lifecycle
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(card);
+    let rt = 0;
+    new ResizeObserver(() => { clearTimeout(rt); rt = window.setTimeout(measure, 80); }).observe(card);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { measure(); spawnAll(reduced ? 0 : 1100); });
+  }
+</script>
+
+<style>
+  /* Values are shauna.dev tokens (tokens/tokens.json). The felt card: felt-light / felt / felt-deep,
+     with the felt texture (public/images/pins/board-felt.png) laid over in luminosity, so it takes
+     the card's blue. Dusk keeps the texture faint. */
+  .hg { padding: 0 clamp(10px, 1.4vw, 20px); margin: var(--space-3) auto 0; max-width: 1680px; }
+  .hg-card {
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    min-height: clamp(620px, calc(100svh - 96px), 900px);
+    box-sizing: border-box; padding: 0 clamp(20px, 3.9vw, 56px);
+    border-radius: clamp(20px, 2vw, 28px); color: var(--ink);
+    background: url(/images/pins/board-felt.png) repeat, radial-gradient(130% 95% at 18% 0%, var(--felt-light) 0%, var(--felt) 48%, var(--felt-deep) 100%);
+    background-size: 320px 320px, auto; background-blend-mode: luminosity, normal;
+    box-shadow: inset 0 1px 0 rgba(var(--white-rgb), 0.6), 0 28px 60px -44px rgba(var(--shadow-rgb), 0.45);
+    touch-action: pan-y; -webkit-user-select: none; user-select: none;
+  }
+  :global([data-theme='dusk']) .hg-card { background-blend-mode: multiply, normal; box-shadow: 0 28px 60px -44px rgba(var(--shadow-rgb), 0.6); }
+  .hg-top { height: 1px; }
+  .hg-h1 {
+    display: flex; flex-direction: column; gap: clamp(18px, 2.6vw, 38px); margin: clamp(72px, 9vw, 132px) 0 0;
+    font-family: var(--font-display); font-weight: 300; text-transform: uppercase;
+    font-size: var(--text-pins); line-height: 1; letter-spacing: var(--tracking-snug);
+  }
+  .hg-row { display: flex; justify-content: space-between; gap: clamp(16px, 3vw, 48px); }
+  .hg-w { white-space: nowrap; }
+  .hg-acc { color: var(--accent-text); }
+  .hg-l { display: inline-block; animation: hg-in 0.6s var(--ease) var(--d, 0s) both; }
+
+  .hg-lead-wrap { margin-top: auto; padding: var(--space-7) 0 var(--space-5); display: flex; justify-content: flex-end; }
+  .hg-lead-box { width: min(380px, 100%); display: flex; flex-direction: column; gap: var(--space-4); }
+  .hg-lead { margin: 0; font-size: var(--text-body-l); line-height: 1.6; color: var(--muted); }
+  .hg-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .hg-rule { height: 1px; background: rgba(var(--ink-rgb), 0.2); transform-origin: left center; animation: hg-line 0.85s var(--ease) 0.35s both; }
+
+  .hg-foot {
+    position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-5);
+    padding: var(--space-3) 0 var(--space-4); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-wide); text-transform: uppercase; font-weight: 500; }
+  .hg-foot a { color: var(--ink); }
+  .hg-k { color: var(--muted); }
+  .hg-mid { display: inline-flex; align-items: center; gap: 14px; }
+  .hg-drop { min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid rgba(var(--ink-rgb), 0.2); background: transparent; color: var(--ink); font: inherit; letter-spacing: var(--tracking-wide); text-transform: inherit; cursor: pointer; }
+  .hg-drop:hover { border-color: var(--accent-text); color: var(--accent-text); }
+  .hg-up { animation: hg-up 0.45s var(--ease) both; }
+  .hg-lead-box.hg-up { animation-delay: 0.95s; }
+  .hg-f1 { animation-delay: 1.05s; } .hg-f2 { animation-delay: 1.1s; } .hg-f3 { animation-delay: 1.15s; }
+
+  .hg-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  /* The lead and its buttons sit above the canvas so they stay clickable. */
+  .hg-lead-wrap, .hg-h1 { position: relative; z-index: 2; }
+
+  .hg-pop {
+    position: absolute; z-index: 3; width: min(300px, calc(100% - 24px)); box-sizing: border-box; padding: 16px 18px 12px;
+    border-radius: var(--radius-card); background: var(--card); color: var(--ink); box-shadow: 0 18px 50px rgba(var(--shadow-rgb), 0.24);
+    display: flex; flex-direction: column; gap: 10px; -webkit-user-select: text; user-select: text;
+  }
+  .hg-pop[hidden] { display: none; }
+  .hg-pop-top { display: flex; justify-content: space-between; align-items: center; }
+  .hg-pop-kind { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .hg-dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.18); }
+  .hg-x { width: 44px; height: 44px; margin: -10px -12px -10px 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 22px; background: transparent; color: var(--ink); cursor: pointer; }
+  .hg-pop-img { width: 100%; height: 132px; object-fit: cover; object-position: top; border-radius: var(--radius-sm); background: var(--sand); }
+  .hg-pop-title { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1.1; text-transform: uppercase; letter-spacing: var(--tracking-snug); }
+  .hg-pop-line { margin: 0; font-size: var(--text-small); line-height: 1.45; color: var(--muted); }
+  .hg-pop-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .hg-pop-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--accent-text); }
+  .hg-pop-link[hidden], .hg-drop[hidden], .hg-pop-img[hidden], .hg-dot[hidden] { display: none; }
+
+  /* Same links as the pins, for keyboard and screen readers. Visible only while focused. */
+  .hg-work { position: absolute; z-index: 4; left: 12px; bottom: 12px; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hg-work:focus-within { width: auto; height: auto; clip: auto; overflow: visible; padding: 14px 18px; border-radius: var(--radius-md); background: var(--card); box-shadow: 0 12px 32px rgba(var(--shadow-rgb), 0.2); }
+  .hg-work p { margin: 0 0 6px; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-wide); text-transform: uppercase; font-weight: 500; }
+  .hg-work ul { margin: 0; padding: 0; list-style: none; }
+  .hg-work a { display: inline-block; padding: 6px 0; color: var(--ink); }
+
+  @keyframes hg-in { from { opacity: 0; transform: translateY(0.22em); } to { opacity: 1; transform: none; } }
+  @keyframes hg-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes hg-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hg-l, .hg-rule, .hg-up { animation: none; } }
+
+  @media (max-width: 759px) {
+    .hg-card { min-height: clamp(580px, calc(100svh - 84px), 760px); }
+    .hg-h1 { display: block; margin-top: var(--space-7); line-height: 1.04; }
+    .hg-row { display: inline; }
+    .hg-row::after { content: ' '; }
+    .hg-lead-wrap { margin-top: 0; padding: var(--space-5) 0 0; justify-content: flex-start; }
+    .hg-lead-box { width: 100%; }
+    .hg-rule { margin-top: auto; }
+    .hg-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .hg-hint { display: none; }
+    .hg-mid { order: 3; }
+  }
+</style>

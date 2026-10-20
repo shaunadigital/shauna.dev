@@ -14,6 +14,10 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
-    "astro": "^5.17.1"
+    "astro": "^5.17.1",
+    "matter-js": "^0.20.0"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.20.2"
   }
 }

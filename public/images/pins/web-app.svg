@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><defs><filter id="d14" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#503A1A" flood-opacity=".38"/></filter>
+<clipPath id="c14"><path d="M40 26a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v84H40zM16 116h168l-10 20a8 8 0 0 1-7 4H33a8 8 0 0 1-7-4z" fill-rule="nonzero"/></clipPath>
+<linearGradient id="g14" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs>
+<g><path d="M40 26a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v84H40zM16 116h168l-10 20a8 8 0 0 1-7 4H33a8 8 0 0 1-7-4z" fill="#D6A84A" stroke="#D6A84A" stroke-width="12" stroke-linejoin="round"/></g>
+<path d="M40 26a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v84H40zM16 116h168l-10 20a8 8 0 0 1-7 4H33a8 8 0 0 1-7-4z" fill="#8FC6A8"/>
+<g clip-path="url(#c14)"><path d="M50 26h100v74H50z" fill="#D6EEE1"/><rect x="0" y="0" width="200" height="200" fill="url(#g14)"/><path d="M-20 70 L80 -30 L110 -30 L10 70z" fill="#fff" fill-opacity=".22"/></g>
+<path d="M40 26a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v84H40zM16 116h168l-10 20a8 8 0 0 1-7 4H33a8 8 0 0 1-7-4z" fill="none" stroke="#9C7424" stroke-width="1.5" stroke-opacity=".7" transform="translate(.8 .8)"/>
+<path d="M40 26a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v84H40zM16 116h168l-10 20a8 8 0 0 1-7 4H33a8 8 0 0 1-7-4z" fill="none" stroke="#F7E3A1" stroke-width="2" stroke-opacity=".9" stroke-linejoin="round"/>
+<g fill="none" stroke="#D6A84A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M40 110h120"/><path d="M62 44h40"/><path d="M62 62h76"/><path d="M62 80h56"/><path d="M84 128h32"/></g>
+<g fill="none" stroke="#F7E3A1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1 -1)"><path d="M40 110h120"/><path d="M62 44h40"/><path d="M62 62h76"/><path d="M62 80h56"/><path d="M84 128h32"/></g>
+<g fill="#D6A84A" stroke="#F7E3A1" stroke-width="1.5"></g></svg>

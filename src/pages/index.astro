@@ -1,348 +1,161 @@
 ---
 /**
- * Homepage: the Waikīkī painting (v3, 2026-10-18). Built from the canvas "shauna.dev +
- * shauna.digital homepages", page "Waikīkī homepage": boards Home4-waikiki (desktop),
- * Home4-waikiki-phone and Home2-waikiki-scroll (the scroll spec). The board's Tweak defaults are
- * the chosen settings: headline right over the sky, painted ink, torn paper edge, chips hidden,
- * "One accent + one" palette, Magazine intro with the highlighter line.
- * One change from the board, by decision (2026-10-18): Selected Work is the four shauna.dev case
- * studies, not all ten projects. Every project page lives on shauna.digital, linked at the end.
- * The old under-construction page is in git history (b019a08); the v2 homepage is _home-v2.astro.
+ * Homepage (2026-10-20): the enamel pins hero, then Selected work, Toolkit, the wave line, Notes and
+ * About. Built from the canvas "shauna.dev + shauna.digital homepages", page "shauna.dev homepage ·
+ * live vs new", board "NEW · THE FULL PAGE" (desktop and phone), decided with Shauna on 2026-10-20.
+ * The Waikīkī painting homepage it replaced (v3, 2026-10-18) is in git history; WaikikiArt.astro stays
+ * for now. The previous v2 homepage is _home-v2.astro.
  */
 import { getCollection } from 'astro:content';
 import LayoutV2 from '../layouts/LayoutV2.astro';
-import WaikikiArt from '../components/v2/WaikikiArt.astro';
+import PinsHero from '../components/v2/PinsHero.astro';
 import Icon from '../components/v2/Icon.astro';
 
 const RESUME = '/shauna-arnold-resume.pdf';
 const LINKEDIN = 'https://www.linkedin.com/in/shaunaarnold/';
 const EMAIL = 'mailto:hello@shauna.digital';
 
+// One real result per case study (numbers from each case study page).
 const work = [
-  { n: '01', name: 'Design Systems That AI Follows', href: '/work/ui-checks/', tags: ['Evals', 'Design systems', 'Accessibility'],
-    thumb: '/images/v2/eval/wall-tested.webp', photo: '/images/v2/eval/wall-tested.webp', alt: 'Twelve screens of one app built by separate Claude sessions with the tested design system' },
-  { n: '02', name: 'Rescue platform', href: '/work/rescue-platform/', tags: ['Design systems', 'Product UI', 'Mobile'],
-    thumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp',
-    alt: 'Rescue platform: the admin dashboard and the foster app home' },
-  { n: '03', name: 'Outreach app', href: '/work/outreach-app/', tags: ['Mobile', 'Maps', 'Product UI'],
-    thumb: '/images/v2/outreach-field-app-2026-10-18.webp', browser: '/images/v2/outreach-website.jpg', phone: '/images/v2/outreach-field-app-2026-10-18.webp',
-    alt: 'Outreach: the public website and the field app home' },
-  { n: '04', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', tags: ['Retail', 'Programs', 'Brand'],
-    thumb: '/images/project-nike-4x3.jpg', photo: '/images/project-nike-4x3.jpg', alt: 'A retail store build' },
+  { n: '01', name: 'Design Systems That AI Follows', href: '/work/ui-checks/', result: '24 of 24 screens on the system, 7 button styles instead of 32.',
+    thumb: '/images/v2/eval/wall-tested.webp', photo: '/images/v2/eval/wall-tested.webp' },
+  { n: '02', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'Hard-coded colors cut from 304 to 80 across the admin and foster apps.',
+    phoneThumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp' },
+  { n: '03', name: 'Outreach app', href: '/work/outreach-app/', result: 'Field app reports that backed 2 grant applications.',
+    phoneThumb: '/images/v2/outreach-field-app-2026-10-18.webp', browser: '/images/v2/outreach-website.jpg', phone: '/images/v2/outreach-field-app-2026-10-18.webp' },
+  { n: '04', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'The 200-page guidelines Nike used across North America.',
+    thumb: '/images/project-nike-4x3.jpg', photo: '/images/project-nike-4x3.jpg' },
 ];
 
+// Toolkit as a short list (2026-10-20): each skill and where to see it.
+const UI = { href: '/work/ui-checks/', label: 'AI design systems' };
+const RESCUE = { href: '/work/rescue-platform/', label: 'Rescue platform' };
+const OUTREACH = { href: '/work/outreach-app/', label: 'Outreach app' };
 const toolkit = [
-  { t: 'Design systems', u: 'Rescue platform, Client portal', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/>' },
-  { t: 'Product UI', u: '7 projects', icon: '<rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M7 13h6M7 16h4"/>' },
-  { t: 'Icon sets', u: 'Rescue platform', icon: '<path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.3l6-.7z"/>' },
-  { t: 'Accessibility', u: 'Every project', icon: '<circle cx="12" cy="4.5" r="2"/><path d="M4 8.5c2.6.8 5.3 1.2 8 1.2s5.4-.4 8-1.2M12 9.7V15m0 0-3.5 6M12 15l3.5 6"/>' },
-  { t: 'Astro', u: 'shauna.digital, shauna.dev', icon: '<path d="M12 2.5c3 2.6 4.5 6 4.5 10l-2 3h-5l-2-3c0-4 1.5-7.4 4.5-10z"/><circle cx="12" cy="10" r="1.8"/><path d="M9.5 18.5 8 21.5M14.5 18.5 16 21.5M12 18.5v3"/>' },
-  { t: 'React', u: 'Rescue platform, PetReady', icon: '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>' },
-  { t: 'Design tokens', u: 'Every page here, checked on every build', icon: '<circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><path d="M14 14h6v6h-6z"/>' },
-  { t: 'Claude Code', u: 'Every build', dark: true, icon: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15.5H17"/>' },
+  { t: 'Design systems', used: [UI, RESCUE] },
+  { t: 'Product UI', used: [RESCUE, OUTREACH] },
+  { t: 'Icon sets', used: [RESCUE] },
+  { t: 'Accessibility', note: 'Every project, checked on every build' },
+  { t: 'Design tokens', note: 'Every page here' },
+  { t: 'Evals', used: [UI] },
 ];
-const marquee = ['Claude Code', 'Astro', 'React', 'Supabase', 'Netlify', 'Vercel', 'Design tokens', 'Accessibility', 'Icon design', 'Prototyping'];
+const tools = ['Claude Code', 'Astro', 'React', 'Supabase', 'Design tokens', 'Accessibility', 'Netlify', 'Vercel', 'Icon design'];
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 2);
+const posts = (await getCollection('blog')).sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 3);
 const now = 'Designing systems, drawing icons, and writing the code that ships them.';
-const hl = (s: string) => `<mark class="hl">${s}</mark>`;
 ---
-<LayoutV2 headerOverHero title="Shauna Arnold · Product designer + developer in Hawaiʻi">
-  <link slot="head" rel="preload" as="image" href="/images/waikiki/painting.webp" fetchpriority="high" />
-  <!-- Scale the painting to the window before first paint, so nothing jumps. -->
-  <script slot="head" is:inline>(function(){var w=document.documentElement.clientWidth||innerWidth;document.documentElement.style.setProperty('--s',String(w>=760?w/1440:w/390));})();</script>
+<LayoutV2 title="Shauna Arnold · Product designer + developer in Hawaiʻi">
+  <PinsHero />
 
-  <section class="wk-hero" data-hero aria-labelledby="hero-h">
-    <div class="wk-art" data-wk-art>
-      <WaikikiArt variant="desktop" />
-      <WaikikiArt variant="phone" />
-    </div>
-    <svg width="0" height="0" class="wk-defs" aria-hidden="true" focusable="false">
-      <filter id="gouache" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="8" result="grain" />
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.4 0 0 0 1.75" result="mask" />
-        <feComposite in="rough" in2="mask" operator="in" />
-      </filter>
-    </svg>
-    <p class="sr-only">Painting of Waikīkī from above, by Shauna: a palm in the foreground, pink hotels and high-rises along the beach, sailboats on deep blue water and Diamond Head beyond.</p>
-    <div class="wk-copy">
-      <p class="wk-pill" data-xray="label">Design systems, drawn by hand · Hawaiʻi</p>
-      <h1 id="hero-h" class="wk-h1" data-xray="hero">Product designer + developer.</h1>
-      <div class="wk-ctas">
-        <a href={EMAIL} class="btn btn--fill">Email Me</a>
-        <a href={RESUME} class="btn btn--plain"><Icon name="nav-resume" size={16} />Résumé (PDF)</a>
-        <a href={LINKEDIN} class="wk-link hide-sm">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-    <button type="button" class="wk-pause" data-pause aria-pressed="false" aria-label="Pause the painting">
-      <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
-      <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-    </button>
+  <section class="wrap wk-work" id="work" aria-labelledby="work-h">
+    <div class="wk-head"><h2 id="work-h" class="wk-h2" data-xray="display-l">Selected work.</h2><span class="meta">4 case studies</span></div>
+    <ol class="wk-rows">
+      {work.map((w) => (
+        <li>
+          <a class="w-row" href={w.href}>
+            <span class="w-n">{w.n}</span>
+            {w.phoneThumb
+              ? <span class="w-thumb w-thumb--ph" aria-hidden="true"><span><img src={w.phoneThumb} alt="" loading="lazy" decoding="async" /></span></span>
+              : <span class="w-thumb" aria-hidden="true"><img src={w.thumb} alt="" loading="lazy" decoding="async" /></span>}
+            <span class="w-txt"><span class="w-name">{w.name}</span><span class="w-res">{w.result}</span></span>
+            <span class="w-prev" aria-hidden="true">
+              {w.browser && (<>
+                <span class="w-br"><span class="w-bar"><i></i><i></i><i></i></span><img src={w.browser} alt="" loading="lazy" decoding="async" /></span>
+                <span class="w-ph"><img src={w.phone} alt="" loading="lazy" decoding="async" /></span>
+              </>)}
+              {w.photo && <img class="w-photo" src={w.photo} alt="" loading="lazy" decoding="async" />}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <a class="wk-more" href="https://shauna.digital/projects/">Every project, on shauna.digital <span aria-hidden="true">↗</span></a>
   </section>
 
-  <div class="wk-sheet">
-    <picture class="wk-edge" aria-hidden="true">
-      <source media="(max-width: 759px)" srcset="/images/waikiki/torn-edge-phone.webp" />
-      <img src="/images/waikiki/torn-edge.webp" alt="" decoding="async" />
-    </picture>
-    <div class="wk-paper">
-
-      <section class="wrap wk-intro" aria-label="About my work">
-        <p class="wk-statement" data-xray="statement">I love designing and building software, <span class="soft">especially the systems that make products work better and feel more considered.</span></p>
-        <p class="wk-lately">Lately: <Fragment set:html={hl('rescue software')} />, <Fragment set:html={hl('field tools')} /> and <Fragment set:html={hl('AI workflows')} />. Before that: <Fragment set:html={hl('a decade with Nike and Apple')} />.</p>
-        <a href="#work" class="text-link">See the Work ↓</a>
-      </section>
-
-      <section class="wrap wk-work" id="work" aria-labelledby="work-h">
-        <div class="wk-head"><h2 id="work-h" class="wk-h2" data-xray="display-l">Selected work.</h2><span class="meta">4 case studies</span></div>
-        <ol class="wk-rows">
-          {work.map((w) => (
-            <li>
-              <a class="w-row" href={w.href}>
-                <span class="w-n">{w.n}</span>
-                {w.swatches
-                  ? <span class="w-thumb w-thumb--sw" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                  : <span class="w-thumb" aria-hidden="true"><img src={w.thumb} alt="" loading="lazy" decoding="async" /></span>}
-                <span class="w-name">{w.name}</span>
-                <span class="w-tags">{w.tags.map((t) => <span class="w-tag">{t}</span>)}</span>
-                <span class="w-prev" aria-hidden="true">
-                  {w.browser && (<>
-                    <span class="w-br"><span class="w-bar"><i></i><i></i><i></i></span><img src={w.browser} alt="" loading="lazy" decoding="async" /></span>
-                    <span class="w-ph"><img src={w.phone} alt="" loading="lazy" decoding="async" /></span>
-                  </>)}
-                  {w.photo && <img class="w-photo" src={w.photo} alt="" loading="lazy" decoding="async" />}
-                  {w.swatches && (
-                    <span class="w-sw">
-                      <span style="background:var(--accent)"><b>accent</b></span><span style="background:var(--trade-wind)"><b>trade-wind</b></span>
-                      <span style="background:var(--frond)"><b>frond</b></span><span style="background:var(--pink-palace)"><b>pink-palace</b></span>
-                    </span>
-                  )}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <a class="wk-more" href="https://shauna.digital/projects/">Every project, on shauna.digital <span aria-hidden="true">↗</span></a>
-      </section>
-
-      <section class="wk-tools" aria-labelledby="tools-h">
-        <div class="wrap wk-tools-in">
-          <h2 id="tools-h" class="wk-h2 wk-tools-h">Toolkit.</h2>
-          <ul class="wk-cards">
-            {toolkit.map((k, i) => k.dark ? (
-              <li class="tk tk--dark">
-                <span class="tk-ic tk-ic--dark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={k.icon} /></span>
-                <span class="tk-t">{k.t}<span class="tk-u tk-u--dark">Used in · {k.u}</span></span>
-              </li>
-            ) : (
-              <li class:list={['tk', i % 2 ? 'tk--b' : 'tk--a']}>
-                <span class="tk-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={k.icon} /></span>
-                <span class="tk-t">{k.t}<span class="tk-u">Used in · {k.u}</span></span>
-              </li>
-            ))}
-          </ul>
+  <section class="wrap wk-split" aria-labelledby="tools-h">
+    <h2 id="tools-h" class="wk-h2">Toolkit.</h2>
+    <dl class="tk-list">
+      {toolkit.map((k) => (
+        <div class="tk-row">
+          <dt class="tk-t">{k.t}</dt>
+          <dd class="tk-u">{k.used ? (<>Used in {k.used.map((u, i) => (<>{i > 0 && ', '}<a href={u.href}>{u.label}</a></>))}</>) : k.note}</dd>
         </div>
-        <div class="wk-marq" role="img" aria-label={`Also: ${marquee.join(', ')}`}>
-          <div class="wk-marq-in" aria-hidden="true">
-            {[...marquee, ...marquee].map((m, i) => <span class="mq">{m}<i class:list={[i % 2 ? 'mq-b' : 'mq-a']}></i></span>)}
-          </div>
-        </div>
-      </section>
+      ))}
+    </dl>
+  </section>
 
-      <section class="wrap wk-notes" aria-labelledby="notes-h">
-        <div class="wk-head"><h2 id="notes-h" class="wk-h2">Notes.</h2><a href="/blog/" class="btn">All Posts</a></div>
-        <div class="wk-posts">
-          {posts.map((p, i) => (
-            <a href={`/blog/${p.id}/`} class:list={['post', i === 0 ? 'post--lead' : 'post--side']}>
-              <span class="post-img" aria-hidden="true"><img src="/images/waikiki/painting-1200.jpg" alt="" loading="lazy" decoding="async" /><span class="post-cat">{i === 0 ? `Latest · ${p.data.category}` : p.data.category}</span><span class="post-stamp">{`0${i + 1}`}</span></span>
-              {i === 0 && <span class="post-sig wordmark">Notes from Waikīkī</span>}
-              <span class="post-t">{p.data.title}{i === 0 && <span class="post-go" aria-hidden="true">↗</span>}</span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section class="wrap wk-about-wrap" id="about" aria-labelledby="about-h">
-        <div class="wk-about">
-          <div class="wk-about-txt">
-            <h2 id="about-h" class="wk-h2">I’m <span class="sig wordmark">Shauna<span class="dot">.</span></span></h2>
-            <p class="wk-about-p">Designer + developer in Hawaiʻi.</p>
-            <p class="now"><span class="now-lbl"><i></i>Now · </span>{now}</p>
-            <div class="wk-ctas">
-              <a href={EMAIL} class="btn btn--fill">Email Me</a>
-              <a href={RESUME} class="btn btn--plain"><Icon name="nav-resume" size={16} />Résumé (PDF)</a>
-              <a href={LINKEDIN} class="wk-link">LinkedIn <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <img class="wk-photo" src="/images/waikiki/shauna.jpg" alt="Shauna smiling, wearing tortoiseshell glasses and a brown blazer." loading="lazy" decoding="async" width="720" height="720" />
-        </div>
-      </section>
-    </div>
+  <div class="wk-wave" role="img" aria-label={`Tools: ${tools.join(', ')}`}>
+    <svg class="wave-d" viewBox="0 0 1440 200" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <defs><path id="swell" d="M-40 120 C 140 40, 320 40, 500 120 S 860 200, 1040 120 S 1400 40, 1580 120" /></defs>
+      <use href="#swell" class="wave-line" />
+      <text class="wave-t" dy="-14"><textPath href="#swell" startOffset="4%">{tools.slice(0, 6).map((t) => t.toUpperCase()).join('  ·  ')}</textPath></text>
+    </svg>
+    <svg class="wave-m" viewBox="0 0 390 120" aria-hidden="true">
+      <defs><path id="swell-m" d="M-20 70 C 40 30, 100 30, 160 70 S 280 110, 340 70 S 430 30, 470 70" /></defs>
+      <use href="#swell-m" class="wave-line" />
+      <text class="wave-t wave-t--m" dy="-10"><textPath href="#swell-m" startOffset="9%">{tools.slice(0, 5).map((t) => t.toUpperCase()).join('  ·  ')}</textPath></text>
+    </svg>
   </div>
+
+  <section class="wrap wk-split wk-notes" aria-labelledby="notes-h">
+    <h2 id="notes-h" class="wk-h2">Notes.</h2>
+    <div>
+      <ol class="nt-list">
+        {posts.map((p) => (
+          <li><a class="nt-row" href={`/blog/${p.id}/`}>
+            <span class="nt-txt"><span class="nt-meta">{p.data.category} · {p.data.readTime}</span><span class="nt-t">{p.data.title}</span></span>
+            <span class="nt-go" aria-hidden="true">↗</span>
+          </a></li>
+        ))}
+      </ol>
+      <a class="wk-more" href="/blog/">All Posts <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="wrap wk-about-wrap" id="about" aria-labelledby="about-h">
+    <div class="wk-about">
+      <div class="wk-about-txt">
+        <h2 id="about-h" class="wk-h2">I’m <span class="sig wordmark">Shauna<span class="dot">.</span></span></h2>
+        <p class="wk-about-p">Designer + developer in Hawaiʻi.</p>
+        <p class="now"><span class="now-lbl"><i></i>Now · </span>{now}</p>
+        <div class="wk-ctas">
+          <a href={EMAIL} class="btn btn--fill">Email Me</a>
+          <a href={RESUME} class="btn btn--plain"><Icon name="nav-resume" size={16} />Résumé (PDF)</a>
+          <a href={LINKEDIN} class="wk-link">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <img class="wk-photo" src="/images/waikiki/shauna.jpg" alt="Shauna smiling, wearing tortoiseshell glasses and a brown blazer." loading="lazy" decoding="async" width="720" height="720" />
+    </div>
+  </section>
 </LayoutV2>
 
-<script>
-  // The painting, per the scroll spec (board Home2-waikiki-scroll, decided Oct 7):
-  // - it scrolls at half speed (a transform, updated in one rAF loop), so the page and its torn
-  //   edge slide over it;
-  // - one "calm" dial eases from 1 to 0.15 as the edge travels and scales every sway, bob,
-  //   ripple and bend;
-  // - once the painting is covered, or paused, or off screen, the loop stops (the SVG filters are
-  //   the heaviest thing on the page);
-  // - reduced motion: a still picture that scrolls with the page.
-  const root = document.documentElement;
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  const artWrap = document.querySelector<HTMLElement>('[data-wk-art]');
-  const btn = document.querySelector<HTMLButtonElement>('[data-pause]');
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
-  const phoneQ = matchMedia('(max-width: 759px)');
-  if (hero && artWrap) {
-    let userPaused = false, calm = 1, last = 0, raf = 0, coverY = 1, scrollEnd = 0, clock = 0, tick = 0;
-    // Smooth scrolling (2026-10-18): redrawing the water and palm filters is the heaviest thing on
-    // the page, and doing it while the page scrolls made the top of the page stutter. So the
-    // painting holds its pose while you scroll and picks up again 160ms after you stop, and the
-    // half-speed drift runs on the compositor (CSS scroll-driven animation) where the browser has it.
-    const cssDrift = CSS.supports('animation-timeline: scroll()');
-    const setDrift = (y: number) => { if (!cssDrift) artWrap.style.transform = `translate3d(0, ${Math.min(Math.max(0, y), coverY) / 2}px, 0)`; };
-    // Frame governor: the filters are expensive. If frames start running long (a slow phone, a
-    // busy laptop), draw less often: 30 fps, then 15, then 7.5. It never speeds back up mid-visit.
-    let step = 33, prev = 0, slow = 0;
-    const size = () => {
-      const w = root.clientWidth;
-      root.style.setProperty('--s', String(w >= 760 ? w / 1440 : w / 390));
-      coverY = Math.max(1, hero.offsetHeight);
-    };
-    const art = () => artWrap.querySelector<HTMLElement>(phoneQ.matches ? '[data-wa="m"]' : '[data-wa="d"]')!;
-    const q = (el: Element, k: string) => el.querySelector(`[data-k="${k}"]`);
-    // Keyframe tracks from the boards, eased between keys like their splines.
-    const ease = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2;
-    const track = (t: number, dur: number, keys: number[], vals: number[]) => {
-      const p = ((t % dur) + dur) % dur / dur;
-      let i = 0; while (i < keys.length - 2 && p > keys[i + 1]) i++;
-      const f = (p - keys[i]) / (keys[i + 1] - keys[i]);
-      return vals[i] + (vals[i + 1] - vals[i]) * ease(Math.min(1, Math.max(0, f)));
-    };
-    const wave = (t: number, dur: number, a: number, b: number) => track(t, dur, [0, 0.5, 1], [a, b, a]);
-    const draw = (now: number) => {
-      const t = now / 1000, el = art(), phone = phoneQ.matches;
-      const k = calm;
-      const crown = el.querySelector<HTMLElement>('.wa-crown');
-      if (crown) crown.style.transform = `rotate(${track(t, 9, [0, 0.4, 1], [-0.4, 0.7, -0.4]) * k}deg)`;
-      q(el, 'bend')?.setAttribute('scale', String(track(t, 6.5, [0, 0.35, 0.55, 0.8, 1], phone ? [-10, 18, 6, 20, -10] : [-14, 24, 8, 26, -14]) * k));
-      q(el, 'flutter')?.setAttribute('scale', String(wave(t, 2.8, -10, 12) * k));
-      q(el, 'wd')?.setAttribute('scale', String(wave(t, 3.5, 2, 6) * k));
-      q(el, 'wt')?.setAttribute('baseFrequency', `${wave(t, 5, 0.012, 0.016)} ${wave(t, 5, 0.02, 0.026)}`);
-      q(el, 'rd')?.setAttribute('scale', String(wave(t, 8, 5, 9) * k));
-      q(el, 'rt')?.setAttribute('baseFrequency', `${wave(t, 12, 0.006, 0.007)} ${wave(t, 12, 0.04, 0.047)}`);
-      el.querySelectorAll<HTMLElement>('.wa-boat').forEach((b) => {
-        const dl = +b.dataset.dl!, tt = t + dl;
-        b.style.transform = `translate(${wave(tt, +b.dataset.dd!, 0, 9) * k}px, ${wave(tt, +b.dataset.bd!, 0, -4) * k}px) rotate(${wave(tt, +b.dataset.rd!, -3.5, 3.5) * k}deg)`;
-      });
-    };
-    const still = () => rm.matches;
-    const loop = (now: number) => {
-      raf = 0;
-      const y = Math.max(0, scrollY);
-      const covered = y >= coverY;
-      // Half-speed drift: the painting moves down by half of what the page scrolled.
-      setDrift(y);
-      const target = 1 - 0.85 * Math.min(1, y / coverY);
-      calm += (target - calm) * 0.12;
-      const scrolling = now < scrollEnd;
-      if (prev && !scrolling && now - prev > step * 2.5) { if (++slow > 8 && step < 130) { step *= 2; slow = 0; } } else slow = Math.max(0, slow - 1);
-      prev = now;
-      // The painting's own clock only runs while it is moving, so it resumes where it stopped.
-      if (tick && !scrolling && !userPaused) clock += Math.min(100, now - tick);
-      tick = now;
-      if (!userPaused && !covered && !scrolling && now - last >= step) { draw(clock); last = now; }
-      if (!userPaused && !covered && !document.hidden) raf = requestAnimationFrame(loop);
-    };
-    const kick = () => { if (!raf && !still()) { prev = 0; tick = 0; raf = requestAnimationFrame(loop); } };
-    const setStill = () => {
-      root.classList.toggle('wk-still', still());
-      if (still()) { artWrap.style.transform = ''; if (raf) cancelAnimationFrame(raf); raf = 0; } else kick();
-    };
-    // While paused the drift still follows the scroll; only the motion stops.
-    addEventListener('scroll', () => {
-      if (still()) return;
-      scrollEnd = performance.now() + 160;
-      if (userPaused || scrollY >= coverY) setDrift(scrollY);
-      kick();
-    }, { passive: true });
-    addEventListener('resize', () => { size(); kick(); });
-    document.addEventListener('visibilitychange', kick);
-    rm.addEventListener('change', setStill);
-    phoneQ.addEventListener('change', kick);
-    btn?.addEventListener('click', () => {
-      userPaused = !userPaused;
-      btn.setAttribute('aria-pressed', String(userPaused));
-      btn.setAttribute('aria-label', userPaused ? 'Play the painting' : 'Pause the painting');
-      kick();
-    });
-    size(); setStill();
-  }
-</script>
-
 <style>
-  /* ---- Hero: the painting window ---------------------------------------------------------- */
-  .wk-hero { position: relative; height: calc(990px * var(--s, 1)); z-index: 0; }
-  .wk-art { position: absolute; left: 0; top: 0; width: 100%; height: calc(1300px * var(--s, 1)); overflow: hidden; z-index: 0; will-change: transform; }
-  /* Half-speed drift on the compositor: down by half the hero's height over the first hero-height
-     of scroll, then held. Browsers without scroll-driven animations get the same drift from JS. */
-  @keyframes wk-drift { to { transform: translate3d(0, calc(495px * var(--s, 1)), 0); } }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .wk-art { animation: wk-drift linear both; animation-timeline: scroll(root); animation-range: 0 calc(990px * var(--s, 1)); }
-    }
-  }
-  .wk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-  .wk-copy { position: absolute; z-index: 2; left: 51.1%; top: 136px; width: min(640px, 44.4%); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
-  .wk-pill { padding: 7px 14px; border-radius: var(--radius-pill); background: rgba(var(--card-rgb), 0.85); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); }
-  .wk-h1 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-display-xl); line-height: 1.22; color: var(--ink); text-wrap: pretty; filter: url(#gouache); text-transform: uppercase; }
+  .wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); }
+  .wk-h2 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-tight); text-transform: uppercase; }
   .wk-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: var(--space-2); }
   .wk-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; font-size: var(--text-body); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; white-space: nowrap; }
   .wk-link:hover { color: var(--accent-text); }
-  .wk-pause { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(190px * var(--s, 1) + 28px); width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: rgba(var(--card-rgb), 0.75); border: 1px solid rgba(var(--ink-rgb), 0.15); }
-  .wk-pause svg { fill: var(--ink); }
-  .wk-pause .i-play, .wk-pause[aria-pressed='true'] .i-pause { display: none; }
-  .wk-pause[aria-pressed='true'] .i-play { display: block; }
-  :global(.wk-still) .wk-pause { display: none; }
+  .wk-more { align-self: flex-start; display: inline-block; font-size: var(--text-body-l); font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+  .wk-more:hover { color: var(--accent-text); border-color: var(--accent-text); }
 
-  /* ---- The sheet: torn paper edge, then the page --------------------------------------------- */
-  .wk-sheet { position: relative; z-index: 1; }
-  .wk-edge img { display: block; width: 100%; height: calc(120px * var(--s, 1)); max-width: none; }
-  .wk-paper { background: var(--paper); margin-top: calc(-10px * var(--s, 1)); }
-  :global([data-theme='dusk']) .wk-edge img { filter: brightness(0.08) saturate(0.6); }
-
-  .wk-intro { display: flex; flex-direction: column; gap: var(--space-7); padding-top: var(--space-5); padding-bottom: var(--space-9); }
-  .wk-statement { max-width: 1080px; font-family: var(--font-hero); font-weight: 300; font-size: var(--text-statement); line-height: 1.35; color: var(--ink); text-wrap: pretty; }
-  .soft { color: var(--muted); }
-  .wk-lately { max-width: 900px; padding-top: 28px; border-top: 1px solid var(--line); font-size: var(--text-lead); line-height: 1.6; color: var(--muted); }
-  .wk-lately :global(.hl) { color: var(--ink); background: linear-gradient(transparent 60%, rgba(var(--accent-rgb), 0.2) 60%); padding: 0 2px; }
-
-  .wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); }
-  .wk-h2 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-tight); text-transform: uppercase; }
-
-  /* ---- Selected work: the index --------------------------------------------------------------- */
-  .wk-work { padding-top: var(--space-9); padding-bottom: var(--space-9); display: flex; flex-direction: column; gap: 40px; }
+  /* ---- Selected work: rows with one real result each ------------------------------------------ */
+  .wk-work { padding-top: var(--space-9); padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: 40px; }
   .wk-rows { border-bottom: 1px solid var(--line); }
-  .w-row { position: relative; display: grid; grid-template-columns: 48px 64px minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); min-height: 92px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .w-row { position: relative; display: grid; grid-template-columns: 48px 96px minmax(0, 1fr); align-items: center; gap: var(--space-6); padding-block: var(--space-5); border-top: 1px solid var(--line); }
   .w-n { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); color: var(--muted); transition: color var(--dur-base) var(--ease); }
-  .w-thumb { width: 64px; height: 64px; border-radius: var(--radius-md); overflow: hidden; background: var(--sand); border: 1px solid var(--line-soft); }
+  /* Tall frames: a phone screen for the app projects, a tall crop for the others. */
+  .w-thumb { width: 96px; height: 120px; border-radius: var(--radius-md); overflow: hidden; background: var(--sand); box-shadow: 0 10px 22px -12px rgba(var(--shadow-rgb), 0.4); }
   .w-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .w-thumb--sw { display: grid; grid-template-columns: 1fr 1fr; }
-  .w-thumb--sw span:nth-child(1) { background: var(--accent); } .w-thumb--sw span:nth-child(2) { background: var(--trade-wind); }
-  .w-thumb--sw span:nth-child(3) { background: var(--frond); } .w-thumb--sw span:nth-child(4) { background: var(--pink-palace); }
-  .w-name { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.15; transition: color var(--dur-base) var(--ease), transform var(--dur-slow) var(--ease); text-transform: uppercase; }
-  .w-tags { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
-  .w-tag { padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid rgba(var(--ink-rgb), 0.2); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; transition: background var(--dur-base) var(--ease); }
+  .w-thumb--ph { display: flex; justify-content: center; background: transparent; box-shadow: none; overflow: visible; }
+  .w-thumb--ph span { display: block; width: 60px; height: 120px; padding: 3px; border-radius: var(--radius-md); background: var(--ink); box-shadow: 0 10px 22px -12px rgba(var(--shadow-rgb), 0.5); }
+  .w-thumb--ph img { border-radius: 9px; }
+  .w-txt { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .w-name { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.1; transition: color var(--dur-base) var(--ease), transform var(--dur-slow) var(--ease); text-transform: uppercase; }
+  .w-res { font-size: var(--text-body-l); line-height: 1.5; color: var(--muted); }
   a.w-row:hover .w-name, a.w-row:focus-visible .w-name { color: var(--accent-text); transform: translateX(16px); }
   a.w-row:hover .w-n, a.w-row:focus-visible .w-n { color: var(--accent-text); }
-  a.w-row:hover .w-tag, a.w-row:focus-visible .w-tag { background: rgba(var(--accent-rgb), 0.10); }
   /* The hovered row's preview floats over the list's right side (desktop only). */
-  .w-prev { position: absolute; z-index: 3; right: 120px; bottom: 30px; width: 440px; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--sand); transform: rotate(-1.5deg);
+  .w-prev { position: absolute; z-index: 3; right: 40px; bottom: 30px; width: 440px; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--sand); transform: rotate(-1.5deg);
     box-shadow: 0 40px 80px -30px rgba(var(--shadow-rgb), 0.5), 6px -6px 0 0 var(--accent); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-slow) var(--ease), visibility var(--dur-slow); }
   a.w-row:hover .w-prev, a.w-row:focus-visible .w-prev { opacity: 1; visibility: visible; }
   .w-br { position: absolute; left: 6%; top: 14%; width: 60%; border-radius: 10px; overflow: hidden; background: var(--card); border: 1px solid var(--line-soft); box-shadow: 0 24px 48px -26px rgba(var(--shadow-rgb), 0.45); }
@@ -352,52 +165,34 @@ const hl = (s: string) => `<mark class="hl">${s}</mark>`;
   .w-ph { position: absolute; left: 70%; top: 8%; width: 20%; aspect-ratio: 9 / 19.5; padding: 5px; border-radius: 24px; background: var(--ink); box-shadow: 0 24px 48px -24px rgba(var(--shadow-rgb), 0.55); }
   .w-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 19px; }
   .w-photo { width: 100%; height: 100%; object-fit: cover; }
-  .w-sw { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-  .w-sw span { display: flex; align-items: flex-end; padding: 14px 10px; }
-  .w-sw b { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-wide); padding: 3px 6px; border-radius: 4px; background: var(--card); color: var(--ink); }
-  .wk-more { align-self: flex-start; font-size: var(--text-body-l); font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
-  .wk-more:hover { color: var(--accent-text); border-color: var(--accent-text); }
 
-  /* ---- Toolkit -------------------------------------------------------------------------------- */
-  .wk-tools { padding-top: var(--space-9); display: flex; flex-direction: column; gap: 56px; overflow: hidden; }
-  .wk-tools-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: start; }
-  .wk-tools-h { grid-column: 1 / span 4; position: sticky; top: 96px; }
-  .wk-cards { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--space-5); padding-top: var(--space-3); }
-  .tk { position: relative; min-height: 196px; padding: 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); }
-  .tk--a { box-shadow: 6px -6px 0 0 var(--accent); transform: rotate(-1.5deg); }
-  .tk--b { box-shadow: 6px -6px 0 0 var(--live); transform: rotate(1.5deg); }
-  .tk-ic { width: 52px; height: 52px; border-radius: var(--radius-card); background: rgba(var(--accent-rgb), 0.10); display: flex; align-items: center; justify-content: center; color: var(--ink); }
-  .tk-t { font-family: var(--font-body); font-size: var(--text-body-l); line-height: 1.1; display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
-  .tk-u { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--muted); line-height: 1.4; }
-  .tk--dark { background: var(--deep); color: var(--white); border-color: var(--deep); box-shadow: 10px -10px 0 0 var(--accent); transform: translateY(-8px); }
-  .tk-ic--dark { background: rgba(var(--white-rgb), 0.12); color: var(--white); }
-  .tk-u--dark { color: rgba(var(--white-rgb), 0.72); }
-  .wk-marq { background: var(--deep); color: var(--white); padding: 26px 0; overflow: hidden; white-space: nowrap; transform: rotate(-1.5deg); margin: 24px -20px 0; }
-  .wk-marq-in { display: inline-flex; font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1; animation: wk-marq 48s linear infinite; text-transform: uppercase; }
-  .mq { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; }
-  .mq i { width: 10px; height: 10px; border-radius: 50%; }
-  .mq-a { background: var(--accent-line); } .mq-b { background: var(--live); }
-  @keyframes wk-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  /* ---- Toolkit and Notes: heading left, a quiet list right ------------------------------------- */
+  .wk-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: start; padding-top: var(--space-9); }
+  .wk-split > .wk-h2 { grid-column: 1 / span 4; }
+  .wk-split > :not(.wk-h2) { grid-column: 5 / span 8; }
+  .tk-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-7); border-top: 1px solid var(--line); }
+  .tk-row { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .tk-t { font-family: var(--font-display); font-weight: 500; font-size: var(--text-body-l); line-height: 1.3; }
+  .tk-u { margin-top: 6px; font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+  .tk-u a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .tk-u a:hover { color: var(--ink); }
 
-  /* ---- Notes ------------------------------------------------------------------------------------ */
-  .wk-notes { padding-top: 120px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 40px; }
-  .wk-posts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
-  .post { display: flex; flex-direction: column; gap: 18px; padding: 18px 18px 22px; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
-    box-shadow: 0 1px 0 rgba(var(--shadow-rgb), 0.05), 0 30px 60px -32px rgba(var(--shadow-rgb), 0.45); transition: box-shadow var(--dur-slow) var(--ease); }
-  .post--lead { grid-column: 1 / span 7; transform: rotate(-1.5deg); }
-  .post--side { grid-column: 8 / span 5; transform: rotate(1.5deg) translateY(16px); }
-  a.post:hover { box-shadow: 0 1px 0 rgba(var(--shadow-rgb), 0.05), 0 40px 70px -30px rgba(var(--shadow-rgb), 0.55); }
-  .post-img { position: relative; height: 420px; border-radius: 6px; overflow: hidden; background: var(--sand); }
-  .post-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .post--lead .post-img img { object-position: 72% 45%; transform: scale(1.9); }
-  .post--side .post-img img { object-position: 18% 30%; transform: scale(2.2); }
-  .post-cat { position: absolute; left: 20px; top: 20px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--white); color: var(--deep); font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; }
-  .post-stamp { position: absolute; right: 18px; top: 18px; width: 58px; height: 68px; background: var(--accent); border: 4px solid var(--white); outline: 1px solid rgba(var(--shadow-rgb), 0.15); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-caps-wide); color: var(--white); transform: rotate(4deg); }
-  .post--side .post-stamp { background: var(--live); }
-  .post-sig { font-size: var(--text-small); color: var(--accent-text); }
-  .post-t { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); font-family: var(--font-display); font-weight: 300; letter-spacing: var(--tracking-snug); font-size: var(--text-step); line-height: 1.18; text-transform: uppercase; }
-  .post--lead .post-t { font-size: var(--text-heading); line-height: 1.12; }
-  .post-go { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: var(--text-lead); box-shadow: 6px -6px 0 0 var(--accent); }
+  /* The tools, riding a slow swell (2026-10-20, option C). */
+  .wk-wave { margin-top: var(--space-8); }
+  .wk-wave svg { display: block; width: 100%; height: auto; }
+  .wk-wave .wave-m { display: none; }
+  .wave-line { fill: none; stroke: var(--accent); /* graphic */ stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
+  .wave-t { font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); letter-spacing: var(--tracking-wide); fill: var(--ink); }
+
+  .wk-notes { padding-bottom: var(--space-9); }
+  .nt-list { border-top: 1px solid var(--line); }
+  .nt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5); align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .nt-txt { display: flex; flex-direction: column; gap: 6px; }
+  .nt-meta { font-family: var(--font-label); font-size: var(--text-label); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+  .nt-t { font-family: var(--font-display); font-weight: 500; font-size: var(--text-body-l); line-height: 1.3; transition: color var(--dur-base) var(--ease); }
+  .nt-go { font-size: var(--text-body-l); color: var(--accent-text); }
+  a.nt-row:hover .nt-t, a.nt-row:focus-visible .nt-t { color: var(--accent-text); }
+  .wk-notes .wk-more { margin-top: var(--space-5); }
 
   /* ---- About ------------------------------------------------------------------------------------ */
   .wk-about-wrap { padding-bottom: 120px; }
@@ -412,49 +207,28 @@ const hl = (s: string) => `<mark class="hl">${s}</mark>`;
   .wk-photo { grid-column: 9 / span 4; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); transform: rotate(1.5deg); box-shadow: 6px -6px 0 0 var(--accent); }
 
   /* ---- Smaller screens ------------------------------------------------------------------------- */
-  @media (max-width: 1100px) {
-    .wk-copy { top: 112px; }
-    .wk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .w-prev { display: none; }
-  }
+  @media (max-width: 1100px) { .w-prev { display: none; } }
   @media (max-width: 900px) {
-    .wk-tools-in { display: flex; flex-direction: column; gap: 28px; }
-    .wk-tools-h { position: static; }
-    .wk-posts { grid-template-columns: 1fr; gap: 40px; }
-    .post--lead, .post--side { grid-column: auto; }
-    .post--side { transform: rotate(1.5deg); }
+    .wk-split { display: flex; flex-direction: column; gap: 22px; }
+    .wk-split > * { width: 100%; }
     .wk-about { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: var(--space-5); padding: 28px 22px; }
-    .wk-photo { width: 132px; }
+    .wk-photo { width: 160px; }
   }
   @media (max-width: 759px) {
-    .wk-hero { height: calc(820px * var(--s, 1)); }
-    .wk-art { height: calc(980px * var(--s, 1)); }
-    .wk-copy { left: 18px; right: 18px; width: auto; top: 96px; align-items: center; text-align: center; gap: 14px; }
-    .wk-pill { letter-spacing: var(--tracking-caps); }
-    .wk-h1 { text-wrap: balance; font-family: var(--font-display); font-size: var(--text-display-xl); font-weight: 300; text-transform: uppercase; }
-    .wk-ctas { justify-content: center; gap: 10px; }
-    .wk-pause { right: 20px; bottom: calc(180px * var(--s, 1) + 20px); }
-    .wk-edge img { height: calc(100px * var(--s, 1)); }
-    .wk-paper { margin-top: calc(-8px * var(--s, 1)); }
-    .wk-intro { gap: var(--space-5); padding-bottom: 56px; }
-    .wk-lately { font-size: var(--text-body-l); padding-top: 20px; }
-    .wk-work { padding-top: 56px; padding-bottom: 72px; gap: 28px; }
-    .w-row { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; row-gap: 8px; }
+    .wk-work { padding-top: 56px; padding-bottom: 40px; gap: 28px; }
+    .w-row { grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-4); padding-block: 18px; }
     .w-n { display: none; }
-    .w-tags { grid-column: 2; justify-content: flex-start; }
-    .w-tag { padding: 4px 10px; letter-spacing: var(--tracking-caps); }
-    .w-thumb { width: 48px; height: 48px; grid-row: span 2; align-self: start; }
-    .wk-cards { gap: 22px var(--space-4); padding-top: var(--space-2); }
-    .tk { min-height: 0; padding: var(--space-4); gap: var(--space-3); }
-    .tk-ic { width: 40px; height: 40px; border-radius: var(--radius-md); }
-    .wk-notes { padding-top: 72px; padding-bottom: 72px; }
-    .wk-notes .wk-head .btn { min-height: 44px; }
-    .post { padding: 12px 12px 16px; gap: 14px; }
-    .post-img { height: 220px; }
-    .post--lead .post-t { font-size: var(--text-title); }
-    .post-go { width: 44px; height: 44px; }
+    .w-thumb { width: 72px; height: 104px; }
+    .w-thumb--ph span { width: 52px; height: 104px; }
+    .w-name { font-size: var(--text-step); }
+    .w-res { font-size: var(--text-small); }
+    .wk-split { padding-top: 56px; }
+    .tk-list { grid-template-columns: 1fr; }
+    .wk-wave .wave-d { display: none; }
+    .wk-wave .wave-m { display: block; }
+    .wave-t--m { font-size: var(--text-small); }
+    .wk-notes { padding-bottom: 72px; }
     .wk-about-wrap { padding-bottom: 72px; }
     .hide-sm { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .wk-marq-in { animation: none; } }
 </style>

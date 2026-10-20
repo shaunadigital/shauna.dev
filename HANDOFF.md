@@ -1,5 +1,5 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
-updated 2026-10-19, end of session (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
+updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
 
 ## Pick up here (next session)
 - Anthropic application (Product Designer, Design Systems): brief is on the Mac at
@@ -13,6 +13,20 @@ updated 2026-10-19, end of session (eval + "Design Systems That AI Follows" live
 - Re-running the eval: see eval/README.md. Runs use the Max plan from a cloud session (claude -p, sonnet,
   xargs -P 6); a round of fifty component builds takes under four minutes. Scoring needs Playwright launched with the HTTPS proxy.
 - shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
+
+## 2026-10-20 (later): New homepage (LIVE)
+- Built from canvas CRouzXr7KHiGQ6yNnwELaD, page "shauna.dev homepage · live vs new", board "NEW · THE FULL PAGE" (Shauna approved).
+- Hero: the enamel pins (src/components/v2/PinsHero.astro, ported from shauna.digital's HeroGlass onto this site's tokens).
+  Zigzag headline "Product / designer + / developer." Pins are case studies, notes and projects (src/data/pins.ts, two pins
+  each, contact pins open "Say hello"). Art in public/images/pins/ (copied from shauna.digital, drawn by its scripts/pins).
+  The normal SiteHeader sits above the card (nav, X-ray, theme, Work With Me), not over it.
+- New tokens: color felt-light, felt, felt-deep, pin-shadow (dusk overrides), contrast pairs on felt, and type "pins"
+  (the headline only). matter-js added as a dependency.
+- Sections: intro removed (its statement is the hero lead); Selected work rows have a tall thumbnail (phone screens for
+  rescue and outreach) and one real result each, hover preview kept; Toolkit is a short list (cards and icons gone);
+  the black marquee is now a wave line (SVG textPath); Notes is a quiet list of the 3 latest posts; About unchanged.
+- The Waikīkī painting homepage is in git history; WaikikiArt.astro and its images remain unused for now.
+- NEEDS SHAUNA'S OK: CLAUDE.md "Structure" still describes the Waikīkī homepage. Update it when she approves.
 
 ## 2026-10-20: "Design Systems That AI Follows" (LIVE)
 - /work/ui-checks rewritten as "Design Systems That AI Follows" (URL kept). Story: many teams using AI on one
