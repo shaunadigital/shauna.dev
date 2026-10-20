@@ -54,7 +54,7 @@ Every build runs a script that reads the finished pages and the styles behind th
 4. An image has no alt text, or a control has no label.
 5. Something that isn't a link or button moves on hover.
 
-I wrote these after catching the same mistakes more than once. A rule I have to remember is a rule I'll eventually break. A rule the build enforces is just how the site works. The full story is in the [UI Checks case study](/work/ui-checks/).
+I wrote these after catching the same mistakes more than once. A rule I have to remember is a rule I'll eventually break. A rule the build enforces is just how the site works. The full story is in the case study [Design Systems That AI Follows](/work/ui-checks/).
 
 ---
 

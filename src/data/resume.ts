@@ -21,7 +21,7 @@ export const resume = {
   bring: [
     ['Design systems, foundations to components', 'tokens, theming, shared components, and a single-source rule for every vocabulary that appears on more than one screen.'],
     ['Accessibility built in', 'accent colors chosen so small text holds WCAG AA contrast, and motion that respects reduced-motion settings.'],
-    ['Evals and automated checks for UI quality', 'build checks for contrast, tokens, button language, labels, and motion; an eval of 200 fresh Claude builds that measures whether Claude uses the system correctly; and an audit script that drove one app’s design debt down batch by batch.'],
+    ['Evals and automated checks for UI quality', 'build checks for contrast, tokens, button language, labels, and motion; an eval of fresh Claude builds, from single components to a 12-screen app, that measures whether Claude uses the system correctly; and an audit script that drove one app’s design debt down batch by batch.'],
     ['Expressive layer as system', 'an original icon set shared across map pins, filters, and lists; brand art direction applied through reusable components, not one-offs.'],
     ['Prototype in code and ship', 'changes land in the shared system alongside the product, using Claude Code in my own practice.'],
   ],
@@ -56,7 +56,7 @@ export const resume = {
       {
         name: 'shauna.dev',
         href: 'https://shauna.dev',
-        text: ': this portfolio is itself a working design system. One token file generates every color, type, space, and motion value; a written rule set guides every change; and an automated check fails the build if text contrast, tokens, button language, alt text, or motion drift. I tested it on 200 fresh Claude Code builds of five components: 4 of 50 passed from brand notes alone, and 50 of 50 with the system, after two rules written from the failures.',
+        text: ': this portfolio is itself a working design system. One token file generates every color, type, space, and motion value; a written rule set guides every change; and an automated check fails the build if text contrast, tokens, button language, alt text, or motion drift. I tested it on a 12-screen app built by fresh Claude Code sessions in four teams’ wording: button styles fell from 32 with brand notes to 7 with the tested system, and all 24 of its screens passed, after rules written from each failed test.',
       },
       {
         name: 'Commercial Shopify theme system',

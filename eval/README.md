@@ -1,4 +1,4 @@
-# UI Checks eval: does Claude use the design system correctly?
+# Design Systems That AI Follows eval: does Claude use the design system correctly?
 
 Run on 2026-10-19 for the UI Checks case study (/work/ui-checks). Every number on that page comes from this folder.
 
@@ -69,3 +69,25 @@ overlays mixed copy with design, so the controlled run replaced it on the site. 
 ## Cost and time
 
 350 sessions in all (including the free-copy run), median about 28 seconds each, about $26 at API list prices (run on a Max plan).
+
+## Added Oct 19 to 20: the standard format and the whole-product test
+
+- **`open-spec`** group: the same values written as a standard DESIGN.md (no tokens file). Components: 40/50, the same
+  as v1 (every sidebar failed the user-content Title Case rule). The motion check was changed to judge actual
+  durations (120/180/320ms) so this group was not failed for not using token names; other groups were unchanged.
+- **Whole-product test** (`screens.json`, `teams.json`, `run-team.sh`, `inventory.mjs`): twelve screens of a made-up
+  workspace app, Harbor. Each screen built by its own fresh session, two builds per screen per group, with the
+  requests written four ways (platform team, PM, designer, engineer). `suite-same-wording/` is the control with one
+  wording. `inventory.mjs` counts distinct button, field, text colour, background, corner and font-size styles.
+- **`with-v4`**: v3 plus a Screens section (one page layout, one form-field style, three button kinds at one size),
+  written after v3 and the standard format both drifted at suite scale.
+
+| Group (different wording) | Screens passed | Buttons | Fields | Text colours | Corners |
+|---|---|---|---|---|---|
+| Brand notes | 0/24 | 32 | 14 | 12 | 12 |
+| Standard DESIGN.md | 22/24 | 16 | 9 | 4 | 6 |
+| My system v3 | 22/24 | 21 | 11 | 4 | 6 |
+| My system v4 | 24/24 | 7 | 2 | 4 | 5 |
+
+Scope: one model (Sonnet 5.5), one day, two builds per screen per group, and a checker corrected twice (motion
+durations, "as" and friends in the Title Case small words). Treat it as a working result.

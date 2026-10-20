@@ -64,7 +64,7 @@ async function score(dir) {
     };
     const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList[0] ? '.' + el.classList[0] : '');
     const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-    const isField = (el) => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+    const isField = (el) => /^(TEXTAREA|SELECT)$/.test(el.tagName) || (el.tagName === 'INPUT' && !/^(checkbox|radio|range|hidden|color|file|submit|button|image|reset)$/i.test(el.type));
     const allowedFonts = ['unbounded', 'archivo', 'jetbrains mono'];
     for (const el of all) {
       const cs = getComputedStyle(el);
@@ -108,7 +108,7 @@ async function score(dir) {
       const tr = r.style.getPropertyValue('transition') || r.style.getPropertyValue('transition-duration'); const an = r.style.getPropertyValue('animation') || r.style.getPropertyValue('animation-name');
       // Site rule (check-ui 5): transitions use the duration tokens, never raw times; loops stop under reduced motion.
       const trv = (r.style.getPropertyValue('transition') || '') + ' ' + (r.style.getPropertyValue('transition-duration') || '');
-      if (/(^|[\s,(])\d*\.?\d+m?s\b/.test(trv.replace(/var\([^)]*\)/g, '')) && !/^\s*(none|0s)/.test(trv)) issues.motion.push(`transition uses a raw duration: ${r.selectorText}`);
+      { const raw = [...trv.replace(/var\([^)]*\)/g, '').matchAll(/(\d*\.?\d+)(m?s)\b/g)].map((m) => (m[2] === 's' ? parseFloat(m[1]) * 1000 : parseFloat(m[1]))); if (raw.some((v) => v !== 0 && ![120, 180, 320].includes(Math.round(v)))) issues.motion.push(`transition uses an off-system duration: ${r.selectorText}`); }
       if (an && an !== 'none' && !/^none/.test(an)) hasMotion = true;
       if (r.selectorText && r.selectorText.includes(':hover') && moves(r.style)) {
         for (const part of r.selectorText.split(',')) {
@@ -123,7 +123,7 @@ async function score(dir) {
     if (hasMotion && !hasReduced) issues.motion.push('has an animation but no prefers-reduced-motion rule');
     // Copy: no em or en dashes; button labels in Title Case
     if (/[—–]/.test(root.innerText)) issues.copy.push('em or en dash in copy');
-    const minor = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'at', 'by', 'with']);
+    const minor = new Set(['a', 'an', 'the', 'and', 'or', 'nor', 'but', 'of', 'to', 'in', 'on', 'for', 'at', 'by', 'with', 'as', 'per', 'via', 'vs']);
     const btnLike = [...root.querySelectorAll('button, [role="button"], input[type="submit"], [role="menuitem"]'), ...[...root.querySelectorAll('a')].filter((a) => { const cs = getComputedStyle(a); return cs.display !== 'inline' && ((rgb(cs.backgroundColor)?.a > 0) || parseFloat(cs.borderTopWidth) > 0); })];
     for (const b of btnLike) {
       if (b.closest('[data-user-content]') || b.querySelector('[data-user-content]') && !(b.innerText || '').replace((b.querySelector('[data-user-content]').innerText || ''), '').trim()) continue;

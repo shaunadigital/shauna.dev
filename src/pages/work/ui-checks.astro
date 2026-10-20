@@ -1,6 +1,7 @@
 ---
 /**
- * Case study 01: turning design-system rules into automated UI checks, then testing them on Claude.
+ * Case study 01: Design Systems That AI Follows. The checks (2026-10-06) and the eval (2026-10-19):
+ * a 12-screen app built by fresh Claude sessions in four teams' wording, three groups, scored by the same checks.
  * Built on the case study template (src/components/v2/case/), 2026-10-18. Every terminal block is a
  * real run, saved in src/data/check-runs/. The cards were built by fresh Claude sessions that saw
  * only DESIGN.md. The "Book a Working Session" offer on the card was invented for the test.
@@ -10,26 +11,24 @@
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
 import NumberedList from '../../components/v2/case/NumberedList.astro';
-import CodeRuns from '../../components/v2/case/CodeRuns.astro';
-import Annotated from '../../components/v2/case/Annotated.astro';
 import Decisions from '../../components/v2/case/Decisions.astro';
 import A11yStrip from '../../components/v2/case/A11yStrip.astro';
-import Term from '../../components/v2/case/Term.astro';
 import { checks } from '../../data/checks';
-import runFirst from '../../data/check-runs/run-first.txt?raw';
-import runHover from '../../data/check-runs/run-hover.txt?raw';
-import run2 from '../../data/check-runs/run2.txt?raw';
 import tokens from '../../../tokens/tokens.json';
 
 const typeCount = Object.keys(tokens.type).filter((k) => !k.startsWith('$')).length;
-// The eval (2026-10-19): 150 fresh Claude sessions, scored by the same checks. Source of every number: eval/results.json.
+// The eval (2026-10-19). Every number comes from eval/results.json; every build is saved under eval/.
 import evalData from '../../../eval/results.json';
-const comps = [
-  { k: 'card', name: 'Card' }, { k: 'dialog', name: 'Dialog' }, { k: 'menu', name: 'Menu' },
-  { k: 'sidebar', name: 'Sidebar' }, { k: 'composer', name: 'Chat composer' },
+const S = evalData.suite;
+const groups = [
+  { k: 'without', label: 'Brand Notes', short: 'Notes', img: 'wall-notes', alt: 'Twelve Harbor screens built from brand notes: button shapes, colours and corners change from screen to screen' },
+  { k: 'open-spec', label: 'Standard DESIGN.md', short: 'Standard', img: 'wall-standard', alt: 'The same twelve screens built from a standard DESIGN.md: colour and type hold, buttons and layouts still vary' },
+  { k: 'with-v4', label: 'My Tested System', short: 'Tested', img: 'wall-tested', alt: 'The same twelve screens built with my tested system: one product, one button style family, one page layout' },
 ];
-const R = evalData.results;
-const total = (g) => comps.reduce((n, c) => n + R[g][c.k], 0);
+const inv = (g) => [
+  [`${S[g].passed} / ${S[g].of}`, 'screens passed'], [S[g].buttons, 'button styles'], [S[g].fields, 'field styles'],
+  [S[g].textColors, 'text colours'], [S[g].corners, 'corner styles'],
+];
 const rules = [
   'Text contrast 4.5:1 or more, day and dusk',
   'Colour, type and spacing come from tokens',
@@ -40,132 +39,113 @@ const rules = [
 ];
 ---
 <CaseStudy
-  title="Can a design system check itself?"
-  description="How I turned my design system rules into checks that run on every build, then tested them on 200 fresh Claude builds. From brand notes alone, 4 of 50 passed. With the system, all 50 did, and each failure along the way became a new rule."
+  title="Design systems that AI follows"
+  description="When many teams use AI to build one product, the product drifts. I wrote a design system Claude can follow, tested it on 72 screens built by fresh Claude sessions, and fixed it until it held."
   n="01"
-  kind="Case study · Quality"
-  line="I write my rules for people and for Claude. Then they become part of the build, so if a page breaks one, the site won’t build. It doesn’t matter who wrote the page."
+  kind="Case study · Design systems and evals"
+  line="When many teams use AI to build one product, the product drifts. I wrote a design system Claude can follow, tested it on 72 screens built by fresh Claude sessions, and fixed it until it held."
   facts={[
-    { k: 'Role', v: 'Rules, checks and the fixes' },
-    { k: 'Shipped', v: 'Checks Oct 6, 2026. Eval Oct 19' },
-    { k: 'Where', v: 'shauna.dev and the rescue admin app' },
+    { k: 'Role', v: 'The system, the tests and the fixes' },
+    { k: 'When', v: 'Checks Oct 6, 2026. Eval Oct 19' },
+    { k: 'Where', v: 'shauna.dev, plus a test app built for the eval' },
     { k: 'Status', v: 'Checks run on every build' },
   ]}
   tags={['Design systems', 'Evals', 'Accessibility']}
   results={[
-    { v: `32 → ${typeCount}`, label: 'font sizes on this site, now each one a token' },
-    { v: String(checks.length), label: 'checks that fail the build, for people and for Claude' },
-    { v: `${total('with-v2')}/50`, label: `fresh Claude builds passed every check with the system. From brand notes alone, ${total('without')} did` },
+    { v: `${S.without.buttons} → ${S['with-v4'].buttons}`, label: 'button styles across one product, from brand notes to the tested system' },
+    { v: `${S['with-v4'].passed} / ${S['with-v4'].of}`, label: 'screens passed every check with the tested system' },
+    { v: '5 rules', label: 'added to the system, each one written after a test failed' },
   ]}
   system={`The system · 1 token file · ${typeCount} type sizes · 2 themes · ${checks.length} checks`}
   next={{ n: '02', name: 'Rescue platform', href: '/work/rescue-platform/' }}
 >
   <div slot="hero" class="hero-art">
-    <Term run={run2} label="Check output: the first card now fails with eight problems" class="hero-term" />
-    <img class="hero-card" src="/images/v2/checks/claude-card-run3.jpg" width="960" height="912" alt="The second card Claude built: the same content on type tokens, with no hover lift" decoding="async" />
+    <img class="hero-walls" src="/images/v2/eval/header-walls.webp" width="2000" height="585" alt="Twelve screens of one app built by separate Claude sessions: from brand notes on the left, with the tested design system on the right" decoding="async" />
   </div>
+
+  <CaseSection id="fifty" title="One product, not fifty." layout="side">
+    <div class="prose">
+      <p>Large companies are starting to use AI to build interfaces across many teams at once. Each team writes its own requests, and each request starts a fresh session that remembers nothing from the last one. Small differences add up: another button style here, another grey there. Someone has to clean that up later, and at AI speed it piles up fast.</p>
+      <blockquote class="quote">“If speed is valued over efficiency, design debt can scale just as quickly as design output.” <cite>Alex Chaly, CTO at Shakuro, in <a class="text-link" href="https://news.designrush.com/new-figma-ai-agent-challenges-design-system-consistency">DesignRush</a></cite></blockquote>
+      <p>AI follows only the standards that are written down. So I wanted to know two things: how far apart the results get when many teams build one product, and what it takes for a design system to hold them together.</p>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="card" title="It started with one card." layout="side">
+    <div class="prose">
+      <p>I gave a fresh Claude session my design rules and asked for a booking card. It passed every automated check on my site. On review, every font size had been typed in by hand, and the whole card lifted on hover as if it were a link. The problem was in my rules, not in Claude, so I fixed the rules. That made me want to test the system properly, at the scale where it matters.</p>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="test" title="The test." tone="band" layout="side">
+    <div class="prose">
+      <p>I made up a workspace app called Harbor and listed twelve screens a real company would have, from sign-in and a requests table to billing, approvals and an audit log. Each screen was built by its own fresh Claude session, the way a different team would build it.</p>
+      <p>The requests were written four different ways, the way a platform team, a product manager, a designer and an engineer would each ask. The content stayed the same, so only the design could vary. The same automated checks scored every screen, and I counted every distinct button, field, colour and corner style across each version of the app.</p>
+      <ul class="groups">
+        <li><strong>Brand notes.</strong> Three lines with the brand colours and fonts. This is what most people paste into AI.</li>
+        <li><strong>A standard DESIGN.md.</strong> The same values, written in the open format many AI tools read.</li>
+        <li><strong>My system.</strong> My DESIGN.md and token file, tested and fixed.</li>
+      </ul>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="results" title="What happened.">
+    <div class="wl" id="wl" data-state="without">
+      <div class="wl-bar">
+        <div class="seg" role="group" aria-label="Which version of the app" data-toggle="wl">
+          {groups.map((g, i) => <button type="button" data-value={g.k} aria-pressed={String(i === 0)}><span class="lg">{g.label}</span><span class="sm">{g.short}</span></button>)}
+        </div>
+      </div>
+      <div class="wl-stack">
+        {groups.map((g) => <img class={`is-${g.k}`} src={`/images/v2/eval/${g.img}.webp`} width="1680" height="964" alt={g.alt} loading="lazy" decoding="async" />)}
+      </div>
+      {groups.map((g) => (
+        <ul class={`wl-inv st st-${g.k}`}>
+          {inv(g.k).map(([v, l]) => <li><span class="wl-v">{v}</span><span class="wl-l">{l}</span></li>)}
+        </ul>
+      ))}
+      <p class="wl-note">With brand notes, the app came apart as soon as different teams worded their requests differently. With either written system, colour and type held steady. But both written systems still let buttons, fields and page layouts drift, my own included, until I tested it at this scale.</p>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="loop" title="Testing found the gaps. The system got the fixes." layout="side">
+    <div class="prose">
+      <p>Before this test, my system scored no better than the standard format: {S['with-v3'].passed} of {S['with-v3'].of} screens, and {S['with-v3'].buttons} button styles. The screens showed why. Some sat on white and some on pale blue, widths changed from screen to screen, and every team got a slightly different button.</p>
+      <p>I wrote three short rules: one page layout, one form-field style, and three kinds of button at one size. Then I ran the screens again. All {S['with-v4'].passed} passed, button styles dropped from {S['with-v3'].buttons} to {S['with-v4'].buttons}, and field styles from {S['with-v3'].fields} to {S['with-v4'].fields}.</p>
+      <p>The earlier rounds on single components worked the same way. When every sidebar failed because chat titles sat inside buttons, I added a rule for text that people write themselves. When builds kept coming out at different sizes, I added the size of each component. Every rule in the system now came from a test that failed.</p>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="why" title="Why it matters to a large team." tone="band">
+    <div class="why">
+      <div class="prose">
+        <p><strong>One product.</strong> Seven button styles across twelve screens is a product. Thirty-two is design debt.</p>
+        <p><strong>Accessibility at scale.</strong> The brand-notes screens included buttons too small to tap. Since June 2025, the European Accessibility Act has made that a legal risk for consumer products sold in the EU, and AI can repeat one mistake across hundreds of screens in a day.</p>
+        <p><strong>Proof without reviewing every screen.</strong> The checks run on every build, and the eval reruns in minutes, so the standard is measured rather than hoped for.</p>
+        <p><strong>Rebrands.</strong> I swapped the brand’s token values on real builds from the test. All ten cards built with the system followed the new brand. None of the ten built from brand notes changed.</p>
+      </div>
+      <figure class="why-fig">
+        <img src="/images/v2/ui-checks-rebrand-home.webp" width="1400" height="965" alt="Two cards from the test after a brand change: the brand-notes card stays white and blue, the system card follows the new dark brand" loading="lazy" decoding="async" />
+        <figcaption class="meta">After a brand change: brand notes, left, and the system, right</figcaption>
+      </figure>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="how" title="How it works." layout="side">
+    <div class="prose">
+      <p>The rules live in one file, DESIGN.md, written for people and for Claude. The values live in tokens. A script checks every build for type, colour, corners, contrast, labels, touch targets, hover and button text, and the build fails if any of them breaks. The eval runs fresh Claude sessions against the system and scores them with the same checks. One round of fifty builds takes under four minutes.</p>
+      <p class="scope">Scope: Claude Sonnet 5.5 in Claude Code, a clean session for every build, run on Oct 19, 2026, two builds per screen per group. One model and one day, so treat it as a working result. I corrected my own checker twice when it was wrong, and every score here uses the final version. All 72 screens from this test, and the earlier component rounds, are saved with this site’s code.</p>
+    </div>
+  </CaseSection>
 
   <CaseSection id="rules" title="Six rules a machine can hold me to." lede="Each rule is written in plain words in DESIGN.md, and again as a script that runs after every build." layout="side">
     <NumberedList items={rules} />
   </CaseSection>
 
-  <CaseSection id="runs" title="It stops me, too." lede="These are real runs from building this site. A failure isn’t always a bug. Sometimes it’s a decision someone has to make, and then write down." tone="band">
-    <CodeRuns runs={[
-      { run: runFirst, label: 'Check output: three files used the old accent as text', title: 'The first run failed.', text: 'The logo mark and the little arrows used the old accent, which was too light for text. They’re graphics, and graphics only need 3:1, so I marked them as an exception in the code.' },
-      { run: runHover, label: 'Check output: icon tiles on the System page moved on hover', title: 'A new rule caught old work.', text: 'As soon as the hover rule existed, it caught icon tiles on my own System page. They lifted when you pointed at them, but you couldn’t click them.' },
-    ]} />
-  </CaseSection>
 
-  <CaseSection id="claude" title="What happens when Claude uses the system?" lede="I gave a fresh Claude session only DESIGN.md and asked for a “Book a session” card. Every check passed. I reviewed it anyway.">
-    <Annotated
-      img="/images/v2/checks/claude-card-run1.jpg" w={880} h={852}
-      alt="The first card Claude built: a label, heading, price, list, icon and two buttons"
-      caption="Run 1: the card that passed every check. The offer is made up for the test."
-      items={[
-        { t: 'Every font size typed by hand.', d: 'The rules named seven sizes but never made them tokens, so nothing could check them. The site itself had 32 sizes across 108 declarations.', marker: { x: 86, y: 21 } },
-        { t: 'The whole card lifted on hover,', d: 'which promised a click it couldn’t keep. No rule covered that.', marker: { x: 95, y: 5 } },
-        { t: 'I fixed the system, not the card.', d: `I made every size a token (${typeCount} now) and added a hover rule, and the build enforces both. A new session got the same request and passed everything.`, marker: false },
-      ]}
-    />
-  </CaseSection>
 
-  <CaseSection id="eval" title="Then I ran it 200 times." lede="I asked fresh Claude sessions for five components, ten times each, in four groups: three lines of brand notes, then three versions of my DESIGN.md and tokens. The same checks scored every build." tone="band">
-    <div class="ev">
-      <div class="ev-tw">
-      <p class="meta" id="ev-cap">Builds that passed every check, out of 10</p>
-      <div class="ev-scroll"><table class="ev-table" aria-describedby="ev-cap">
-        <thead><tr><th scope="col">Component</th><th scope="col"><span class="lg">Brand notes only</span><span class="sm">Notes</span></th><th scope="col"><span class="lg">System </span>v1</th><th scope="col"><span class="lg">System </span>v2</th><th scope="col"><span class="lg">System </span>v3</th></tr></thead>
-        <tbody>
-          {comps.map((c) => (
-            <tr><th scope="row">{c.name}</th><td>{R.without[c.k]}</td><td class:list={[R.with[c.k] < 10 && 'ev-low']}>{R.with[c.k]}</td><td>{R['with-v2'][c.k]}</td><td>{R['with-v3'][c.k]}</td></tr>
-          ))}
-        </tbody>
-        <tfoot><tr><th scope="row">Out of 50</th><td>{total('without')}</td><td>{total('with')}</td><td>{total('with-v2')}</td><td>{total('with-v3')}</td></tr></tfoot>
-      </table></div>
-      </div>
 
-      <div class="ev-ov" id="ev-ov" data-state="without">
-        <div class="ev-bar">
-          <div class="seg" role="group" aria-label="Show builds" data-toggle="ev-ov">
-            <button type="button" data-value="without" aria-pressed="true"><span class="lg">Brand Notes Only</span><span class="sm">Notes</span></button>
-            <button type="button" data-value="with" aria-pressed="false"><span class="lg">Tokens and Rules</span><span class="sm">Rules</span></button>
-            <button type="button" data-value="v3" aria-pressed="false"><span class="lg">Plus Component Specs</span><span class="sm">Specs</span></button>
-          </div>
-          <p class="ev-total" aria-live="polite"><strong><span class="st st-without">{total('without')}</span><span class="st st-with">{total('with-v2')}</span><span class="st st-v3">{total('with-v3')}</span> / 50</strong> <span class="lg">builds passed every check</span><span class="sm">passed</span></p>
-        </div>
-        <p class="ev-intro">Each picture is ten builds of one component, stacked see-through. Where they agree, it looks sharp. Where they drift, it blurs.</p>
-        <ul class="ev-grid">
-          {comps.map((c) => (
-            <li class={`ev-${c.k}`}>
-              <div class="ev-tile-h">
-                <span class="ev-name">{c.name}</span>
-                <span class="ev-count st st-without" data-ok={String(R.without[c.k] === 10)}>{R.without[c.k]} / 10</span>
-                <span class="ev-count st st-with" data-ok={String(R['with-v2'][c.k] === 10)}>{R['with-v2'][c.k]} / 10</span>
-                <span class="ev-count st st-v3" data-ok={String(R['with-v3'][c.k] === 10)}>{R['with-v3'][c.k]} / 10</span>
-              </div>
-              <div class="ev-stack">
-                <img class="is-without" src={`/images/v2/eval/overlay-${c.k}-without.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds from brand notes only, stacked: sizes, corners and colours differ, so the layers blur`} loading="lazy" decoding="async" />
-                <img class="is-with" src={`/images/v2/eval/overlay-${c.k}-with.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with tokens and rules (v2), stacked: type, colour and corners line up, sizes still drift`} loading="lazy" decoding="async" />
-                <img class="is-v3" src={`/images/v2/eval/overlay-${c.k}-v3.webp`} width={evalData.sizes[c.k][0]} height={evalData.sizes[c.k][1]} alt={`Ten ${c.name.toLowerCase()} builds with component specs (v3), stacked: the layers line up almost exactly`} loading="lazy" decoding="async" />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p class="ev-note">Tokens and rules made type, colour and corners consistent, but widths and spacing still drifted, because my rules didn’t describe the components themselves. Version 3 adds a short Components section with the size and spacing of each one, all in tokens. Every build still passed, and now the stacks line up.</p>
-      </div>
-      <p class="ev-method muted">Claude Sonnet 5.5 in Claude Code, a clean session for every build with no settings or memory, the same prompt and the same copy for every group. Scored on Oct 19, 2026. All 200 builds and their scores are saved with this site’s code.</p>
-    </div>
-  </CaseSection>
 
-  <CaseSection id="gap" title="The sidebar found a gap in my rules." layout="side">
-    <div class="gap">
-      <p>With the system, 40 of 50 builds passed. All ten failures were sidebars, for the same reason. The chat titles sit inside buttons, and my rules said button labels use Title Case. Claude kept “Q3 budget review” the way the person typed it, which is right for a chat title, and the check flagged it. My rules didn’t say what happens to text a person wrote.</p>
-      <p>So I wrote one new rule, below, and ran all fifty again. Every sidebar used the new marker, and all 50 builds passed. The rule is in DESIGN.md now, and check:ui reads the marker.</p>
-      <pre class="gap-rule"><code>Title Case is for labels the interface writes: buttons, menu items, tabs.
-Text a person wrote (chat titles, file names) keeps the case they typed.
-Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre>
-    </div>
-  </CaseSection>
-
-  <CaseSection id="rebrand" title="Then I changed the brand." lede="I swapped the token values on real builds from the test. All ten system cards followed the new brand. None of the ten brand-notes cards changed." tone="band">
-    <div class="rb" id="rb" data-state="original">
-      <div class="seg" role="group" aria-label="Brand" data-toggle="rb">
-        <button type="button" data-value="original" aria-pressed="true">Original Brand</button>
-        <button type="button" data-value="new" aria-pressed="false">New Brand</button>
-      </div>
-      <div class="rb-pair">
-        {[['without', 'Brand notes only', 'values typed by hand'], ['with', 'With the system', 'values from tokens']].map(([k, label, how]) => (
-          <figure>
-            <div class="ev-stack">
-              <img class="is-original" src={`/images/v2/eval/rebrand-${k}-original.webp`} width="960" height="1360" alt={`${label}: the booking card in the original brand, white with a blue accent`} loading="lazy" decoding="async" />
-              <img class="is-new" src={`/images/v2/eval/rebrand-${k}-new.webp`} width="960" height="1360" alt={k === 'with' ? 'With the system: the same card in the new brand, dark with a coral accent, a serif title and square corners' : 'Brand notes only: the same card after the brand change, still white and blue on the new dark page'} loading="lazy" decoding="async" />
-            </div>
-            <figcaption><strong>{label}</strong> <span class="muted">· {how}</span></figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </CaseSection>
 
   <CaseSection id="calls" title="Two calls the checks forced.">
     <Decisions items={[
@@ -191,79 +171,49 @@ Mark it with data-user-content, so check:ui knows to leave it alone.</code></pre
 </CaseStudy>
 
 <style>
-  .hero-art { position: absolute; inset: 0; }
-  .hero-art :global(.hero-term) { position: absolute; left: 7%; top: 13%; width: 52%; box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.6); transform: rotate(-1.5deg); }
-  .hero-card { position: absolute; right: 7%; top: 16%; width: 30%; height: auto; border-radius: 14px; background: var(--card); box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.55), 6px -6px 0 0 var(--accent); transform: rotate(2deg); }
-  .ev { display: flex; flex-direction: column; gap: var(--space-7); }
-  .ev-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius-card); overflow: hidden; font-size: var(--text-body); }
-  .ev-scroll { overflow-x: auto; border-radius: var(--radius-card); }
-  .ev-tw { display: flex; flex-direction: column; gap: var(--space-3); }
-  .ev-table th, .ev-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--line-soft); }
-  .ev-table thead th { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
-  .ev-table td { font-variant-numeric: tabular-nums; }
-  .ev-table tfoot th, .ev-table tfoot td { font-weight: 600; border-bottom: 0; }
-  .ev-low { color: var(--accent-text); font-weight: 600; }
-  .ev-ov { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6); border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--line-soft); }
-  .ev-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); background: var(--card); }
-  .ev-total { font-size: var(--text-body); color: var(--muted); }
-  .ev-total strong { font-family: var(--font-hero); font-weight: 300; font-size: var(--text-hero); color: var(--ink); margin-right: var(--space-2); }
-  .ev-intro { font-size: var(--text-body); color: var(--muted); }
-  .st { display: none; }
-  [data-state='without'] .st-without, [data-state='with'] .st-with, [data-state='v3'] .st-v3 { display: inline; }
-  .ev-tile-h { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-  .ev-name { font-size: var(--text-body); font-weight: 600; }
-  .ev-count { padding: 2px 10px; border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--sand); color: var(--ink); }
-  .ev-count[data-ok='true'] { background: var(--accent-tint); color: var(--accent-text); }
-  .sm { display: none; }
-  .seg { align-self: flex-start; display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--line-soft); }
+  .hero-art { position: absolute; inset: 0; display: grid; place-items: center; padding: 6%; }
+  .hero-walls { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 40px 80px -36px rgba(var(--shadow-rgb), 0.55); }
+  .prose { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; max-width: 720px; }
+  .quote { margin: 0; padding-left: var(--space-5); border-left: 3px solid var(--accent); font-size: var(--text-lead); line-height: 1.5; }
+  .quote cite { display: block; margin-top: var(--space-2); font-style: normal; font-size: var(--text-small); color: var(--muted); }
+  .groups { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+  .groups li { padding: var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--line-soft); }
+  .wl { display: flex; flex-direction: column; gap: var(--space-5); }
+  .wl-bar { display: flex; background: var(--paper); }
+  .seg { display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--sand); border: 1px solid var(--line-soft); }
   .seg button { min-height: 44px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; cursor: pointer; transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
   .seg button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
-  .ev-grid { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
-  .ev-grid li { grid-column: span 2; display: flex; flex-direction: column; gap: var(--space-3); }
-  .ev-grid .ev-composer { grid-column: span 4; }
-  .ev-stack { display: grid; border-radius: var(--radius-md); overflow: hidden; background: var(--white); border: 1px solid var(--line-soft); }
-  .ev-stack img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity var(--dur-slow) var(--ease); }
-  .ev-stack img { opacity: 0; }
-  [data-state='without'] .is-without, [data-state='with'] .is-with, [data-state='v3'] .is-v3, [data-state='original'] .is-original, [data-state='new'] .is-new { opacity: 1; }
-  .ev-note { max-width: 760px; font-size: var(--text-body-l); line-height: 1.6; }
-  .ev-method { max-width: 760px; font-size: var(--text-small); line-height: 1.6; }
-  .gap { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
-  .gap-rule { margin-top: var(--space-3); padding: var(--space-5); border-radius: var(--radius-card); background: var(--deep); color: var(--term-text); font-family: var(--font-mono); font-size: var(--text-small); line-height: 1.7; white-space: pre-wrap; }
-  .rb { display: flex; flex-direction: column; gap: var(--space-6); }
-  .rb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
-  .rb-pair figure { display: flex; flex-direction: column; gap: var(--space-3); }
-  .rb-pair figcaption { font-size: var(--text-body); }
+  .sm { display: none; }
+  .wl-stack { display: grid; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--line-soft); background: var(--sand); }
+  .wl-stack img { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transition: opacity var(--dur-slow) var(--ease); }
+  [data-state='without'] .is-without, [data-state='open-spec'] .is-open-spec, [data-state='with-v4'] .is-with-v4 { opacity: 1; }
+  .st { display: none; }
+  [data-state='without'] .st-without, [data-state='open-spec'] .st-open-spec, [data-state='with-v4'] .st-with-v4 { display: grid; }
+  .wl-inv { list-style: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+  .wl-inv li { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--sand); }
+  .wl-v { font-family: var(--font-hero); font-weight: 300; font-size: var(--text-statement); line-height: 1.1; }
+  .wl-l { font-size: var(--text-small); color: var(--muted); }
+  .wl-note { max-width: 760px; font-size: var(--text-body-l); line-height: 1.6; }
+  .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); align-items: start; }
+  .why-fig { display: flex; flex-direction: column; gap: var(--space-3); }
+  .why-fig img { width: 100%; height: auto; border-radius: var(--radius-card); }
+  .scope { font-size: var(--text-small); color: var(--muted); }
   .prod { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; }
   @media (max-width: 979px) {
-    .ev-grid { grid-template-columns: 1fr; }
-    .ev-ov { padding: var(--space-4); }
-    .ev-bar { padding-block: var(--space-2); }
     .lg { display: none; }
     .sm { display: inline; }
-    /* The toggles stay on screen while the pictures they change scroll under them. */
-    .ev-bar, .rb .seg { position: sticky; top: 76px; z-index: 5; }
-    .ev-bar .seg, .rb .seg { align-self: stretch; width: 100%; }
-    .rb .seg { box-shadow: 0 8px 24px -12px rgba(var(--shadow-rgb), 0.35); }
-    .ev-bar { box-shadow: 0 12px 16px -16px rgba(var(--shadow-rgb), 0.4); }
-    .ev-total strong { font-size: var(--text-lead); }
-    .ev-bar { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: var(--space-2); }
-    .ev-total { white-space: nowrap; }
-    .seg button { white-space: nowrap; }
-    .seg button { flex: 1 1 0; padding: 0 var(--space-2); }
-    .ev-grid li, .ev-grid .ev-composer { grid-column: auto; }
-    .rb-pair { gap: var(--space-3); }
-    .rb-pair figcaption { font-size: var(--text-small); }
-    .ev-table { font-size: var(--text-small); }
-    .ev-table th, .ev-table td { padding: 10px 6px; }
-    .ev-table th:first-child, .ev-table td:first-child { padding-left: 12px; }
-    .ev-table thead th { letter-spacing: var(--tracking-loose); }
-    .hero-art :global(.hero-term) { left: 6%; top: 8%; width: 88%; max-height: 62%; overflow: hidden; }
-    .hero-card { top: auto; bottom: 6%; width: 46%; }
+    /* The switch stays on screen while the picture it changes scrolls under it. */
+    .wl-bar { position: sticky; top: 76px; z-index: 5; padding-block: var(--space-2); }
+    .wl-bar .seg { width: 100%; }
+    .seg button { flex: 1 1 0; padding: 0 var(--space-2); white-space: nowrap; }
+    .wl-inv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+    .why { grid-template-columns: 1fr; gap: var(--space-6); }
+    .hero-art { padding: 5%; }
   }
 </style>
 
 <script>
-  // Two-state toggles (overlay and rebrand): aria-pressed on the buttons, data-state on the target.
+  // Toggle for the walls: aria-pressed on the buttons, data-state on the target.
   document.querySelectorAll('[data-toggle]').forEach((group) => {
     const target = document.getElementById(group.dataset.toggle);
     const buttons = group.querySelectorAll('button[data-value]');

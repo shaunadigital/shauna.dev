@@ -1,6 +1,17 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark tokens; shauna.digital tokenized)
 
+## 2026-10-20: "Design Systems That AI Follows" (LIVE)
+- /work/ui-checks rewritten as "Design Systems That AI Follows" (URL kept). Story: many teams using AI on one
+  product drift apart; brand notes vs a standard DESIGN.md vs my tested system, on a 12-screen app (Harbor),
+  built by fresh Claude sessions with four teams' wording. Numbers read from eval/results.json (`suite`):
+  brand notes 0/24 screens, 32 button styles; standard 22/24, 16; my system v4 24/24, 7 buttons, 2 field styles.
+- Sections: One product not fifty, It started with one card, The test, What happened (3-way wall toggle),
+  Testing found the gaps, Why it matters to a large team, How it works, then Six rules, Two calls, A11y, rescue link.
+- Homepage row 01, retail next link, resume text and PDF renamed to match. Blog post link text updated.
+- eval/ now holds the suite runs (suite-teams, suite-same-wording), fixtures with-v3/with-v4/open-spec, screens.json,
+  teams.json, inventory.mjs. 72 screens total.
+
 ## 2026-10-19: UI Checks eval (LIVE)
 - New: `eval/` at the repo root. 300 real Claude Code sessions (Sonnet 5.5, --safe-mode, clean folder each), scored by
   `eval/score.mjs` against DESIGN.md. Controlled run (`eval/runs/`, same copy for every build): brand notes only 4/50,
