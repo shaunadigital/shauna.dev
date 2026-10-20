@@ -19,7 +19,7 @@ Astro static site. Goal: personal brand
 ## Design system (source of truth: tokens/tokens.json + DESIGN.md)
 Updated 2026-10-18 with Shauna's approval (case study list and the end of the old system the same day, approved); homepage and header notes updated 2026-10-20 (approved). One system:
 - **v2:** every page is on `src/layouts/LayoutV2.astro` (`/`, `/system`, `/resume`, `/blog` and its posts,
-  `/work/composer` and the four case studies: `/work/ui-checks`, `/work/rescue-platform`, `/work/outreach-app`,
+  and the four case studies (the composer page was deleted 2026-10-20, Shauna): `/work/ui-checks`, `/work/rescue-platform`, `/work/outreach-app`,
   `/work/retail-brand-programs`). Every value comes from `tokens/tokens.json`;
   `scripts/tokens.mjs` generates `src/styles/tokens.css` before every build. The rules are in DESIGN.md,
   and `npm run build` runs `scripts/check-ui.mjs`, which fails the build when any page breaks them.

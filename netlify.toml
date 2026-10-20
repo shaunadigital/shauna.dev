@@ -185,3 +185,14 @@
   to = "https://shauna.digital/blog/what-a-digital-project-actually-looks-like/"
   status = 301
   force = true
+
+# The orphaned chat composer page was deleted (Shauna, 2026-10-20).
+[[redirects]]
+  from = "/work/composer/*"
+  to = "/#work"
+  status = 301
+
+[[redirects]]
+  from = "/work/composer"
+  to = "/#work"
+  status = 301

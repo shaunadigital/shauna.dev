@@ -28,7 +28,8 @@ updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Foll
   rescue and outreach) and one real result each, hover preview kept; Toolkit is a short list (cards and icons gone);
   the black marquee is now a wave line (SVG textPath); Notes is a quiet list of the 3 latest posts; About unchanged.
 - The Waikīkī painting homepage is in git history; WaikikiArt.astro and its images remain unused for now.
-- NEEDS SHAUNA'S OK: CLAUDE.md "Structure" still describes the Waikīkī homepage. Update it when she approves.
+- CLAUDE.md updated for the new homepage and header (Shauna OK'd, 2026-10-20).
+- /work/composer deleted (orphaned; Shauna, 2026-10-20). Composer.astro removed; /work/composer 301s to /#work.
 
 ## 2026-10-20: "Design Systems That AI Follows" (LIVE)
 - /work/ui-checks rewritten as "Design Systems That AI Follows" (URL kept). Story: many teams using AI on one
