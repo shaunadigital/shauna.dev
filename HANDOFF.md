@@ -1,5 +1,5 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
-updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
+updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/links rebuilt) (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
 
 ## Pick up here (next session)
 - Anthropic application (Product Designer, Design Systems): brief is on the Mac at
@@ -13,6 +13,15 @@ updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Foll
 - Re-running the eval: see eval/README.md. Runs use the Max plan from a cloud session (claude -p, sonnet,
   xargs -P 6); a round of fifty component builds takes under four minutes. Scoring needs Playwright launched with the HTTPS proxy.
 - shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
+
+## 2026-10-20 (night): Logo lockup, one spec on both sites (LIVE)
+- Brand review by a separate agent (critique, three options rendered, naming). Shauna picked option B and kept two names.
+- Spec (tokens.json "wordmark", emitted as --wordmark-*): S 1.32em of the name size, gap 0.4em, no offset, minimum name
+  14px, clear space 0.5em. `.lockup` / `.lockup-s` in v2.css; header (18px, 16 on phones) and footer (28px) use them and
+  set only size and colour. Was: header S 26px / gap 10px, footer S 1.08em / gap 0.45em.
+- New colour token mark-on-deep #9CC3EA (footer S; no dusk override, the footer is dark in both themes; it was
+  accent-line, which turns dark blue at dusk).
+- shauna.digital got the same spec (Lockup.astro), its period pulled in and teal, and a lighter footer S (#5FB3BF).
 
 ## 2026-10-20 (later): New homepage (LIVE)
 - Built from canvas CRouzXr7KHiGQ6yNnwELaD, page "shauna.dev homepage · live vs new", board "NEW · THE FULL PAGE" (Shauna approved).
@@ -90,7 +99,7 @@ updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Foll
   Old URLs aao-ecosystem, nike-retail, apple-retail 301 to the new ones; /work/[slug].astro is deleted.
 - Rescue audit re-measured 2026-10-18 with faf-app/scripts/ui-audit.sh (faf-app 68c8d5d), baseline from
   faf/UI-AUDIT.md: hex 304 -> 80, inline styles 1,901 -> 774, fontSize 679 -> 184, ghost tokens 0.
-- Wordmark: System 2 (Archivo 800 caps, wdth 112, S mark about 1.5x cap height) everywhere: solid header,
+- Wordmark: System 2 (Archivo 800 caps, wdth 112; S mark 1.32em since 2026-10-20, see the lockup note above) everywhere: solid header,
   header over the painting (white, small shadow) and footer (mark in accent-line). The script signatures
   there were retired 2026-10-18 (Shauna). Vujahday Script remains only in the About heading ("I'm Shauna.")
   and the "Notes from Waikīkī" line on the homepage.
@@ -121,8 +130,8 @@ updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Foll
   CLAUDE.md header note fixed (approved). shauna.digital got the same change the same night (shipped).
 
 ## Next (in order)
-0. Later, from the cross-site list: the shauna.digital/links page revamp (board first, plan in its README),
-   the government paperwork, CW Associates outreach.
+0. Later, from the cross-site list: the government paperwork, CW Associates outreach. (The /links revamp shipped
+   2026-10-20; see the shauna.digital README.)
 1. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
 3. Expressive layer section; Paint a theme. (Token Morph post generator shipped 2026-10-18.)
 - faf-app (not this repo): ghost-classes.py only reads design-system.css, index.css and App.css, so it

@@ -16,8 +16,8 @@ const items = [
 ---
 <header class:list={["sh", overHero && "sh--over"]} data-over={overHero ? "" : undefined}>
   <div class="sh-in">
-    <a href="/" class="sh-brand" aria-label="Shauna Arnold, home">
-      <LogoS class="sh-mark" /><span class="sh-name wordmark">Shauna Arnold</span>
+    <a href="/" class="sh-brand lockup" aria-label="Shauna Arnold, home">
+      <LogoS class="sh-mark lockup-s" /><span class="sh-name wordmark">Shauna Arnold</span>
     </a>
     <nav class="sh-nav" aria-label="Main navigation">
       {items.map((i) => (
@@ -73,10 +73,9 @@ const items = [
 <style>
   .sh { position: sticky; top: 0; z-index: 50; background: rgba(var(--paper-rgb), 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(var(--ink-rgb), 0.08); }
   .sh-in { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); height: 76px; display: flex; align-items: center; justify-content: space-between; }
-  .sh-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-  .sh-brand :global(.sh-mark) { height: 26px; width: auto; color: var(--accent); /* graphic */ }
-  /* Wordmark: System 2 (Archivo caps), chosen by Shauna 2026-10-18. Mark about 1.5x the cap height. */
-  .sh-name { font-size: var(--text-body-l); }
+  /* Logo: the shared lockup spec (.lockup in v2.css). Only the size and the S colour are set here. */
+  .sh-brand { min-height: 44px; font-size: var(--text-body-l); }
+  .sh-brand :global(.sh-mark) { color: var(--accent); /* graphic */ }
   .sh-nav { display: flex; align-items: center; gap: 24px; font-size: var(--text-small); font-weight: 500; }
   .sh-nav > a:not(.btn) { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 2px solid transparent; transition: border-color var(--dur-base) var(--ease); }
   .sh-nav > a:not(.btn):hover, .sh-nav > a[aria-current='page'] { border-color: var(--accent); }
@@ -116,8 +115,7 @@ const items = [
     .sh:not(.sh--over) { background: var(--card); }
     .sh--over.is-solid { background: var(--card); }
     .sh-in { height: 64px; }
-    .sh-name { font-size: var(--text-body); }
-    .sh-brand :global(.sh-mark) { height: 22px; }
+    .sh-brand { font-size: var(--text-body); }
     .sh-nav { display: none; }
     .sh-toggle { display: inline-flex; }
     .sh-menu { inset: 64px 0 0 0; }

@@ -60,3 +60,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 /* The logo wordmark (tokens.json "wordmark"): Archivo caps. Where it is used, set only size and colour. */
 .wordmark { font-family: var(--font-body); font-weight: var(--wordmark-weight); font-stretch: var(--wordmark-stretch); font-variation-settings: 'wdth' var(--wordmark-wdth); text-transform: uppercase; letter-spacing: var(--tracking-wordmark); line-height: 1; white-space: nowrap; }
+/* Logo lockup (2026-10-20, shared spec with shauna.digital, option B of the brand review): S mark + .wordmark,
+   all in em of the name's font-size from the --wordmark-* tokens. Set only font-size and the S colour where it is used:
+   accent on light, --mark-on-deep on the dark footer. Name never under --wordmark-min; below that use the S alone. */
+.lockup { display: inline-flex; align-items: center; gap: var(--wordmark-gap); line-height: 1; }
+.lockup-s { height: var(--wordmark-mark); width: auto; flex: none; }

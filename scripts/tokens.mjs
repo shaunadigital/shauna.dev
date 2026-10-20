@@ -10,7 +10,9 @@ for (const [k, v] of Object.entries(t.font)) lines.push(`  --font-${k}: ${v};`);
 t.space.forEach((v, i) => lines.push(`  --space-${i + 1}: ${v}px;`));
 for (const [k, v] of Object.entries(t.radius)) lines.push(`  --radius-${k}: ${v}px;`);
 for (const [k, v] of Object.entries(t.tracking)) if (!k.startsWith('$')) lines.push(`  --tracking-${k}: ${v};`);
-lines.push(`  --wordmark-weight: ${t.wordmark.weight};`, `  --wordmark-stretch: ${t.wordmark.width}%;`, `  --wordmark-wdth: ${t.wordmark.width};`);
+lines.push(`  --wordmark-weight: ${t.wordmark.weight};`, `  --wordmark-stretch: ${t.wordmark.width}%;`, `  --wordmark-wdth: ${t.wordmark.width};`,
+  `  --wordmark-mark: ${t.wordmark.mark};`, `  --wordmark-gap: ${t.wordmark.gap};`, `  --wordmark-dot-pull: ${t.wordmark['dot-pull']};`,
+  `  --wordmark-min: ${t.wordmark.min};`, `  --wordmark-clear: ${t.wordmark.clear};`);
 for (const [k, v] of Object.entries(t.type)) if (!k.startsWith('$')) lines.push(`  --text-${k}: ${v.size};`);
 lines.push(`  --ease: ${t.motion.ease};`, `  --dur-fast: ${t.motion.fast};`, `  --dur-base: ${t.motion.base};`, `  --dur-slow: ${t.motion.slow};`, '}');
 // Dusk: the same roles at night. Only the overridden colours are re-declared.

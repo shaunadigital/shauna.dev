@@ -32,6 +32,10 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
 - **Type (2026-10-18, Shauna):** Unbounded (Light 300 in capitals for headlines, Medium 500 for small titles)
   and Archivo (body, labels in spaced capitals, the wordmark). JetBrains Mono for code only. Every font-size
   is a `--text-*` token.
+- **Logo lockup (2026-10-20, Shauna):** one spec on both sites (DESIGN.md, "Letter-spacing and the wordmark"):
+  `.lockup` + `.lockup-s` in v2.css, sizes from the `--wordmark-*` tokens (S 1.32em, gap 0.4em). Where it is used, set
+  only font-size and the S colour (`--accent` on light, `--mark-on-deep` on the footer). Names stay "SHAUNA ARNOLD" here
+  and "SHAUNA.DIGITAL" there.
 - **Icons:** `src/data/icons-v2.json` via `src/components/v2/Icon.astro` (Direction C nav icons, currentColor).
 - **Old system: deleted 2026-10-18** (Layout.astro, global.css, Nav, Footer, the old homepage sections,
   projects.json). Git history has it. Blog post components live in `src/components/blog/`.

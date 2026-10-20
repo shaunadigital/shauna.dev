@@ -52,6 +52,8 @@
   --felt-deep-rgb: 211, 226, 239;
   --pin-shadow: #0E2A44;
   --pin-shadow-rgb: 14, 42, 68;
+  --mark-on-deep: #9CC3EA;
+  --mark-on-deep-rgb: 156, 195, 234;
   --sky: #83BDDF;
   --sky-rgb: 131, 189, 223;
   --lagoon: #24C0CB;
@@ -112,6 +114,11 @@
   --wordmark-weight: 800;
   --wordmark-stretch: 112%;
   --wordmark-wdth: 112;
+  --wordmark-mark: 1.32em;
+  --wordmark-gap: 0.4em;
+  --wordmark-dot-pull: -0.035em;
+  --wordmark-min: 14px;
+  --wordmark-clear: 0.5em;
   --text-script: clamp(3.75rem, 6.1vw, 5.5rem);
   --text-pins: clamp(1.875rem, 5.7vw, 5.25rem);
   --text-hero: clamp(1.5rem, 3.34vw, 3rem);

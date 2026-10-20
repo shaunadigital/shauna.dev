@@ -42,6 +42,11 @@ switch is in the header and the first visit follows the system setting. To stay 
 - The logo wordmark (System 2) is the `.wordmark` class in v2.css: Archivo 800, width 112, caps, `--tracking-wordmark`.
   Where it is used, set only size and colour. Values live in tokens.json "wordmark". shauna.digital uses the same system
   ("SHAUNA.DIGITAL").
+- The logo lockup (2026-10-20, one spec on both sites): the S mark + the wordmark, as `.lockup` / `.lockup-s` in v2.css.
+  All in em of the name's font-size, from the `--wordmark-*` tokens: S height 1.32em (`--wordmark-mark`), gap 0.4em
+  (`--wordmark-gap`), no vertical offset (centred, line-height 1). Name never under 14px (`--wordmark-min`; below that,
+  the S alone). Clear space 0.5em on every side (`--wordmark-clear`). S colour: `--accent` on light, `--mark-on-deep`
+  on the dark footer. shauna.digital also pulls its period in (`--wordmark-dot-pull`) and colours it like the S.
 
 ## Space and layout
 - 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96.

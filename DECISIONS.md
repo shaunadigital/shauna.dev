@@ -475,3 +475,14 @@ Locked reasoning. Append new decisions; don't rewrite history.
   (.btn--text), Menu as plain text. Small tags and chips stay rounded: they are labels, not buttons.
 - shauna.digital got the same treatment in its teal style the same night (README there has the details), so
   the two sites share a button language without looking the same.
+
+## 2026-10-20 (night): One logo lockup spec on both sites
+- Shauna asked for the lockups to match. A brand review by a separate agent found three different S ratios (2.1x, 1.57x,
+  1.63x the cap height) and three gaps; at 1.1em the S's speed lines blur at header size and the mark looks lighter
+  than the 800 caps. Vertical centring was already right (under 0.2px off), so no offset.
+- Picked option B (Shauna): S 1.32em, gap 0.4em, minimum name 14px, clear space 0.5em, as tokens on both sites.
+  Rejected: A (current shauna.digital, 1.12em, streaks mush) and C (current .dev header, 1.44em / 0.5em, S dominates).
+- Names stay two (Shauna): SHAUNA ARNOLD on shauna.dev (hiring managers expect a person), SHAUNA.DIGITAL on shauna.digital
+  (clients can type what they see). Rejected: one shared name, name plus descriptor (unreadable at header size), and
+  SHAUNA DIGITAL without the period (reads as a surname). The .digital period is pulled in and takes the S colour.
+- Dark footers use a lighter mark colour token, mark-on-deep (#9CC3EA here, #5FB3BF on shauna.digital).
