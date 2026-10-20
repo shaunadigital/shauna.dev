@@ -19,7 +19,9 @@ updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Foll
 - Hero: the enamel pins (src/components/v2/PinsHero.astro, ported from shauna.digital's HeroGlass onto this site's tokens).
   Zigzag headline "Product / designer + / developer." Pins are case studies, notes and projects (src/data/pins.ts, two pins
   each, contact pins open "Say hello"). Art in public/images/pins/ (copied from shauna.digital, drawn by its scripts/pins).
-  The normal SiteHeader sits above the card (nav, X-ray, theme, Work With Me), not over it.
+  The SiteHeader sits inside the top of the card (over mode: logo, X-ray, theme, Work With Me, Menu), lined up with
+  the card's inner edge, and becomes the full solid bar once the card scrolls away (Shauna, 2026-10-20).
+  The Toolkit wave line repeats the tool list and drifts left along the path (still for reduced motion).
 - New tokens: color felt-light, felt, felt-deep, pin-shadow (dusk overrides), contrast pairs on felt, and type "pins"
   (the headline only). matter-js added as a dependency.
 - Sections: intro removed (its statement is the hero lead); Selected work rows have a tall thumbnail (phone screens for

@@ -40,11 +40,14 @@ const toolkit = [
   { t: 'Evals', used: [UI] },
 ];
 const tools = ['Claude Code', 'Astro', 'React', 'Supabase', 'Design tokens', 'Accessibility', 'Netlify', 'Vercel', 'Icon design'];
+// The wave repeats the list so it always runs edge to edge, at any width; it drifts along the line (script below).
+const toolLine = tools.map((t) => t.toUpperCase()).join('  ·  ') + '  ·  ';
+const waveText = toolLine.repeat(3);
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 3);
 const now = 'Designing systems, drawing icons, and writing the code that ships them.';
 ---
-<LayoutV2 title="Shauna Arnold · Product designer + developer in Hawaiʻi">
+<LayoutV2 headerOverHero title="Shauna Arnold · Product designer + developer in Hawaiʻi">
   <PinsHero />
 
   <section class="wrap wk-work" id="work" aria-labelledby="work-h">
@@ -88,12 +91,12 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
     <svg class="wave-d" viewBox="0 0 1440 200" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
       <defs><path id="swell" d="M-40 120 C 140 40, 320 40, 500 120 S 860 200, 1040 120 S 1400 40, 1580 120" /></defs>
       <use href="#swell" class="wave-line" />
-      <text class="wave-t" dy="-14"><textPath href="#swell" startOffset="4%">{tools.slice(0, 6).map((t) => t.toUpperCase()).join('  ·  ')}</textPath></text>
+      <text class="wave-t" dy="-14"><textPath href="#swell" data-drift>{waveText}</textPath></text>
     </svg>
     <svg class="wave-m" viewBox="0 0 390 120" aria-hidden="true">
       <defs><path id="swell-m" d="M-20 70 C 40 30, 100 30, 160 70 S 280 110, 340 70 S 430 30, 470 70" /></defs>
       <use href="#swell-m" class="wave-line" />
-      <text class="wave-t wave-t--m" dy="-10"><textPath href="#swell-m" startOffset="9%">{tools.slice(0, 5).map((t) => t.toUpperCase()).join('  ·  ')}</textPath></text>
+      <text class="wave-t wave-t--m" dy="-10"><textPath href="#swell-m" data-drift>{waveText}</textPath></text>
     </svg>
   </div>
 
@@ -128,6 +131,24 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
     </div>
   </section>
 </LayoutV2>
+
+<script>
+  // The wave line drifts slowly to the left, one copy of the list per loop, so it never runs out.
+  // Still for reduced motion, and paused while off screen.
+  const paths = Array.from(document.querySelectorAll<SVGTextPathElement>('[data-drift]'));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (paths.length && !still) {
+    let on = false, raf = 0, t0 = 0;
+    const cycle = (tp: SVGTextPathElement) => ((tp.parentNode as SVGTextElement).getComputedTextLength() || 0) / 3;
+    const loop = (now: number) => {
+      if (!t0) t0 = now;
+      for (const tp of paths) { const c = cycle(tp); if (c) tp.setAttribute('startOffset', String(-(((now - t0) * 0.03) % c))); }
+      raf = on ? requestAnimationFrame(loop) : 0;
+    };
+    const io = new IntersectionObserver((es) => { on = es.some((e) => e.isIntersecting); if (on && !raf) raf = requestAnimationFrame(loop); });
+    document.querySelectorAll('.wk-wave svg').forEach((el) => io.observe(el));
+  }
+</script>
 
 <style>
   .wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); }
