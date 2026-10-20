@@ -48,14 +48,16 @@ switch is in the header and the first visit follows the system setting. To stay 
 - Desktop: 12 columns, 32px gutters, 64px margins. Phone: one column, 20px margins.
 
 ## Buttons
-- Use the `.btn` pill. Never hand-style a link as a button.
+- Use `.btn`: a soft-cornered rectangle (radius-sm) with the offset shape behind it (pills retired 2026-10-20).
+  Never hand-style a link as a button. One button per area; the second action is `.btn--text` (no box, bold,
+  underlined).
 - Labels in Title Case. No em dashes anywhere in copy.
 - Title Case is for labels the interface writes: buttons, menu items, tabs. Text a person wrote (chat titles,
   file names, project names) keeps the case they typed, even inside a button. Mark it with `data-user-content`
   on the element that holds it, so check:ui knows to leave it alone. (Added 2026-10-19 after the UI Checks eval:
   every v1 sidebar failed on chat titles; see eval/README.md.)
 - Accent shape for the main action, ink for the rest. `.btn--fill` (ink fill, accent shape) for Email Me;
-  `.btn--plain` (no shape) for the quiet second button.
+  `.btn--text` for the second action (Résumé next to Email Me). `.btn--plain` (outlined, no shape) stays for rare cases.
 
 ## Components
 - Tokens and rules keep type, colour and corners consistent, but not size and spacing. Before Claude builds a shared

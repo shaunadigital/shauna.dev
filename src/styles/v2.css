@@ -30,10 +30,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .text-link:hover { color: var(--accent-text); border-color: var(--accent-text); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Buttons: outlined pill with a same-shape offset behind; on hover the shape slides home. */
+/* Buttons (2026-10-20, Shauna: pills read as generic): a soft-cornered rectangle with a same-shape offset
+   behind; on hover the shape slides home. One button per area; everything else is .btn--text. */
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px;
-  border: 1px solid var(--ink); border-radius: 100px; background: var(--card); color: var(--ink);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
   font-size: var(--text-body); font-weight: 500; white-space: nowrap;
   box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
   transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
@@ -43,10 +44,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* Filled: ink at rest with the accent shape behind; on hover the shape slides home and fills it. */
 .btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
 .btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
-/* Plain: a quiet outlined pill with no shape behind it (the second of two buttons). */
+/* Plain: a quiet outlined button with no shape behind it. */
 .btn--plain { border-width: 1.5px; box-shadow: none; }
 .btn--plain:hover, .btn--plain:focus-visible { box-shadow: none; }
 .btn--ink { --shape: var(--ink); }
+/* Text: the second action in an area. No box, a bold label and an underline that turns blue on hover. */
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
 
 .h2 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-tight); text-wrap: balance; text-transform: uppercase; }
 
