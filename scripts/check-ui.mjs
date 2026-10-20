@@ -60,7 +60,7 @@ for (const f of srcFiles) {
 check('Colour, typography, and spacing come from shared tokens', raw);
 
 // 3. Buttons: Title Case, no em dashes in any copy
-const small = new Set(['a', 'an', 'and', 'the', 'of', 'to', 'with', 'for', 'in', 'on', 'at', 'by', 'or']);
+const small = new Set(['a', 'an', 'and', 'the', 'of', 'to', 'with', 'for', 'in', 'on', 'at', 'by', 'or', 'nor', 'but', 'as', 'per', 'via', 'vs']);
 const btnProblems = [];
 for (const { p, html } of pages) {
   for (const m of html.matchAll(/<(a|button|span)\b[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)) {
