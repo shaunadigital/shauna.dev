@@ -468,3 +468,10 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - The scorer was corrected twice (motion judged by duration values; "as" and other small words in Title Case) and
   every score uses the final version. The page says so.
 - Rescue client stays unnamed.
+
+## 2026-10-20 (night): Buttons, not pills (both sites)
+- Shauna: the pill buttons read as generic and plain. Picked option 3 of three: one soft-corner rectangle
+  (--radius-sm) with the same-shape offset shadow per area, every other action an underlined text link
+  (.btn--text), Menu as plain text. Small tags and chips stay rounded: they are labels, not buttons.
+- shauna.digital got the same treatment in its teal style the same night (README there has the details), so
+  the two sites share a button language without looking the same.

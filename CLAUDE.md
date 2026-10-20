@@ -43,7 +43,7 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
   "NEW · THE FULL PAGE". The Waikīkī painting homepage it replaced is in git history (WaikikiArt.astro is unused).
   The previous v2 homepage is parked in `_home-v2.astro`.
 - Header and footer: `src/components/v2/SiteHeader.astro` (on the homepage it sits inside the top of the pins card:
-  logo, X-ray, theme, Work With Me and a Menu pill; the full solid bar returns once the card scrolls away) and
+  logo, X-ray, theme, Work With Me and a plain-text Menu (no pills since 2026-10-20); the full solid bar returns once the card scrolls away) and
   `SiteFooter.astro`.
 - Case studies use the template in `src/components/v2/case/` (CaseStudy frame + CaseSection and the
   picked blocks), one page per study in `src/pages/work/`. The old `/work/[slug]` page was removed

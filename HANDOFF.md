@@ -118,11 +118,11 @@ updated 2026-10-20 (new pins homepage live) (eval + "Design Systems That AI Foll
   (--radius-sm) with the same-shape offset shadow, one per area; every second action is .btn--text (underlined
   text link). Menu in the homepage header and Drop Again are plain text. X-ray and theme toggles use radius-sm.
   Shipped and live. DESIGN.md Buttons section updated. Tags/labels (e.g. case study chips) are still pills.
-  CLAUDE.md still says "a Menu pill" in the header note: needs Shauna's OK to fix the wording.
+  CLAUDE.md header note fixed (approved). shauna.digital got the same change the same night (shipped).
 
 ## Next (in order)
-0. shauna.digital buttons: recommended the same treatment in its teal style (its .pill system in
-   src/styles/global.css): one rectangle button per area, the rest text links. Waiting on Shauna's yes.
+0. Later, from the cross-site list: the shauna.digital/links page revamp (board first, plan in its README),
+   the government paperwork, CW Associates outreach.
 1. Look at the homepage scroll on the Mac and a phone (real GPUs; the cloud test browser has none).
 3. Expressive layer section; Paint a theme. (Token Morph post generator shipped 2026-10-18.)
 - faf-app (not this repo): ghost-classes.py only reads design-system.css, index.css and App.css, so it
