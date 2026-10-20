@@ -62,6 +62,10 @@ switch is in the header and the first visit follows the system setting. To stay 
   component, give it a spec here: width, padding, the gaps between its parts, and which tokens it uses. (2026-10-19:
   in the UI Checks eval, specs cut the size drift across ten builds of each component to almost zero.
   Worked examples for a card, dialog, menu, sidebar and composer: eval/fixtures/with-v3/DESIGN.md.)
+- Specs scale up to whole screens. When Claude builds screens across a product, also write down the page layout, one
+  form-field style, and a small fixed set of buttons (kinds and one size). (2026-10-19: in a 12-screen suite test,
+  those three rules cut button styles from 21 to 7 and form-field styles from 11 to 2. Worked example for an app:
+  eval/fixtures/with-v4/DESIGN.md.)
 
 ## Icons
 - 24px grid, 2px padding. Rescue set: 1.8 outline, filled when selected.
