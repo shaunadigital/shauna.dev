@@ -11,7 +11,7 @@ updated 2026-10-19, end of session (eval + "Design Systems That AI Follows" live
 - Design canvas for this case study: https://claude.ai/artifact/5ySkeevZVhPNdt8HMV3V29 (boards CS-Desktop and
   CS-Phone are the approved mock; Flipbook, Eval-Concept and Rebrand-Test are earlier concepts, kept).
 - Re-running the eval: see eval/README.md. Runs use the Max plan from a cloud session (claude -p, sonnet,
-  xargs -P 6); a 24-screen group takes about 10 minutes. Scoring needs Playwright launched with the HTTPS proxy.
+  xargs -P 6); a round of fifty component builds takes under four minutes. Scoring needs Playwright launched with the HTTPS proxy.
 - shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
 
 ## 2026-10-20: "Design Systems That AI Follows" (LIVE)
