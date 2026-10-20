@@ -1,5 +1,18 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
-updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark tokens; shauna.digital tokenized)
+updated 2026-10-19, end of session (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
+
+## Pick up here (next session)
+- Anthropic application (Product Designer, Design Systems): brief is on the Mac at
+  shauna.digital/_session-handoff/ANTHROPIC-BRIEF.md. Order: portfolio, then referral, then resume, then apply.
+- Substack post "design systems for AI" is a Claude Doc (id d09b3d61-ebdc-48c2-82e0-5f902b100d5c, rev 25): two-wall
+  header, subtitle "Writing a design system for AI is the first step. Testing it at the scale you'll use it is what
+  makes it hold." Shauna posts it plus a Note this week. WHEN LIVE: swap any in-progress Substack links on shauna.dev
+  (case study, blog) to the live URL.
+- Design canvas for this case study: https://claude.ai/artifact/5ySkeevZVhPNdt8HMV3V29 (boards CS-Desktop and
+  CS-Phone are the approved mock; Flipbook, Eval-Concept and Rebrand-Test are earlier concepts, kept).
+- Re-running the eval: see eval/README.md. Runs use the Max plan from a cloud session (claude -p, sonnet,
+  xargs -P 6); a 24-screen group takes about 10 minutes. Scoring needs Playwright launched with the HTTPS proxy.
+- shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
 
 ## 2026-10-20: "Design Systems That AI Follows" (LIVE)
 - /work/ui-checks rewritten as "Design Systems That AI Follows" (URL kept). Story: many teams using AI on one
@@ -91,8 +104,7 @@ updated 2026-10-18, late (blog on v2, old system deleted, tracking and wordmark 
   reports 148 ghost classes; counting every css file gives 4. Worth fixing in that repo's own session.
 
 ## Open questions for Shauna
-- UI Checks case study: "Try the Demo" now opens the post generator, but its three images are screen-demo
-  captures. Point the button at /lab/token-morph/screens/, or swap in post images? TABLED by Shauna 2026-10-18; leave as is for now.
+- None open. (The old "Try the Demo" question went away with the rewrite: the case study no longer links Token Morph.)
 
 ## Decided this session (details in DECISIONS)
 - Rescue status stays "Live. Foster app in pilot." Outreach screen notes (sync pill, follow-up count) OK
