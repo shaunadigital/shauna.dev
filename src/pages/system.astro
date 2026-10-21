@@ -6,7 +6,8 @@
  */
 import LayoutV2 from '../layouts/LayoutV2.astro';
 import Icon from '../components/v2/Icon.astro';
-import BrowserFrame from '../components/v2/BrowserFrame.astro';
+import Decisions from '../components/v2/case/Decisions.astro';
+import LogoS from '../components/LogoS.astro';
 import tokens from '../../tokens/tokens.json';
 import designMd from '../../DESIGN.md?raw';
 import icons from '../data/icons-system.json';
@@ -24,22 +25,23 @@ const lum = (h: string) => {
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
 const swatches = [
-  ['paper', 'Page background, watercolour paper'],
+  ['paper', 'Page background'],
   ['sand', 'Alternate section surface'],
   ['ink', 'Text and dark surfaces · shared'],
   ['muted', 'Secondary text'],
   ['accent-text', 'Labels and links · shared'],
   ['accent', 'Accent graphics · shared'],
-  ['koa', 'Warm accent, shadows and marks'],
+  ['live', 'A small dot for what’s live. Never text'],
 ] as const;
-const pairs = [['ink', 'paper'], ['muted', 'paper'], ['accent-text', 'paper'], ['muted', 'sand'], ['koa', 'paper'], ['accent', 'paper']] as const;
-const artSw = [['sky', 'sky'], ['lagoon', 'lagoon'], ['art-sand', 'sand'], ['palm', 'palm']] as const;
+const pairs = [['ink', 'paper'], ['muted', 'paper'], ['accent-text', 'paper'], ['ink', 'sand'], ['muted', 'sand'], ['accent', 'paper']] as const;
+// The homepage pins card (2026-10-20): its own surfaces and the pins' shadow.
+const pinSw = [['felt-light', 'felt-light'], ['felt', 'felt'], ['felt-deep', 'felt-deep'], ['pin-shadow', 'pin-shadow']] as const;
 
 const sample = 'Drawn by hand, shipped in code';
-const fam = (k: string) => (k === 'label' ? 'label' : k === 'script' ? 'script' : ['hero', 'index', 'statement'].includes(k) ? 'hero' : ['body-l', 'body', 'small'].includes(k) ? 'body' : 'display');
-const famName = { display: 'Unbounded', body: 'Archivo', label: 'Archivo', hero: 'Unbounded Light', script: 'Vujahday Script' };
+const fam = (k: string) => (k === 'label' ? 'label' : ['hero', 'index', 'statement'].includes(k) ? 'hero' : ['body-l', 'body', 'small'].includes(k) ? 'body' : 'display');
+const famName = { display: 'Unbounded', body: 'Archivo', label: 'Archivo', hero: 'Unbounded Light' };
 const types = Object.entries(tokens.type as Record<string, any>).filter(([k]) => !k.startsWith('$')).map(([k, v]) => ({
-  t: k, f: fam(k), s: fam(k) === 'script' ? 'Shauna.' : ['display', 'hero'].includes(fam(k)) ? sample : 'Design systems, built end to end.',
+  t: k, f: fam(k), s: ['display', 'hero'].includes(fam(k)) ? sample : 'Design systems, built end to end.',
   spec: `${famName[fam(k)]} · ${v.px}px · ${v.use}`,
 }));
 const space = tokens.space as number[];
@@ -60,7 +62,7 @@ const ic = icons as Record<string, string>;
 
 // A short, real excerpt of tokens.json (the file is longer).
 const tokenExcerpt = JSON.stringify({
-  color: Object.fromEntries(['ink', 'muted', 'accent-text', 'accent', 'koa', 'paper', 'sand'].map((k) => [k, c[k]])),
+  color: Object.fromEntries(['ink', 'muted', 'accent-text', 'accent', 'live', 'paper', 'sand'].map((k) => [k, c[k]])),
   font: { display: 'Unbounded', body: 'Archivo', label: 'Archivo', mono: 'JetBrains Mono' },
   space: '[' + space.join(', ') + ']',
   radius: tokens.radius,
@@ -74,12 +76,12 @@ const mdLines = designMd.split('\n').reduce<string[]>((out, l) => {
 }, []);
 const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid'], ['icons', 'Icons'], ['motion', 'Motion'], ['components', 'Components'], ['guidance', 'Guidance for Claude'], ['checks', 'Checks']];
 ---
-<LayoutV2 title="System · shauna.dev" description="The design system behind shauna.dev: one token file, two icon sets, one motion curve, written down for people and for Claude, and checked on every build.">
+<LayoutV2 title="System · shauna.dev" description="The design system behind shauna.dev: one token file in two themes, two icon sets, one motion curve, written down for people and for Claude, and checked on every build.">
   <section class="hero wrap" aria-labelledby="sys-h">
     <div class="hero-main">
       <p class="label">System · shauna.dev</p>
       <h1 id="sys-h" data-xray="display-xl">One token file, one line weight, one set of rules.</h1>
-      <p class="lead" data-xray="body-l">This is the system this site is built from. The palette comes from my painting, both icon sets follow one rule, and everything is written down so that people and Claude apply it the same way. Everything here is checked automatically on every build.</p>
+      <p class="lead" data-xray="body-l">This is the system this site is built from: one token file in two themes, two icon sets that follow one rule, and a small kit of components. It’s written down so people and Claude apply it the same way, and everything on this page is read from the tokens and checked on every build.</p>
     </div>
     <nav class="toc" aria-label="On this page">
       <p class="meta">On this page</p>
@@ -91,7 +93,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   <section class="sec wrap" id="colour" aria-labelledby="colour-h">
     <div class="sec-head">
       <div><p class="label">01 · Colour</p><h2 class="h2" id="colour-h" data-xray="heading">White paper, ink, and one deep blue.</h2></div>
-      <p class="muted">The accent is Deep End, the blue of the water in my Waikīkī painting. It is dark enough for text (6.2:1 on white), so one colour does links, labels and graphics. Trade Wind, Frond and Pink Palace come from the same painting and stay in the artwork.</p>
+      <p class="muted">The accent is Deep End, a deep ocean blue. It’s dark enough for text (6.2:1 on white), so one colour does links, labels and graphics. A pale blue band separates sections, and one coral dot marks what’s live. Dusk uses the same roles at night, and every pair is checked in both themes.</p>
     </div>
     <ul class="sw-grid">
       {swatches.map(([k, d]) => (
@@ -119,11 +121,11 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
         </table>
       </div>
       <div>
-        <p class="meta tbl-cap">Artwork palette · sampled from the painting</p>
+        <p class="meta tbl-cap">Pins card · homepage only</p>
         <ul class="sw-art">
-          {artSw.map(([k, n]) => <li><span class="sw sw--sm" style={`background:var(--${k})`}></span><span class="sw-n">--{n}</span><span class="sw-h"><span class="h-day">{art[k]}</span><span class="h-dusk">{hexes(k, art[k])[1]}</span></span></li>)}
+          {pinSw.map(([k, n]) => <li><span class="sw sw--sm" style={`background:var(--${k})`}></span><span class="sw-n">--{n}</span><span class="sw-h"><span class="h-day">{c[k]}</span><span class="h-dusk">{hexes(k, c[k])[1]}</span></span></li>)}
         </ul>
-        <p class="muted small">Used in the artwork only. Never for text, buttons or states.</p>
+        <p class="muted small">The felt the pins land on, in three depths, and the shadow under each pin. Surfaces only, never text, buttons or states.</p>
       </div>
     </div>
   </section>
@@ -132,7 +134,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   <section class="sec sec--sand" id="type" aria-labelledby="type-h">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="label">02 · Type</p><h2 class="h2" id="type-h">Two typefaces, twelve sizes.</h2></div>
+        <div><p class="label">02 · Type</p><h2 class="h2" id="type-h">Two typefaces, {types.length} sizes.</h2></div>
         <p class="muted">Unbounded carries the voice: Light in capitals for headlines, Medium for small titles. Archivo does everything else, from reading to labels in spaced capitals to the wordmark. JetBrains Mono is only for code. Every size is a token, and the build fails on any other.</p>
       </div>
       <table class="tbl tbl--type">
@@ -171,7 +173,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
     <div class="wrap">
       <div class="sec-head">
         <div><p class="label">04 · Icons</p><h2 class="h2" id="icons-h">Two icon sets, one set of rules.</h2></div>
-        <p class="muted">Both sets are drawn on a 24px grid and follow the same rule: one accent, a tile when selected, and one small movement. The rescue app uses an outline; this site uses solid ink with a koa accent.</p>
+        <p class="muted">Both sets are drawn on a 24px grid and follow the same rule: one accent, a tile when selected, and one small movement. The rescue app uses an outline; this site uses solid ink that follows the text colour, so it works in both themes.</p>
       </div>
       <div class="ic-top">
         <div class="card">
@@ -193,7 +195,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
         </div>
       </div>
       <div class="card ic-dev-card">
-        <div class="card-row"><p class="meta">Icon set · shauna.dev · solid ink</p><p class="meta">One koa accent · tile when selected</p></div>
+        <div class="card-row"><p class="meta">Icon set · shauna.dev · solid ink</p><p class="meta">currentColor · day and dusk</p></div>
         <ul class="ic-dev">{dev.map(([k, l]) => <li><span class="ic-dev-i" set:html={ic[`dev-${k}`]} /><span class="ic-l">{l}</span></li>)}</ul>
       </div>
     </div>
@@ -203,7 +205,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   <section class="sec wrap" id="motion" aria-labelledby="motion-h">
     <div class="sec-head">
       <div><p class="label">05 · Motion</p><h2 class="h2" id="motion-h">One curve, three speeds, and an off switch.</h2></div>
-      <p class="muted">Motion explains a change and then gets out of the way. When reduced motion is on, the painting stops.</p>
+      <p class="muted">Motion explains a change and then gets out of the way. When reduced motion is on, the pins land in place without falling and the wave line holds still.</p>
     </div>
     <div class="col-2">
       <table class="tbl">
@@ -249,20 +251,23 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
           <span class="xr-demo" aria-hidden="true"><span class="xr-sw"></span>X-ray</span></div>
         </div>
         <div class="card">
-          <div class="card-row"><p class="meta">Work card</p><p class="meta">radius-16 · sand plate</p></div>
-          <div class="wc">
-            <div class="wc-plate"><BrowserFrame src="/images/v2/recruiting-dashboard.jpg" alt="Recruiting dashboard used as a work card example" label="Recruiting dashboard" /></div>
-            <div class="wc-body"><p class="meta">Web app · AI</p><p class="wc-t">AI recruiting platform for tech hiring</p><a class="text-link" href="/#work">View Case Study →</a></div>
+          <div class="card-row"><p class="meta">Work row</p><p class="meta">heading · one real result</p></div>
+          <div class="wr" aria-hidden="true">
+            <span class="wr-n">01</span>
+            <span class="wr-thumb"><img src="/images/v2/rescue-home-2026-10-18.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" /></span>
+            <span class="wr-txt"><span class="wr-k">Design system · Live product</span><span class="wr-t">Rescue platform</span><span class="wr-r">One design system across three live apps.</span></span>
           </div>
         </div>
         <div class="card">
-          <div class="card-row"><p class="meta">Tab bar</p><p class="meta">icon 28 · selected = filled + reef</p></div>
-          <ul class="tabbar">
-            <li class="sel"><Icon name="tab-home" size={28} /><span>Home</span></li>
-            <li><Icon name="tab-messages" size={28} /><span>Messages</span></li>
-            <li><Icon name="tab-events" size={28} /><span>Events</span></li>
-            <li><Icon name="tab-notes" size={28} /><span>Notes</span></li>
-          </ul>
+          <div class="card-row"><p class="meta">Logo lockup</p><p class="meta">S 1.32em · gap 0.4em</p></div>
+          <div class="lk" aria-hidden="true">
+            <span class="lockup lk-day"><LogoS class="lockup-s" /><span class="wordmark"><span>Shauna</span> <span class="wordmark-2">Arnold</span></span></span>
+            <span class="lockup lk-deep"><LogoS class="lockup-s" /><span class="wordmark"><span>Shauna</span> <span class="wordmark-2">Arnold</span></span></span>
+          </div>
+        </div>
+        <div class="card card--wide">
+          <div class="card-row"><p class="meta">Decision card · case studies</p><p class="meta">numbered call · what wasn’t chosen</p></div>
+          <Decisions items={[{ t: 'Fix the system, not the screen.', not: 'patching the one screen that showed the gap. The fix goes into the tokens and a check, where it can’t come back.' }]} />
         </div>
       </div>
     </div>
@@ -345,7 +350,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .num { font-family: var(--font-label); }
   .aa { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: var(--text-body); }
   .use { display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: var(--font-label); font-size: var(--text-label); color: var(--accent-text); background: var(--accent-tint); }
-  .use--warn { color: var(--koa); background: var(--koa-tint); }
+  .use--warn { color: var(--ink); background: var(--sand); }
 
   /* type */
   .tbl--type td { padding-block: 22px; }
@@ -355,7 +360,6 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .ty-display { font-family: var(--font-display); font-weight: 300; letter-spacing: var(--tracking-tight); }
   .ty-body { font-family: var(--font-body); line-height: 1.5; }
   .ty-hero { font-family: var(--font-hero); font-weight: 300; line-height: 1.25; }
-  .ty-script { font-family: var(--font-script); font-weight: 400; line-height: 1; }
   .ty-label { font-family: var(--font-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 
   /* spacing */
@@ -418,14 +422,22 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .xr-demo { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-caps-wide); text-transform: uppercase; }
   .xr-sw { width: 26px; height: 16px; border-radius: 8px; background: var(--line); position: relative; }
   .xr-sw::after { content: ''; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); }
-  .wc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-5); align-items: center; }
-  .wc-plate { background: var(--sand); border-radius: var(--radius-card); padding: var(--space-5); }
-  .wc-body { display: flex; flex-direction: column; gap: var(--space-2); }
-  .wc-t { font-family: var(--font-display); font-size: var(--text-step); line-height: 1.2; font-weight: 300; text-transform: uppercase; }
-  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding-top: var(--space-4); }
-  .tabbar li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--text-small); color: var(--muted); }
-  .tabbar li.sel { color: var(--accent-text); font-weight: 600; }
-  .tabbar li.sel :global(svg) { color: var(--accent); /* graphic */ }
+  .card--wide { grid-column: 1 / -1; }
+  .card--wide :global(.dc) { max-width: 420px; }
+  .wr { display: grid; grid-template-columns: 28px 56px minmax(0, 1fr); gap: var(--space-4); align-items: center; padding-block: var(--space-4); border-block: 1px solid var(--line); }
+  .wr-n { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); color: var(--muted); }
+  .wr-thumb { width: 56px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--sand); border: 1px solid var(--line-soft); }
+  .wr-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .wr-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .wr-k { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
+  .wr-t { font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1.15; text-transform: uppercase; }
+  .wr-r { font-size: var(--text-small); color: var(--muted); }
+  .lk { display: flex; flex-direction: column; gap: var(--space-3); }
+  .lk .lockup { font-size: var(--text-lead); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); }
+  .lk-day { background: var(--paper); color: var(--ink); border: 1px solid var(--line-soft); }
+  .lk-day :global(.lockup-s) { color: var(--accent); /* graphic */ }
+  .lk-deep { background: var(--deep); color: var(--white); }
+  .lk-deep :global(.lockup-s) { color: var(--mark-on-deep); }
 
   /* guidance */
   .guide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
@@ -447,7 +459,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   @media (max-width: 979px) {
     .hero { grid-template-columns: 1fr; gap: var(--space-6); padding-block: var(--space-8) var(--space-7); }
     .sec { padding-block: var(--space-8); }
-    .sec-head, .col-2, .col-2--even, .ic-top, .comp-grid, .guide, .wc { grid-template-columns: 1fr; }
+    .sec-head, .col-2, .col-2--even, .ic-top, .comp-grid, .guide { grid-template-columns: 1fr; }
     .sec-head { gap: var(--space-3); margin-bottom: var(--space-6); }
     .ic-rescue { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .ic-dev { grid-template-columns: repeat(4, minmax(0, 1fr)); }

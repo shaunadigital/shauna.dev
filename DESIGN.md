@@ -28,8 +28,8 @@ switch is in the header and the first visit follows the system setting. To stay 
   headlines, case study titles and project names; Medium 500 in mixed case for small titles (lead and
   title sizes). Never Unbounded Light below about 22px. Archivo (`--font-body`, `--font-label`) for reading,
   for labels in spaced capitals, and for the wordmark. JetBrains Mono (`--font-mono`) only for code.
-  Vujahday Script (`--font-script`) only as the System page's specimen.
-- Twelve sizes, all tokens (`--text-*`): script 88, display-xl 56 (page titles), hero 48 (big numbers), heading 46
+  (The script face and the koa accent were retired 2026-10-21; nothing on the site used them.)
+- Twelve sizes, all tokens (`--text-*`): pins 84 (homepage headline only), display-xl 56 (page titles), hero 48 (big numbers), heading 46
   (section headings, project names), statement 32, title 28, step 28 (smaller headings), lead 22, body-l 18, body 16,
   small 14, label 12. Headings are always Unbounded Light in capitals at display-xl, heading or step; nothing else uses Unbounded
   except the statement and big numbers. One label style: Archivo 500, 12px, spaced capitals.

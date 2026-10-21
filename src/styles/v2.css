@@ -40,7 +40,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
 }
 .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
-.btn--koa { --shape: var(--koa); }
 /* Filled: ink at rest with the accent shape behind; on hover the shape slides home and fills it. */
 .btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
 .btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }

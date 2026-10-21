@@ -14,6 +14,20 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
   xargs -P 6); a round of fifty component builds takes under four minutes. Scoring needs Playwright launched with the HTTPS proxy.
 - shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
 
+## 2026-10-21 (later): Site-wide refinement pass (LIVE)
+- Retired: the koa accent (koa, koa-tint, .btn--koa) and the script face + its size (Vujahday no longer loads).
+  Type scale is twelve sizes again. Art tokens (sky, lagoon, palm...) stay for the unused WaikikiArt.astro.
+- /system matches the live site: no painting copy, colour swatches add --live, a Pins card palette (felt, pin-shadow),
+  type heading counts sizes from tokens, icon copy without koa, reduced-motion line about pins and the wave. Components:
+  Button, Label + pill, Work row, Logo lockup, Decision card (the real component). Recruiting work card and tab bar gone.
+- Homepage: hero lead now leads with design systems; pin strip quieter (muted Drop Again). Selected work rows: one frame
+  shape for every thumbnail plus a kind label. Toolkit removed (wave line kept). Notes shows design posts only.
+  About: "I'm Shauna." in the display face, new line ending "Open to design systems roles, remote or relocating."
+- Chrome: X-ray is icon-only in the header bar (label in the menu); dusk switch no longer shows a filled tile;
+  footer drops "How This Site Is Checked", copyright reads Shauna Arnold. Résumé: Work With Me is a text link.
+- Case studies: an "On this page" bar under the header on desktop (built from section headings, current one
+  marked, thin progress line). Blog posts: h2 in Unbounded Medium, sentence case.
+
 ## 2026-10-21: Case studies restructured for the Anthropic application (LIVE)
 - Order is now 01 Rescue platform, 02 Design Systems That AI Follows, 03 Retail Brand Programs, 04 Outreach app
   (homepage list, case numbers and next links). Real product first, then the eval that tests it.

@@ -500,3 +500,11 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - Eval URL /work/ai-design-systems; the site's own rules and checks belong on /system, not in the case study.
 - Each case study shows stats that prove the system worked plus one outcome, not everything we can count.
 - Not used: a collage of Nike brand imagery offered as "brand guidelines" (Nike's marketing, not pages of the guidelines).
+
+## 2026-10-21: Refinement pass across the site (Shauna approved every item)
+- Koa retired: it had no job left (one résumé shadow, one table colour). One accent is the system's claim, so the
+  tokens now match it. The script face retired with it; it only existed as its own specimen on /system.
+- /system documents what is live, not what was: a design systems reviewer reads that page against the site.
+- Toolkit removed from the homepage because it repeated Selected work; the wave line stays as the lighter way to
+  show the tools.
+- Long reading uses sentence case headings; capitals stay for page and section titles.

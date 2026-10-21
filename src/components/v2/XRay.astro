@@ -11,8 +11,8 @@ import Icon from './Icon.astro';
 interface Props { variant?: 'bar' | 'menu' }
 const { variant = 'bar' } = Astro.props;
 ---
-<button type="button" class:list={['xr-btn', variant === 'menu' && 'xr-btn--menu']} data-xray-toggle aria-pressed="false">
-  <Icon name="nav-xray" size={16} /><span>X-ray</span><span class="xr-state" aria-hidden="true">Off</span>
+<button type="button" class:list={['xr-btn', variant === 'menu' ? 'xr-btn--menu' : 'xr-btn--icon']} data-xray-toggle aria-pressed="false" title={variant === 'bar' ? 'X-ray: show the tokens behind this page' : undefined}>
+  <Icon name="nav-xray" size={variant === 'bar' ? 18 : 16} /><span class:list={[variant === 'bar' && 'xr-sr']}>X-ray</span><span class:list={['xr-state', variant === 'bar' && 'xr-sr']} aria-hidden="true">Off</span>
 </button>
 
 <style>
@@ -21,9 +21,13 @@ const { variant = 'bar' } = Astro.props;
     transition: background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
   .xr-btn:hover { border-color: var(--ink); }
   .xr-btn[aria-pressed='true'] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-text); }
+  .xr-btn--icon[aria-pressed='true'] { background: transparent; border-color: var(--accent); }
   .xr-state { color: var(--muted); }
   .xr-btn[aria-pressed='true'] .xr-state { color: var(--accent-text); }
   .xr-btn--menu { margin-top: 24px; align-self: flex-start; min-height: 44px; }
+  /* In the header bar: icon only, the same 40px square as the theme switch (2026-10-21). */
+  .xr-btn--icon { position: relative; width: 40px; padding: 0; justify-content: center; }
+  .xr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 
 <style is:global>
@@ -49,7 +53,7 @@ const { variant = 'bar' } = Astro.props;
   const save = (on: boolean) => { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* storage blocked: still works for this page */ } };
 
   // Token lookup: computed colour -> token name, read from :root so it can't drift from tokens.css.
-  const names = ['ink', 'muted', 'accent-text', 'accent', 'koa', 'white', 'paper', 'sand', 'card', 'accent-tint'];
+  const names = ['ink', 'muted', 'accent-text', 'accent', 'white', 'paper', 'sand', 'card', 'accent-tint'];
   const probe = document.createElement('span');
   const rgbOf = (css: string) => { probe.style.color = css; document.body.appendChild(probe); const v = getComputedStyle(probe).color; probe.remove(); return v; };
   let map: Record<string, string> | null = null;

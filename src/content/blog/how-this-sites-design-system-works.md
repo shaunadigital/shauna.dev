@@ -8,7 +8,7 @@ publishedDate: 2026-10-18
 
 This site runs on one rule: if a value isn't in the token file, it doesn't ship. Not a guideline in a doc. The build checks every page and fails when something drifts.
 
-Here is the system under the painting, and the parts of it I fought with.
+Here is the system under every page, and the parts of it I fought with.
 
 ---
 

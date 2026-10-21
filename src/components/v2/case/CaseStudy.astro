@@ -57,6 +57,12 @@ const { title, description, n, kind, line, facts, tags, results, system, next, i
       {system && <p class="cs-system">{system}</p>}
     </section>
 
+    <!-- On this page (2026-10-21): built from the section headings below, sticks under the header on desktop. -->
+    <nav class="cs-toc" aria-label="On this page" data-cs-toc hidden>
+      <div class="wrap cs-toc-in"><span class="cs-toc-lbl">On this page</span><ol class="cs-toc-list"></ol></div>
+      <span class="cs-toc-bar" aria-hidden="true"></span>
+    </nav>
+
     <slot />
 
     <nav class="wrap cs-next" aria-label="Next case study">
@@ -70,7 +76,55 @@ const { title, description, n, kind, line, facts, tags, results, system, next, i
   </article>
 </LayoutV2>
 
+<script>
+  // On this page: one link per titled section, the current one marked, and a thin progress line.
+  const toc = document.querySelector<HTMLElement>('[data-cs-toc]');
+  const heads = Array.from(document.querySelectorAll<HTMLHeadingElement>('article.cs .csx h2[id]'));
+  if (toc && heads.length > 2) {
+    const list = toc.querySelector('ol')!;
+    const links = heads.map((h) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.textContent = (h.textContent || '').trim().replace(/[.]$/, '');
+      li.append(a); list.append(li);
+      return a;
+    });
+    toc.hidden = false;
+    const bar = toc.querySelector<HTMLElement>('.cs-toc-bar')!;
+    const art = document.querySelector<HTMLElement>('article.cs')!;
+    let current = -1;
+    const update = () => {
+      const r = art.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      bar.style.transform = `scaleX(${p})`;
+      let i = -1;
+      heads.forEach((h, k) => { if (h.getBoundingClientRect().top < innerHeight * 0.35) i = k; });
+      if (i !== current) {
+        links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+        if (i >= 0) list.scrollLeft = Math.max(0, links[i].offsetLeft - list.offsetLeft - 24);
+        current = i;
+      }
+    };
+    let ticking = false;
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+    update();
+  }
+</script>
+
 <style>
+  .cs-toc { position: sticky; top: 76px; z-index: 20; margin-top: var(--space-4); background: rgba(var(--paper-rgb), 0.94); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+  .cs-toc-in { display: flex; align-items: center; gap: var(--space-5); min-height: 52px; }
+  .cs-toc-lbl { flex: none; font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+  .cs-toc-list { display: flex; gap: var(--space-5); overflow-x: auto; scrollbar-width: none; }
+  .cs-toc-list::-webkit-scrollbar { display: none; }
+  .cs-toc-list :global(li) { flex: none; }
+  .cs-toc-list :global(a) { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-small); color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; transition: color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
+  .cs-toc-list :global(a:hover) { color: var(--ink); }
+  .cs-toc-list :global(a[aria-current]) { color: var(--accent-text); border-bottom-color: var(--accent); }
+  .cs-toc-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left center; }
+  .cs :global(.csx h2[id]) { scroll-margin-top: 150px; }
+  @media (max-width: 979px) { .cs-toc { display: none; } }
   .cs-intro { padding-block: var(--space-8) var(--space-7); display: flex; flex-direction: column; gap: 28px; }
   .cs-back { align-self: flex-start; font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
   .cs-back:hover { color: var(--accent-text); }

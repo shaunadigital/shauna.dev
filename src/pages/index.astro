@@ -1,6 +1,6 @@
 ---
 /**
- * Homepage (2026-10-20): the enamel pins hero, then Selected work, Toolkit, the wave line, Notes and
+ * Homepage (2026-10-20; Toolkit removed 2026-10-21): the enamel pins hero, then Selected work, the wave line, Notes and
  * About. Built from the canvas "shauna.dev + shauna.digital homepages", page "shauna.dev homepage ·
  * live vs new", board "NEW · THE FULL PAGE" (desktop and phone), decided with Shauna on 2026-10-20.
  * The Waikīkī painting homepage it replaced (v3, 2026-10-18) is in git history; WaikikiArt.astro stays
@@ -18,34 +18,24 @@ const EMAIL = 'mailto:hello@shauna.digital';
 // One real result per case study (numbers from each case study page). Order (2026-10-21): the real
 // product first, then the eval that tests it, then the system other people built from, then field work.
 const work = [
-  { n: '01', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'One design system across three live apps. Hardcoded colours cut from 304 to 80.',
-    phoneThumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp' },
-  { n: '02', name: 'Design Systems That AI Follows', href: '/work/ai-design-systems/', result: '24 of 24 screens on the system, 7 button styles instead of 32.',
+  { n: '01', kind: 'Design system · Live product', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'One design system across three live apps. Hardcoded colours cut from 304 to 80.',
+    thumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp' },
+  { n: '02', kind: 'Evals · Built by Claude', name: 'Design Systems That AI Follows', href: '/work/ai-design-systems/', result: '24 of 24 screens on the system, 7 button styles instead of 32.',
     thumb: '/images/v2/eval/wall-tested.webp', photo: '/images/v2/eval/wall-tested.webp' },
-  { n: '03', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'The 200-page guidelines Nike used across 5,000+ stores in North America.',
+  { n: '03', kind: 'Brand system · Nike and Apple', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'The 200-page guidelines Nike used across 5,000+ stores in North America.',
     thumb: '/images/project-nike-4x3.jpg', photo: '/images/project-nike-4x3.jpg' },
-  { n: '04', name: 'Outreach app', href: '/work/outreach-app/', result: '500+ lbs of food a month, logged in a phone-first field app. Two grants won.',
-    phoneThumb: '/images/v2/outreach-field-app-2026-10-21.webp', browser: '/images/v2/outreach-website-2026-10-21.webp', phone: '/images/v2/outreach-field-app-2026-10-21.webp' },
+  { n: '04', kind: 'Field app · Nonprofit', name: 'Outreach app', href: '/work/outreach-app/', result: '500+ lbs of food a month, logged in a phone-first field app. Two grants won.',
+    thumb: '/images/v2/outreach-field-app-2026-10-21.webp', browser: '/images/v2/outreach-website-2026-10-21.webp', phone: '/images/v2/outreach-field-app-2026-10-21.webp' },
 ];
 
-// Toolkit as a short list (2026-10-20): each skill and where to see it.
-const UI = { href: '/work/ai-design-systems/', label: 'AI design systems' };
-const RESCUE = { href: '/work/rescue-platform/', label: 'Rescue platform' };
-const OUTREACH = { href: '/work/outreach-app/', label: 'Outreach app' };
-const toolkit = [
-  { t: 'Design systems', used: [UI, RESCUE] },
-  { t: 'Product UI', used: [RESCUE, OUTREACH] },
-  { t: 'Icon sets', used: [RESCUE] },
-  { t: 'Accessibility', note: 'Every project, checked on every build' },
-  { t: 'Design tokens', note: 'Every page here' },
-  { t: 'Evals', used: [UI] },
-];
+// The tools, on the wave line. (The Toolkit list was removed 2026-10-21: it repeated Selected work.)
 const tools = ['Claude Code', 'Astro', 'React', 'Supabase', 'Design tokens', 'Accessibility', 'Netlify', 'Vercel', 'Icon design'];
 // The wave repeats the list so it always runs edge to edge, at any width; it drifts along the line (script below).
 const toolLine = tools.map((t) => t.toUpperCase()).join('  ·  ') + '  ·  ';
 const waveText = toolLine.repeat(3);
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 3);
+// Notes on the homepage are the design posts; the community essay lives on /blog (2026-10-21).
+const posts = (await getCollection('blog')).filter((p) => p.data.category !== 'Community').sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 3);
 const now = 'Designing systems, drawing icons, and writing the code that ships them.';
 ---
 <LayoutV2 headerOverHero title="Shauna Arnold · Product designer + developer in Hawaiʻi">
@@ -58,10 +48,8 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
         <li>
           <a class="w-row" href={w.href}>
             <span class="w-n">{w.n}</span>
-            {w.phoneThumb
-              ? <span class="w-thumb w-thumb--ph" aria-hidden="true"><span><img src={w.phoneThumb} alt="" loading="lazy" decoding="async" /></span></span>
-              : <span class="w-thumb" aria-hidden="true"><img src={w.thumb} alt="" loading="lazy" decoding="async" /></span>}
-            <span class="w-txt"><span class="w-name">{w.name}</span><span class="w-res">{w.result}</span></span>
+            <span class="w-thumb" aria-hidden="true"><img src={w.thumb} alt="" loading="lazy" decoding="async" /></span>
+            <span class="w-txt"><span class="w-kind">{w.kind}</span><span class="w-name">{w.name}</span><span class="w-res">{w.result}</span></span>
             <span class="w-prev" aria-hidden="true">
               {w.browser && (<>
                 <span class="w-br"><span class="w-bar"><i></i><i></i><i></i></span><img src={w.browser} alt="" loading="lazy" decoding="async" /></span>
@@ -74,18 +62,6 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
       ))}
     </ol>
     <a class="wk-more" href="https://shauna.digital/projects/">Every project, on shauna.digital <span aria-hidden="true">↗</span></a>
-  </section>
-
-  <section class="wrap wk-split" aria-labelledby="tools-h">
-    <h2 id="tools-h" class="wk-h2">Toolkit.</h2>
-    <dl class="tk-list">
-      {toolkit.map((k) => (
-        <div class="tk-row">
-          <dt class="tk-t">{k.t}</dt>
-          <dd class="tk-u">{k.used ? (<>Used in {k.used.map((u, i) => (<>{i > 0 && ', '}<a href={u.href}>{u.label}</a></>))}</>) : k.note}</dd>
-        </div>
-      ))}
-    </dl>
   </section>
 
   <div class="wk-wave" role="img" aria-label={`Tools: ${tools.join(', ')}`}>
@@ -119,8 +95,8 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
   <section class="wrap wk-about-wrap" id="about" aria-labelledby="about-h">
     <div class="wk-about">
       <div class="wk-about-txt">
-        <h2 id="about-h" class="wk-h2">I’m <span class="sig wordmark">Shauna<span class="dot">.</span></span></h2>
-        <p class="wk-about-p">Designer + developer in Hawaiʻi.</p>
+        <h2 id="about-h" class="wk-h2">I’m Shauna<span class="dot">.</span></h2>
+        <p class="wk-about-p">Before software, I spent a decade keeping retail brands consistent for Nike and Apple. Now I do the same job in code, with Claude. Open to design systems roles, remote or relocating.</p>
         <p class="now"><span class="now-lbl"><i></i>Now · </span>{now}</p>
         <div class="wk-ctas">
           <a href={EMAIL} class="btn btn--fill">Email Me</a>
@@ -165,13 +141,11 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
   .wk-rows { border-bottom: 1px solid var(--line); }
   .w-row { position: relative; display: grid; grid-template-columns: 48px 96px minmax(0, 1fr); align-items: center; gap: var(--space-6); padding-block: var(--space-5); border-top: 1px solid var(--line); }
   .w-n { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); color: var(--muted); transition: color var(--dur-base) var(--ease); }
-  /* Tall frames: a phone screen for the app projects, a tall crop for the others. */
-  .w-thumb { width: 96px; height: 120px; border-radius: var(--radius-md); overflow: hidden; background: var(--sand); box-shadow: 0 10px 22px -12px rgba(var(--shadow-rgb), 0.4); }
+  /* One frame for every row (2026-10-21): a tall rounded crop from the top of the image. */
+  .w-thumb { width: 96px; height: 120px; border-radius: var(--radius-md); overflow: hidden; background: var(--sand); border: 1px solid var(--line-soft); box-shadow: 0 10px 22px -12px rgba(var(--shadow-rgb), 0.4); }
   .w-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .w-thumb--ph { display: flex; justify-content: center; background: transparent; box-shadow: none; overflow: visible; }
-  .w-thumb--ph span { display: block; width: 60px; height: 120px; padding: 3px; border-radius: var(--radius-md); background: var(--ink); box-shadow: 0 10px 22px -12px rgba(var(--shadow-rgb), 0.5); }
-  .w-thumb--ph img { border-radius: 9px; }
   .w-txt { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .w-kind { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
   .w-name { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.1; transition: color var(--dur-base) var(--ease), transform var(--dur-slow) var(--ease); text-transform: uppercase; }
   .w-res { font-size: var(--text-body-l); line-height: 1.5; color: var(--muted); }
   a.w-row:hover .w-name, a.w-row:focus-visible .w-name { color: var(--accent-text); transform: translateX(16px); }
@@ -192,12 +166,6 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
   .wk-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: start; padding-top: var(--space-9); }
   .wk-split > .wk-h2 { grid-column: 1 / span 4; }
   .wk-split > :not(.wk-h2) { grid-column: 5 / span 8; }
-  .tk-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-7); border-top: 1px solid var(--line); }
-  .tk-row { padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .tk-t { font-family: var(--font-display); font-weight: 500; font-size: var(--text-body-l); line-height: 1.3; }
-  .tk-u { margin-top: 6px; font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
-  .tk-u a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
-  .tk-u a:hover { color: var(--ink); }
 
   /* The tools, riding a slow swell (2026-10-20, option C). */
   .wk-wave { margin-top: var(--space-8); }
@@ -220,9 +188,8 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
   .wk-about-wrap { padding-bottom: 120px; }
   .wk-about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; padding: var(--space-8); border-radius: 24px; background: var(--sand); overflow: hidden; }
   .wk-about-txt { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 28px; }
-  /* "I'm Shauna.": the name uses the .wordmark class (v2.css), same as the header and footer. */
   .dot { color: var(--accent); /* graphic */ }
-  .wk-about-p { font-size: var(--text-lead); line-height: 1.6; color: var(--muted); }
+  .wk-about-p { max-width: 560px; font-size: var(--text-body-l); line-height: 1.6; color: var(--muted); }
   .now { font-size: var(--text-body); line-height: 1.6; }
   .now-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
   .now-lbl i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--live); margin-right: var(--space-2); vertical-align: 1px; }
@@ -241,11 +208,9 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
     .w-row { grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-4); padding-block: 18px; }
     .w-n { display: none; }
     .w-thumb { width: 72px; height: 104px; }
-    .w-thumb--ph span { width: 52px; height: 104px; }
     .w-name { font-size: var(--text-step); }
     .w-res { font-size: var(--text-small); }
     .wk-split { padding-top: 56px; }
-    .tk-list { grid-template-columns: 1fr; }
     .wk-wave .wave-d { display: none; }
     .wk-wave .wave-m { display: block; }
     .wave-t--m { font-size: var(--text-small); }

@@ -42,12 +42,12 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
 
 ## Structure / conventions
 - Homepage: `src/pages/index.astro` (2026-10-20): the enamel pins hero (`src/components/v2/PinsHero.astro`, pins
-  data in `src/data/pins.ts`, art in `public/images/pins/`), then Selected work, Toolkit, the wave line, Notes and
-  About. Design source: canvas CRouzXr7KHiGQ6yNnwELaD, page "shauna.dev homepage · live vs new", board
+  data in `src/data/pins.ts`, art in `public/images/pins/`), then Selected work, the wave line, Notes and
+  About (Toolkit removed 2026-10-21, Shauna). Design source: canvas CRouzXr7KHiGQ6yNnwELaD, page "shauna.dev homepage · live vs new", board
   "NEW · THE FULL PAGE". The Waikīkī painting homepage it replaced is in git history (WaikikiArt.astro is unused).
   The previous v2 homepage is parked in `_home-v2.astro`.
 - Header and footer: `src/components/v2/SiteHeader.astro` (on the homepage it sits inside the top of the pins card:
-  logo, X-ray, theme, Work With Me and a plain-text Menu (no pills since 2026-10-20); the full solid bar returns once the card scrolls away) and
+  logo, X-ray (icon only since 2026-10-21), theme, Work With Me and a plain-text Menu (no pills since 2026-10-20); the full solid bar returns once the card scrolls away) and
   `SiteFooter.astro`.
 - Case studies use the template in `src/components/v2/case/` (CaseStudy frame + CaseSection and the
   picked blocks), one page per study in `src/pages/work/`. The old `/work/[slug]` page was removed

@@ -4,7 +4,6 @@ const index = [
   { label: 'Selected Work', href: '/#work' },
   { label: 'System', href: '/system/' },
   { label: 'Writing', href: '/blog/' },
-  { label: 'How This Site Is Checked', href: '/system/#checks' },
   { label: 'Résumé', href: '/resume/' },
   { label: 'About', href: '/#about' },
   { label: 'Work With Me ↗', href: 'https://shauna.digital/contact/' },
@@ -25,7 +24,7 @@ const elsewhere = [
       <nav class="sf-col" aria-labelledby="sf-i"><div class="sf-lbl" id="sf-i">Index</div>{index.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
       <nav class="sf-col" aria-labelledby="sf-e"><div class="sf-lbl" id="sf-e">Elsewhere</div>{elsewhere.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
     </div>
-    <div class="sf-base"><div class="sf-lbl">© {new Date().getFullYear()} Shauna</div><div class="sf-lbl">Designed and built in Hawaiʻi</div></div>
+    <div class="sf-base"><div class="sf-lbl">© {new Date().getFullYear()} Shauna Arnold</div><div class="sf-lbl">Designed and built in Hawaiʻi</div></div>
   </div>
 </footer>
 <style>
