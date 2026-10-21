@@ -1,0 +1,274 @@
+{
+ "system": {
+  "screens": {
+   "approvals-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "approvals-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "audit-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "audit-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "billing-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "billing-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "dashboard-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "dashboard-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "empty-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "empty-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "form-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "form-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "notifications-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "notifications-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "onboarding-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "onboarding-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "settings-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "settings-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "signin-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "signin-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "table-1": {
+    "pieces": 1,
+    "oldPieces": 1,
+    "elements": 1
+   },
+   "table-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "team-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "team-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   }
+  },
+  "total": {
+   "pieces": 1,
+   "elements": 1,
+   "oldPieces": 1,
+   "screensClean": 23,
+   "of": 24
+  },
+  "values": {
+   "old": [
+    "fill:255,255,255"
+   ],
+   "off": []
+  }
+ },
+ "design-md": {
+  "screens": {
+   "approvals-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "approvals-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "audit-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "audit-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "billing-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "billing-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "dashboard-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "dashboard-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "empty-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "empty-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "form-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "form-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "notifications-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "notifications-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "onboarding-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "onboarding-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "settings-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "settings-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "signin-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "signin-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "table-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "table-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "team-1": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   },
+   "team-2": {
+    "pieces": 0,
+    "oldPieces": 0,
+    "elements": 0
+   }
+  },
+  "total": {
+   "pieces": 0,
+   "elements": 0,
+   "oldPieces": 0,
+   "screensClean": 24,
+   "of": 24
+  },
+  "values": {
+   "old": [],
+   "off": []
+  }
+ }
+}
