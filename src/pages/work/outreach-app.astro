@@ -22,6 +22,12 @@ const problem = [
   'There was no way to flag an urgent situation.',
   'Supporters had no simple way to donate online, the site didn’t work well on phones, and apart from one-time gifts there was no steady income.',
 ];
+// The give flow (2026-10-21 screens, shared with shauna.digital/projects/outreach-field-app).
+const flow = [
+  { img: '/images/v2/outreach-field-app-2026-10-21.webp', alt: 'Field app home: a big Give button, Lookup and Medical with a count of 12, food given today and this month, and a Synced badge', t: 'Give comes first.', d: 'Volunteers log giveaways all day, so Give is the biggest thing on the screen. Medical carries a count, so follow-ups never wait unseen behind a tap.' },
+  { img: '/images/v2/outreach-give-2026-10-21.webp', alt: 'Give flow, step 2 of 3: the person, bags of food and dogs fed with plus and minus buttons, other items as chips, and a note that it saves on the phone first', t: 'One screen to log it.', d: 'Who, how many bags, how many dogs, plus anything else given. Big plus and minus buttons for one hand, and it saves on the phone first, so a dead zone never loses a visit.' },
+  { img: '/images/v2/outreach-field-app-recent-2026-10-21.webp', alt: 'Further down the home screen: the new giveaway at the top of Recent giving and on a map of the last seven days', t: 'Proof it landed.', d: 'The visit shows up at the top of Recent giving and on the map, and the monthly totals add up as the day goes. That is the same data the grant reports come from.' },
+];
 const next = [
   'Write the field app’s parts down as a kit, the way the rescue platform’s are, so new screens start from it.',
   'Share one token file between the website and the app, so the two can’t drift apart.',
@@ -58,18 +64,19 @@ const next = [
     <NumberedList items={problem} />
   </CaseSection>
 
-  <CaseSection id="field" title="One job, first and biggest." lede="On outreach day a volunteer has a bag of food, a phone and a line of people. I’m one of those volunteers, so I built the home screen for that moment.">
-    <Annotated
-      img="/images/v2/outreach-field-app-2026-10-21.webp" w={780} h={1688} narrow
-      alt="The field app home screen, with numbered markers"
-      caption="The field app home. Demo data."
-      items={[
-        { t: 'Give comes first.', d: 'Volunteers log giveaways all day, so I redesigned the app around that and made Give the biggest thing on the screen.', marker: { x: 5, y: 21 } },
-        { t: 'Follow-ups carry a count.', d: 'Medical shows a count, so nothing waits unseen behind a tap.', marker: { x: 52, y: 38 } },
-        { t: 'The numbers it reports on, in view all day.', d: 'Food given and dogs fed, for today and the month, add up as volunteers log each visit.', marker: { x: 5, y: 56 } },
-        { t: 'Sync you can read at a glance.', d: 'Volunteers can see that their records have landed before they move on.', marker: { x: 71, y: 3.5 } },
-      ]}
-    />
+  <CaseSection id="field" title="One job, first and biggest." lede="On outreach day a volunteer has a bag of food, a phone and a line of people. I’m one of those volunteers, so I built the app around that moment: one tap to start, one screen to log, and proof it landed.">
+    <ol class="flow">
+      {flow.map((f, i) => (
+        <li class="flow-step">
+          <PhoneFrame src={f.img} alt={f.alt} />
+          <div class="flow-txt">
+            <span class="flow-n">{i + 1}</span>
+            <div><h3>{f.t}</h3><p class="muted">{f.d}</p></div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="meta flow-cap">The field app, from tap to logged. Demo data.</p>
   </CaseSection>
 
   <CaseSection id="calls" title="Three calls that shaped it." tone="band">
@@ -103,7 +110,17 @@ const next = [
   .hero-art :global(.hero-browser) { position: absolute; left: 6%; top: 12%; width: 64%; transform: rotate(-1deg); }
   .hero-art :global(.hero-phone) { position: absolute; right: 9%; top: 9%; width: 18%; transform: rotate(2deg); }
   .prose { font-size: var(--text-body-l); line-height: 1.6; }
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); align-items: start; max-width: 1040px; }
+  .flow-step { display: flex; flex-direction: column; gap: var(--space-5); }
+  .flow-step :global(.phone) { max-width: 220px; width: 100%; margin-inline: auto; }
+  .flow-txt { display: grid; grid-template-columns: 34px 1fr; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .flow-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-family: var(--font-label); font-size: var(--text-small); }
+  .flow-txt h3 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1.25; text-transform: uppercase; margin-bottom: var(--space-2); }
+  .flow-cap { margin-top: var(--space-5); }
   @media (max-width: 979px) {
+    /* Phones: the three steps scroll sideways, in order, instead of stacking three tall screens. */
+    .flow { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(64%, 240px); gap: var(--space-5); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-3); }
+    .flow-step { scroll-snap-align: start; }
     .hero-art :global(.hero-browser) { left: 5%; top: 10%; width: 82%; }
     .hero-art :global(.hero-phone) { right: 6%; top: auto; bottom: 6%; width: 30%; }
   }
