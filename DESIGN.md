@@ -47,6 +47,8 @@ switch is in the header and the first visit follows the system setting. To stay 
   (`--wordmark-gap`), no vertical offset (centred, line-height 1). Name never under 14px (`--wordmark-min`; below that,
   the S alone). Clear space 0.5em on every side (`--wordmark-clear`). S colour: `--accent` on light, `--mark-on-deep`
   on the dark footer. shauna.digital also pulls its period in (`--wordmark-dot-pull`) and colours it like the S.
+  Two weights (2026-10-21): the first name in the wordmark weight (800), the rest in `--wordmark-weight-2` (400,
+  `.wordmark-2`). Each site sets the name in its own body font: Archivo here, LINE Seed JP on shauna.digital.
 
 ## Space and layout
 - 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96.

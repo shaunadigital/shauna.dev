@@ -35,7 +35,7 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
 - **Logo lockup (2026-10-20, Shauna):** one spec on both sites (DESIGN.md, "Letter-spacing and the wordmark"):
   `.lockup` + `.lockup-s` in v2.css, sizes from the `--wordmark-*` tokens (S 1.32em, gap 0.4em). Where it is used, set
   only font-size and the S colour (`--accent` on light, `--mark-on-deep` on the footer). Names stay "SHAUNA ARNOLD" here
-  and "SHAUNA.DIGITAL" there.
+  and "SHAUNA.DIGITAL" there, first word ExtraBold and the rest Regular (`.wordmark-2`), each in its site's body font (2026-10-21).
 - **Icons:** `src/data/icons-v2.json` via `src/components/v2/Icon.astro` (Direction C nav icons, currentColor).
 - **Old system: deleted 2026-10-18** (Layout.astro, global.css, Nav, Footer, the old homepage sections,
   projects.json). Git history has it. Blog post components live in `src/components/blog/`.
