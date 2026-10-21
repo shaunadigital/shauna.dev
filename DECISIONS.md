@@ -526,6 +526,9 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - Round 3 (Shauna: the system pages should be the best looking): fixtures/with-v5 adds a Quality section (header band,
   16px tables, blue figures, pills by meaning, initials). Only the three department pages were rebuilt with it (not the
   12-page suite); the page says so. Both rows cropped to the same height (886px). Hand-restyling was ruled out.
+- v6 (Shauna): the system row now uses fixtures/with-v6, the refined editorial look of the brand-guidelines Sales page
+  written as rules (accent bar, large title, ink rule, ink table header, bold first column, blue figures, outlined tags),
+  keeping dark pill buttons so the quoted button rule stays true. The brand-guidelines Sales page is unchanged (real result).
 - "Controls too small to tap" (8 of 24) is the score.json "targets" check, counted at build time.
 - Board: canvas 5ySkeevZVhPNdt8HMV3V29, "Page draft: Keeping AI on Brand" (Page-Desktop, Page-Phone). On phones the
   live page stacks each row (all three guideline pages, then all three system pages) instead of pairing by department.
