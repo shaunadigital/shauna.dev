@@ -16,6 +16,7 @@ import CaseSection from '../../components/v2/case/CaseSection.astro';
 import NumberedList from '../../components/v2/case/NumberedList.astro';
 import Decisions from '../../components/v2/case/Decisions.astro';
 import A11yStrip from '../../components/v2/case/A11yStrip.astro';
+import Annotated from '../../components/v2/case/Annotated.astro';
 import PhoneFrame from '../../components/v2/PhoneFrame.astro';
 import art from '../../data/case-rescue-art.json';
 import tokens from '../../../tokens/tokens.json';
@@ -115,6 +116,19 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
       </div>
       <ol class="parts">{parts.map(([t, d], i) => <li><span class="badge badge--in">0{i + 1}</span><div><h3>{t}</h3><p class="muted">{d}</p></div></li>)}</ol>
     </div>
+  </CaseSection>
+
+  <CaseSection id="composer" title="One composer for every conversation." lede="Fosters talk to the rescue, to a group, or to the foster covering their dog. Every one of those threads uses the same parts, so a request looks the same wherever it lands.">
+    <Annotated
+      img="/images/v2/rescue-thread-composer-2026-10-21.webp" w={780} h={1688} narrow
+      alt="A foster's conversation with the rescue about her dog Koa: her health question, the rescue's reply, a vet visit booked card with a date tile, and the message composer at the bottom"
+      caption="A request conversation, from the design file. Demo data."
+      items={[
+        { t: 'Requests arrive as cards.', d: 'A booked vet visit shows as a date tile with the time and clinic, and a note that it’s already on Home. Nothing important hides in a paragraph.', marker: { x: 6, y: 64 } },
+        { t: 'The rescue speaks with one face.', d: 'Staff replies carry the rescue’s mark and the person’s name, so a foster always knows the rescue is answering.', marker: { x: 4, y: 49 } },
+        { t: 'The same composer everywhere.', d: 'Attach on the left, one field, send on the right, every target at least 44 pixels. The same in the rescue thread, groups and cover chats.', marker: { x: 46, y: 91 } },
+      ]}
+    />
   </CaseSection>
 
   <CaseSection id="tokens" title="Set once. Used in all three apps." lede="Colour, type, spacing and motion are set once, and all three apps use them, so one change shows up everywhere.">

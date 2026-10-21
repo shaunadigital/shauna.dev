@@ -27,8 +27,11 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
 - Template: facts always Role / When / Where / Status; decision cards numbered "Call 01" (no "Chosen" pill), one
   shadow colour; art labels Chosen / Not chosen; résumé link moved under the next-case link; per-page social images
   in public/images/og/ (LayoutV2 `image` prop).
-- NOT synced: shauna.digital/projects/rescue-platform still keeps the rescue unnamed (ask Shauna).
-- CLAUDE.md still lists /work/ui-checks in the case study line (needs Shauna's OK to edit).
+- shauna.digital keeps the rescue unnamed on purpose (Shauna, 2026-10-21); CLAUDE.md updated with her OK.
+- Rescue: new section "One composer for every conversation" (screen rendered from faf _docs/design
+  FAF-Foster-GalaRefresh.EXPORT-2026-10-05/GalaVetChat, logos recoloured, demo data).
+- Outreach stats from Shauna: 500+ lbs of food a month, 2 grants awarded in 2026 (no amounts on the site),
+  3 volunteers logging about 4 visits a month. Status "Foster app in pilot" stays (pilot is starting).
 
 ## 2026-10-21: Résumé fonts, two-weight logo (LIVE)
 - /resume + PDF: DM Serif Display + LINE Seed JP (src/styles/resume-fonts.css, files in public/fonts/, copies of shauna.digital's). Re-run `NODE_PATH=/opt/npm-tools/node_modules npm run resume:pdf` after any résumé change.
