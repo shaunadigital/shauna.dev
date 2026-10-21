@@ -159,7 +159,7 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
     const WALL = { isStatic: true, friction: 0.3, frictionStatic: 0.4, restitution: 0.25 };
     const SOLID = { isStatic: true, friction: 0.3, frictionStatic: 0.4, restitution: 0.2 };
 
-    let W = 0, H = 0, dpr = 1, floorY = 0, topY = 0, paraX = 0, ceilY = -400, small = false, S = 80, leftColR = 0, leftColB = 0, firstTop = 0, popL = 0, popR = 0;
+    let W = 0, H = 0, dpr = 1, floorY = 0, topY = 0, paraX = 0, ceilY = -400, small = false, S = 80, leftColR = 0, leftColB = 0, firstTop = 0, popL = 0, popR = 0, popN = 0;
     let statics: Matter.Body[] = [];
     let blocks: { l: number; r: number; t: number; b: number }[] = [];
     let chips: any[] = [];
@@ -283,17 +283,18 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
       // They come out of the open column between the headline words, anywhere from the top band to the
       // middle of the card. Pins headed under the left-hand words still come in low from the left.
       const lowSlot = tx < leftColR + S * 0.3 && leftColB > 0;
-      // Pins headed under the left-hand words mostly pop out of the open space under those words.
-      const underTop = leftColB + S * 0.6, underBot = floorY - S * 1.6;
-      const popUnder = !small && lowSlot && underBot - underTop > S * 0.4 && Math.random() < 0.7;
-      const pop = popUnder || (!small && !lowSlot && popR - popL > S * 0.5 && Math.random() < 0.85);
+      // (2026-10-21, second pass) Every pin not headed under those words pops out, at four heights
+      // in turn from just under the header to a little past the middle, so they come out at different
+      // levels instead of low. Pins headed under the left-hand words still have to come in low, under
+      // the words (a word is a roof), so fewer slots go there (see spawnAll).
+      const pop = !small && !lowSlot && popR - popL > S * 0.5;
       const low = !pop && lowSlot;
       const a = g();
-      const x0 = popUnder ? rnd(S * 1.2, Math.max(S * 1.4, leftColR - S)) : pop ? rnd(popL, popR) : -S * 0.6;
-      const up = small ? rnd(6, 24) : popUnder ? rnd(10, 30) : pop ? rnd(30, 80) : low ? rnd(10, 30) : rnd(20, 60);
+      const x0 = pop ? rnd(popL, popR) : -S * 0.6;
+      const up = small ? rnd(6, 24) : pop ? rnd(24, 70) : low ? rnd(10, 30) : rnd(20, 60);
+      const lvl = (popN++ % 4) / 3, popTop = topY + S * 0.6, popBot = topY + (floorY - topY) * 0.6;
       const y0 = small ? ceilY + S * 0.55 + up + rnd(0, 40)
-        : popUnder ? rnd(underTop, underBot) + up
-        : pop ? rnd(topY + S * 0.6, (topY + floorY) / 2) + up
+        : pop ? popTop + (popBot - popTop) * lvl + rnd(-S * 0.25, S * 0.25) + up
         : low ? leftColB + S * 0.7 + rnd(0, 20) : Math.min(topY + S * 0.6, firstTop - S * 0.65) + rnd(-6, 6);
       const drop = floorY - S / 2 - (y0 - up);
       const tUp = Math.sqrt((2 * up) / a), tDown = Math.sqrt((2 * Math.max(drop, 10)) / a), T = tUp + tDown;
@@ -336,7 +337,15 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
       // Far spots fill first (roughly), so later throws fly over the pins already down instead of
       // landing on them.
       const gap = span / n;
-      const slots = Array.from({ length: n }, (_, i) => S * 0.7 + gap * (i + 0.5)).map((x) => ({ x, k: -x + rnd(-gap * 1.6, gap * 1.6) })).sort((a, b) => a.k - b.k).map((q) => q.x);
+      let xs = Array.from({ length: n }, (_, i) => S * 0.7 + gap * (i + 0.5));
+      // Desktop: about a quarter of the pins land under the left-hand words (they have to come in low);
+      // the rest spread across the open floor, so most of them pop out higher up.
+      if (!small && leftColB > 0 && popR - popL > S * 0.5) {
+        const edge = leftColR + S * 0.3, nl = Math.max(1, Math.round(n * 0.25)), nr = n - nl;
+        const gl = (edge - S * 0.7) / nl, gr = (right - S * 1.2 - edge) / Math.max(1, nr);
+        xs = [...Array.from({ length: nl }, (_, i) => S * 0.7 + gl * (i + 0.5)), ...Array.from({ length: nr }, (_, i) => edge + gr * (i + 0.5))];
+      }
+      const slots = xs.map((x) => ({ x, k: -x + rnd(-gap * 1.6, gap * 1.6) })).sort((a, b) => a.k - b.k).map((q) => q.x);
       for (let i = 0; i < n; i++) spawnTs.push(window.setTimeout(() => { launch(makeChip(-S, topY), slots[i]); wake(); }, delay + i * 240));
     }
 
