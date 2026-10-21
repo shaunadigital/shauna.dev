@@ -7,7 +7,7 @@
  * On the case study template (src/components/v2/case/), 2026-10-18. Replaces /work/aao-ecosystem
  * (old system, 301 in netlify.toml). Facts from src/data/resume.ts, projects.json and the
  * shauna.digital project record (src/data/results.ts, outreach-field-app). No client name.
- * Screens are demo data. Annotation markers sit on what you can see in each screenshot.
+ * Screens are demo data, the 2026-10-21 set shared with shauna.digital/projects/outreach-field-app. Annotation markers sit on what you can see in each screenshot.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
@@ -50,8 +50,8 @@ const next = [
   image="/images/og/outreach-app.jpg"
 >
   <div slot="hero" class="hero-art">
-    <BrowserFrame class="hero-browser" src="/images/v2/outreach-website.jpg" alt="The public website: From Homeless to Home, with donate buttons and dog photos" label="Public website" loading="eager" />
-    <PhoneFrame class="hero-phone" src="/images/v2/outreach-field-app-2026-10-18.webp" alt="The field app home: a big Give button, Lookup and Medical, and food given today and this month" loading="eager" />
+    <BrowserFrame class="hero-browser" src="/images/v2/outreach-website-2026-10-21.webp" alt="Outreach website homepage: Every dog deserves food, care and their people, with Give Monthly and Volunteer buttons beside a dog photo" label="Public website" loading="eager" />
+    <PhoneFrame class="hero-phone" src="/images/v2/outreach-field-app-2026-10-21.webp" alt="The field app home: a big Give button, Lookup and Medical, and food given today and this month" loading="eager" />
   </div>
 
   <CaseSection id="problem" title="Six spreadsheets and a dated website." layout="side">
@@ -60,14 +60,14 @@ const next = [
 
   <CaseSection id="field" title="One job, first and biggest." lede="On outreach day a volunteer has a bag of food, a phone and a line of people. I’m one of those volunteers, so I built the home screen for that moment.">
     <Annotated
-      img="/images/v2/outreach-field-app-2026-10-18.webp" w={780} h={1688} narrow
+      img="/images/v2/outreach-field-app-2026-10-21.webp" w={780} h={1688} narrow
       alt="The field app home screen, with numbered markers"
       caption="The field app home. Demo data."
       items={[
-        { t: 'Give comes first.', d: 'Volunteers log giveaways all day, so I redesigned the app around that and made Give the biggest thing on the screen.', marker: { x: 5, y: 20 } },
-        { t: 'Follow-ups carry a count.', d: 'Medical shows a count, so nothing waits unseen behind a tap.', marker: { x: 52, y: 36 } },
-        { t: 'The numbers it reports on, in view all day.', d: 'Food given and dogs fed, for today and the month, add up as volunteers log each visit.', marker: { x: 5, y: 54 } },
-        { t: 'Sync you can read at a glance.', d: 'Volunteers can see that their records have landed before they move on.', marker: { x: 71, y: 2.6 } },
+        { t: 'Give comes first.', d: 'Volunteers log giveaways all day, so I redesigned the app around that and made Give the biggest thing on the screen.', marker: { x: 5, y: 21 } },
+        { t: 'Follow-ups carry a count.', d: 'Medical shows a count, so nothing waits unseen behind a tap.', marker: { x: 52, y: 38 } },
+        { t: 'The numbers it reports on, in view all day.', d: 'Food given and dogs fed, for today and the month, add up as volunteers log each visit.', marker: { x: 5, y: 56 } },
+        { t: 'Sync you can read at a glance.', d: 'Volunteers can see that their records have landed before they move on.', marker: { x: 71, y: 3.5 } },
       ]}
     />
   </CaseSection>
@@ -82,13 +82,13 @@ const next = [
 
   <CaseSection id="site" title="One visual language, website to field app." lede="The art direction comes from the organization’s brand guidelines and lives in shared components, so the website and the app feel like one thing.">
     <Annotated
-      img="/images/v2/outreach-website.jpg" w={1600} h={1000}
+      img="/images/v2/outreach-website-2026-10-21.webp" w={1600} h={1000}
       alt="The public website homepage, with numbered markers"
       caption="The public website, rebuilt from 12 pages to 6, with an on-demand merch store for steady income."
       items={[
-        { t: 'A signature headline highlight.', d: 'One mark, used the same way wherever a headline needs it.', marker: { x: 34, y: 58 } },
-        { t: 'The same button grammar as the app.', d: 'An ink edge and a solid shadow, on Donate here and on Give in the field.', marker: { x: 5.8, y: 83.5 } },
-        { t: 'Photo treatments from shared components.', d: 'Frames, corners and layering are set once, not styled photo by photo.', marker: { x: 78.8, y: 31.5 } },
+        { t: 'A signature headline highlight.', d: 'One mark, used the same way wherever a headline needs it.', marker: { x: 57, y: 47 } },
+        { t: 'The same button grammar as the app.', d: 'An ink edge and a solid shadow, on Give Monthly here and on Give in the field.', marker: { x: 57.5, y: 69 } },
+        { t: 'Photo treatments from shared components.', d: 'Frames, corners and layering are set once, not styled photo by photo.', marker: { x: 35.5, y: 69 } },
       ]}
     />
   </CaseSection>

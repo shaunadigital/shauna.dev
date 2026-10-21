@@ -32,7 +32,7 @@ export const pinItems: PinItem[] = [
     href: '/work/rescue-platform/', cta: 'See the Case Study →', img: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', alt: 'Rescue admin dashboard' },
   { title: 'Outreach app', kind: 'Case study', sector: 'Mobile', pins: ['mobile-app', 'bowl'],
     line: 'Field app reports that backed 2 grant applications.',
-    href: '/work/outreach-app/', cta: 'See the Case Study →', img: '/images/v2/outreach-website.jpg', alt: 'Outreach public website' },
+    href: '/work/outreach-app/', cta: 'See the Case Study →', img: '/images/v2/outreach-website-2026-10-21.webp', alt: 'Outreach public website' },
   { title: 'Retail Brand Programs', kind: 'Case study', sector: 'Brand', pins: ['shaka', 'sun'],
     line: 'The 200-page guidelines Nike used across North America.',
     href: '/work/retail-brand-programs/', cta: 'See the Case Study →', img: '/images/project-nike-4x3.jpg', alt: 'A Nike retail store build' },
