@@ -508,3 +508,19 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - Toolkit removed from the homepage because it repeated Selected work; the wave line stays as the lighter way to
   show the tools.
 - Long reading uses sentence case headings; capitals stay for page and section titles.
+
+## 2026-10-21: "Keeping AI on Brand" (the eval case study, rewritten)
+- An outside review (and Shauna) found "Design Systems That AI Follows" hard to follow and its example unclear: the
+  toggle wall showed one build per screen, so the drift between two teams was never visible. Rewritten from the board
+  page "shauna.dev case study · AI design systems (rework)" (canvas CRouzXr7KHiGQ6yNnwELaD), approved by Shauna.
+- Title "Keeping AI on Brand" (Shauna's pick over six options). Homepage card, pins card and the rescue page's Next
+  use the same name. URL unchanged: /work/ai-design-systems.
+- The example is a 2 x 2: the team screen asked for in the designer's and the engineer's wording, built from brand
+  notes and from the tested system (eval/suite-teams/{without,with-v4}/team/{1,2}). Same for the new request form
+  lower down. The "every button" lineup is read from the saved builds' inventory.json at build time (32, 16, 7).
+- Order: problem, how I tested it, every button, my system failed first, what it means for a team, the rescue loop.
+- Cut: the booking-card origin story, the rebrand test, "how it works" (it is on /system), the system numbers line,
+  "Reruns in under four minutes" (it described the 50-build component round, not this test).
+- Claims: "what most people paste into AI" became "a common starting point"; DESIGN.md is described as Google's open
+  format (Stitch), not "the format many AI tools read"; the EU Accessibility Act point stays out (Shauna).
+- Known caveat, not on the page: the brand-notes fixture (eval/fixtures/without/BRAND.md) names shauna.dev, not Harbor.

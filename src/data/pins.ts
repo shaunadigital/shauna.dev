@@ -24,7 +24,7 @@ export type PinItem = {
 };
 
 export const pinItems: PinItem[] = [
-  { title: 'Design Systems That AI Follows', kind: 'Case study', sector: 'Design systems', pins: ['cursor', 'bolt'],
+  { title: 'Keeping AI on Brand', kind: 'Case study', sector: 'Design systems', pins: ['cursor', 'bolt'],
     line: 'Fresh Claude sessions built 24 of 24 screens on the system, with 7 button styles instead of 32.',
     href: '/work/ai-design-systems/', cta: 'See the Case Study →', img: '/images/v2/eval/wall-tested.webp', alt: 'Twelve screens of one app built by separate Claude sessions' },
   { title: 'Rescue platform', kind: 'Case study', sector: 'Product UI', pins: ['dashboard', 'website'],

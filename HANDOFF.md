@@ -1,6 +1,12 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/links rebuilt) (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
 
+
+## 2026-10-21: "Keeping AI on Brand" (LIVE)
+- /work/ai-design-systems rewritten after an outside review: 2 x 2 hero (designer vs engineer wording, brand notes vs
+  tested system), the button lineup counted from the saved builds, a second 2 x 2 for the form, then "My system failed
+  first". New social image from the same 2 x 2. Reasoning and cuts in DECISIONS.md (2026-10-21).
+
 ## Pick up here (next session)
 - Anthropic application (Product Designer, Design Systems): brief is on the Mac at
   shauna.digital/_session-handoff/ANTHROPIC-BRIEF.md. Order: portfolio, then referral, then resume, then apply.
@@ -29,7 +35,7 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
   marked, thin progress line). Blog posts: h2 in Unbounded Medium, sentence case.
 
 ## 2026-10-21: Case studies restructured for the Anthropic application (LIVE)
-- Order is now 01 Rescue platform, 02 Design Systems That AI Follows, 03 Retail Brand Programs, 04 Outreach app
+- Order is now 01 Rescue platform, 02 Keeping AI on Brand (renamed 2026-10-21; was Design Systems That AI Follows), 03 Retail Brand Programs, 04 Outreach app
   (homepage list, case numbers and next links). Real product first, then the eval that tests it.
 - Eval moved to /work/ai-design-systems (301 from /work/ui-checks). Its site-checks sections (Six rules, Two calls,
   a11y strip) are gone; the two calls now sit under the checks on /system. Footer "How This Site Is Checked" -> /system/#checks.
