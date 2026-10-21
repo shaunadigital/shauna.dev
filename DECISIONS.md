@@ -487,3 +487,4 @@ Locked reasoning. Append new decisions; don't rewrite history.
   SHAUNA DIGITAL without the period (reads as a surname). The .digital period is pulled in and takes the S colour.
 - Dark footers use a lighter mark colour token, mark-on-deep (#9CC3EA here, #5FB3BF on shauna.digital).
 - 2026-10-20 (night): The stray dog article is renamed "Hawaiʻi's Stray Dog Solution" (Shauna). URL unchanged; title, pins card and shauna.digital/links row updated.
+- 2026-10-21: Homepage pins no longer all fly in from the left edge on wider screens (Shauna: they jammed up at the start). Most pop out of the open column between the headline words, anywhere from the top band to the middle, and pins headed under the left-hand words mostly pop out of the open space under them; a few still come in from the left. Phones unchanged.

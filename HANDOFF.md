@@ -14,6 +14,9 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
   xargs -P 6); a round of fifty component builds takes under four minutes. Scoring needs Playwright launched with the HTTPS proxy.
 - shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
 
+## 2026-10-21: Pins pop out across the card (LIVE)
+- PinsHero launch(): on desktop most pins pop from the widest open column between the headline words (popL/popR from measure()), from the top band to mid-card; pins aimed under the left words pop from the space under them. Left-edge throws remain for the rest. Phones unchanged.
+
 ## 2026-10-20 (night): Logo lockup, one spec on both sites (LIVE)
 - Brand review by a separate agent (critique, three options rendered, naming). Shauna picked option B and kept two names.
 - Spec (tokens.json "wordmark", emitted as --wordmark-*): S 1.32em of the name size, gap 0.4em, no offset, minimum name

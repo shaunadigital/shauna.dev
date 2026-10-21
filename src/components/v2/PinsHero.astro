@@ -159,7 +159,7 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
     const WALL = { isStatic: true, friction: 0.3, frictionStatic: 0.4, restitution: 0.25 };
     const SOLID = { isStatic: true, friction: 0.3, frictionStatic: 0.4, restitution: 0.2 };
 
-    let W = 0, H = 0, dpr = 1, floorY = 0, topY = 0, paraX = 0, ceilY = -400, small = false, S = 80, leftColR = 0, leftColB = 0, firstTop = 0;
+    let W = 0, H = 0, dpr = 1, floorY = 0, topY = 0, paraX = 0, ceilY = -400, small = false, S = 80, leftColR = 0, leftColB = 0, firstTop = 0, popL = 0, popR = 0;
     let statics: Matter.Body[] = [];
     let blocks: { l: number; r: number; t: number; b: number }[] = [];
     let chips: any[] = [];
@@ -209,6 +209,10 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
       leftColR = leftCol.reduce((m, k) => Math.max(m, k.r), 0);
       leftColB = leftCol.reduce((m, k) => Math.max(m, k.b), 0);
       firstTop = words.reduce((m, k) => Math.min(m, k.t), Infinity);
+      // The widest open column between the headline words (left of the paragraph): pins pop out of it.
+      { const iv = words.map((k) => [k.l, k.r]).sort((a, b) => a[0] - b[0]); let x = S, best = [S, S];
+        for (const [l, r] of [...iv, [paraX - S, paraX - S]]) { if (l - x > best[1] - best[0]) best = [x, Math.min(l, paraX - S)]; x = Math.max(x, r); }
+        popL = best[0] + S * 0.7; popR = Math.max(popL, best[1] - S * 0.7); }
       if (statics.length) Composite.remove(world, statics);
       const T = 400;
       statics = [
@@ -274,10 +278,22 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
       // Chips headed for the floor under the left-hand words come in low, under the headline;
       // the rest come in high, just above the first word, and bounce off the words on the way.
       // Phone: every chip comes in low from the left, just under the paragraph.
-      const low = tx < leftColR + S * 0.3 && leftColB > 0;
-      const a = g(), x0 = -S * 0.6;
-      const up = small ? rnd(6, 24) : low ? rnd(10, 30) : rnd(20, 60);
+      // Wider screens (2026-10-21, Shauna): most pins pop out of the top band of the card, from spots
+      // spread across it (not only the left edge), so the first drop doesn't jam up in one corner.
+      // They come out of the open column between the headline words, anywhere from the top band to the
+      // middle of the card. Pins headed under the left-hand words still come in low from the left.
+      const lowSlot = tx < leftColR + S * 0.3 && leftColB > 0;
+      // Pins headed under the left-hand words mostly pop out of the open space under those words.
+      const underTop = leftColB + S * 0.6, underBot = floorY - S * 1.6;
+      const popUnder = !small && lowSlot && underBot - underTop > S * 0.4 && Math.random() < 0.7;
+      const pop = popUnder || (!small && !lowSlot && popR - popL > S * 0.5 && Math.random() < 0.85);
+      const low = !pop && lowSlot;
+      const a = g();
+      const x0 = popUnder ? rnd(S * 1.2, Math.max(S * 1.4, leftColR - S)) : pop ? rnd(popL, popR) : -S * 0.6;
+      const up = small ? rnd(6, 24) : popUnder ? rnd(10, 30) : pop ? rnd(30, 80) : low ? rnd(10, 30) : rnd(20, 60);
       const y0 = small ? ceilY + S * 0.55 + up + rnd(0, 40)
+        : popUnder ? rnd(underTop, underBot) + up
+        : pop ? rnd(topY + S * 0.6, (topY + floorY) / 2) + up
         : low ? leftColB + S * 0.7 + rnd(0, 20) : Math.min(topY + S * 0.6, firstTop - S * 0.65) + rnd(-6, 6);
       const drop = floorY - S / 2 - (y0 - up);
       const tUp = Math.sqrt((2 * up) / a), tDown = Math.sqrt((2 * Math.max(drop, 10)) / a), T = tUp + tDown;
