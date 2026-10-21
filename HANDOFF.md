@@ -14,6 +14,10 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
   xargs -P 6); a round of fifty component builds takes under four minutes. Scoring needs Playwright launched with the HTTPS proxy.
 - shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
 
+## 2026-10-21: Résumé fonts, two-weight logo (LIVE)
+- /resume + PDF: DM Serif Display + LINE Seed JP (src/styles/resume-fonts.css, files in public/fonts/, copies of shauna.digital's). Re-run `NODE_PATH=/opt/npm-tools/node_modules npm run resume:pdf` after any résumé change.
+- Logo: SHAUNA ExtraBold, ARNOLD Regular (.wordmark-2). shauna.digital matches in LINE Seed JP.
+
 ## 2026-10-21: Pins pop out across the card (LIVE)
 - PinsHero launch(): on desktop pins pop from the widest open column between the headline words (popL/popR from measure()) at four heights in turn (popN), top band to 60% down. About a quarter of the floor slots sit under the left words; those pins still come in low from the left (a word is a roof). Phones unchanged.
 
