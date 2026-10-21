@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: run-dept.sh <group: without|with-v4> <dept> ; one fresh Claude session builds that department's page
+# usage: run-dept.sh <group: without|with-v4|with-v5> <dept> ; one fresh Claude session builds that department's page
 set -u
 D=$(cd "$(dirname "$0")" && pwd); E=$(dirname "$D"); g=$1; dept=$2
 dir=$D/$g/$dept

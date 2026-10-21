@@ -523,6 +523,9 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - Order: lineup, numbers, why it happens, the three rules (button rule quoted as written), how it was tested, the loop
   (write, build, check, fix the rules), the rebrand surprise, what it means for a company, rescue link.
 - Cut: the 2 x 2 compare grids, the button chips, the standard DESIGN.md as a third group (kept in eval/README.md).
+- Round 3 (Shauna: the system pages should be the best looking): fixtures/with-v5 adds a Quality section (header band,
+  16px tables, blue figures, pills by meaning, initials). Only the three department pages were rebuilt with it (not the
+  12-page suite); the page says so. Both rows cropped to the same height (886px). Hand-restyling was ruled out.
 - "Controls too small to tap" (8 of 24) is the score.json "targets" check, counted at build time.
 - Board: canvas 5ySkeevZVhPNdt8HMV3V29, "Page draft: Keeping AI on Brand" (Page-Desktop, Page-Phone). On phones the
   live page stacks each row (all three guideline pages, then all three system pages) instead of pairing by department.
