@@ -2,6 +2,15 @@
 updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/links rebuilt) (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
 
 
+
+## 2026-10-21 (late): "Keeping AI on Brand" rewritten in plain language (LIVE)
+- Hero is the department lineup (Sales, Finance, People; brand guidelines vs a design system). Reasoning in DECISIONS.md.
+- New eval data: eval/rebrand-suite (rebrand test on the 12 Harbor pages, README has results) and eval/suite-depts.
+- Homepage card and pins card use dept-lineup.webp and the new line; social image redrawn from the lineup.
+- Substack draft for this story: content-planning/substack/drafts/ (not linked from the site).
+- Open: the brand-notes fixture still names shauna.dev, not Harbor (known caveat). Old boards (Hero-Switch, Wipe-12)
+  are still on the canvas, unused.
+
 ## 2026-10-21: "Keeping AI on Brand" (LIVE)
 - /work/ai-design-systems rewritten after an outside review: 2 x 2 hero (designer vs engineer wording, brand notes vs
   tested system), the button lineup counted from the saved builds, a second 2 x 2 for the form, then "My system failed

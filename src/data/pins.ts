@@ -25,8 +25,8 @@ export type PinItem = {
 
 export const pinItems: PinItem[] = [
   { title: 'Keeping AI on Brand', kind: 'Case study', sector: 'Design systems', pins: ['cursor', 'bolt'],
-    line: 'Fresh Claude sessions built 24 of 24 screens on the system, with 7 button styles instead of 32.',
-    href: '/work/ai-design-systems/', cta: 'See the Case Study →', img: '/images/v2/eval/wall-tested.webp', alt: 'Twelve screens of one app built by separate Claude sessions' },
+    line: 'Three departments asked AI for a page. The design system made them one product.',
+    href: '/work/ai-design-systems/', cta: 'See the Case Study →', img: '/images/v2/eval/dept-lineup.webp', alt: 'Sales, Finance and People pages built from brand guidelines and from a design system' },
   { title: 'Rescue platform', kind: 'Case study', sector: 'Product UI', pins: ['dashboard', 'website'],
     line: 'Hard-coded colors cut from 304 to 80 across the admin and foster apps.',
     href: '/work/rescue-platform/', cta: 'See the Case Study →', img: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', alt: 'Rescue admin dashboard' },

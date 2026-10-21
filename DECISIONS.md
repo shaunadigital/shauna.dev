@@ -509,6 +509,24 @@ Locked reasoning. Append new decisions; don't rewrite history.
   show the tools.
 - Long reading uses sentence case headings; capitals stay for page and section titles.
 
+## 2026-10-21 (later): "Keeping AI on Brand", second rewrite in plain language
+- Shauna: the 2 x 2 and the button-chip lineup were over complicated and read as written for Claude. A human decides
+  this role, so the page now leads with something anyone can judge at a glance: sameness vs difference.
+- Hero: three departments (Sales, Finance, People) each asked for their own page in their own words. Top row from brand
+  guidelines (three different companies), bottom row from the design system (one product). One build each, not picked
+  (eval/suite-depts). Three departments, not four: two reads as a before/after, four gets too small.
+- Labels are neutral: "With brand guidelines" / "With a design system", never "my system" (Shauna).
+- Rebrand test re-run on the real Harbor builds (eval/rebrand-suite): Claude applied a new brand fully from a complete
+  DESIGN.md (24/24) and visibly well from three lines of notes; the token swap needed no AI (23/24, one hand-typed
+  field). So the earlier toggle (tokens vs builds with no tokens) was not a fair test and is not used. The page says so
+  in plain words: the brand was never the hard part; keeping one product is.
+- Order: lineup, numbers, why it happens, the three rules (button rule quoted as written), how it was tested, the loop
+  (write, build, check, fix the rules), the rebrand surprise, what it means for a company, rescue link.
+- Cut: the 2 x 2 compare grids, the button chips, the standard DESIGN.md as a third group (kept in eval/README.md).
+- "Controls too small to tap" (8 of 24) is the score.json "targets" check, counted at build time.
+- Board: canvas 5ySkeevZVhPNdt8HMV3V29, "Page draft: Keeping AI on Brand" (Page-Desktop, Page-Phone). On phones the
+  live page stacks each row (all three guideline pages, then all three system pages) instead of pairing by department.
+
 ## 2026-10-21: "Keeping AI on Brand" (the eval case study, rewritten)
 - An outside review (and Shauna) found "Design Systems That AI Follows" hard to follow and its example unclear: the
   toggle wall showed one build per screen, so the drift between two teams was never visible. Rewritten from the board
