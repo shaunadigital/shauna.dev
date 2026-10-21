@@ -1,6 +1,6 @@
 ---
 /**
- * Case study 04: retail brand programs for Nike (2008 to 2014) and Apple (2016).
+ * Case study 03 (since 2026-10-21): retail brand programs for Nike (2008 to 2014) and Apple (2016).
  * On the case study template (src/components/v2/case/), 2026-10-18. Replaces /work/nike-retail and
  * /work/apple-retail (old system, 301 in netlify.toml). Every fact is from src/data/resume.ts and
  * projects.json. Nike and Apple are named because they were employers, as on the résumé.
@@ -12,7 +12,7 @@ import NumberedList from '../../components/v2/case/NumberedList.astro';
 const programs = [
   'The UT Austin Gregory Gym “Victory” shop, serving 10,000 students a day. It won NABO’s “Reffie” award.',
   'The Macy’s Herald Square environment refresh, credited with a 38% year-over-year sales increase.',
-  'Flagship redesigns for Nike San Francisco and Nike Atlanta.',
+  'Flagship redesigns for Nike San Francisco and Nike Atlanta, coordinating designers, architects, construction, merchandising, digital and retail leadership.',
   'Specialty store builds up to 6,000 square feet.',
 ];
 const photos = [
@@ -28,12 +28,12 @@ const bridge = [
 <CaseStudy
   title="A design system, before I wrote software."
   description="Six years of retail brand programs for Nike across North America, including the 200-page guidelines that kept thousands of stores on brand, then retail brand work for Apple."
-  n="04"
+  n="03"
   kind="Case study · Brand systems"
   line="I wrote the 200-page Retail Brand Marketing Guidelines Nike used across North America, then led the programs that put them into stores. It’s the same job I do in code now."
   facts={[
     { k: 'Role', v: 'Project Specialist, Retail Brand Marketing' },
-    { k: 'Shipped', v: 'Nike 2008 to 2014. Apple 2016' },
+    { k: 'When', v: 'Nike 2008 to 2014. Apple 2016' },
     { k: 'Where', v: '5,000+ retail locations, North America' },
     { k: 'Status', v: 'Guidelines used across North America' },
   ]}
@@ -44,13 +44,14 @@ const bridge = [
     { v: '38%', label: 'more sales year over year after the Macy’s Herald Square refresh' },
   ]}
   system="The program · 6 years · up to 6,000 sq ft builds · designers, agencies, vendors and construction"
-  next={{ n: '01', name: 'Design Systems That AI Follows', href: '/work/ui-checks/' }}
+  next={{ n: '04', name: 'Outreach app', href: '/work/outreach-app/' }}
+  image="/images/og/retail-brand-programs.jpg"
 >
   <div slot="hero" class="hero-art">
     <img class="hero-photo" src="/images/project-nike-4x3.jpg" width="1600" height="1200" alt="A Nike store floor built like a basketball court, with college banners and a scoreboard" decoding="async" />
   </div>
 
-  <CaseSection id="guidelines" title="The guidelines were the system." lede="Every store, shop and fixture in North America had to look like one brand, even though different designers, agencies, vendors and construction crews built them. The guidelines set the visual and execution standards everyone built from." layout="side">
+  <CaseSection id="guidelines" title="The guidelines were the system." lede="Every store, shop and fixture in North America had to look like one brand, even though different designers, agencies, vendors and construction crews built them. The guidelines set the visual and execution standards everyone built from, and my job was helping all of those teams apply them well." layout="side">
     <ul class="bridge">
       {bridge.map(([then, now]) => <li><span class="b-then">{then}</span><span class="b-arrow" aria-hidden="true">→</span><span class="b-now">{now}</span></li>)}
     </ul>
@@ -78,6 +79,13 @@ const bridge = [
       <img src="/images/project-apple.jpg" width="1200" height="750" alt="Headphones and a phone in a glass display case in a store" loading="lazy" decoding="async" />
     </div>
   </CaseSection>
+
+  <CaseSection id="now" title="The same job, now in code." layout="side">
+    <div class="prod">
+      <p>The guidelines are a token file and a DESIGN.md now, and the crews are people and Claude. See how that works on a live product, and at the scale of many teams.</p>
+      <p class="links"><a class="text-link" href="/work/rescue-platform/">Read the Rescue Case Study →</a><a class="text-link" href="/work/ai-design-systems/">Read the Eval Case Study →</a></p>
+    </div>
+  </CaseSection>
 </CaseStudy>
 
 <style>
@@ -96,6 +104,8 @@ const bridge = [
   .gallery figcaption { font-size: var(--text-small); color: var(--muted); }
   .apple { gap: var(--space-5); }
   .prose { font-size: var(--text-body-l); line-height: 1.6; }
+  .prod { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; max-width: 720px; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
   @media (max-width: 759px) {
     .gallery { grid-template-columns: 1fr; }
     .bridge li { grid-template-columns: 1fr; gap: 4px; }

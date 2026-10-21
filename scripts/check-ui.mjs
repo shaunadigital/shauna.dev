@@ -23,7 +23,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
 const themes = { day: { ...tokens.color, ...tokens.art }, dusk: { ...tokens.color, ...tokens.art, ...tokens.dusk.color, ...tokens.dusk.art } };
 const lowPairs = Object.entries(themes).flatMap(([name, all]) => tokens.contrast.pairs.map(([f, b]) => [f, b, ratio(all[f], all[b])])
   .filter(([, , r]) => r < 4.5).map(([f, b, r]) => `${name}: ${f} on ${b} is ${r.toFixed(2)}:1`));
-const srcFiles = walk(join(root, 'src')).filter((p) => /src\/(styles\/v2\.css|components\/v2\/|components\/blog\/|layouts\/LayoutV2|pages\/(blog\/index|blog\/\[slug\]|index|system|resume|work\/rescue-platform|work\/ui-checks|work\/outreach-app|work\/retail-brand-programs)\.astro)/.test(p));
+const srcFiles = walk(join(root, 'src')).filter((p) => /src\/(styles\/v2\.css|components\/v2\/|components\/blog\/|layouts\/LayoutV2|pages\/(blog\/index|blog\/\[slug\]|index|system|resume|work\/rescue-platform|work\/ai-design-systems|work\/outreach-app|work\/retail-brand-programs)\.astro)/.test(p));
 // --accent (3.73:1) is for graphics only: logo mark, accent period, arrows. Mark those lines `/* graphic */`.
 const reefText = srcFiles.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => [l, i + 1])
   .filter(([l]) => /(^|[^-])color:\s*var\(--accent\)/.test(l) && !l.includes('/* graphic */'))

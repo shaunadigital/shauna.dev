@@ -491,3 +491,12 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - 2026-10-21 (second pass, Shauna: still too many from the bottom): every desktop pin not headed under the left-hand words pops out of the open column at four heights in turn (just under the header to about 60% down), and only about a quarter of the floor slots sit under those words, since pins can only reach there low.
 - 2026-10-21: Logo name in two weights on both sites (Shauna): SHAUNA ExtraBold 800, ARNOLD Regular 400 (`.wordmark-2`, token wordmark.weight-2). shauna.digital's logo moved to its body font, LINE Seed JP, split the same way; the S, gap and spacing spec stays shared.
 - 2026-10-21: The résumé (/resume and its PDF) uses shauna.digital's type, DM Serif Display headings and LINE Seed JP body, self-hosted (Shauna: résumé only; the rest of shauna.dev stays Unbounded + Archivo). Tokens font.resume-display / resume-body; the page re-points --font-display/body/label inside .rs. PDF regenerated (2 pages).
+
+## 2026-10-21: Case studies reordered and reframed for the Design Systems role
+- Order: Rescue, Eval, Retail, Outreach. Reason: a hiring reader should meet real users first; the eval reads as
+  experience when it follows the product it came from. Shauna took the recommendation.
+- Clients named on shauna.dev (Fur Angel Foundation, Aloha Animal Outreach). Shauna: "Named is fine here."
+  Replaces the 2026-10-18 "no client names" call for this site.
+- Eval URL /work/ai-design-systems; the site's own rules and checks belong on /system, not in the case study.
+- Each case study shows stats that prove the system worked plus one outcome, not everything we can count.
+- Not used: a collage of Nike brand imagery offered as "brand guidelines" (Nike's marketing, not pages of the guidelines).

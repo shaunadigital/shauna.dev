@@ -15,20 +15,21 @@ const RESUME = '/shauna-arnold-resume.pdf';
 const LINKEDIN = 'https://www.linkedin.com/in/shaunaarnold/';
 const EMAIL = 'mailto:hello@shauna.digital';
 
-// One real result per case study (numbers from each case study page).
+// One real result per case study (numbers from each case study page). Order (2026-10-21): the real
+// product first, then the eval that tests it, then the system other people built from, then field work.
 const work = [
-  { n: '01', name: 'Design Systems That AI Follows', href: '/work/ui-checks/', result: '24 of 24 screens on the system, 7 button styles instead of 32.',
-    thumb: '/images/v2/eval/wall-tested.webp', photo: '/images/v2/eval/wall-tested.webp' },
-  { n: '02', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'Hard-coded colors cut from 304 to 80 across the admin and foster apps.',
+  { n: '01', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'One design system across three live apps. Hardcoded colours cut from 304 to 80.',
     phoneThumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp' },
-  { n: '03', name: 'Outreach app', href: '/work/outreach-app/', result: 'Field app reports that backed 2 grant applications.',
-    phoneThumb: '/images/v2/outreach-field-app-2026-10-18.webp', browser: '/images/v2/outreach-website.jpg', phone: '/images/v2/outreach-field-app-2026-10-18.webp' },
-  { n: '04', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'The 200-page guidelines Nike used across North America.',
+  { n: '02', name: 'Design Systems That AI Follows', href: '/work/ai-design-systems/', result: '24 of 24 screens on the system, 7 button styles instead of 32.',
+    thumb: '/images/v2/eval/wall-tested.webp', photo: '/images/v2/eval/wall-tested.webp' },
+  { n: '03', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'The 200-page guidelines Nike used across 5,000+ stores in North America.',
     thumb: '/images/project-nike-4x3.jpg', photo: '/images/project-nike-4x3.jpg' },
+  { n: '04', name: 'Outreach app', href: '/work/outreach-app/', result: 'Six spreadsheets replaced by one phone-first field app, used every month.',
+    phoneThumb: '/images/v2/outreach-field-app-2026-10-18.webp', browser: '/images/v2/outreach-website.jpg', phone: '/images/v2/outreach-field-app-2026-10-18.webp' },
 ];
 
 // Toolkit as a short list (2026-10-20): each skill and where to see it.
-const UI = { href: '/work/ui-checks/', label: 'AI design systems' };
+const UI = { href: '/work/ai-design-systems/', label: 'AI design systems' };
 const RESCUE = { href: '/work/rescue-platform/', label: 'Rescue platform' };
 const OUTREACH = { href: '/work/outreach-app/', label: 'Outreach app' };
 const toolkit = [

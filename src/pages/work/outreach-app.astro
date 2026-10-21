@@ -1,6 +1,7 @@
 ---
 /**
- * Case study 03: the outreach field app, website and store for a volunteer nonprofit.
+ * Case study 04 (since 2026-10-21): the field app, website and store for Aloha Animal Outreach (named with
+ * Shauna's OK, 2026-10-21; she sits on its board and works the outreach days).
  * On the case study template (src/components/v2/case/), 2026-10-18. Replaces /work/aao-ecosystem
  * (old system, 301 in netlify.toml). Facts from src/data/resume.ts, projects.json and the
  * shauna.digital project record (src/data/results.ts, outreach-field-app). No client name.
@@ -17,8 +18,7 @@ import PhoneFrame from '../../components/v2/PhoneFrame.astro';
 const problem = [
   'Field records lived in six spreadsheets, with no history for each case.',
   'There was no way to flag an urgent situation.',
-  'Supporters had no simple way to donate online, and the site didn’t work well on phones.',
-  'Apart from one-time donations, there was no steady income.',
+  'Supporters had no simple way to donate online, the site didn’t work well on phones, and apart from one-time gifts there was no steady income.',
 ];
 const next = [
   'Write the field app’s parts down as a kit, the way the rescue platform’s are, so new screens start from it.',
@@ -27,24 +27,25 @@ const next = [
 ---
 <CaseStudy
   title="Built for the way outreach really works."
-  description="A phone-first field app, a new website and an online store for a volunteer nonprofit that feeds and cares for the pets of unhoused owners."
-  n="03"
+  description="A phone-first field app, a new website and an online store for Aloha Animal Outreach, a volunteer nonprofit that feeds and cares for the pets of unhoused owners on Oʻahu."
+  n="04"
   kind="Case study · Product UI"
-  line="A volunteer nonprofit ran its monthly outreach to unhoused pet owners on six spreadsheets and an old website. I designed and built a phone-first field app, a new website and an online store, all with the same look."
+  line="Aloha Animal Outreach ran its monthly outreach to unhoused pet owners on Oʻahu on six spreadsheets and an old website. I work those outreach days myself, and I designed and built a phone-first field app, a new website and an online store, all in one visual language."
   facts={[
-    { k: 'Role', v: 'Design and code, end to end' },
-    { k: 'Shipped', v: 'Since 2025, in phases' },
+    { k: 'Role', v: 'Design and code, end to end. Board member.' },
+    { k: 'When', v: 'Since 2025, in phases' },
     { k: 'Where', v: 'Field app, website, online store' },
     { k: 'Status', v: 'Live. Used every month.' },
   ]}
-  tags={['Mobile', 'Maps', 'Product UI']}
+  tags={['Mobile', 'Field research', 'Product UI']}
   results={[
     { v: '6 → 1', label: 'spreadsheets replaced by one field app' },
-    { v: '2 grants', label: '2026 disaster-relief applications backed by the app’s grant-report export' },
+    { v: '2', label: '2026 disaster-relief grant applications backed by the app’s grant-report export' },
     { v: '12 → 6', label: 'website pages, with online donations built in' },
   ]}
   system="The work · 3 live products · 1 visual language · phone first"
-  next={{ n: '04', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/' }}
+  next={{ n: '01', name: 'Rescue platform', href: '/work/rescue-platform/' }}
+  image="/images/og/outreach-app.jpg"
 >
   <div slot="hero" class="hero-art">
     <BrowserFrame class="hero-browser" src="/images/v2/outreach-website.jpg" alt="The public website: From Homeless to Home, with donate buttons and dog photos" label="Public website" loading="eager" />
@@ -55,7 +56,7 @@ const next = [
     <NumberedList items={problem} />
   </CaseSection>
 
-  <CaseSection id="field" title="One job, first and biggest." lede="On outreach day a volunteer has a bag of food, a phone and a line of people. The home screen is built for that moment.">
+  <CaseSection id="field" title="One job, first and biggest." lede="On outreach day a volunteer has a bag of food, a phone and a line of people. I’m one of those volunteers, so I built the home screen for that moment.">
     <Annotated
       img="/images/v2/outreach-field-app-2026-10-18.webp" w={780} h={1688} narrow
       alt="The field app home screen, with numbered markers"
@@ -81,17 +82,13 @@ const next = [
     <Annotated
       img="/images/v2/outreach-website.jpg" w={1600} h={1000}
       alt="The public website homepage, with numbered markers"
-      caption="The public website, rebuilt from 12 pages to 6."
+      caption="The public website, rebuilt from 12 pages to 6, with an on-demand merch store for steady income."
       items={[
         { t: 'A signature headline highlight.', d: 'One mark, used the same way wherever a headline needs it.', marker: { x: 34, y: 58 } },
         { t: 'The same button grammar as the app.', d: 'An ink edge and a solid shadow, on Donate here and on Give in the field.', marker: { x: 5.8, y: 83.5 } },
         { t: 'Photo treatments from shared components.', d: 'Frames, corners and layering are set once, not styled photo by photo.', marker: { x: 78.8, y: 31.5 } },
       ]}
     />
-  </CaseSection>
-
-  <CaseSection id="store" title="And a store with nothing to pack." layout="side">
-    <p class="prose">An online store for merch that’s printed and shipped on demand. It gives the nonprofit steady income without any stock or shipping to manage.</p>
   </CaseSection>
 
   <CaseSection id="next-steps" title="What I’d do next." layout="side">

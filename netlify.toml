@@ -196,3 +196,15 @@
   from = "/work/composer"
   to = "/#work"
   status = 301
+
+# Case study 02 moved to a clearer URL (2026-10-21, Shauna OK'd). Was /work/ui-checks.
+[[redirects]]
+  from = "/work/ui-checks"
+  to = "/work/ai-design-systems/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/ui-checks/*"
+  to = "/work/ai-design-systems/"
+  status = 301
+  force = true

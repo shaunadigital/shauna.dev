@@ -34,7 +34,7 @@ That last part is the reason I switched. Claude reads the rules directly and bui
 
 ## The test that changed my mind
 
-I wanted to know if this actually held up, so I [tested it](/work/ui-checks/).
+I wanted to know if this actually held up, so I [tested it](/work/ai-design-systems/).
 
 I gave a fresh Claude session nothing but my DESIGN.md and asked for a booking card. Every automated check passed. By the rules as written, the card was perfect.
 

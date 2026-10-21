@@ -14,6 +14,22 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
   xargs -P 6); a round of fifty component builds takes under four minutes. Scoring needs Playwright launched with the HTTPS proxy.
 - shauna.digital (other repo) shipped one pill button system on 2026-10-19 (commit 7ba15d2; its README has the rule).
 
+## 2026-10-21: Case studies restructured for the Anthropic application (LIVE)
+- Order is now 01 Rescue platform, 02 Design Systems That AI Follows, 03 Retail Brand Programs, 04 Outreach app
+  (homepage list, case numbers and next links). Real product first, then the eval that tests it.
+- Eval moved to /work/ai-design-systems (301 from /work/ui-checks). Its site-checks sections (Six rules, Two calls,
+  a11y strip) are gone; the two calls now sit under the checks on /system. Footer "How This Site Is Checked" -> /system/#checks.
+- Rescue: client named (Fur Angel Foundation, Shauna OK). Hero stats are system-first (304 -> 80, 7 rounds, instant
+  applicant email). New section "Written for Claude, held by the build" (faf CLAUDE.md rules, pre-commit hook, drift
+  count). Restyle merged into the tokens section.
+- Outreach: Aloha Animal Outreach named, board member + works outreach days, store folded into the site caption,
+  tag Maps -> Field research, "2 grants" now reads as 2 grant applications.
+- Template: facts always Role / When / Where / Status; decision cards numbered "Call 01" (no "Chosen" pill), one
+  shadow colour; art labels Chosen / Not chosen; résumé link moved under the next-case link; per-page social images
+  in public/images/og/ (LayoutV2 `image` prop).
+- NOT synced: shauna.digital/projects/rescue-platform still keeps the rescue unnamed (ask Shauna).
+- CLAUDE.md still lists /work/ui-checks in the case study line (needs Shauna's OK to edit).
+
 ## 2026-10-21: Résumé fonts, two-weight logo (LIVE)
 - /resume + PDF: DM Serif Display + LINE Seed JP (src/styles/resume-fonts.css, files in public/fonts/, copies of shauna.digital's). Re-run `NODE_PATH=/opt/npm-tools/node_modules npm run resume:pdf` after any résumé change.
 - Logo: SHAUNA ExtraBold, ARNOLD Regular (.wordmark-2). shauna.digital matches in LINE Seed JP.

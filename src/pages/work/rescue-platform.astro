@@ -1,6 +1,7 @@
 ---
 /**
- * Case study 02: the rescue platform's design system. On the case study template since 2026-10-18
+ * Case study 01 (lead since 2026-10-21): the rescue platform's design system. Client named with Shauna's OK
+ * (2026-10-21). Rules-for-Claude facts: faf CLAUDE.md section 5 and faf-app/scripts/pre-commit. On the case study template since 2026-10-18
  * (src/components/v2/case/). Illustrations (icon tiles, care card, decision sketches, tab bar) come
  * from the canvas in src/data/case-rescue-art.json, recoloured to tokens. Facts confirmed by Shauna.
  * The foster restyle date is from the faf git history: 7 rounds on 2026-09-24, 11:41 to 14:17 HST
@@ -8,7 +9,7 @@
  * Colours (2026-10-18): the app's own purple from faf-app design-system.css, the Sep 24 foster redesign
  * values (--fr-text #1E1530, --fr-purple #7A2FB0, --fr-purple-deep #6E2A9E, --fr-tint #F1E8FA), as the
  * --rescue* art tokens. Phone screens (2026-10-18) are the real foster app run on made-up data, shared with
- * shauna.digital/projects/rescue-platform. The Fur-Angel logo stays on them; page copy stays generic (Shauna).
+ * shauna.digital/projects/rescue-platform. The Fur-Angel logo stays on them; the copy names the rescue since 2026-10-21 (Shauna).
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
@@ -20,9 +21,9 @@ import art from '../../data/case-rescue-art.json';
 import tokens from '../../../tokens/tokens.json';
 
 const problem = [
-  'Dogs, fosters, applications and donations lived in six separate tools.',
-  'The public listings were updated by hand, so they were often out of date.',
-  'Each app looked a little different, so nothing felt like one rescue.',
+  'Dogs, fosters, applications and donations lived in six separate tools, each with its own look and its own words for the same things.',
+  'The public dog listings were updated by hand, so they were often out of date.',
+  'Staff and fosters needed to see the same dog, the same icon and the same button in every app, on a laptop or one-handed on a phone.',
 ];
 // Measured with faf-app/scripts/ui-audit.sh: baseline from UI-AUDIT.md, now = run on 2026-10-18 (68c8d5d).
 const audit = [
@@ -41,28 +42,35 @@ const tokenRows = [
   ['icon.stroke', '1.8 idle, 2.0 selected', ''], ['motion.select', '320ms', ''], ['motion.curve', tokens.motion.ease, ''],
 ];
 const rounds = [1, 2, 3, 4, 5, 6, 7];
+// The rules Claude reads (faf CLAUDE.md, section 5) and the pre-commit hook (faf-app/scripts/pre-commit).
+const forClaude = [
+  { t: 'In the file Claude reads', d: 'The rules live in the project file Claude reads before every session: which class each element uses, one primary button per dialog, and a test for when a status earns a coloured pill. Could you draw a legend for the column? If not, it stays plain text.' },
+  { t: 'Checked before every commit', d: 'A hook rejects inline styles and raw date handling on changed lines. The date check came from a real bug: dates saved in UTC put tomorrow’s date on care records every afternoon in Hawaiʻi. A rule written in prose kept losing to habit. A check doesn’t.' },
+  { t: 'Counted after every batch', d: 'The drift script runs again after each round of fixes, so a fix that quietly adds a hardcoded colour somewhere else shows up the same day, whether I wrote it or Claude did.' },
+];
 const next = ['Take the foster app out of pilot.', 'Write usage notes for each component, so every new screen starts from the kit, whether I build it or Claude does.'];
 ---
 <CaseStudy
   title="Three apps that finally speak the same language."
-  description="The icon set, components and tokens I designed and built for an animal rescue’s website, admin app and foster app."
-  n="02"
+  description="The design system I designed and built for Fur Angel Foundation, a dog rescue in Hawaiʻi: icons, components and tokens across its website, admin app and foster app, written down so Claude builds from it too."
+  n="01"
   kind="Case study · Design system"
-  line="The rescue ran on six tools that didn’t talk to each other. I designed one set of icons, colours and components and built it into the website, the admin app and the foster app."
+  line="Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools that didn’t talk to each other. I designed one set of icons, colours and components, wrote it down so Claude builds from it too, and built it into the website, the admin app and the foster app."
   facts={[
     { k: 'Role', v: 'Design and development, start to finish' },
-    { k: 'Timeline', v: 'April 2026 to now. Foster restyle, Sep 24' },
+    { k: 'When', v: 'April 2026 to now' },
     { k: 'Where', v: 'Website, admin app, foster app' },
     { k: 'Status', v: 'Live. Foster app in pilot.' },
   ]}
-  tags={['Design systems', 'Icons', 'Tokens']}
+  tags={['Design systems', 'Icons and motion', 'Tokens']}
   results={[
-    { v: '956', label: 'dog records moved into one place' },
-    { v: '1,775', label: 'donations tracked' },
-    { v: 'Instant', label: 'replies to applicants. It used to take a median of 3.6 days.' },
+    { v: '304 → 80', label: 'hardcoded colours in the app code, counted by a script after every batch of fixes' },
+    { v: '7 rounds', label: 'to restyle the whole foster app in under three hours, with old and new tokens side by side' },
+    { v: 'Instant', label: 'welcome email and booking link for every applicant, sent by the app. It used to take a median of 3.6 days.' },
   ]}
-  system="The system · 3 apps · 9 icons · 4 core components · 1 set of tokens"
-  next={{ n: '03', name: 'Outreach app', href: '/work/outreach-app/' }}
+  system="In use · 956 dogs on record · 3 admins · 3 apps on 1 set of tokens"
+  next={{ n: '02', name: 'Design Systems That AI Follows', href: '/work/ai-design-systems/' }}
+  image="/images/og/rescue-platform.jpg"
 >
   <div slot="hero" class="panel" role="img" aria-label="The system at a glance: nine icons, a care card with a Mark Given button, and four tokens">
     <div class="panel-col"><p class="meta">Icons</p><div class="frag" set:html={art.icons} /></div>
@@ -74,13 +82,13 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
     <NumberedList items={problem} />
   </CaseSection>
 
-  <CaseSection id="audit" title="I measured the drift before fixing it." lede="Before I redesigned anything, I wrote a script that counts every place the admin app breaks its own rules. Then I fixed things in batches and re-ran the count after each one." tone="band">
+  <CaseSection id="audit" title="I measured the drift before fixing it." lede="Before I redesigned anything, I wrote a script that counts every place the app breaks its own rules. Then I fixed things in batches and re-ran the count after each one." tone="band">
     <ul class="audit-grid">{audit.map(([k, v, d]) => <li class="card"><span class="meta">{k}</span><span class="audit-v">{v}</span><p class="muted">{d}</p></li>)}</ul>
     <p class="audit-rule"><span class="nl-n">Ghosts</span> The script also finds tokens the code uses but nothing defines. Those quietly switch a style off. Once, that hid missing borders across 37 files. It’s stayed at zero since.</p>
-    <p class="audit-rule"><span class="nl-n">Rule</span> One field was labelled three different ways on three screens. Now any word that shows up on more than one screen comes from one shared source, never a hand-typed copy.</p>
+    <p class="audit-rule"><span class="nl-n">Words</span> One field was labelled three different ways on three screens. Now any word that shows up on more than one screen comes from one shared source, never a hand-typed copy.</p>
   </CaseSection>
 
-  <CaseSection id="calls" title="Three calls that shaped it." lede="I designed every option on screen before I chose. These are the calls that changed the system.">
+  <CaseSection id="calls" title="Three calls that shaped it." lede="I drew every option on screen before I chose. These are the calls that changed the system.">
     <Decisions items={[
       { art: art.dec1, t: 'Icons drawn from the logo.', not: 'a cleaner set that could have been any app. The logo’s house and paw make the app feel like the rescue’s own.' },
       { art: art.dec2, t: 'A paw and a clock for Waiting.', not: 'a paw with a halo, which looked like a pet that had passed.' },
@@ -88,7 +96,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
     ]} />
   </CaseSection>
 
-  <CaseSection id="icons" title="Drawn for the work fosters actually do." lede="Medicine, vet visits, transport and waiting for a home. Stock icon packs don’t cover those, so I drew them, all on the same grid and stroke, with a single accent colour.">
+  <CaseSection id="icons" title="Drawn for the work fosters actually do." lede="Medicine, vet visits, transport and waiting for a home. Stock icon packs don’t cover those, so I drew them, all on the same grid and stroke, with a single accent colour and one motion.">
     <div class="iconset">
       <div class="frag frag--cons" aria-hidden="true" set:html={art.cons} />
       <div class="frag frag--right" set:html={art.iconright} />
@@ -131,17 +139,10 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
         <p class="muted code-note">I built the components with Claude Code, so the design and the app share the same parts.</p>
       </div>
     </div>
-  </CaseSection>
-
-  <CaseSection tone="dark" label="Accessibility, built for one hand and one glance">
-    <A11yStrip items={[
-      { v: '44px', label: 'every tap target is at least 44 pixels' },
-      { v: 'Labels', label: 'every icon has a text label' },
-      { v: 'AA', label: 'all text meets WCAG AA contrast' },
-    ]} />
-  </CaseSection>
-
-  <CaseSection id="migration" title="Seven rounds in under three hours, and nothing broke." lede="The foster app’s full restyle shipped on Sep 24 behind an opt-in switch. The new tokens lived beside the old ones, and each screen switched over when it was ready." tone="band">
+    <div class="mig-head">
+      <h3>Then a full restyle, in seven rounds and under three hours.</h3>
+      <p class="muted">The foster app’s new look shipped on Sep 24 behind an opt-in switch. The new tokens lived beside the old ones, and each screen switched over when it was ready. Nothing broke.</p>
+    </div>
     <div class="mig card" role="img" aria-label="Seven rounds: old and new tokens run side by side while screens move to the new system one round at a time">
       <div class="mig-lane"><span class="meta mig-l">Old tokens</span><div class="mig-track">{rounds.map((r) => <span class="mig-cell mig-old" style={`opacity:${1 - r * 0.12}`}></span>)}</div></div>
       <div class="mig-lane"><span class="meta mig-l">New tokens</span><div class="mig-track">{rounds.map((r) => <span class="mig-cell mig-new" style={`opacity:${0.22 + r * 0.11}`}></span>)}</div></div>
@@ -152,6 +153,19 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
         <p><strong>Screen by screen.</strong> A screen moved only when it was ready. Untouched screens never moved.</p>
       </div>
     </div>
+  </CaseSection>
+
+  <CaseSection id="claude" title="Written for Claude, held by the build." lede="I build these apps with Claude every day. A system only stays one system if Claude can read it and the build catches what slips through." tone="band">
+    <ul class="fc">{forClaude.map((f) => <li class="card"><h3>{f.t}</h3><p class="muted">{f.d}</p></li>)}</ul>
+    <p class="fc-bridge">Would a written system hold if many teams built one product with Claude at once? I tested that next. <a class="text-link" href="/work/ai-design-systems/">Read the Eval Case Study →</a></p>
+  </CaseSection>
+
+  <CaseSection tone="dark" label="Accessibility, built for one hand and one glance">
+    <A11yStrip items={[
+      { v: '44px', label: 'every tap target is at least 44 pixels' },
+      { v: 'Labels', label: 'every icon has a text label' },
+      { v: 'AA', label: 'all text meets WCAG AA contrast' },
+    ]} />
   </CaseSection>
 
   <CaseSection id="next-steps" title="What I’d do next." layout="side">
@@ -210,6 +224,11 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
   .code-note { margin-top: var(--space-4); }
   .xlink { display: inline-block; margin-top: var(--space-6); }
 
+  .mig-head { margin-top: var(--space-8); margin-bottom: var(--space-5); max-width: 760px; display: flex; flex-direction: column; gap: var(--space-3); }
+  .mig-head h3, .fc h3 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1.25; text-transform: uppercase; }
+  .fc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .fc li { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: 24px; }
+  .fc-bridge { margin-top: var(--space-6); font-size: var(--text-body-l); line-height: 1.6; max-width: 760px; }
   .mig { display: grid; gap: var(--space-3); padding: var(--space-6); }
   .mig-lane { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-4); align-items: center; }
   .mig-track { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
@@ -234,7 +253,7 @@ const next = ['Take the foster app out of pilot.', 'Write usage notes for each c
     .frag--right :global(div[style*='repeat(4']) { grid-template-columns: 1fr 1fr !important; }
     .phones { gap: var(--space-3); }
     .ph .badge { left: -6px; top: 40px; width: 28px; height: 28px; font-size: var(--text-label); }
-    .audit-grid, .mig-notes { grid-template-columns: 1fr; }
+    .audit-grid, .mig-notes, .fc { grid-template-columns: 1fr; }
     .mig { padding: var(--space-5); }
     .mig-lane { grid-template-columns: 1fr; gap: 6px; }
     .mig-track { gap: 4px; }
