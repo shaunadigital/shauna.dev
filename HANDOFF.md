@@ -22,7 +22,7 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
   Button, Label + pill, Work row, Logo lockup, Decision card (the real component). Recruiting work card and tab bar gone.
 - Homepage: hero lead now leads with design systems; pin strip quieter (muted Drop Again). Selected work rows: one frame
   shape for every thumbnail plus a kind label. Toolkit removed (wave line kept). Notes shows design posts only.
-  About: "I'm Shauna." in the display face, new line ending "Open to design systems roles, remote or relocating."
+  About: "I'm Shauna." in the display face, new line about Nike and Apple then code with Claude (the "open to roles" line was dropped, Shauna)
 - Chrome: X-ray is icon-only in the header bar (label in the menu); dusk switch no longer shows a filled tile;
   footer drops "How This Site Is Checked", copyright reads Shauna Arnold. Résumé: Work With Me is a text link.
 - Case studies: an "On this page" bar under the header on desktop (built from section headings, current one
