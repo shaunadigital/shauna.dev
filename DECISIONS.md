@@ -2,6 +2,15 @@
 
 Locked reasoning. Append new decisions; don't rewrite history.
 
+
+## 2026-10-22: Rescue platform cut to two visuals (Shauna)
+- Pages were far too long; the value has to come through visually. The rescue page is now the intro (problem in the
+  line), the gala clip (icons, motion and screens as one system) and the foster Home screen in six rounds (the
+  system built from scratch). No results row, no audit, calls, parts, tokens, Claude or next-steps sections.
+- Clip: 5 to 34 s of the Fur Ball Gala Video artifact, rendered frame by frame, MP4, with a Pause button (check:ui).
+- Rounds: boards from Foster Home Redesign, rendered with the canvas runtime and its own images.
+- CaseStudy.astro: the results section is skipped when results is empty.
+
 ## 2026-07-16 — Redesign direction
 - Homepage is HYBRID: short identity hero, then the work takes over as the spine.
   Rationale: brand/record is priority #1; old site buried the work under a sales pitch.
