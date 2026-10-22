@@ -1,5 +1,7 @@
 ---
 /**
+ * Rewritten 2026-10-22 (Shauna): short and visual. Three field-app screens lead, the website image stays. Long
+ * version (problem, calls, next steps, results row) in git history.
  * Numbers from Shauna 2026-10-21: 3 volunteers log ~4 visits a month, 500+ lbs of food a month, both 2026
  * grants awarded (amounts stay off the site).
  * Case study 04 (since 2026-10-21): the field app, website and store for Aloha Animal Outreach (named with
@@ -10,35 +12,22 @@
  * Screens are demo data, the 2026-10-21 set shared with shauna.digital/projects/outreach-field-app. Annotation markers sit on what you can see in each screenshot.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
-import CaseSection from '../../components/v2/case/CaseSection.astro';
-import NumberedList from '../../components/v2/case/NumberedList.astro';
-import Annotated from '../../components/v2/case/Annotated.astro';
-import Decisions from '../../components/v2/case/Decisions.astro';
 import BrowserFrame from '../../components/v2/BrowserFrame.astro';
 import PhoneFrame from '../../components/v2/PhoneFrame.astro';
 
-const problem = [
-  'Field records lived in six spreadsheets, with no history for each case.',
-  'There was no way to flag an urgent situation.',
-  'Supporters had no simple way to donate online, the site didn’t work well on phones, and apart from one-time gifts there was no steady income.',
+const screens = [
+  { img: '/images/v2/outreach-field-app-2026-10-21.webp', alt: 'Field app home: a big Give button, Lookup and Medical with a count of 12, food given today and this month, and a Synced badge', t: 'Give comes first.', d: 'Volunteers log giveaways all day, so Give is the biggest thing on the screen.' },
+  { img: '/images/v2/outreach-give-2026-10-21.webp', alt: 'Give flow, step 2 of 3: the person, bags of food and dogs fed with plus and minus buttons, other items as chips, and a note that it saves on the phone first', t: 'One screen, one hand.', d: 'Big plus and minus buttons, and it saves on the phone first, so a dead zone never loses a visit.' },
+  { img: '/images/v2/outreach-field-app-recent-2026-10-21.webp', alt: 'Further down the home screen: the new giveaway at the top of Recent giving and on a map of the last seven days', t: 'Proof it landed.', d: 'Each visit shows up in Recent giving and on the map. The same data feeds the grant reports.' },
 ];
-// The give flow (2026-10-21 screens, shared with shauna.digital/projects/outreach-field-app).
-const flow = [
-  { img: '/images/v2/outreach-field-app-2026-10-21.webp', alt: 'Field app home: a big Give button, Lookup and Medical with a count of 12, food given today and this month, and a Synced badge', t: 'Give comes first.', d: 'Volunteers log giveaways all day, so Give is the biggest thing on the screen. Medical carries a count, so follow-ups never wait unseen behind a tap.' },
-  { img: '/images/v2/outreach-give-2026-10-21.webp', alt: 'Give flow, step 2 of 3: the person, bags of food and dogs fed with plus and minus buttons, other items as chips, and a note that it saves on the phone first', t: 'One screen to log it.', d: 'Who, how many bags, how many dogs, plus anything else given. Big plus and minus buttons for one hand, and it saves on the phone first, so a dead zone never loses a visit.' },
-  { img: '/images/v2/outreach-field-app-recent-2026-10-21.webp', alt: 'Further down the home screen: the new giveaway at the top of Recent giving and on a map of the last seven days', t: 'Proof it landed.', d: 'The visit shows up at the top of Recent giving and on the map, and the monthly totals add up as the day goes. That is the same data the grant reports come from.' },
-];
-const next = [
-  'Write the field app’s parts down as a kit, the way the rescue platform’s are, so new screens start from it.',
-  'Share one token file between the website and the app, so the two can’t drift apart.',
-];
+const line = 'Aloha Animal Outreach brings food and care to dogs living with their people in houseless communities on Oʻahu. I volunteer on those days, so I designed and built the field app around them. It now logs 500+ lbs of food a month.';
 ---
 <CaseStudy
   title="Built for the way outreach really works."
-  description="A phone-first field app, a new website and an online store for Aloha Animal Outreach, a volunteer nonprofit that feeds and cares for the pets of unhoused owners on Oʻahu."
+  description={line}
   n="04"
-  kind="Case study · Product UI"
-  line="Aloha Animal Outreach ran its monthly outreach to unhoused pet owners on Oʻahu on six spreadsheets and an old website. I work those outreach days myself, and I designed and built a phone-first field app, a new website and an online store, all in one visual language."
+  kind="Field app · Nonprofit"
+  line={line}
   facts={[
     { k: 'Role', v: 'Design and code, end to end. Board member.' },
     { k: 'When', v: 'Since 2025, in phases' },
@@ -46,82 +35,37 @@ const next = [
     { k: 'Status', v: 'Live. Used every month.' },
   ]}
   tags={['Mobile', 'Field research', 'Product UI']}
-  results={[
-    { v: '500+ lbs', label: 'of food given out each month, logged visit by visit in the field app' },
-    { v: '2 grants', label: 'awarded in 2026 for disaster relief, backed by the app’s grant-report export' },
-    { v: '6 → 1', label: 'spreadsheets replaced by one field app' },
-  ]}
-  system="In use · 3 volunteers logging · about 4 outreach visits a month · 1 visual language, website to field app"
+  results={[]}
   next={{ n: '01', name: 'Rescue platform', href: '/work/rescue-platform/' }}
   image="/images/og/outreach-app.jpg"
 >
-  <div slot="hero" class="hero-art">
-    <BrowserFrame class="hero-browser" src="/images/v2/outreach-website-2026-10-21.webp" alt="Outreach website homepage: Every dog deserves food, care and their people, with Give Monthly and Volunteer buttons beside a dog photo" label="Public website" loading="eager" />
-    <PhoneFrame class="hero-phone" src="/images/v2/outreach-field-app-2026-10-21.webp" alt="The field app home: a big Give button, Lookup and Medical, and food given today and this month" loading="eager" />
-  </div>
-
-  <CaseSection id="problem" title="Six spreadsheets and a dated website." layout="side">
-    <NumberedList items={problem} />
-  </CaseSection>
-
-  <CaseSection id="field" title="One job, first and biggest." lede="On outreach day a volunteer has a bag of food, a phone and a line of people. I’m one of those volunteers, so I built the app around that moment: one tap to start, one screen to log, and proof it landed.">
-    <ol class="flow">
-      {flow.map((f, i) => (
-        <li class="flow-step">
-          <PhoneFrame src={f.img} alt={f.alt} />
-          <div class="flow-txt">
-            <span class="flow-n">{i + 1}</span>
-            <div><h3>{f.t}</h3><p class="muted">{f.d}</p></div>
-          </div>
+  <div slot="hero" class="field">
+    <ol class="field-screens" role="list">
+      {screens.map((f, i) => (
+        <li>
+          <PhoneFrame src={f.img} alt={f.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+          <strong>{f.t}</strong>
+          <span>{f.d}</span>
         </li>
       ))}
     </ol>
-    <p class="meta flow-cap">The field app, from tap to logged. Demo data.</p>
-  </CaseSection>
+  </div>
 
-  <CaseSection id="calls" title="Three calls that shaped it." tone="band">
-    <Decisions items={[
-      { t: 'Situations, not intake to adoption.', not: 'the flow standard rescue software assumes. These animals live long term with their owners, so the records follow a situation over time.' },
-      { t: 'Redesigned around one workflow.', not: 'a menu of every record type. Everything else sits one tap below Give.' },
-      { t: 'Released in phases.', not: 'one big switch-over. Each phase went to production on its own.' },
-    ]} />
-  </CaseSection>
-
-  <CaseSection id="site" title="One visual language, website to field app." lede="The art direction comes from the organization’s brand guidelines and lives in shared components, so the website and the app feel like one thing.">
-    <Annotated
-      img="/images/v2/outreach-website-2026-10-21.webp" w={1600} h={1000}
-      alt="The public website homepage, with numbered markers"
-      caption="The public website, rebuilt from 12 pages to 6, with an on-demand merch store for steady income."
-      items={[
-        { t: 'A signature headline highlight.', d: 'One mark, used the same way wherever a headline needs it.', marker: { x: 57, y: 47 } },
-        { t: 'The same button grammar as the app.', d: 'An ink edge and a solid shadow, on Give Monthly here and on Give in the field.', marker: { x: 57.5, y: 69 } },
-        { t: 'Photo treatments from shared components.', d: 'Frames, corners and layering are set once, not styled photo by photo.', marker: { x: 35.5, y: 69 } },
-      ]}
-    />
-  </CaseSection>
-
-  <CaseSection id="next-steps" title="What I’d do next." layout="side">
-    <NumberedList items={next} />
-  </CaseSection>
+  <section class="wrap site">
+    <BrowserFrame src="/images/v2/outreach-website-2026-10-21.webp" alt="Outreach website homepage: Every dog deserves food, care and their people, with Give Monthly and Volunteer buttons beside a dog photo" label="Public website" />
+    <p class="site-cap">The website shares the field app’s look, so donors and volunteers see one organization.</p>
+  </section>
 </CaseStudy>
 
 <style>
-  .hero-art { position: absolute; inset: 0; }
-  .hero-art :global(.hero-browser) { position: absolute; left: 6%; top: 12%; width: 64%; transform: rotate(-1deg); }
-  .hero-art :global(.hero-phone) { position: absolute; right: 9%; top: 9%; width: 18%; transform: rotate(2deg); }
-  .prose { font-size: var(--text-body-l); line-height: 1.6; }
-  .flow { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); align-items: start; max-width: 1040px; }
-  .flow-step { display: flex; flex-direction: column; gap: var(--space-5); }
-  .flow-step :global(.phone) { max-width: 220px; width: 100%; margin-inline: auto; }
-  .flow-txt { display: grid; grid-template-columns: 34px 1fr; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line); }
-  .flow-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-family: var(--font-label); font-size: var(--text-small); }
-  .flow-txt h3 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-step); line-height: 1.25; text-transform: uppercase; margin-bottom: var(--space-2); }
-  .flow-cap { margin-top: var(--space-5); }
-  @media (max-width: 979px) {
-    /* Phones: the three steps scroll sideways, in order, instead of stacking three tall screens. */
-    .flow { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(64%, 240px); gap: var(--space-5); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-3); }
-    .flow-step { scroll-snap-align: start; }
-    .hero-art :global(.hero-browser) { left: 5%; top: 10%; width: 82%; }
-    .hero-art :global(.hero-phone) { right: 6%; top: auto; bottom: 6%; width: 30%; }
-  }
+  :global(.cs-hero:has(.field) .cs-stamp) { display: none; }
+  :global(.cs-hero:has(.field)) { min-height: 0; }
+  .field { padding: clamp(20px, 5%, 64px); }
+  .field-screens { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
+  .field-screens li { display: flex; flex-direction: column; gap: var(--space-2); }
+  .field-screens strong { margin-top: var(--space-4); font-size: var(--text-lead); line-height: 1.25; font-weight: 600; }
+  .field-screens span { font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
+  .site { padding-block: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); }
+  .site-cap { font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
+  @media (max-width: 759px) { .field-screens { grid-template-columns: 1fr; max-width: 300px; } }
 </style>
