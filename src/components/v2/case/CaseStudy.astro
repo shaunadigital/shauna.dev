@@ -52,10 +52,12 @@ const { title, description, n, kind, line, facts, tags, results, system, next, i
       </div>
     </div>
 
+    {results.length > 0 && (
     <section class="wrap cs-results" aria-label="Results">
       <div class="cs-figs">{results.map((r) => <div class="cs-fig"><span class="cs-fig-v">{r.v}</span><span class="cs-fig-l">{r.label}</span></div>)}</div>
       {system && <p class="cs-system">{system}</p>}
     </section>
+    )}
 
     <!-- On this page (2026-10-21): built from the section headings below, sticks under the header on desktop. -->
     <nav class="cs-toc" aria-label="On this page" data-cs-toc hidden>
