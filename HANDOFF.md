@@ -128,10 +128,10 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
 - CaseSection: `.csx-head, .csx-body { min-width: 0; }` so wide blocks (the eval table) can scroll inside on phones.
 
 ## Hosting
-- THIS repo = shauna.dev (GitHub `shaunagits/shauna.dev`, private; Netlify "byshauna"). Push to `main` =
+- THIS repo = shauna.dev (GitHub `shaunadigital/shauna.dev`, private; Netlify "byshauna"). Push to `main` =
   prod deploy. Default is to ship finished, checked work (Shauna, 2026-10-11).
-- shauna.digital is a separate repo (`shaunagits/shauna.digital`, Netlify "shauna-digital").
-- No Mac copy since 2026-10-19 (deleted; everything was on GitHub). Work from a fresh clone of shaunagits/shauna.dev.
+- shauna.digital is a separate repo (`shaunadigital/shauna.digital`, Netlify "shauna-digital").
+- No Mac copy since 2026-10-19 (deleted; everything was on GitHub). Work from a fresh clone of shaunadigital/shauna.dev.
   On 2026-10-18 it was at 1b37efc, many commits behind GitHub, with an UNCOMMITTED edit to HANDOFF.md, so
   a plain pull will stop. Keep GitHub's version: `cd ~/Desktop/claudecode/shauna.digital/portfolio && git
   stash && git pull` (the stash keeps the old local edit, in case it is wanted).

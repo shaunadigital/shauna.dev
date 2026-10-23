@@ -62,7 +62,7 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
 
 ## Deploy
 - Netlify, auto-deploys on push to `main`. Preview via Netlify CLI before promoting.
-- Repo: `shaunagits/shauna.dev` (private). Moved here on 2026-10-14 from `shaunagits/portfolio-2026`, which was deleted; history and branches came across intact.
+- Repo: `shaunadigital/shauna.dev` (account renamed from shaunagits on 2026-10-23; old links redirect) (private). Moved here on 2026-10-14 from `shaunagits/portfolio-2026`, which was deleted; history and branches came across intact.
 - Netlify project is "byshauna" (id f63775ef-f653-4328-bf37-d5270d1882f2) on the PERSONAL
   account shauna.coy@gmail.com — NOT the AAO account, which has no portfolio site.
 - Default is to ship: push finished, checked work to `main` unless Shauna says to hold (changed 2026-10-11; was "never without approval"). See DEPLOY.md.
@@ -79,4 +79,4 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
 
 ## Commits
 
-Commit as Shauna Arnold <8376913+shaunagits@users.noreply.github.com>, never as Claude, and never add Co-Authored-By or "Generated with" lines. Before every push, check `git log -1 --format='%an'`. `.claude/settings.json` sets this automatically.
+Commit as Shauna Arnold <8376913+shaunadigital@users.noreply.github.com>, never as Claude, and never add Co-Authored-By or "Generated with" lines. Before every push, check `git log -1 --format='%an'`. `.claude/settings.json` sets this automatically.
