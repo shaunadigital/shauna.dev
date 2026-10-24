@@ -1,5 +1,10 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-10-24: Keeping AI on Brand on the section-label pattern (LIVE)
+- Labels on every section, a Long story short (3 cards + the question), the two twelve-page walls in The test,
+  one rebrand screen before and after (rebrand-suite system team-1, token swap) and What it means as three cards.
+  Hero lineup, rules, loop and numbers unchanged. Retail is the only case not on the pattern yet.
+
 ## 2026-10-24: One phone frame site-wide (LIVE)
 - PhoneFrame.astro is the only phone frame: --deep bezel 2.4%, corners 11% (screen 8.6%) of the phone's width, from the
   new `device` tokens (tokens.json, emitted as cqw). Used by the homepage hover preview (was a 24px radius on an 88px

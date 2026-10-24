@@ -9,9 +9,13 @@
  * (12-page suite) and the saved score.json files; the rebrand paragraph is eval/rebrand-suite/out/summary.json.
  * Cut on purpose: the 2 x 2 compare grids, the button-chip lineup, "my tested system" labels (Shauna: neutral labels),
  * and the standard DESIGN.md as a third group (it lives in eval/README.md).
+ * 2026-10-24: on the section-label pattern (Outreach, Rescue): labels, Long story short, the twelve-page walls
+ * (wall-notes = suite-teams/without, wall-tested = with-v4) in the test, one rebrand screen (rebrand-suite/out/system
+ * team-1, token file swapped, no AI), and What it means as three cards.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedCards from '../../components/v2/case/NumberedCards.astro';
 import evalData from '../../../eval/results.json';
 import rebrand from '../../../eval/rebrand-suite/out/summary.json';
 const S = evalData.suite;
@@ -84,14 +88,25 @@ const line = 'Three teams asked AI for a page and got three different looks. I w
     <p class="lu-close">Both rows had the same brand. Only the design system made it one product.</p>
   </div>
 
-  <CaseSection id="why" title="Guidelines cover the brand, not the page." layout="side">
+  <CaseSection id="short" eyebrow="Long story short" title="AI builds good pages. A design system makes them one product.">
+    <NumberedCards
+      items={[
+        { t: 'The problem', d: 'Brand guidelines set colours and fonts. Each team’s request decides the rest, so three teams get three looks.' },
+        { t: 'The system', d: 'A short written guide Claude reads first. Three rules, for layout, fields and buttons, did most of the work.' },
+        { t: 'The test', d: `Twelve pages, each built twice by fresh Claude sessions and checked by a script. With the system, all ${S['with-v4'].of} builds passed.` },
+      ]}
+      question="Can every team build its own pages with AI and still ship one product?"
+    />
+  </CaseSection>
+
+  <CaseSection id="why" eyebrow="The problem" title="Guidelines cover the brand, not the page." layout="side">
     <div class="prose">
       <p>Brand guidelines tell AI which colours and fonts to use. They don’t say where the main button goes or how dense a table should be, so each team’s request fills in the rest.</p>
       <p>Sales asked for something bold and got it. Finance asked for dense and got a spreadsheet. Each page is fine on its own, but together they don’t look like one company.</p>
     </div>
   </CaseSection>
 
-  <CaseSection id="rules" title="A few short rules fix it." lede="A design system adds what guidelines leave out. Mine is a short written guide that Claude reads before it builds a page. Three rules did most of the work.">
+  <CaseSection id="rules" eyebrow="The fix" title="A few short rules fix it." lede="A design system adds what guidelines leave out. Mine is a short written guide that Claude reads before it builds a page. Three rules did most of the work.">
     <div class="rules">
       {rules.map((r) => <div class="rule"><h3>{r.t}</h3><p>{r.d}</p></div>)}
     </div>
@@ -101,15 +116,17 @@ const line = 'Three teams asked AI for a page and got three different looks. I w
     </blockquote>
   </CaseSection>
 
-  <CaseSection id="test" title="How I tested it." tone="band" layout="side">
+  <CaseSection id="test" eyebrow="The test" title="Twelve pages, one fresh session each." tone="band" lede="I made up a company app called Harbor, from sign-in to billing. Claude built each page without seeing the others, from a request worded the way a different team would word it. A script then checked text and tap sizes, and counted every kind of button and field.">
+    <div class="walls">
+      <figure><img src="/images/v2/eval/wall-notes.webp" width="1680" height="964" loading="lazy" decoding="async" alt="All twelve Harbor pages built from brand guidelines: headers, tables and buttons differ from page to page" /><figcaption>With brand guidelines</figcaption></figure>
+      <figure><img src="/images/v2/eval/wall-tested.webp" width="1680" height="964" loading="lazy" decoding="async" alt="All twelve Harbor pages built from the design system: the same header, layout and dark buttons on every page" /><figcaption>With the design system</figcaption></figure>
+    </div>
     <div class="prose">
-      <p>I made up a company app called Harbor with twelve pages, from sign-in to billing. A fresh Claude session built each page without seeing the others, and each request was worded the way a different team would word it.</p>
-      <p>A script then checked every page for readable text and tap sizes, and counted every kind of button and field in the app.</p>
       <p class="scope">Claude Sonnet 5.5, October 19 to 21, 2026. Every build is saved with this site’s code. The department pages at the top use the newest version of the system, which adds rules for the look of tables and page titles.</p>
     </div>
   </CaseSection>
 
-  <CaseSection id="loop" title="When a test fails, the rules change.">
+  <CaseSection id="loop" eyebrow="The loop" title="When a test fails, the rules change.">
     <div class="loop">
       <ol class="loop-steps">
         {steps.map((s, i) => <li class:list={{ 'is-fix': i === steps.length - 1 }}><span class="loop-n">{s.n}</span><strong>{s.t}</strong><span class="loop-d">{s.d}</span></li>)}
@@ -123,27 +140,37 @@ const line = 'Three teams asked AI for a page and got three different looks. I w
     </div>
   </CaseSection>
 
-  <CaseSection id="rebrand" title="The brand was the easy part." tone="band" layout="side">
+  <CaseSection id="rebrand" eyebrow="A surprise" title="The brand was the easy part." tone="band" lede={`I expected a rebrand to be hard for AI. It wasn’t. Given a new brand, Claude updated all ${R['design-md'].total.screensClean} pages and missed nothing.`}>
+    <div class="rb">
+      <figure><img src="/images/v2/eval/rebrand-team-before.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Harbor's Team page in the original brand: white page, sans-serif title, black Invite Member button" /><figcaption>The Team page, original brand</figcaption></figure>
+      <figure><img src="/images/v2/eval/rebrand-team-after.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The same Team page in the new brand: linen background, serif title, forest-green button" /><figcaption>The new brand, from one token file</figcaption></figure>
+    </div>
     <div class="prose">
-      <p>I expected a rebrand to be hard for AI. It wasn’t. Given a new brand, Claude updated all {R['design-md'].total.screensClean} pages and missed nothing. Even three lines of brand notes were enough for every page to look on brand.</p>
-      <p>What AI doesn’t do on its own is keep a product consistent across many teams. That’s the job of the system. With the design system, the same rebrand was a single file change.</p>
+      <p>What AI doesn’t do on its own is keep a product consistent across many teams. That’s the job of the system. With the design system, the rebrand was a single file change.</p>
     </div>
   </CaseSection>
 
-  <CaseSection id="team" title="What it means for a company." layout="side">
-    <div class="prose">
-      <p>Every team can build its own pages with AI and still ship one product.</p>
-      <p>Accessibility holds too. With brand guidelines alone, {smallTargets} of {S.without.of} pages had controls too small to tap. With the design system, none did.</p>
-      <p>And you can measure it, instead of reviewing every page by hand.</p>
-      <p>I build the apps for Fur Angel Foundation, a dog rescue, the same way.</p>
-      <p><a class="text-link" href="/work/rescue-platform/">Read the Rescue Case Study →</a></p>
-    </div>
+  <CaseSection id="team" eyebrow="What it means" title="What it means for a company.">
+    <NumberedCards
+      items={[
+        { t: 'One product across teams', d: 'Every team can build its own pages with AI and still ship one product.' },
+        { t: 'Accessibility holds', d: `With brand guidelines alone, ${smallTargets} of ${S.without.of} pages had controls too small to tap. With the design system, none did.` },
+        { t: 'Measured, not reviewed', d: 'A script counts it on every page, instead of someone reviewing every page by hand.' },
+      ]}
+    />
+    <p class="after">I build the apps for Fur Angel Foundation, a dog rescue, the same way. <a class="text-link" href="/work/rescue-platform/">Read the Rescue Case Study →</a></p>
   </CaseSection>
 </CaseStudy>
 
 <style>
   /* The 02 stamp would sit on a screenshot. */
   :global(.cs-hero:has(.lineup) .cs-stamp) { display: none; }
+  .walls, .rb { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5); }
+  .walls figure, .rb figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .walls img, .rb img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--line-soft); background: var(--white); }
+  .walls figcaption, .rb figcaption { font-size: var(--text-small); color: var(--muted); }
+  .after { margin-top: var(--space-6); font-size: var(--text-body-l); line-height: 1.6; }
+  @media (max-width: 759px) { .walls, .rb { grid-template-columns: 1fr; } }
   .prose { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; max-width: 720px; }
 
   /* Hero: the department lineup. Asks across the top, two rows of three pages. */
