@@ -7,14 +7,9 @@
 import LayoutV2 from '../layouts/LayoutV2.astro';
 import Icon from '../components/v2/Icon.astro';
 import { resume as r } from '../data/resume';
-import '../styles/resume-fonts.css';
 const pdf = '/shauna-arnold-resume.pdf';
 ---
 <LayoutV2 title="Résumé · Shauna Arnold" description="Résumé of Shauna Arnold, product designer and developer in Hawaiʻi: design systems, accessibility, and production apps built end to end.">
-  <Fragment slot="head">
-    <link rel="preload" href="/fonts/line-seed-jp-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin />
-  </Fragment>
   <article class="rs wrap">
     <header class="rs-top">
       <p class="label rs-screen">Résumé</p>
@@ -95,8 +90,8 @@ const pdf = '/shauna-arnold-resume.pdf';
 </LayoutV2>
 
 <style>
-  /* The résumé uses shauna.digital's type (2026-10-21): DM Serif Display headings, LINE Seed JP for the rest. */
-  .rs { padding-block: var(--space-8) var(--space-9); max-width: 1120px; --font-display: var(--font-resume-display); --font-body: var(--font-resume-body); --font-label: var(--font-resume-body); font-family: var(--font-resume-body); }
+  /* The résumé uses the site type (shauna.digital's since 2026-10-24): DM Serif Display headings, LINE Seed JP for the rest. */
+  .rs { padding-block: var(--space-8) var(--space-9); max-width: 1120px; font-family: var(--font-body); }
   .rs-top { padding-bottom: var(--space-7); border-bottom: 1px solid var(--line); }
   .rs-name { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-xl); line-height: 1.02; letter-spacing: var(--tracking-snug); margin-top: var(--space-3); }
   .rs-role { font-family: var(--font-body); font-size: var(--text-lead); margin-top: var(--space-2); font-weight: 400; }

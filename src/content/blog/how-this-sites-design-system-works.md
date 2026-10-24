@@ -16,7 +16,7 @@ Here is the system under every page, and the parts of it I fought with.
 
 Every colour, font size, letter-spacing step, space, radius and animation timing lives in one file, `tokens.json`. A small script turns it into CSS before every build. Pages never type a hex code or a pixel size. They ask for a role: ink, muted, accent, a step on the type scale.
 
-That sounds strict because it is. The moment a stylesheet collects one-off values, the palette stops being a decision and becomes an archaeology project. With one file, changing the accent is one line. I know because I changed it this month, from the old teal to the blue you see now, and nothing else had to move.
+That sounds strict because it is. The moment a stylesheet collects one-off values, the palette stops being a decision and becomes an archaeology project. With one file, changing the accent is one line. I know because I changed it twice this month, from teal to blue and then to a deeper teal, and nothing else had to move.
 
 ---
 
@@ -30,7 +30,7 @@ The ink is not pure black. It carries a trace of teal, so the accent looks like 
 
 ## One teal does both jobs
 
-The brighter teal has a problem. It looks good, but on white it measures under 4.5 to 1, so it failed for small text. Using it means keeping a second, darker teal just for labels and links, plus a rule about which one goes where.
+The brighter teal has a problem. It looks good, but on white it measures under 4.5 to 1, so it fails for small text. Using it means keeping a second, darker teal just for labels and links, plus a rule about which one goes where.
 
 The deep teal measures 6.2 to 1 on white. It passes for small text and still reads well on a button. One teal, no exceptions to remember. Picking the colour for its contrast first made the whole system simpler.
 

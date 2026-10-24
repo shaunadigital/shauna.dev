@@ -51,14 +51,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
 
-.h2 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-tight); text-wrap: balance; text-transform: uppercase; }
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-snug); text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* The logo wordmark (tokens.json "wordmark"): Archivo caps. Where it is used, set only size and colour. */
-.wordmark { font-family: var(--font-body); font-weight: var(--wordmark-weight); font-stretch: var(--wordmark-stretch); font-variation-settings: 'wdth' var(--wordmark-wdth); text-transform: uppercase; letter-spacing: var(--tracking-wordmark); line-height: 1; white-space: nowrap; }
+/* The logo wordmark (tokens.json "wordmark"): LINE Seed JP caps, as on shauna.digital (2026-10-24). Where it is used, set only size and colour. */
+.wordmark { font-family: var(--font-body); font-weight: var(--wordmark-weight); text-transform: uppercase; letter-spacing: var(--tracking-wordmark); line-height: 1; white-space: nowrap; }
 /* Logo lockup (2026-10-20, shared spec with shauna.digital, option B of the brand review): S mark + .wordmark,
    all in em of the name's font-size from the --wordmark-* tokens. Set only font-size and the S colour where it is used:
    accent on light, --mark-on-deep on the dark footer. Name never under --wordmark-min; below that use the S alone. */

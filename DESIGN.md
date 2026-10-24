@@ -25,22 +25,22 @@ switch is in the header and the first visit follows the system setting. To stay 
 - check:ui tests every contrast pair in both themes.
 
 ## Type
-- Two families (2026-10-18). Unbounded (`--font-display`, `--font-hero`): Light 300 in capitals for
-  headlines, case study titles and project names; Medium 500 in mixed case for small titles (lead and
-  title sizes). Never Unbounded Light below about 22px. Archivo (`--font-body`, `--font-label`) for reading,
-  for labels in spaced capitals, and for the wordmark. JetBrains Mono (`--font-mono`) only for code.
+- Two families, the same as shauna.digital (2026-10-24, Shauna; Unbounded + Archivo before). DM Serif Display
+  (`--font-display`, `--font-hero`), weight 400, sentence case, for every heading, title and big number. LINE Seed JP
+  (`--font-body`, `--font-label`; 400 and 700, 800 for the wordmark: 500 renders as 400, 600 as 700) for reading, labels
+  in spaced capitals and the wordmark. Self-hosted (src/styles/fonts.css, public/fonts/). One exception: the homepage
+  pins headline keeps Unbounded Light in capitals (`--font-pins`, Google Fonts). JetBrains Mono (`--font-mono`) only for code.
   (The script face and the koa accent were retired 2026-10-21; nothing on the site used them.)
 - Twelve sizes, all tokens (`--text-*`): pins 84 (homepage headline only), display-xl 56 (page titles), hero 48 (big numbers), heading 46
   (section headings, project names), statement 32, title 28, step 28 (smaller headings), lead 22, body-l 18, body 16,
-  small 14, label 12. Headings are always Unbounded Light in capitals at display-xl, heading or step; nothing else uses Unbounded
-  except the statement and big numbers. One label style: Archivo 500, 12px, spaced capitals.
+  small 14, label 12. Headings are DM Serif Display at display-xl, heading or step. One label style: LINE Seed JP, 12px, spaced capitals.
 - Every `font-size` is a `--text-*` token. The only exceptions are print sizes (pt) and
   type inside a scaled illustration (cqw). Need a new size? Add a token, don't type a number.
 
 ## Letter-spacing and the wordmark (2026-10-18)
 - Every letter-spacing is a `--tracking-*` token or 0: tighter (-0.03em), tight (-0.02em), snug (-0.01em), loose (0.02em),
-  wordmark (0.04em), wide (0.06em), wider (0.08em), caps (0.1em), caps-wide (0.12em), label (0.14em). check:ui enforces it.
-- The logo wordmark (System 2) is the `.wordmark` class in v2.css: Archivo 800, width 112, caps, `--tracking-wordmark`.
+  wordmark (0.05em), wide (0.06em), wider (0.08em), caps (0.1em), caps-wide (0.12em), label (0.14em). check:ui enforces it.
+- The logo wordmark (System 2) is the `.wordmark` class in v2.css: LINE Seed JP 800, caps, `--tracking-wordmark` (as on shauna.digital since 2026-10-24).
   Where it is used, set only size and colour. Values live in tokens.json "wordmark". shauna.digital uses the same system
   ("SHAUNA.DIGITAL").
 - The logo lockup (2026-10-20, one spec on both sites): the S mark + the wordmark, as `.lockup` / `.lockup-s` in v2.css.
@@ -49,7 +49,7 @@ switch is in the header and the first visit follows the system setting. To stay 
   the S alone). Clear space 0.5em on every side (`--wordmark-clear`). S colour: `--accent` on light, `--mark-on-deep`
   on the dark footer. shauna.digital also pulls its period in (`--wordmark-dot-pull`) and colours it like the S.
   Two weights (2026-10-21): the first name in the wordmark weight (800), the rest in `--wordmark-weight-2` (400,
-  `.wordmark-2`). Each site sets the name in its own body font: Archivo here, LINE Seed JP on shauna.digital.
+  `.wordmark-2`). Both sites set the name in LINE Seed JP (2026-10-24; Archivo here before).
 
 ## Space and layout
 - 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96.

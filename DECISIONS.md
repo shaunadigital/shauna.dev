@@ -566,3 +566,10 @@ Locked reasoning. Append new decisions; don't rewrite history.
   distinct through type and layout (Unbounded + Archivo here, DM Serif Display + LINE Seed JP there).
 - Options not taken: an in-between ocean blue (#0B5F7A), or keeping the blue and sharing only small teal touches.
 - Pin card dots: case study #1F6A75, note #E26D7E, project #2C8C99. The design-system post and /system copy now say teal.
+
+## 2026-10-24: shauna.digital's type everywhere but the pins headline (Shauna)
+- DM Serif Display (400, sentence case) for every heading, title and big number; LINE Seed JP for body, labels and the
+  wordmark. Self-hosted copies of shauna.digital's files (src/styles/fonts.css); the résumé's separate font file is gone.
+- The homepage pins headline keeps Unbounded Light in capitals (`--font-pins`), Shauna's call: it is the one place the
+  portfolio gets its own voice. Archivo is no longer loaded.
+- Heading rules dropped their capitals transform and weights 300/500 (DM Serif has one weight); tight tracking became snug.

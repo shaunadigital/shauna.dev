@@ -1,5 +1,9 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-10-24: shauna.digital's fonts (LIVE)
+- Every page except the homepage pins headline now uses DM Serif Display + LINE Seed JP (self-hosted, src/styles/fonts.css).
+  The headline keeps Unbounded Light caps via `--font-pins`. /system type section and DESIGN.md updated.
+
 ## 2026-10-24: One teal (LIVE)
 - Accent is now shauna.digital's deep teal #1F6A75 (was Deep End blue), with pale teal band, tints and pins felt; dusk
   accent #5FB3BF. Tokens only, plus the copy that named the blue (/system colour section, the design-system post).
