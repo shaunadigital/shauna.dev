@@ -1,18 +1,31 @@
 ---
 /**
- * Rewritten 2026-10-22 (Shauna): short, photo-led. Amazon removed (Shauna). Long version in git history.
- * Case study 03 (since 2026-10-21): retail brand programs for Nike (2008 to 2014) and Apple (2016).
- * On the case study template (src/components/v2/case/), 2026-10-18. Replaces /work/nike-retail and
- * /work/apple-retail (old system, 301 in netlify.toml). Every fact is from src/data/resume.ts and
- * projects.json. Nike and Apple are named because they were employers, as on the résumé.
+ * Case study 03: retail brand programs for Nike (2008 to 2014) and Apple (2016).
+ * 2026-10-24 (Shauna): on the section-label pattern with the other three cases. The 10-22 short version's photos stay;
+ * the bridge, programs and Apple sections return from c70bba3 with labels. Amazon stays off (Shauna, 10-22). The
+ * "up to 6,000 sq ft" line is dropped: it isn't in src/data/resume.ts.
+ * Every fact is from src/data/resume.ts. Nike and Apple are named because they were employers, as on the résumé.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedCards from '../../components/v2/case/NumberedCards.astro';
+import NumberedList from '../../components/v2/case/NumberedList.astro';
 
+const line = 'I wrote the 200-page retail brand guidelines Nike used across 5,000+ stores in North America, then led the programs that built them into stores. Later, at Apple, I produced retail work for Apple Stores, Target and Best Buy.';
+const programs = [
+  'The UT Austin Gregory Gym “Victory” shop, serving 10,000 students a day. It won NABO’s “Reffie” award.',
+  'The Macy’s Herald Square environment refresh, credited with a 38% year-over-year sales increase.',
+  'Flagship redesigns for Nike San Francisco and Nike Atlanta, coordinating designers, architects, construction, merchandising, digital and retail leadership.',
+];
 const photos = [
   { src: '/images/nike-lenox-mannequins.jpg', w: 1600, h: 1067, alt: 'Suspended athlete mannequins over a reclaimed-wood floor in a Nike store', cap: 'Suspended athlete mannequins beside an athlete honor wall.' },
   { src: '/images/nike-lenox-gold-hoop.jpg', w: 1600, h: 1066, alt: 'A gold-rimmed basketball hoop with a chain net', cap: 'A gold-rimmed hoop with a chain net, a signature store detail.' },
 ];
-const line = 'I wrote the 200-page retail brand guidelines Nike used across 5,000+ stores in North America, then led the programs that built them into stores. Later, at Apple, I produced retail work for Apple Stores, Target and Best Buy.';
+const bridge = [
+  ['Brand guidelines', 'A token file and DESIGN.md'],
+  ['Execution standards', 'Checks that fail the build'],
+  ['Designers, agencies, vendors, crews', 'People and Claude, building from the same rules'],
+];
 ---
 <CaseStudy
   title="A design system, before I wrote software."
@@ -27,7 +40,11 @@ const line = 'I wrote the 200-page retail brand guidelines Nike used across 5,00
     { k: 'Status', v: 'Guidelines used across North America' },
   ]}
   tags={['Retail', 'Programs', 'Brand']}
-  results={[]}
+  results={[
+    { v: '200 pages', label: 'of retail brand guidelines, used across North America' },
+    { v: '$10M+', label: 'annual portfolio, across 5,000+ retail locations' },
+    { v: '38%', label: 'more sales year over year after the Macy’s Herald Square refresh' },
+  ]}
   next={{ n: '04', name: 'Outreach app', href: '/work/outreach-app/' }}
   image="/images/og/retail-brand-programs.jpg"
 >
@@ -35,7 +52,28 @@ const line = 'I wrote the 200-page retail brand guidelines Nike used across 5,00
     <img class="hero-photo" src="/images/project-nike-4x3.jpg" width="1600" height="1200" alt="A Nike store floor built like a basketball court, with college banners and a scoreboard" decoding="async" />
   </div>
 
-  <section class="wrap retail">
+  <CaseSection id="short" eyebrow="Long story short" title="Thousands of stores, built by different crews, one brand.">
+    <NumberedCards
+      items={[
+        { t: 'The guidelines', d: 'I wrote Nike’s 200-page Retail Brand Marketing Guidelines, the visual and execution standards for North America.' },
+        { t: 'The programs', d: 'I owned retail programs from design through execution, from a campus shop to the Macy’s Herald Square refresh.' },
+        { t: 'Then Apple', d: 'I directed retail brand work for Apple Stores, Target and Best Buy, through production and field installation.' },
+      ]}
+      question="How do thousands of stores, built by different teams, still look like one brand?"
+    />
+  </CaseSection>
+
+  <CaseSection id="system" eyebrow="The system" layout="side" title="The guidelines were the system." lede="Designers, agencies, vendors and construction crews all built from the same guidelines. The tools have changed since. The job hasn’t.">
+    <ul class="bridge">
+      {bridge.map(([then, now]) => <li><span class="b-then">{then}</span><span class="b-arrow" aria-hidden="true">→</span><span class="b-now">{now}</span></li>)}
+    </ul>
+  </CaseSection>
+
+  <CaseSection id="programs" eyebrow="The programs" tone="band" title="Programs I owned, design through execution.">
+    <NumberedList items={programs} />
+  </CaseSection>
+
+  <CaseSection id="stores" eyebrow="In the stores" title="Built to the standard, store by store.">
     <div class="gallery">
       {photos.map((p) => (
         <figure>
@@ -44,9 +82,17 @@ const line = 'I wrote the 200-page retail brand guidelines Nike used across 5,00
         </figure>
       ))}
     </div>
-    <p class="close">I also led the Macy’s Herald Square environment refresh, credited with a 38% year-over-year sales increase.</p>
-    <p class="close">Many teams, one standard: designers, agencies, vendors and construction crews all built from the same guidelines. It’s the same job I do in code now, with Claude as one of the builders.</p>
-  </section>
+  </CaseSection>
+
+  <CaseSection id="apple" eyebrow="Apple" layout="side" title="Then Apple." lede="As a 2D/3D Producer in Marketing Operations, I directed retail brand work for Apple Stores, Target and Best Buy, from creative development through production and field installation.">
+    <figure class="apple">
+      <img src="/images/project-apple.jpg" width="1200" height="750" alt="Headphones and a phone in a glass display case in a store" loading="lazy" decoding="async" />
+    </figure>
+  </CaseSection>
+
+  <CaseSection id="now" eyebrow="Now" layout="side" title="The same job, now in code." lede="The guidelines are a token file and a DESIGN.md now, and the crews are people and Claude.">
+    <p class="links"><a class="text-link" href="/work/rescue-platform/">Read the Rescue Case Study →</a><a class="text-link" href="/work/ai-design-systems/">Read the Eval Case Study →</a></p>
+  </CaseSection>
 </CaseStudy>
 
 <style>
@@ -54,11 +100,17 @@ const line = 'I wrote the 200-page retail brand guidelines Nike used across 5,00
   :global(.cs-hero:has(.hero-photo)) { min-height: 0; }
   .hero-art { line-height: 0; }
   .hero-photo { display: block; width: 100%; height: auto; }
-  .retail { padding-block: var(--space-8); display: flex; flex-direction: column; gap: var(--space-7); }
+  .bridge { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .bridge li { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); align-items: center; gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--line); font-size: var(--text-body-l); line-height: 1.4; }
+  .bridge li:last-child { border-bottom: 1px solid var(--line); }
+  .b-then { color: var(--muted); }
+  .b-arrow { color: var(--accent-text); text-align: center; }
+  .b-now { font-weight: 600; }
   .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
   .gallery figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
-  .gallery img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+  .gallery img, .apple img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
   .gallery figcaption { font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
-  .close { max-width: 720px; font-size: var(--text-lead); line-height: 1.5; }
-  @media (max-width: 759px) { .gallery { grid-template-columns: 1fr; } }
+  .apple { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-5); font-size: var(--text-body-l); }
+  @media (max-width: 759px) { .gallery { grid-template-columns: 1fr; } .bridge li { grid-template-columns: 1fr; gap: var(--space-1); } .b-arrow { text-align: left; } }
 </style>

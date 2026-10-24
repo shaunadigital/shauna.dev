@@ -1,5 +1,10 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-10-24: Retail Brand Programs on the section-label pattern (LIVE)
+- All four case studies now share the pattern. Retail: results row back (200 pages, $10M+, 38%), Long story short,
+  the then-and-now bridge, programs, store photos, Apple, Now. "Up to 6,000 sq ft" dropped (not in resume.ts).
+- Outreach volunteer quote: tabled by Shauna (2026-10-24).
+
 ## 2026-10-24: Keeping AI on Brand on the section-label pattern (LIVE)
 - Labels on every section, a Long story short (3 cards + the question), the two twelve-page walls in The test,
   one rebrand screen before and after (rebrand-suite system team-1, token swap) and What it means as three cards.
