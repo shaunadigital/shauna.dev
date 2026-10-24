@@ -1,5 +1,13 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-10-24: Rescue case study rebuilt on the same pattern (LIVE)
+- /work/rescue-platform: gala clip hero, results, Long story short, The problem, the drift audit, Home rounds,
+  three calls, icons, parts, composer, tokens + restyle, Written for Claude, accessibility, Shipped (real app loop
+  clip from faf/press-videos/app-loop plus two stills), What I learned. Sections cut on 10-22 came back from 26ef8e3.
+- Audit numbers unchanged (Shauna: leave them for now). The Aug 19 audit screenshots show real applicant data: unused.
+- CaseSection fix: the eyebrow label now renders as a small label (it was picking up the lede style).
+- Next: Keeping AI on Brand and Retail on the pattern; new app screenshots for all pages when Shauna has them.
+
 ## 2026-10-24: Outreach case study rebuilt, SoFi-style (LIVE)
 - /work/outreach-app follows Brandon Lee's SoFi case study (brandonleedesigns.com/sofi): each section is a label,
   a sentence heading, a line or two and one big visual. Pilot for the other three cases.

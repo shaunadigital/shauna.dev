@@ -2,6 +2,11 @@
 
 Locked reasoning. Append new decisions; don't rewrite history.
 
+## 2026-10-24: Rescue on the SoFi pattern (Shauna)
+- Rescue is second on the new pattern, after Outreach. This reverses the 2026-10-22 cut to two visuals: the
+  audit, calls, icons, parts, composer, tokens and rules-for-Claude sections return, each with a label, a sentence
+  heading and one visual. The gala clip and the Home rounds stay.
+
 ## 2026-10-24: Outreach case study on the SoFi pattern (Shauna)
 - Shauna asked to apply the structure of brandonleedesigns.com/sofi to the case studies, starting with Outreach.
   Kept from it: a label over every sentence heading, a "Long story short" block with the framing question, real

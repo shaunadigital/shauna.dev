@@ -1,19 +1,46 @@
 ---
 /**
- * Case study 01: Rescue platform. Rewritten 2026-10-22 (Shauna): short and visual. Two things carry the page:
- * the foster app as presented at the Fur Ball Gala (icons, motion and screens as one system), and the foster Home
- * screen round by round (the system built from scratch; rounds 1, 2 and 6 shown).
- * Sources: public/video/rescue-gala.mp4 is 5 to 34 s of the "Fur Ball Gala Video" artifact (1jFyeFw3mew68Y47Ukbu5r),
- * rendered frame by frame. The six rounds are boards from "Foster Home Redesign" (4ZcSp8WXWaK8FqDVz87oy1), page Home:
- * HomeLiveBuilt, HomeHeaderLogoA, HomeHeaderLogoB2, HomeImpactPattern, HomeFloatingNav, HomeCardSince (current look).
- * The long version (audit, calls, icons, parts, composer, tokens, Claude, accessibility, next steps) is in git history.
- * Facts shared with shauna.digital/projects/rescue-platform: none changed. The client is named here, unnamed there.
+ * Case study 01: Rescue platform. Rebuilt 2026-10-24 (Shauna) on the Outreach pattern (after Brandon Lee's SoFi case
+ * study): a label over every sentence heading, a line or two, one big visual. The 10-22 short version (gala clip +
+ * rounds) is kept as the hero and the Home rounds; the sections cut on 10-22 come back from git (26ef8e3) in the new
+ * format, with type updated to DM Serif Display (400, sentence case).
+ *
+ * Sources:
+ * - public/video/rescue-gala.mp4: 5 to 34 s of the "Fur Ball Gala Video" artifact (1jFyeFw3mew68Y47Ukbu5r).
+ * - public/video/rescue-app-loop.mp4: faf/press-videos/app-loop/FAF-app-loop.mp4 (Oct 8, 2026), the real foster app.
+ * - Home rounds: boards from "Foster Home Redesign" (4ZcSp8WXWaK8FqDVz87oy1) plus the July concept and Sep draft.
+ * - Audit counts: faf-app/scripts/ui-audit.sh, baseline from UI-AUDIT.md, re-measured 2026-10-18 (68c8d5d). Shauna
+ *   2026-10-24: keep these numbers for now.
+ * - Restyle: 7 rounds on 2026-09-24, 11:41 to 14:17 HST (faf git af40508 to ac8d46d).
+ * - Rules for Claude: faf CLAUDE.md section 5 and faf-app/scripts/pre-commit.
+ * - Art (icons, care card, decision sketches, tab bar, tokens): src/data/case-rescue-art.json, recoloured to tokens.
+ * - The Aug 19 audit screenshots (faf/ui-audit/screens) show real applicants' names and contact details: not used.
+ * Facts shared with shauna.digital/projects/rescue-platform. The client is named here, unnamed there.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedCards from '../../components/v2/case/NumberedCards.astro';
+import NumberedList from '../../components/v2/case/NumberedList.astro';
+import Decisions from '../../components/v2/case/Decisions.astro';
+import A11yStrip from '../../components/v2/case/A11yStrip.astro';
+import Annotated from '../../components/v2/case/Annotated.astro';
+import Clips from '../../components/v2/case/Clips.astro';
+import PhoneFrame from '../../components/v2/PhoneFrame.astro';
+import art from '../../data/case-rescue-art.json';
+import tokens from '../../../tokens/tokens.json';
 
-// The foster Home screen from the first concept to today (Shauna, 2026-10-22). img = file in rescue-rounds/.
-// July: "FAF Foster Dashboard, mobile concept" (7g9MVSTvDDWtfgrsJFCr7G). Sept: BusyHome board (Sep 23 draft).
-// Then rounds 1, 2 and 6 of the Foster Home Redesign canvas (rounds 3 to 5 were mostly the same as 2).
+const line = 'Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools that didn’t talk to each other. I designed one system and built it into the website, the admin app and the foster app.';
+const problem = [
+  'Dogs, fosters, applications and donations lived in six separate tools, each with its own look and its own words for the same things.',
+  'The public dog listings were updated by hand, so they were often out of date.',
+  'Staff and fosters needed to see the same dog, icon and button in every app, on a laptop or one-handed on a phone.',
+];
+const audit = [
+  ['Hardcoded colours', '304 → 80', 'Colours typed straight into components instead of coming from tokens.'],
+  ['Inline styles', '1,901 → 774', 'One-off styling moved into shared system classes. Most of what is left changes at runtime.'],
+  ['Hand-typed font sizes', '679 → 184', 'Sizes typed as numbers instead of coming from the type scale.'],
+];
+// The foster Home screen from the first concept to today. img = file in rescue-rounds/.
 const rounds = [
   { n: 1, img: 'july', w: 644, h: 1400, label: 'First concept, July' },
   { n: 2, img: 'sept', w: 780, h: 1688, label: 'Draft, September' },
@@ -21,7 +48,22 @@ const rounds = [
   { n: 4, img: '2', w: 780, h: 1688, label: 'Logo in a purple header, October' },
   { n: 5, img: '6', w: 780, h: 1688, label: 'Today' },
 ];
-const line = 'Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools that didn’t talk to each other. I designed one system and built it into the website, the admin app and the foster app.';
+const parts = [
+  ['Tab bar', 'Four places to go. The one you’re on sits on a soft tile, and its accent moves once.'],
+  ['Care card', 'One dog, what’s due, and one button: Mark Given.'],
+  ['Request card', 'A clear ask, the dates, and one button: I Can Help.'],
+  ['Message row', 'A photo, a name, one line and a time.'],
+];
+const tokenRows = [
+  ['color.ink', '#1E1530', 'rescue-ink'], ['color.accent', '#7A2FB0', 'rescue'], ['color.accent.text', '#6E2A9E', 'rescue-text'], ['icon.tile.selected', '#F1E8FA', 'rescue-tint'],
+  ['icon.stroke', '1.8 idle, 2.0 selected', ''], ['motion.select', '320ms', ''], ['motion.curve', tokens.motion.ease, ''],
+];
+const restyle = [1, 2, 3, 4, 5, 6, 7];
+const forClaude = [
+  { t: 'In the file Claude reads', d: 'The rules live in the project file Claude reads before every session: which class each element uses, one primary button per dialog, and a test for when a status earns a coloured pill.' },
+  { t: 'Checked before every commit', d: 'A hook rejects inline styles and raw date handling on changed lines. The date check came from a real bug: dates saved in UTC put tomorrow’s date on care records every afternoon in Hawaiʻi.' },
+  { t: 'Counted after every batch', d: 'The drift script runs again after each round of fixes, so a fix that quietly adds a hardcoded colour shows up the same day, whether I wrote it or Claude did.' },
+];
 ---
 <CaseStudy
   title="Three apps that finally speak the same language."
@@ -36,7 +78,12 @@ const line = 'Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools t
     { k: 'Status', v: 'Live. Foster app in pilot.' },
   ]}
   tags={['Design systems', 'Icons and motion', 'Tokens']}
-  results={[]}
+  results={[
+    { v: '304 → 80', label: 'hardcoded colours in the app code, counted by a script after every batch of fixes' },
+    { v: '7 rounds', label: 'to restyle the whole foster app in under three hours, with old and new tokens side by side' },
+    { v: 'Instant', label: 'welcome email and booking link for every applicant. It used to take a median of 3.6 days.' },
+  ]}
+  system="In use · 956 dogs on record · 3 admins · 3 apps on 1 set of tokens"
   next={{ n: '02', name: 'Keeping AI on Brand', href: '/work/ai-design-systems/' }}
   image="/images/og/rescue-platform.jpg"
 >
@@ -48,7 +95,29 @@ const line = 'Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools t
     <figcaption class="gala-cap">The foster app as I presented it at the Fur Ball Gala. The icons, motion and screens all come from one system.</figcaption>
   </figure>
 
-  <section class="wrap rounds" aria-labelledby="rounds-h">
+  <CaseSection id="short" eyebrow="Long story short" title="One system for a rescue’s three apps, written so Claude builds from it too.">
+    <NumberedCards
+      items={[
+        { t: 'System', d: 'One set of icons, colours and components across the website, the admin app and the foster app.' },
+        { t: 'Foster app', d: 'Fosters see today’s care, ask for vacation cover and message the rescue, one-handed on a phone.' },
+        { t: 'Build', d: 'I build with Claude Code every day, so the rules live where Claude reads them and the build checks them.' },
+      ]}
+      question="How do three apps stay one product when much of the code is written by AI?"
+    />
+  </CaseSection>
+
+  <CaseSection id="problem" eyebrow="The problem" layout="side" title="Six tools. No shared language.">
+    <NumberedList items={problem} />
+  </CaseSection>
+
+  <CaseSection id="audit" eyebrow="Before the redesign" tone="band" title="I measured the drift before fixing it." lede="I wrote a script that counts every place the app breaks its own rules. Then I fixed things in batches and re-ran the count after each one.">
+    <ul class="audit-grid">{audit.map(([k, v, d]) => <li class="card"><span class="meta">{k}</span><span class="audit-v">{v}</span><p class="muted">{d}</p></li>)}</ul>
+    <p class="audit-rule"><span class="nl-n">Ghosts</span> The script also finds tokens the code uses but nothing defines. Those quietly switch a style off. Once, that hid missing borders across 37 files. It’s stayed at zero since.</p>
+    <p class="audit-rule"><span class="nl-n">Words</span> One field was labelled three different ways on three screens. Now any word that shows up on more than one screen comes from one shared source.</p>
+  </CaseSection>
+
+  <section class="wrap csx rounds" aria-labelledby="rounds-h">
+    <p class="rounds-eyebrow">How Home changed</p>
     <h2 id="rounds-h">Built round by round.</h2>
     <p class="rounds-lede">The foster Home screen, from my first concept in July to the one fosters use today. Each round changed a shared part, like the header or the cards, so the change carried across the app.</p>
     <ol class="rounds-strip" role="list">
@@ -61,6 +130,114 @@ const line = 'Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools t
       ))}
     </ol>
   </section>
+
+  <CaseSection id="calls" eyebrow="What I didn’t pick" title="Three calls that shaped it." lede="I drew every option on screen before I chose. These are the calls that changed the system.">
+    <Decisions items={[
+      { art: art.dec1, t: 'Icons drawn from the logo.', not: 'a cleaner set that could have been any app. The logo’s house and paw make the app feel like the rescue’s own.' },
+      { art: art.dec2, t: 'A paw and a clock for Waiting.', not: 'a paw with a halo, which looked like a pet that had passed.' },
+      { art: art.dec3, t: 'One page for today’s care.', not: 'four tabs, which hid what was due behind a tap.' },
+    ]} />
+  </CaseSection>
+
+  <CaseSection id="icons" eyebrow="The icons" title="Drawn for the work fosters actually do." lede="Stock icon packs don’t cover medicine, vet visits or waiting for a home, so I drew them on one grid and stroke, with a single accent colour and one motion.">
+    <div class="iconset">
+      <div class="frag frag--cons" aria-hidden="true" set:html={art.cons} />
+      <div class="frag frag--right" set:html={art.iconright} />
+    </div>
+  </CaseSection>
+
+  <CaseSection id="parts" eyebrow="The parts" tone="band" title="Four parts run most of the foster app." lede="Each one does one job and has one main button.">
+    <div class="comp">
+      <div class="comp-art">
+        <div class="phones">
+          <div class="ph ph-1"><span class="badge">02</span><PhoneFrame src="/images/v2/rescue-home-2026-10-18.webp" alt="Foster app home: two dogs in care, each with what is due today and a Mark given button" /></div>
+          <div class="ph ph-2"><span class="badge">03</span><PhoneFrame src="/images/v2/rescue-cover-request-2026-10-18.webp" alt="Vacation cover request: the dog, the dates and an I can help button" /></div>
+          <div class="ph ph-3"><span class="badge">04</span><PhoneFrame src="/images/v2/rescue-messages-2026-10-18.webp" alt="Foster app messages: a vacation cover ask from another foster, chats with the rescue and a foster group, and an announcement" /></div>
+        </div>
+        <div class="frag frag--tab" aria-hidden="true" set:html={art.tabbar} />
+      </div>
+      <ol class="parts">{parts.map(([t, d], i) => <li><span class="badge badge--in">0{i + 1}</span><div><h3>{t}</h3><p class="muted">{d}</p></div></li>)}</ol>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="composer" eyebrow="Messages" title="One composer for every conversation." lede="Fosters talk to the rescue, to a group, or to the foster covering their dog. Every thread uses the same parts, so a request looks the same wherever it lands.">
+    <Annotated
+      img="/images/v2/rescue-thread-composer-2026-10-21.webp" w={780} h={1688} narrow
+      alt="A foster's conversation with the rescue about her dog Koa: her health question, the rescue's reply, a vet visit booked card with a date tile, and the message composer at the bottom"
+      caption="A request conversation, from the design file. Demo data."
+      items={[
+        { t: 'Requests arrive as cards.', d: 'A booked vet visit shows as a date tile with the time and clinic, and a note that it’s already on Home.', marker: { x: 6, y: 64 } },
+        { t: 'The rescue speaks with one face.', d: 'Staff replies carry the rescue’s mark and the person’s name, so a foster always knows the rescue is answering.', marker: { x: 4, y: 49 } },
+        { t: 'The same composer everywhere.', d: 'Attach on the left, one field, send on the right, every target at least 44 pixels.', marker: { x: 46, y: 91 } },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="tokens" eyebrow="Tokens" title="Set once. Used in all three apps." lede="Colour, type, spacing and motion are set once, and all three apps use them, so one change shows up everywhere.">
+    <div class="tk">
+      <div class="card">
+        <p class="meta tk-cap">Token values</p>
+        <ul class="tk-rows">
+          {tokenRows.map(([n, v, sw]) => <li>{sw ? <span class="tk-sw" style={`background:var(--${sw})`}></span> : <span class="tk-sw tk-sw--none"></span>}<span class="tk-n">{n}</span><span class="tk-v">{v}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <div class="code">
+          <div class="code-top">Usage · same in all three apps</div>
+          <pre>{`// one icon, every app
+<Icon name="medicine" />
+<Icon name="home" selected />
+
+// one card, every dog
+<CareCard dog={dog} due={dose}
+  action="Mark Given" />`}</pre>
+        </div>
+      </div>
+    </div>
+    <div class="mig-head">
+      <h3>Then a full restyle, in seven rounds and under three hours.</h3>
+      <p class="muted">The foster app’s new look shipped on Sep 24 behind an opt-in switch. The new tokens lived beside the old ones, and each screen switched over when it was ready. Nothing broke.</p>
+    </div>
+    <div class="mig card" role="img" aria-label="Seven rounds: old and new tokens run side by side while screens move to the new system one round at a time">
+      <div class="mig-lane"><span class="meta mig-l">Old tokens</span><div class="mig-track">{restyle.map((r) => <span class="mig-cell mig-old" style={`opacity:${1 - r * 0.12}`}></span>)}</div></div>
+      <div class="mig-lane"><span class="meta mig-l">New tokens</span><div class="mig-track">{restyle.map((r) => <span class="mig-cell mig-new" style={`opacity:${0.22 + r * 0.11}`}></span>)}</div></div>
+      <div class="mig-lane"><span class="meta mig-l">Round</span><div class="mig-track mig-nums">{restyle.map((r) => <span class="meta">{r}</span>)}</div></div>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="claude" eyebrow="Written for Claude" tone="band" title="Held by the build, not by memory." lede="A system only stays one system if Claude can read it and the build catches what slips through.">
+    <ul class="fc">{forClaude.map((f) => <li class="card"><h3>{f.t}</h3><p class="muted">{f.d}</p></li>)}</ul>
+    <p class="fc-bridge">Would a written system hold if many teams built one product with Claude at once? I tested that next. <a class="text-link" href="/work/ai-design-systems/">Read the Eval Case Study →</a></p>
+  </CaseSection>
+
+  <CaseSection tone="dark" label="Accessibility, built for one hand and one glance">
+    <A11yStrip items={[
+      { v: '44px', label: 'every tap target is at least 44 pixels' },
+      { v: 'Labels', label: 'every icon has a text label' },
+      { v: 'AA', label: 'all text meets WCAG AA contrast' },
+    ]} />
+  </CaseSection>
+
+  <CaseSection id="shipped" eyebrow="Shipped" title="What a foster sees.">
+    <Clips
+      items={[
+        { poster: '/images/v2/rescue-app-loop-poster.webp', video: '/video/rescue-app-loop.mp4', alt: 'The foster app: browsing the waitlist, opening a dog, a vacation cover request with I can help, and a celebration when the dog is adopted', t: 'From waitlist to adopted.', d: 'Say you’re interested, cover for another foster, and hear when your dog finds a home.' },
+        { poster: '/images/v2/rescue-home-2026-10-18.webp', alt: 'Foster app home: two dogs in care, each with what is due today and a Mark given button', t: 'Today’s care first.', d: 'Every dog in your care, what’s due, and one button to mark it given.' },
+        { poster: '/images/v2/rescue-messages-2026-10-18.webp', alt: 'Foster app messages: a vacation cover ask from another foster, chats with the rescue and a foster group, and an announcement', t: 'One inbox.', d: 'The rescue, foster groups and cover asks, all in the same thread style.' },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="learned" eyebrow="What I learned" title="Three rules I would keep.">
+    <NumberedCards
+      items={[
+        { t: 'Measure before you redesign', d: 'A count you can re-run turns “it feels cleaner” into a number, and catches a regression the day it lands.' },
+        { t: 'Put the rules where Claude reads them', d: 'A rule written in prose kept losing to habit. A check that fails the commit doesn’t.' },
+        { t: 'Restyle behind a switch', d: 'Old and new tokens side by side let the new look ship before it was finished, one screen at a time.' },
+      ]}
+    />
+    <a class="text-link xlink" href="https://shauna.digital/projects/rescue-platform/">See the Whole Project on shauna.digital <span aria-hidden="true">↗</span></a>
+  </CaseSection>
 </CaseStudy>
 
 <script>
@@ -82,16 +259,84 @@ const line = 'Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools t
   .gala-pause { position: absolute; right: var(--space-4); bottom: var(--space-4); min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: rgba(var(--white-rgb), 0.92); color: var(--ink); font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; cursor: pointer; }
   .gala-cap { font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
 
-  .rounds { padding-block: var(--space-9) var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); }
-  .rounds h2 { font-family: var(--font-hero); font-weight: 400; font-size: var(--text-heading); line-height: 1.06; }
-  .rounds-lede { max-width: 720px; font-size: var(--text-body-l); line-height: 1.6; }
+  .frag :global(svg) { max-width: 100%; }
+  .card { border: 1px solid var(--line-soft); border-radius: var(--radius-card); padding: 24px 28px 12px; background: var(--card); }
+  .meta { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .nl-n { font-family: var(--font-label); font-size: var(--text-small); color: var(--accent-text); padding-top: 4px; }
+
+  .audit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .audit-grid li { display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; }
+  .audit-v { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.1; color: var(--accent-text); font-weight: 400; }
+  .audit-rule { display: grid; grid-template-columns: 64px 1fr; gap: 12px; margin-top: var(--space-6); padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--text-body-l); max-width: 900px; }
+  .audit-rule + .audit-rule { margin-top: 0; }
+
+  .rounds { padding-block: var(--space-9) 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .rounds-eyebrow { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
+  .rounds h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.06; letter-spacing: var(--tracking-snug); }
+  .rounds-lede { margin-top: var(--space-2); max-width: 720px; font-size: var(--text-body-l); line-height: 1.6; color: var(--muted); }
   .rounds-strip { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
   .rounds-strip li { display: flex; flex-direction: column; gap: var(--space-2); }
   .rounds-strip img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line-soft); box-shadow: 0 24px 48px -32px rgba(var(--shadow-rgb), 0.45); }
   .rounds-strip li.is-now img { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .rounds-n { margin-top: var(--space-2); font-family: var(--font-hero); font-weight: 400; font-size: var(--text-lead); line-height: 1; color: var(--accent-text); }
+  .rounds-n { margin-top: var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--text-lead); line-height: 1; color: var(--accent-text); }
   .rounds-l { font-size: var(--text-small); line-height: 1.4; color: var(--muted); }
 
-  @media (max-width: 959px) { .rounds-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-6); } }
+  .iconset { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+  .frag--cons > :global(div) { width: 100% !important; height: auto !important; aspect-ratio: 1; }
+  .frag--cons :global(svg) { width: 100%; height: auto; }
+
+  .comp-art { min-width: 0; }
+  .comp { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-7); align-items: start; }
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+  .ph { position: relative; }
+  .ph-2 { margin-top: 48px; }
+  .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-family: var(--font-label); font-size: var(--text-small); box-shadow: 0 0 0 3px var(--sand); }
+  .ph .badge { position: absolute; left: -10px; top: 90px; z-index: 2; }
+  .frag--tab { display: flex; justify-content: center; margin-top: var(--space-6); }
+  .frag--tab > :global(div) { max-width: 100%; }
+  .parts li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .badge--in { box-shadow: none; }
+  .parts h3, .mig-head h3, .fc h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-step); line-height: 1.25; margin-bottom: 6px; }
+
+  .tk { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: start; }
+  .tk-cap { margin-bottom: 12px; }
+  .tk-rows li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--text-body); }
+  .tk-sw { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+  .tk-sw--none { border-color: transparent; }
+  .tk-n { font-family: var(--font-label); }
+  .tk-v { margin-left: auto; font-family: var(--font-label); color: var(--muted); text-align: right; }
+  .code { border-radius: var(--radius-card); overflow: hidden; background: var(--deep); color: var(--term-text); }
+  .code-top { padding: 14px 20px; border-bottom: 1px solid rgba(var(--white-rgb), 0.1); font-family: var(--font-label); font-size: var(--text-small); color: var(--term-dim); }
+  .code pre { padding: 20px; font-family: var(--font-mono); font-size: var(--text-small); line-height: 1.6; white-space: pre-wrap; }
+  .xlink { display: inline-block; margin-top: var(--space-6); }
+
+  .mig-head { margin-top: var(--space-8); margin-bottom: var(--space-5); max-width: 760px; display: flex; flex-direction: column; gap: var(--space-3); }
+  .mig { display: grid; gap: var(--space-3); padding: var(--space-6); }
+  .mig-lane { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+  .mig-track { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .mig-cell { height: 28px; border-radius: 6px; }
+  .mig-old { background: var(--muted); }
+  .mig-new { background: var(--accent); }
+  .mig-nums span { text-align: center; }
+
+  .fc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .fc li { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: 24px; }
+  .fc-bridge { margin-top: var(--space-6); font-size: var(--text-body-l); line-height: 1.6; max-width: 760px; }
+
+  @media (max-width: 979px) {
+    .iconset, .comp, .tk { grid-template-columns: 1fr; }
+    .iconset { gap: var(--space-6); }
+    .frag--cons { max-width: 320px; }
+    .frag--right :global(div[style*='repeat(9']) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 16px !important; }
+    .frag--right :global(div[style*='repeat(4']) { grid-template-columns: 1fr 1fr !important; }
+    .phones { gap: var(--space-3); }
+    .ph .badge { left: -6px; top: 40px; width: 28px; height: 28px; font-size: var(--text-label); }
+    .audit-grid, .fc { grid-template-columns: 1fr; }
+    .mig { padding: var(--space-5); }
+    .mig-lane { grid-template-columns: 1fr; gap: 6px; }
+    .mig-track { gap: 4px; }
+    .rounds-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-6); }
+  }
   @media (max-width: 559px) { .rounds-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
