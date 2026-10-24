@@ -77,7 +77,7 @@ check('Buttons use consistent casing and language', [...new Set(btnProblems)]);
 // 4. Alt text and accessible names
 const a11y = [];
 for (const { p, html } of pages) {
-  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(m[0])) a11y.push(`${p}: img without alt`);
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt(=|[\s>/])/.test(m[0])) a11y.push(`${p}: img without alt`); // a bare alt is an empty alt (decorative)
   for (const m of strip(html).matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
     const name = m[3].replace(/<[^>]+>/g, '').trim();
     if (!name && !/aria-label="[^"]+"/.test(m[2])) a11y.push(`${p}: <${m[1]}> with no label`);
@@ -109,6 +109,20 @@ for (const f of srcFiles) {
   }
 }
 check('Only links and buttons move on hover', [...new Set(hover)]);
+
+// 7. Phone frames (2026-10-24): every phone screen (a 390 x 844 or 780 x 1688 image or video) sits inside the
+// one PhoneFrame component, so every phone on the site has the same bezel and corners. List thumbnails that crop a
+// phone screen are marked data-thumb.
+const frames = [];
+for (const { p, html } of pages) {
+  for (const m of html.matchAll(/<(img|video)\b[^>]*>/g)) {
+    const tag = m[0];
+    if (!/width="(390|780)"/.test(tag) || !/height="(844|1688)"/.test(tag) || /data-thumb/.test(tag)) continue;
+    const before = html.slice(Math.max(0, m.index - 400), m.index);
+    if (!/class="phone-screen/.test(before)) frames.push(`${p}: a phone screen outside PhoneFrame (${(tag.match(/(src|poster)="([^"]+)"/) || [])[2] || tag.slice(0, 60)})`);
+  }
+}
+check('Phone screens use the one phone frame', frames);
 
 console.log(`\n$ npm run check:ui   (${pages.length} pages)`);
 let failed = 0;

@@ -76,6 +76,12 @@ switch is in the header and the first visit follows the system setting. To stay 
   form-field style, and a small fixed set of buttons (kinds and one size). (2026-10-19: in a 12-screen suite test,
   those three rules cut button styles from 21 to 7 and form-field styles from 11 to 2. Worked example for an app:
   eval/fixtures/with-v4/DESIGN.md.)
+- Phone frame (2026-10-24): every phone screen on the site sits in `src/components/v2/PhoneFrame.astro`, never a
+  hand-made frame. Screens are 390 x 844 (shipped at 780 x 1688). The frame is a thin --deep bezel with no notch;
+  bezel 2.4% and corners 11% (screen corners 8.6%) of the phone's own width, from the `device` tokens, so a phone
+  has the same shape at any size. Use `flat` for small phones in a grid, and the slot for a video or a screenshot
+  with markers. Phones baked into an image use the same numbers. check:ui fails a phone-sized screenshot outside
+  the frame; list thumbnails that crop a screen are marked data-thumb.
 
 ## Icons
 - 24px grid, 2px padding. Rescue set: 1.8 outline, filled when selected.

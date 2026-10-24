@@ -9,6 +9,8 @@ for (const [k, v] of Object.entries(t.art)) lines.push(`  --${k}: ${v};`, `  --$
 for (const [k, v] of Object.entries(t.font)) lines.push(`  --font-${k}: ${v};`);
 t.space.forEach((v, i) => lines.push(`  --space-${i + 1}: ${v}px;`));
 for (const [k, v] of Object.entries(t.radius)) lines.push(`  --radius-${k}: ${v}px;`);
+// Device frames: % of the frame's own width, so a phone looks the same at 88px or 400px.
+for (const [k, v] of Object.entries(t.device)) if (!k.startsWith('$')) lines.push(`  --${k}: ${v}cqw;`);
 for (const [k, v] of Object.entries(t.tracking)) if (!k.startsWith('$')) lines.push(`  --tracking-${k}: ${v};`);
 lines.push(`  --wordmark-weight: ${t.wordmark.weight};`, `  --wordmark-stretch: ${t.wordmark.width}%;`, `  --wordmark-wdth: ${t.wordmark.width};`,
   `  --wordmark-weight-2: ${t.wordmark['weight-2']};`, `  --wordmark-mark: ${t.wordmark.mark};`, `  --wordmark-gap: ${t.wordmark.gap};`, `  --wordmark-dot-pull: ${t.wordmark['dot-pull']};`,

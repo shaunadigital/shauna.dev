@@ -7,6 +7,7 @@
 import LayoutV2 from '../layouts/LayoutV2.astro';
 import Icon from '../components/v2/Icon.astro';
 import Decisions from '../components/v2/case/Decisions.astro';
+import PhoneFrame from '../components/v2/PhoneFrame.astro';
 import LogoS from '../components/LogoS.astro';
 import tokens from '../../tokens/tokens.json';
 import designMd from '../../DESIGN.md?raw';
@@ -254,7 +255,7 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
           <div class="card-row"><p class="meta">Work row</p><p class="meta">heading · one real result</p></div>
           <div class="wr" aria-hidden="true">
             <span class="wr-n">01</span>
-            <span class="wr-thumb"><img src="/images/v2/rescue-home-2026-10-18.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" /></span>
+            <span class="wr-thumb"><img src="/images/v2/rescue-home-2026-10-18.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" data-thumb /></span>
             <span class="wr-txt"><span class="wr-k">Design system · Live product</span><span class="wr-t">Rescue platform</span><span class="wr-r">One design system across three live apps.</span></span>
           </div>
         </div>
@@ -264,6 +265,15 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
             <span class="lockup lk-day"><LogoS class="lockup-s" /><span class="wordmark"><span>Shauna</span> <span class="wordmark-2">Arnold</span></span></span>
             <span class="lockup lk-deep"><LogoS class="lockup-s" /><span class="wordmark"><span>Shauna</span> <span class="wordmark-2">Arnold</span></span></span>
           </div>
+        </div>
+        <div class="card card--wide">
+          <div class="card-row"><p class="meta">Phone frame · every phone screen</p><p class="meta">bezel 2.4% · corner 11% of its width</p></div>
+          <div class="pf" aria-hidden="true">
+            <PhoneFrame class="pf-l" src="/images/v2/rescue-home-2026-10-18.webp" />
+            <PhoneFrame class="pf-m" src="/images/v2/outreach-field-app-2026-10-21.webp" />
+            <PhoneFrame class="pf-s" src="/images/v2/rescue-messages-2026-10-18.webp" flat />
+          </div>
+          <p class="muted small">One component in three sizes. The corners are set as a share of the phone’s own width, so a thumbnail and a hero phone have the same shape.</p>
         </div>
         <div class="card card--wide">
           <div class="card-row"><p class="meta">Decision card · case studies</p><p class="meta">numbered call · what wasn’t chosen</p></div>
@@ -424,6 +434,10 @@ const toc = [['colour', 'Colour'], ['type', 'Type'], ['spacing', 'Spacing + grid
   .xr-sw { width: 26px; height: 16px; border-radius: 8px; background: var(--line); position: relative; }
   .xr-sw::after { content: ''; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); }
   .card--wide { grid-column: 1 / -1; }
+  .pf { display: flex; align-items: flex-end; gap: var(--space-6); margin-block: var(--space-4); }
+  .pf :global(.pf-l) { width: 200px; }
+  .pf :global(.pf-m) { width: 120px; }
+  .pf :global(.pf-s) { width: 64px; }
   .card--wide :global(.dc) { max-width: 420px; }
   .wr { display: grid; grid-template-columns: 28px 56px minmax(0, 1fr); gap: var(--space-4); align-items: center; padding-block: var(--space-4); border-block: 1px solid var(--line); }
   .wr-n { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); color: var(--muted); }

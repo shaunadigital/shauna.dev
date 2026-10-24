@@ -97,6 +97,9 @@
   --radius-md: 12px;
   --radius-card: 16px;
   --radius-pill: 999px;
+  --phone-bezel: 2.4cqw;
+  --phone-radius: 11cqw;
+  --phone-screen-radius: 8.6cqw;
   --tracking-tighter: -0.03em;
   --tracking-tight: -0.02em;
   --tracking-snug: -0.01em;

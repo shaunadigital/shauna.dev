@@ -1,5 +1,13 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-10-24: One phone frame site-wide (LIVE)
+- PhoneFrame.astro is the only phone frame: --deep bezel 2.4%, corners 11% (screen 8.6%) of the phone's width, from the
+  new `device` tokens (tokens.json, emitted as cqw). Used by the homepage hover preview (was a 24px radius on an 88px
+  phone), Rounds, Clips, Annotated (narrow), the rescue rounds strip and parts. The Outreach hero image re-rendered with
+  the same numbers. Specimen on /system (Components). Rule in DESIGN.md (Components).
+- check:ui has a seventh check: a phone-sized screenshot (390x844 or 780x1688) outside PhoneFrame fails the build;
+  list thumbnails that crop a screen carry data-thumb. The alt check now accepts a bare (empty) alt.
+
 ## 2026-10-24: Rescue case study rebuilt on the same pattern (LIVE)
 - /work/rescue-platform: gala clip hero, results, Long story short, The problem, the drift audit, Home rounds,
   three calls, icons, parts, composer, tokens + restyle, Written for Claude, accessibility, Shipped (real app loop

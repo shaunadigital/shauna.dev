@@ -6,6 +6,7 @@
  * The Waikīkī painting homepage it replaced (v3, 2026-10-18) is in git history; WaikikiArt.astro stays
  * for now. The previous v2 homepage is _home-v2.astro.
  */
+import PhoneFrame from '../components/v2/PhoneFrame.astro';
 import { getCollection } from 'astro:content';
 import LayoutV2 from '../layouts/LayoutV2.astro';
 import PinsHero from '../components/v2/PinsHero.astro';
@@ -50,13 +51,13 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
             <span class="w-n">{w.n}</span>
             <span class="w-thumb" aria-hidden="true"><img src={w.thumb} alt="" loading="lazy" decoding="async" /></span>
             <span class="w-txt"><span class="w-kind">{w.kind}</span><span class="w-name">{w.name}</span><span class="w-res">{w.result}</span></span>
-            <span class="w-prev" aria-hidden="true">
+            <div class="w-prev" aria-hidden="true">
               {w.browser && (<>
                 <span class="w-br"><span class="w-bar"><i></i><i></i><i></i></span><img src={w.browser} alt="" loading="lazy" decoding="async" /></span>
-                <span class="w-ph"><img src={w.phone} alt="" loading="lazy" decoding="async" /></span>
+                <PhoneFrame class="w-ph" src={w.phone} />
               </>)}
               {w.photo && <img class="w-photo" src={w.photo} alt="" loading="lazy" decoding="async" />}
-            </span>
+            </div>
           </a>
         </li>
       ))}
@@ -158,8 +159,8 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
   .w-bar { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: var(--chrome-bar); border-bottom: 1px solid var(--line-soft); }
   .w-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--chrome-dot); }
   .w-br img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
-  .w-ph { position: absolute; left: 70%; top: 8%; width: 20%; aspect-ratio: 9 / 19.5; padding: 5px; border-radius: 24px; background: var(--ink); box-shadow: 0 24px 48px -24px rgba(var(--shadow-rgb), 0.55); }
-  .w-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 19px; }
+  /* The phone is the one PhoneFrame (2026-10-24); only its place in the preview is set here. */
+  .w-prev :global(.w-ph) { position: absolute; left: 70%; top: 8%; width: 20%; }
   .w-photo { width: 100%; height: 100%; object-fit: cover; }
 
   /* ---- Toolkit and Notes: heading left, a quiet list right ------------------------------------- */

@@ -1,14 +1,26 @@
 ---
-/** Phone around a 390x844 @2x screenshot. Radii scale with the phone's own width (cq units). */
-interface Props { src: string; alt: string; class?: string; loading?: 'lazy' | 'eager' }
-const { src, alt, class: className, loading = 'lazy' } = Astro.props;
+/**
+ * The one phone frame (2026-10-24, Shauna: every phone screen on the site in the same minimal frame).
+ * A thin --deep bezel, no notch, corners from the device tokens (tokens.json "device"), all in % of the frame's
+ * own width, so a phone is the same shape at 88px on the homepage or 400px in a case study.
+ * Screens are 390 x 844 (shipped at 2x, 780 x 1688). Pass `src` for a screenshot, or put anything in the slot
+ * (a <video>, or a screenshot with markers on it). `flat` drops the shadow for small phones in a grid.
+ * check:ui fails the build if a phone-sized screenshot appears outside this frame.
+ */
+interface Props { src?: string; alt?: string; class?: string; loading?: 'lazy' | 'eager'; flat?: boolean }
+const { src, alt = '', class: className, loading = 'lazy', flat = false } = Astro.props;
+const hasSlot = Astro.slots.has('default');
 ---
-<div class:list={['phone', className]}>
-  <div class="phone-body"><div class="phone-screen"><img src={src} alt={alt} width="780" height="1688" loading={loading} decoding="async" /></div></div>
+<div class:list={['phone', flat && 'phone--flat', className]}>
+  <div class="phone-body"><div class="phone-screen">
+    {hasSlot ? <slot /> : <img src={src} alt={alt} width="780" height="1688" loading={loading} decoding="async" />}
+  </div></div>
 </div>
 <style>
+  /* The container is the outer box, so the bezel and corners (cqw) are measured from the frame's own width. */
   .phone { container-type: inline-size; aspect-ratio: 780 / 1688; }
-  .phone-body { width: 100%; height: 100%; padding: 3.2cqw; border-radius: 13cqw; background: var(--deep); box-shadow: 0 30px 60px -28px rgba(var(--shadow-rgb), 0.55); }
-  .phone-screen { width: 100%; height: 100%; border-radius: 10cqw; overflow: hidden; background: var(--card); }
-  .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .phone-body { width: 100%; height: 100%; padding: var(--phone-bezel); border-radius: var(--phone-radius); background: var(--deep); box-shadow: 0 30px 60px -28px rgba(var(--shadow-rgb), 0.55); }
+  .phone--flat .phone-body { box-shadow: none; }
+  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: var(--phone-screen-radius); overflow: hidden; background: var(--card); }
+  .phone-screen > :global(img), .phone-screen > :global(video) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 </style>

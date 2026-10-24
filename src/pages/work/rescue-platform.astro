@@ -123,7 +123,7 @@ const forClaude = [
     <ol class="rounds-strip" role="list">
       {rounds.map((r) => (
         <li class:list={{ 'is-now': r.n === rounds.length }}>
-          <img src={`/images/v2/rescue-rounds/round-${r.img}.webp`} width={r.w} height={r.h} alt={`Foster Home screen, round ${r.n}: ${r.label.toLowerCase()}`} loading="lazy" decoding="async" />
+          <PhoneFrame src={`/images/v2/rescue-rounds/round-${r.img}.webp`} alt={`Foster Home screen, round ${r.n}: ${r.label.toLowerCase()}`} />
           <span class="rounds-n">{String(r.n).padStart(2, '0')}</span>
           <span class="rounds-l">{r.label}</span>
         </li>
@@ -277,8 +277,7 @@ const forClaude = [
   .rounds-lede { margin-top: var(--space-2); max-width: 720px; font-size: var(--text-body-l); line-height: 1.6; color: var(--muted); }
   .rounds-strip { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
   .rounds-strip li { display: flex; flex-direction: column; gap: var(--space-2); }
-  .rounds-strip img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line-soft); box-shadow: 0 24px 48px -32px rgba(var(--shadow-rgb), 0.45); }
-  .rounds-strip li.is-now img { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .rounds-strip li.is-now .rounds-l { color: var(--accent-text); }
   .rounds-n { margin-top: var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--text-lead); line-height: 1; color: var(--accent-text); }
   .rounds-l { font-size: var(--text-small); line-height: 1.4; color: var(--muted); }
 
