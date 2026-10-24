@@ -6,7 +6,9 @@
 - Outreach volunteer quote: tabled by Shauna (2026-10-24).
 - Retail reframed (Shauna): $10M+ portfolio first; guidelines "helped create", used by Nike and partners at every
   Nike-branded location in North America, incl. digital and print; she helped run brand coordinator trainings.
-  "200 pages" retired on the site (case study, homepage list, pins card). resume.ts still says "Authored ... 200-page" (ask).
+  "200 pages" retired everywhere, résumé included (summary, Nike points, new trainings line). PDF regenerated.
+- Résumé education fixed (Shauna): no degree. Now "Web Development & Design coursework, Portland Community College.
+  Self-taught since, which keeps my skills current."
 
 ## 2026-10-24: Keeping AI on Brand on the section-label pattern (LIVE)
 - Labels on every section, a Long story short (3 cards + the question), the two twelve-page walls in The test,

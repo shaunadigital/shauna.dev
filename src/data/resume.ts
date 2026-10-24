@@ -15,7 +15,7 @@ export const resume = {
     { label: 'shauna.digital', href: 'https://shauna.digital' },
   ],
   summary: [
-    'Product designer who builds the system and ships the product on top of it. I have spent my career making experiences consistent at scale: first a decade of retail brand work for Nike and Apple, including authoring Nike’s 200-page Retail Brand Marketing Guidelines, used across North America, a design system before I wrote software.',
+    'Product designer who builds the system and ships the product on top of it. I have spent my career making experiences consistent at scale: first a decade of retail brand work for Nike and Apple, including a $10M+ yearly portfolio of Nike retail projects and the brand guidelines Nike and its partners used across North America: a design system before I wrote software.',
     'Now I design and build production apps end to end for nonprofits and small businesses, each on a tokenized design system I created and maintain: color, type, spacing, icons, and components, landed in code alongside the screens that use them. I design in Claude Design and build in React, TypeScript, and Tailwind with Claude Code as my daily partner.',
   ],
   bring: [
@@ -79,9 +79,10 @@ export const resume = {
       when: 'January 2008 – October 2014',
       where: 'Portland, OR',
       note: 'Initially engaged through Winston Retail Solutions; hired as a full-time Nike employee in 2010.',
-      intro: 'Led retail brand and experiential initiatives across a $10M+ annual portfolio supporting 5,000+ retail locations in North America.',
+      intro: 'Managed a $10M+ annual portfolio of retail brand and experiential projects and budgets across 5,000+ retail locations in North America.',
       points: [
-        'Authored Nike’s 200-page Retail Brand Marketing Guidelines, establishing visual and execution standards used across North America.',
+        'Helped create the Retail Brand Marketing Guidelines that Nike and its partners used at every Nike-branded location in North America, with standards for stores, digital (apps and marketing websites) and print.',
+        'Helped facilitate trainings for Nike brand coordinators across North America on applying the guidelines.',
         'Owned design through execution of the UT Austin Gregory Gym “Victory” shop serving 10,000 students daily, winner of NABO’s “Reffie” award.',
         'Led the Macy’s Herald Square environment refresh credited with a 38% year-over-year sales increase and executive endorsement.',
         'Delivered flagship retail redesigns for Nike San Francisco and Nike Atlanta, coordinating designers, architects, construction, merchandising, digital, and retail leadership.',
@@ -102,7 +103,8 @@ export const resume = {
     role: 'Secretary, Board of Directors',
     text: 'Technology and financial leadership for a 501(c)(3) serving underserved pet owners across Oʻahu. Designed and built the organization’s field app and website.',
   },
-  education: 'Associate of Applied Science, Web Development & Design · Portland Community College',
+  // 2026-10-24 (Shauna): no degree. Coursework at PCC, then self-taught, which has kept her current.
+  education: 'Web Development & Design coursework, Portland Community College. Self-taught since, which keeps my skills current.',
   skills: [
     ['Design', 'Design Systems, Design Tokens and Theming, Iconography, Accessibility (WCAG AA), Claude Design, Figma, Prototyping, Adobe Creative Suite'],
     ['Build', 'Claude Code, React, TypeScript, Tailwind CSS, CSS Architecture, Astro, Next.js, MapLibre GL, Supabase, Vercel, Git'],
