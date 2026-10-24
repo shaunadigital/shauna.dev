@@ -2,6 +2,15 @@
 
 Locked reasoning. Append new decisions; don't rewrite history.
 
+## 2026-10-24: Outreach case study on the SoFi pattern (Shauna)
+- Shauna asked to apply the structure of brandonleedesigns.com/sofi to the case studies, starting with Outreach.
+  Kept from it: a label over every sentence heading, a "Long story short" block with the framing question, real
+  field photos, a direction that was dropped, components cut out on their own tiles, short clips of the finished
+  flows. Not kept: grey text on grey panels, emoji, unsourced or inconsistent numbers.
+- This makes Outreach longer than the 2026-10-22 "two visuals" direction. Text stays at one or two lines per section
+  so the value still comes through the visuals.
+- People from the community stay out of frame; names on the paper list are blurred.
+
 
 ## 2026-10-22: Rescue platform cut to two visuals (Shauna)
 - Pages were far too long; the value has to come through visually. The rescue page is now the intro (problem in the

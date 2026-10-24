@@ -1,0 +1,33 @@
+---
+/**
+ * Block: numbered cards (2026-10-24). Three short cards, a title and a line each. Used for "Long story short"
+ * near the top of a case (the whole story for a reader who stops there) and for "What I learned" at the end.
+ * Optional `question`: the one framing question, in a callout under the cards.
+ */
+interface Item { t: string; d: string }
+interface Props { items: Item[]; question?: string }
+const { items, question } = Astro.props;
+---
+<div class="ncards">
+  <ol class="ncards-list" role="list">
+    {items.map((it, i) => (
+      <li>
+        <span class="ncards-n">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{it.t}</h3>
+        <p>{it.d}</p>
+      </li>
+    ))}
+  </ol>
+  {question && <p class="ncards-q"><span class="ncards-q-lbl">The question</span>{question}</p>}
+</div>
+<style>
+  .ncards { display: flex; flex-direction: column; gap: var(--space-5); }
+  .ncards-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .ncards-list li { display: flex; flex-direction: column; gap: var(--space-3); padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+  .ncards-n { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); color: var(--accent-text); }
+  .ncards-list h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-step); line-height: 1.2; }
+  .ncards-list p { font-size: var(--text-body); line-height: 1.55; color: var(--muted); }
+  .ncards-q { display: flex; flex-direction: column; gap: var(--space-2); padding: 24px 28px; border-radius: 20px; background: var(--sand); border-left: 4px solid var(--accent); font-family: var(--font-display); font-size: var(--text-step); line-height: 1.3; }
+  .ncards-q-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 979px) { .ncards-list { grid-template-columns: 1fr; } .ncards-list li { padding: 22px; } .ncards-q { padding: 20px 22px; } }
+</style>

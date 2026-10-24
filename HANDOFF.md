@@ -1,5 +1,18 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-10-24: Outreach case study rebuilt, SoFi-style (LIVE)
+- /work/outreach-app follows Brandon Lee's SoFi case study (brandonleedesigns.com/sofi): each section is a label,
+  a sentence heading, a line or two and one big visual. Pilot for the other three cases.
+- Sections: hero composite (two phones + Near you and Recent giving pulled out), results (500+ lb, 4 visits),
+  Long story short (3 cards + the question), In the field (5 photos, Mar 29 2026), Before the app (June paper list,
+  names blurred), How Give changed (9 guided screens, one page Sep 30, October 3-step redesign), The parts (6 tiles),
+  Shipped (clip slots, stills for now), The website, What I learned.
+- New blocks in src/components/v2/case/: NumberedCards, PhotoGrid, Rounds, Parts, Clips. CaseSection has `eyebrow`.
+- Images in public/images/v2/outreach/. Sources listed in the page's header comment.
+- Open: Shauna's screen recordings go into Clips (set `video` per item); the reason for the October 3-step Give;
+  a volunteer quote (no slot yet); roll the pattern out to Rescue next.
+
+
 ## 2026-10-24: shauna.digital's fonts (LIVE)
 - Every page except the homepage pins headline now uses DM Serif Display + LINE Seed JP (self-hosted, src/styles/fonts.css).
   The headline keeps Unbounded Light caps via `--font-pins`. /system type section and DESIGN.md updated.

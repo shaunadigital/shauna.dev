@@ -1,26 +1,35 @@
 ---
 /**
- * Rewritten 2026-10-22 (Shauna): short and visual. Three field-app screens lead, the website image stays. Long
- * version (problem, calls, next steps, results row) in git history.
- * Numbers from Shauna 2026-10-21: 3 volunteers log ~4 visits a month, 500+ lbs of food a month, both 2026
- * grants awarded (amounts stay off the site).
- * Case study 04 (since 2026-10-21): the field app, website and store for Aloha Animal Outreach (named with
- * Shauna's OK, 2026-10-21; she sits on its board and works the outreach days).
- * On the case study template (src/components/v2/case/), 2026-10-18. Replaces /work/aao-ecosystem
- * (old system, 301 in netlify.toml). Facts from src/data/resume.ts, projects.json and the
- * shauna.digital project record (src/data/results.ts, outreach-field-app). No client name.
- * Screens are demo data, the 2026-10-21 set shared with shauna.digital/projects/outreach-field-app. Annotation markers sit on what you can see in each screenshot.
+ * Rebuilt 2026-10-24 (Shauna) after Brandon Lee's SoFi case study: every section is a label, a sentence heading,
+ * a line or two and one big visual, so the labels and headings alone tell the story. Pilot for the other cases.
+ * New blocks: NumberedCards, PhotoGrid, Rounds, Parts, Clips; CaseSection gained `eyebrow`.
+ * The 2026-10-22 short version (three phones + website) is in git history.
+ *
+ * Sources:
+ * - Numbers from Shauna 2026-10-21: 500+ lbs of food a month, 3 volunteers log about 4 visits a month.
+ * - Field photos: aao/historical_AAO/Outreach-Photos/aao-outreach-april-032926 (Mar 29, 2026). Dogs, food and a
+ *   volunteer in an Outreach Crew shirt only; nobody from the community is identifiable, no camp is shown.
+ * - Paper log: a frame of aao/historical_AAO/AAO-new-app-test-062526/IMG_6998.MOV (June 2026). Names blurred.
+ * - Give rounds: 01 = the guided boards (aao-app docs/designs/_old-guided-*.dc.html, dropped Sep 30, 2026);
+ *   02 = the one-page Give (one-give.dc.html, built Sep 30, live since Oct 8); 03 = the Oct 18 AAO board, the
+ *   same screens as the clips and parts below (made-up names and place). Decisions in aao-app
+ *   docs/distribution-build-plan.md section 2.
+ * - Hero, parts: cut from the Oct 18 screens (public/images/v2/outreach-*-2026-10-21.webp). Hero art is one image.
+ * - Clips: stills until Shauna's recordings land; set `video` on each item then (Clips.astro).
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedCards from '../../components/v2/case/NumberedCards.astro';
+import PhotoGrid from '../../components/v2/case/PhotoGrid.astro';
+import Rounds from '../../components/v2/case/Rounds.astro';
+import Parts from '../../components/v2/case/Parts.astro';
+import Clips from '../../components/v2/case/Clips.astro';
 import BrowserFrame from '../../components/v2/BrowserFrame.astro';
-import PhoneFrame from '../../components/v2/PhoneFrame.astro';
 
-const screens = [
-  { img: '/images/v2/outreach-field-app-2026-10-21.webp', alt: 'Field app home: a big Give button, Lookup and Medical with a count of 12, food given today and this month, and a Synced badge', t: 'Give comes first.', d: 'Volunteers log giveaways all day, so Give is the biggest thing on the screen.' },
-  { img: '/images/v2/outreach-give-2026-10-21.webp', alt: 'Give flow, step 2 of 3: the person, bags of food and dogs fed with plus and minus buttons, other items as chips, and a note that it saves on the phone first', t: 'One screen, one hand.', d: 'Big plus and minus buttons, and it saves on the phone first, so a dead zone never loses a visit.' },
-  { img: '/images/v2/outreach-field-app-recent-2026-10-21.webp', alt: 'Further down the home screen: the new giveaway at the top of Recent giving and on a map of the last seven days', t: 'Proof it landed.', d: 'Each visit shows up in Recent giving and on the map. The same data feeds the grant reports.' },
-];
-const line = 'Aloha Animal Outreach brings food and care to dogs living with their people in houseless communities on Oʻahu. I volunteer on those days, so I designed and built the field app around them. It now logs 500+ lbs of food a month.';
+const o = '/images/v2/outreach';
+const line = 'Aloha Animal Outreach brings food and care to dogs living with their people in houseless communities on Oʻahu. I work those outreach days, so I designed and built the field app around them.';
+
+const guided = ['When', 'Where', 'Who it is for', 'Confirm the person', 'Which dogs are here', 'Other dogs around', 'Bags of dog food', 'Anything else', 'Check and confirm'];
 ---
 <CaseStudy
   title="Built for the way outreach really works."
@@ -35,37 +44,103 @@ const line = 'Aloha Animal Outreach brings food and care to dogs living with the
     { k: 'Status', v: 'Live. Used every month.' },
   ]}
   tags={['Mobile', 'Field research', 'Product UI']}
-  results={[]}
+  results={[
+    { v: '500+ lb', label: 'of food logged a month' },
+    { v: '4 visits', label: 'a month, logged by three volunteers' },
+  ]}
   next={{ n: '01', name: 'Rescue platform', href: '/work/rescue-platform/' }}
   image="/images/og/outreach-app.jpg"
 >
-  <div slot="hero" class="field">
-    <ol class="field-screens" role="list">
-      {screens.map((f, i) => (
-        <li>
-          <PhoneFrame src={f.img} alt={f.alt} loading={i === 0 ? 'eager' : 'lazy'} />
-          <strong>{f.t}</strong>
-          <span>{f.d}</span>
-        </li>
-      ))}
-    </ol>
-  </div>
+  <img slot="hero" class="ohero" src={`${o}/hero.webp`} width="2400" height="1320" loading="eager" decoding="async" alt="The field app's Home and Give screens on two phones, with the Near you map and the Recent giving list pulled out beside them" />
 
-  <section class="wrap site">
-    <BrowserFrame src="/images/v2/outreach-website-2026-10-21.webp" alt="Outreach website homepage: Every dog deserves food, care and their people, with Give Monthly and Volunteer buttons beside a dog photo" label="Public website" />
-    <p class="site-cap">The website shares the field app’s look, so donors and volunteers see one organization.</p>
-  </section>
+  <CaseSection id="short" eyebrow="Long story short" title="I designed and built the app our team uses at every giveaway.">
+    <NumberedCards
+      items={[
+        { t: 'Field work', d: 'I sit on the board and work the outreach days, so the design started at the folding table, not at a desk.' },
+        { t: 'Design', d: 'Give is the biggest thing on the screen. Big plus and minus buttons work with one hand, and a best guess is fine.' },
+        { t: 'Build', d: 'Built in React on Supabase with Claude Code. Each visit saves on the phone first and syncs when there is signal.' },
+      ]}
+      question="How might we log a giveaway in less time than it takes to hand over the food?"
+    />
+  </CaseSection>
+
+  <CaseSection id="field" eyebrow="In the field" title="Outreach happens under a canopy, not at a desk." lede="We hand out food from a folding table and the back of a car. Dogs come with their people, and some are strays a neighbor feeds. Signal comes and goes.">
+    <PhotoGrid
+      photos={[
+        { src: `${o}/field-puppy.webp`, alt: 'A black puppy in a blue harness standing on the outreach table among bags of food' },
+        { src: `${o}/field-food.webp`, alt: 'Bags of dog and puppy food piled in the back of a car, ready to hand out' },
+        { src: `${o}/field-cart.webp`, alt: 'Two small tan dogs riding in a red shopping cart lined with a blanket' },
+        { src: `${o}/field-dog.webp`, alt: 'A brown dog with a collar standing on a dirt path, looking at the camera' },
+        { src: `${o}/field-crew.webp`, alt: 'A volunteer in an Outreach Crew shirt carrying a small dog away from the canopy' },
+      ]}
+      caption="An outreach day, March 2026."
+    />
+  </CaseSection>
+
+  <CaseSection id="before" eyebrow="Before the app" layout="side" title="A giveaway was a page of handwriting." lede="Names, dogs and sizes, written in pen at the table. Whatever the app asked for had to be about as quick as this.">
+    <figure class="paper">
+      <img src={`${o}/paper-log.webp`} width="900" height="1200" loading="lazy" decoding="async" alt="A handwritten giveaway list on lined paper, with names and dog counts blurred out" />
+      <figcaption>A giveaway list from June 2026. Names are blurred.</figcaption>
+    </figure>
+  </CaseSection>
+
+  <CaseSection id="rounds" eyebrow="How Give changed" title="Nine screens, then one, then three." lede="My first Give flow asked one question per screen. On Sep 30 I replaced it with one page, where each part is a row and the page is the review. The October redesign splits that page into three short steps.">
+    <Rounds
+      rounds={[
+        { label: 'Nine screens, one question each', when: 'Designed in September, not built', shots: guided.map((g, i) => ({ src: `${o}/give-step-${i + 1}.webp`, alt: `Guided Give, step ${i + 1} of 9: ${g.toLowerCase()}` })) },
+        { label: 'One page, every part a row', when: 'Built Sep 30, in use since Oct 8', shots: [{ src: `${o}/give-one-page.webp`, alt: 'One-page Give: rows for when and where, who it is for, dogs, dog food with a bag count, and also gave, above a Save Give button' }] },
+        { label: 'Three short steps, big targets', when: 'October redesign', shots: [{ src: '/images/v2/outreach-give-2026-10-21.webp', alt: 'Give, step 2 of 3: the person, bags of food and dogs fed with large plus and minus buttons, and other items as chips' }] },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="parts" eyebrow="The parts" tone="band" title="Six parts run most of the app." lede="The same few parts repeat across Home and Give, so a volunteer learns them once.">
+    <Parts
+      items={[
+        { img: `${o}/part-give.webp`, alt: 'The green Give button with a bag icon, the words Log a food giveaway and an arrow', t: 'Give', d: 'The biggest thing on Home, because logging food is the job.' },
+        { img: `${o}/part-sync.webp`, alt: 'A white pill with a green dot and the word Synced', t: 'Sync status', d: 'Says when every visit has been sent, or how many are still waiting.' },
+        { img: `${o}/part-stepper.webp`, alt: 'Bags of food and Dogs fed, each with large minus and plus buttons and a big number', t: 'Steppers', d: 'Large plus and minus buttons for one hand. A best guess is fine.' },
+        { img: `${o}/part-chips.webp`, alt: 'Chips for Flea meds and Blanket, ticked, then Collar, Leash, Bowls and Other', t: 'Also gave', d: 'Everything besides dog food, one tap each.' },
+        { img: `${o}/part-food.webp`, alt: 'A dark Food given card: 144 lb and 31 dogs fed today, 680 lb and 128 dogs fed in September', t: 'Food given', d: 'Today and this month at a glance, in pounds and dogs fed.' },
+        { img: `${o}/part-recent.webp`, alt: 'The Recent giving list: three saved visits with initials, place, time, bags and dogs', t: 'Recent giving', d: 'Every saved visit shows up here for the whole team.' },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="shipped" eyebrow="Shipped" title="Log a giveaway, then see it land.">
+    <Clips
+      items={[
+        { poster: '/images/v2/outreach-field-app-2026-10-21.webp', alt: 'Field app home: a big Give button, Lookup and Medical with a count of 12, food given today and this month, and a Synced badge', t: 'Give comes first.', d: 'Volunteers log giveaways all day, so Give is the biggest thing on the screen.' },
+        { poster: '/images/v2/outreach-give-2026-10-21.webp', alt: 'Give flow, step 2 of 3: the person, bags of food and dogs fed with plus and minus buttons, other items as chips, and a note that it saves on the phone first', t: 'One hand, big targets.', d: 'It saves on the phone first, so a dead zone never loses a visit.' },
+        { poster: '/images/v2/outreach-field-app-recent-2026-10-21.webp', alt: 'Further down the home screen: the new giveaway at the top of Recent giving and on a map of the last seven days', t: 'Proof it landed.', d: 'Each visit shows up in Recent giving and on the map. The same data feeds the grant reports.' },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="site" eyebrow="The website" title="Donors see the same organization.">
+    <figure class="site">
+      <BrowserFrame src="/images/v2/outreach-website-2026-10-21.webp" alt="Outreach website homepage: Every dog deserves food, care and their people, with Give Monthly and Volunteer buttons beside a dog photo" label="Public website" />
+      <figcaption class="site-cap">The website shares the field app’s look, so donors and volunteers see one organization.</figcaption>
+    </figure>
+  </CaseSection>
+
+  <CaseSection id="learned" eyebrow="What I learned" title="Three rules I would keep.">
+    <NumberedCards
+      items={[
+        { t: 'Plan for no signal', d: 'Saving on the phone first was a rule from day one, because signal drops at the spots we visit.' },
+        { t: 'Let a best guess count', d: 'Volunteers estimate strays and dogs fed. The app takes the estimate instead of asking for an exact count.' },
+        { t: 'Keep the history', d: 'Every edit to a saved giveaway records who changed it and when, so the monthly numbers hold up.' },
+      ]}
+    />
+  </CaseSection>
 </CaseStudy>
 
 <style>
-  :global(.cs-hero:has(.field) .cs-stamp) { display: none; }
-  :global(.cs-hero:has(.field)) { min-height: 0; }
-  .field { padding: clamp(20px, 5%, 64px); }
-  .field-screens { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
-  .field-screens li { display: flex; flex-direction: column; gap: var(--space-2); }
-  .field-screens strong { margin-top: var(--space-4); font-size: var(--text-lead); line-height: 1.25; font-weight: 600; }
-  .field-screens span { font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
-  .site { padding-block: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); }
-  .site-cap { font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
-  @media (max-width: 759px) { .field-screens { grid-template-columns: 1fr; max-width: 300px; } }
+  :global(.cs-hero:has(.ohero) .cs-stamp) { display: none; }
+  :global(.cs-hero:has(.ohero)) { min-height: 0; }
+  .ohero { display: block; width: 100%; height: auto; }
+  .paper { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); max-width: 440px; }
+  .paper img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 30px 60px -32px rgba(var(--shadow-rgb), 0.45); }
+  .paper figcaption, .site-cap { font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+  .site { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); }
 </style>

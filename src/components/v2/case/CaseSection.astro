@@ -4,16 +4,21 @@
  * layout "side": heading column on the left, block on the right (numbered lists, annotated screens).
  * layout "stack": heading row on top, block full width (code runs, decisions).
  * tone "band": the pale teal band; "dark": the deep strip (accessibility).
+ * eyebrow (2026-10-24): a small label above the heading that names the stage of the story (In the field,
+ * The parts). Read down the labels and headings and you have the whole case.
  */
-interface Props { title?: string; lede?: string; layout?: 'side' | 'stack'; tone?: 'plain' | 'band' | 'dark'; id?: string; label?: string }
-const { title, lede, layout = 'stack', tone = 'plain', id, label } = Astro.props;
+interface Props { title?: string; lede?: string; layout?: 'side' | 'stack'; tone?: 'plain' | 'band' | 'dark'; id?: string; label?: string; eyebrow?: string }
+const { title, lede, layout = 'stack', tone = 'plain', id, label, eyebrow } = Astro.props;
 const hid = id ? `${id}-h` : undefined;
 ---
 <section class:list={['wrap', 'csx']} aria-labelledby={title ? hid : undefined} aria-label={title ? undefined : label}>
   <div class:list={['csx-in', `csx--${layout}`, `csx--${tone}`]}>
     {title && (
       <div class="csx-head">
-        <h2 id={hid} data-xray="heading">{title}</h2>
+        <div class="csx-ttl">
+          {eyebrow && <p class="csx-eyebrow" data-xray="label">{eyebrow}</p>}
+          <h2 id={hid} data-xray="heading">{title}</h2>
+        </div>
         {lede && <p>{lede}</p>}
       </div>
     )}
@@ -32,6 +37,8 @@ const hid = id ? `${id}-h` : undefined;
   .csx--side .csx-body { grid-column: 6 / span 7; }
   .csx-head { display: flex; flex-direction: column; gap: 18px; }
   .csx--stack .csx-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--space-7); }
+  .csx-ttl { display: flex; flex-direction: column; gap: var(--space-3); }
+  .csx-eyebrow { font-family: var(--font-label); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
   .csx-head h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.06; letter-spacing: var(--tracking-snug); text-wrap: balance; }
   .csx-head p { max-width: 480px; font-size: var(--text-body-l); line-height: 1.6; color: var(--muted); }
   @media (max-width: 979px) {

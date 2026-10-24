@@ -1,0 +1,38 @@
+---
+/**
+ * Block: rounds (2026-10-24). How one screen or flow changed, round by round, dated. A round can hold several
+ * screens (a multi-step flow shown as a small grid) or one. The last round is outlined as the current one.
+ * Images are phone screens at 390 x 844 (1x or 2x).
+ */
+interface Shot { src: string; alt: string }
+interface Round { label: string; when: string; shots: Shot[] }
+interface Props { rounds: Round[] }
+const { rounds } = Astro.props;
+---
+<ol class="rd" role="list">
+  {rounds.map((r, i) => (
+    <li class:list={['rd-round', r.shots.length > 1 && 'rd-round--many', i === rounds.length - 1 && 'is-now']}>
+      <div class:list={['rd-shots', r.shots.length > 1 && 'rd-shots--many']}>
+        {r.shots.map((s) => <img src={s.src} alt={s.alt} width="390" height="844" loading="lazy" decoding="async" />)}
+      </div>
+      <span class="rd-n">{String(i + 1).padStart(2, '0')}</span>
+      <span class="rd-l">{r.label}</span>
+      <span class="rd-w">{r.when}</span>
+    </li>
+  ))}
+</ol>
+<style>
+  .rd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-6); align-items: start; }
+  .rd-round { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .rd-shots img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line-soft); box-shadow: 0 24px 48px -32px rgba(var(--shadow-rgb), 0.45); }
+  .rd-shots--many { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+  .rd-shots--many img { border-radius: 10px; box-shadow: none; }
+  .is-now .rd-shots img { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .rd-n { margin-top: var(--space-3); font-family: var(--font-display); font-size: var(--text-lead); line-height: 1; color: var(--accent-text); }
+  .rd-l { font-size: var(--text-body); font-weight: 600; line-height: 1.4; }
+  .rd-w { font-size: var(--text-small); line-height: 1.4; color: var(--muted); }
+  @media (max-width: 979px) {
+    .rd { grid-template-columns: 1fr 1fr; row-gap: var(--space-7); }
+    .rd-round--many { grid-column: span 2; }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+/**
+ * Block: parts (2026-10-24). The few components a product is built from, each cut out of a real screen and shown
+ * on its own tile with one line on what it's for. Tiles are 4:3 images with the product's own background baked in,
+ * so they read the same in day and dusk.
+ */
+interface Part { img: string; alt: string; t: string; d: string }
+interface Props { items: Part[] }
+const { items } = Astro.props;
+---
+<ul class="parts" role="list">
+  {items.map((p) => (
+    <li>
+      <img src={p.img} alt={p.alt} width="960" height="720" loading="lazy" decoding="async" />
+      <h3>{p.t}</h3>
+      <p>{p.d}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  .parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+  .parts li { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .parts img { display: block; width: 100%; height: auto; margin-bottom: var(--space-2); border-radius: var(--radius-card); border: 1px solid var(--line-soft); }
+  .parts h3 { font-size: var(--text-body); font-weight: 600; line-height: 1.4; }
+  .parts p { font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+  @media (max-width: 979px) { .parts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 559px) { .parts { gap: var(--space-5) var(--space-3); } }
+</style>
