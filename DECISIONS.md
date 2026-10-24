@@ -2,6 +2,10 @@
 
 Locked reasoning. Append new decisions; don't rewrite history.
 
+## 2026-10-24: Amazon stays on the résumé (Shauna)
+- The Apple line on the résumé keeps Amazon ("Apple Stores, Target, Best Buy, and Amazon"). It stays off the Retail case
+  study (2026-10-22). Settled; don't ask again.
+
 ## 2026-10-24: Rescue on the SoFi pattern (Shauna)
 - Rescue is second on the new pattern, after Outreach. This reverses the 2026-10-22 cut to two visuals: the
   audit, calls, icons, parts, composer, tokens and rules-for-Claude sections return, each with a label, a sentence
