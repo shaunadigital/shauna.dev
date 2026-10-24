@@ -5,8 +5,9 @@ The rules for shauna.dev. Claude reads this before writing any UI here, and
 Tokens live in `tokens/tokens.json`; `src/styles/tokens.css` is generated from it.
 
 ## Colour
-- Palette (Waikīkī, 2026-10-18): white paper, ink, one accent (Deep End #0263AC, the painting's water)
-  and `--live` (#E26D7E) for small "live" dots and the second card shadow only. `--sand` is the pale blue band.
+- Palette (one teal with shauna.digital, 2026-10-24, Shauna; was Deep End blue #0263AC): white paper, ink, one accent
+  (deep teal #1F6A75, shauna.digital's accent-ink; #5FB3BF at dusk) and `--live` (#E26D7E) for small "live" dots and the
+  second card shadow only. `--sand` is the pale teal band (#E4F0F2), the pins felt is the same pale teals.
 - Text uses `--ink`, `--muted` or `--accent-text` (and `--on-ink` on an ink fill). `--accent` passes
   for text by day (6.2:1) but keep text on `--accent-text`, so the two can split again later.
 - `--live` and the art palette (trade-wind, frond, pink-palace, sky, lagoon, art-sand, palm) are graphics and

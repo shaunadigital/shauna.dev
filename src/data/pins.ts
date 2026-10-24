@@ -4,11 +4,11 @@
 // Case studies and notes stay on shauna.dev; projects that only live on shauna.digital link there.
 export type PinKind = 'Case study' | 'Note' | 'Project';
 
-/** Dot colour on each pin's card, per kind (the same values as the accent, live and trade-wind tokens). */
+/** Dot colour on each pin's card, per kind (the accent, the live dot and shauna.digital's primary teal, 2026-10-24). */
 export const PIN_KIND_COLOR: Record<PinKind, string> = {
-  'Case study': '#0263AC',
+  'Case study': '#1F6A75',
   'Note': '#E26D7E',
-  'Project': '#5193CF',
+  'Project': '#2C8C99',
 };
 
 export type PinItem = {

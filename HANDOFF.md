@@ -1,4 +1,9 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
+
+## 2026-10-24: One teal (LIVE)
+- Accent is now shauna.digital's deep teal #1F6A75 (was Deep End blue), with pale teal band, tints and pins felt; dusk
+  accent #5FB3BF. Tokens only, plus the copy that named the blue (/system colour section, the design-system post).
+  Reasoning in DECISIONS.md. The art tokens (sky, trade-wind...) are unchanged; they only feed the unused WaikikiArt.
 updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/links rebuilt) (eval + "Design Systems That AI Follows" live; shauna.digital buttons; Mac copy deleted)
 
 

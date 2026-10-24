@@ -1,7 +1,7 @@
 ---
 title: "How this site's design system works"
 category: "Process"
-description: "White paper, near-black ink, one blue. Every value lives in one token file, and the build refuses to ship a page that breaks the rules."
+description: "White paper, near-black ink, one teal. Every value lives in one token file, and the build refuses to ship a page that breaks the rules."
 readTime: "5 min read"
 publishedDate: 2026-10-18
 ---
@@ -22,17 +22,17 @@ That sounds strict because it is. The moment a stylesheet collects one-off value
 
 ## The palette is a swim at Waikīkī
 
-White paper. Near-black ink, #0B1416. One accent, a deep ocean blue I call Deep End, #0263AC. A pale blue band for sections that need to sit back. A coral pink for small live dots, and nothing else.
+White paper. Near-black ink, #0B1416. One accent, a deep teal, #1F6A75, the same one my business site uses. A pale teal band for sections that need to sit back. A coral pink for small live dots, and nothing else.
 
-The ink is not pure black. It carries a trace of blue, so the accent looks like it belongs to the page instead of sitting on top of it. Nobody will consciously notice. That's the point.
+The ink is not pure black. It carries a trace of teal, so the accent looks like it belongs to the page instead of sitting on top of it. Nobody will consciously notice. That's the point.
 
 ---
 
-## One blue does both jobs
+## One teal does both jobs
 
-The old teal had a problem. It looked good, but on white it measured under 4.5 to 1, so it failed for small text. I had to keep a second, darker teal just for labels and links, plus a rule about which one went where.
+The brighter teal has a problem. It looks good, but on white it measures under 4.5 to 1, so it failed for small text. Using it means keeping a second, darker teal just for labels and links, plus a rule about which one goes where.
 
-Deep End measures 6.2 to 1 on white. It passes for small text and still reads as bright on a button. One blue, no exceptions to remember. Picking the colour for its contrast first made the whole system simpler.
+The deep teal measures 6.2 to 1 on white. It passes for small text and still reads well on a button. One teal, no exceptions to remember. Picking the colour for its contrast first made the whole system simpler.
 
 ---
 

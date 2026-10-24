@@ -557,3 +557,12 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - Claims: "what most people paste into AI" became "a common starting point"; DESIGN.md is described as Google's open
   format (Stitch), not "the format many AI tools read"; the EU Accessibility Act point stays out (Shauna).
 - Known caveat, not on the page: the brand-notes fixture (eval/fixtures/without/BRAND.md) names shauna.dev, not Harbor.
+
+## 2026-10-24: One teal across both sites (Shauna)
+- shauna.dev's accent moves from Deep End blue #0263AC to shauna.digital's deep teal #1F6A75; the band, tints, lines,
+  pins felt and pin shadow move to the matching pale and dark teals; dusk accent #5FB3BF (7.6:1 on the dusk paper).
+- Why: the blue came from the Waikīkī painting, which left the homepage on 2026-10-20, and the two sites read as two
+  brands. #1F6A75 has the same contrast as the blue (6.2:1 on white), so every checked pair still passes. The sites stay
+  distinct through type and layout (Unbounded + Archivo here, DM Serif Display + LINE Seed JP there).
+- Options not taken: an in-between ocean blue (#0B5F7A), or keeping the blue and sharing only small teal touches.
+- Pin card dots: case study #1F6A75, note #E26D7E, project #2C8C99. The design-system post and /system copy now say teal.

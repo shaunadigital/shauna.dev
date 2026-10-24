@@ -23,8 +23,8 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
   (was `/work/ui-checks`, 301), `/work/retail-brand-programs`, `/work/outreach-app` (the composer page was deleted 2026-10-20). Every value comes from `tokens/tokens.json`;
   `scripts/tokens.mjs` generates `src/styles/tokens.css` before every build. The rules are in DESIGN.md,
   and `npm run build` runs `scripts/check-ui.mjs`, which fails the build when any page breaks them.
-- **Palette (Waikīkī, 2026-10-18):** white paper, ink #0B1416, one accent (Deep End #0263AC) as
-  `--accent` / `--accent-text`, a pale blue band (`--sand` #EEF4FA), `--live` #E26D7E for small dots only.
+- **Palette (one teal, 2026-10-24, Shauna; was Deep End blue):** white paper, ink #0B1416, one accent (deep teal #1F6A75,
+  the same as shauna.digital) as `--accent` / `--accent-text`, a pale teal band (`--sand` #E4F0F2), `--live` #E26D7E for small dots only.
   The homepage pins card uses `--felt-light` / `--felt` / `--felt-deep` and `--pin-shadow` (2026-10-20).
   Day and dusk themes from the same roles (dusk overrides in tokens.json). Art tokens (trade-wind, frond,
   pink-palace, rescue*) are for artwork and swatches, never text. `--rescue*` is the rescue app's own purple

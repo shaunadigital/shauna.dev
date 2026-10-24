@@ -3,7 +3,7 @@
  * One picked block's frame in a case study: a heading, an optional lede, and the block inside.
  * layout "side": heading column on the left, block on the right (numbered lists, annotated screens).
  * layout "stack": heading row on top, block full width (code runs, decisions).
- * tone "band": the pale blue band; "dark": the deep strip (accessibility).
+ * tone "band": the pale teal band; "dark": the deep strip (accessibility).
  */
 interface Props { title?: string; lede?: string; layout?: 'side' | 'stack'; tone?: 'plain' | 'band' | 'dark'; id?: string; label?: string }
 const { title, lede, layout = 'stack', tone = 'plain', id, label } = Astro.props;
