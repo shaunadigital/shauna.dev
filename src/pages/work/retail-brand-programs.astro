@@ -4,14 +4,17 @@
  * 2026-10-24 (Shauna): on the section-label pattern with the other three cases. The 10-22 short version's photos stay;
  * the bridge, programs and Apple sections return from c70bba3 with labels. Amazon stays off (Shauna, 10-22). The
  * "up to 6,000 sq ft" line is dropped: it isn't in src/data/resume.ts.
- * Every fact is from src/data/resume.ts. Nike and Apple are named because they were employers, as on the résumé.
+ * 2026-10-24 (Shauna): lead with the portfolio, not the page count. The guidelines are "helped create", used by Nike
+ * and its partners at every Nike-branded location in North America, covering retail plus digital and print, and she
+ * helped run the trainings for Nike brand coordinators. The "200 pages" line is retired everywhere on the site.
+ * Every other fact is from src/data/resume.ts. Nike and Apple are named because they were employers, as on the résumé.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
 import NumberedCards from '../../components/v2/case/NumberedCards.astro';
 import NumberedList from '../../components/v2/case/NumberedList.astro';
 
-const line = 'I wrote the 200-page retail brand guidelines Nike used across 5,000+ stores in North America, then led the programs that built them into stores. Later, at Apple, I produced retail work for Apple Stores, Target and Best Buy.';
+const line = 'I managed a $10M+ yearly portfolio of Nike retail projects across 5,000+ locations in North America, and helped create the brand guidelines Nike and its partners used at all of them. Later, at Apple, I produced retail work for Apple Stores, Target and Best Buy.';
 const programs = [
   'The UT Austin Gregory Gym “Victory” shop, serving 10,000 students a day. It won NABO’s “Reffie” award.',
   'The Macy’s Herald Square environment refresh, credited with a 38% year-over-year sales increase.',
@@ -37,12 +40,12 @@ const bridge = [
     { k: 'Role', v: 'Project Specialist, Retail Brand Marketing' },
     { k: 'When', v: 'Nike 2008 to 2014. Apple 2016' },
     { k: 'Where', v: '5,000+ retail locations, North America' },
-    { k: 'Status', v: 'Guidelines used across North America' },
+    { k: 'Status', v: 'Used by Nike and its partners across North America' },
   ]}
   tags={['Retail', 'Programs', 'Brand']}
   results={[
-    { v: '200 pages', label: 'of retail brand guidelines, used across North America' },
-    { v: '$10M+', label: 'annual portfolio, across 5,000+ retail locations' },
+    { v: '$10M+', label: 'yearly portfolio of retail projects and budgets I managed for Nike' },
+    { v: '5,000+', label: 'Nike-branded locations in North America held to the guidelines I helped create' },
     { v: '38%', label: 'more sales year over year after the Macy’s Herald Square refresh' },
   ]}
   next={{ n: '04', name: 'Outreach app', href: '/work/outreach-app/' }}
@@ -55,16 +58,16 @@ const bridge = [
   <CaseSection id="short" eyebrow="Long story short" title="Thousands of stores, built by different crews, one brand.">
     <NumberedCards
       items={[
-        { t: 'The guidelines', d: 'I wrote Nike’s 200-page Retail Brand Marketing Guidelines, the visual and execution standards for North America.' },
-        { t: 'The programs', d: 'I owned retail programs from design through execution, from a campus shop to the Macy’s Herald Square refresh.' },
+        { t: 'The portfolio', d: 'I managed a $10M+ yearly portfolio of retail projects and budgets, from a campus shop to the Macy’s Herald Square refresh.' },
+        { t: 'The guidelines', d: 'I helped create the brand guidelines for every Nike-branded location in North America, and helped train the brand coordinators who used them.' },
         { t: 'Then Apple', d: 'I directed retail brand work for Apple Stores, Target and Best Buy, through production and field installation.' },
       ]}
       question="How do thousands of stores, built by different teams, still look like one brand?"
     />
   </CaseSection>
 
-  <CaseSection id="system" eyebrow="The system" layout="side" title="The guidelines were the system." lede="Designers, agencies, vendors and construction crews all built from the same guidelines. The tools have changed since. The job hasn’t.">
-    <ul class="bridge">
+  <CaseSection id="system" eyebrow="The system" layout="side" title="The guidelines were the system." lede="I helped create the brand guidelines Nike and its partners used at every Nike-branded location in North America. They set the standards for the stores and for the digital and printed work around them, like apps and marketing websites. I also helped run the trainings for Nike brand coordinators across the region.">
+    <ul class="bridge" aria-label="Then and now">
       {bridge.map(([then, now]) => <li><span class="b-then">{then}</span><span class="b-arrow" aria-hidden="true">→</span><span class="b-now">{now}</span></li>)}
     </ul>
   </CaseSection>

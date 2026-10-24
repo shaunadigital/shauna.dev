@@ -34,7 +34,7 @@ export const pinItems: PinItem[] = [
     line: 'Field app reports that backed 2 grant applications.',
     href: '/work/outreach-app/', cta: 'See the Case Study →', img: '/images/v2/outreach-website-2026-10-21.webp', alt: 'Outreach public website' },
   { title: 'Retail Brand Programs', kind: 'Case study', sector: 'Brand', pins: ['shaka', 'sun'],
-    line: 'The 200-page guidelines Nike used across North America.',
+    line: 'A $10M+ yearly portfolio and the brand guidelines for Nike in North America.',
     href: '/work/retail-brand-programs/', cta: 'See the Case Study →', img: '/images/project-nike-4x3.jpg', alt: 'A Nike retail store build' },
   { title: 'How this site’s design system works', kind: 'Note', sector: 'Process', pins: ['s', 'plumeria'],
     line: 'Every value lives in one token file, and the build refuses to ship a page that breaks the rules.',

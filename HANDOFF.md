@@ -4,6 +4,9 @@
 - All four case studies now share the pattern. Retail: results row back (200 pages, $10M+, 38%), Long story short,
   the then-and-now bridge, programs, store photos, Apple, Now. "Up to 6,000 sq ft" dropped (not in resume.ts).
 - Outreach volunteer quote: tabled by Shauna (2026-10-24).
+- Retail reframed (Shauna): $10M+ portfolio first; guidelines "helped create", used by Nike and partners at every
+  Nike-branded location in North America, incl. digital and print; she helped run brand coordinator trainings.
+  "200 pages" retired on the site (case study, homepage list, pins card). resume.ts still says "Authored ... 200-page" (ask).
 
 ## 2026-10-24: Keeping AI on Brand on the section-label pattern (LIVE)
 - Labels on every section, a Long story short (3 cards + the question), the two twelve-page walls in The test,
