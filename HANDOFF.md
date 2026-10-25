@@ -1,48 +1,32 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
-## 2026-10-24: Retail Brand Programs on the section-label pattern (LIVE)
-- All four case studies now share the pattern. Retail: results row back (200 pages, $10M+, 38%), Long story short,
-  the then-and-now bridge, programs, store photos, Apple, Now. "Up to 6,000 sq ft" dropped (not in resume.ts).
-- Outreach volunteer quote: tabled by Shauna (2026-10-24).
-- Retail reframed (Shauna): $10M+ portfolio first; guidelines "helped create", used by Nike and partners at every
-  Nike-branded location in North America, incl. digital and print; she helped run brand coordinator trainings.
-  "200 pages" retired everywhere, résumé included (summary, Nike points, new trainings line). PDF regenerated.
-- Résumé education fixed (Shauna): no degree. Now "Web Development & Design coursework, Portland Community College.
-  Self-taught since, which keeps my skills current."
-
-## 2026-10-24: Keeping AI on Brand on the section-label pattern (LIVE)
-- Labels on every section, a Long story short (3 cards + the question), the two twelve-page walls in The test,
-  one rebrand screen before and after (rebrand-suite system team-1, token swap) and What it means as three cards.
-  Hero lineup, rules, loop and numbers unchanged. Retail is the only case not on the pattern yet.
-
-## 2026-10-24: One phone frame site-wide (LIVE)
-- PhoneFrame.astro is the only phone frame: --deep bezel 2.4%, corners 11% (screen 8.6%) of the phone's width, from the
-  new `device` tokens (tokens.json, emitted as cqw). Used by the homepage hover preview (was a 24px radius on an 88px
-  phone), Rounds, Clips, Annotated (narrow), the rescue rounds strip and parts. The Outreach hero image re-rendered with
-  the same numbers. Specimen on /system (Components). Rule in DESIGN.md (Components).
-- check:ui has a seventh check: a phone-sized screenshot (390x844 or 780x1688) outside PhoneFrame fails the build;
-  list thumbnails that crop a screen carry data-thumb. The alt check now accepts a bare (empty) alt.
-
-## 2026-10-24: Rescue case study rebuilt on the same pattern (LIVE)
-- /work/rescue-platform: gala clip hero, results, Long story short, The problem, the drift audit, Home rounds,
-  three calls, icons, parts, composer, tokens + restyle, Written for Claude, accessibility, Shipped (real app loop
-  clip from faf/press-videos/app-loop plus two stills), What I learned. Sections cut on 10-22 came back from 26ef8e3.
-- Audit numbers unchanged (Shauna: leave them for now). The Aug 19 audit screenshots show real applicant data: unused.
-- CaseSection fix: the eyebrow label now renders as a small label (it was picking up the lede style).
-- Next: Keeping AI on Brand and Retail on the pattern; new app screenshots for all pages when Shauna has them.
-
-## 2026-10-24: Outreach case study rebuilt, SoFi-style (LIVE)
-- /work/outreach-app follows Brandon Lee's SoFi case study (brandonleedesigns.com/sofi): each section is a label,
-  a sentence heading, a line or two and one big visual. Pilot for the other three cases.
-- Sections: hero composite (two phones + Near you and Recent giving pulled out), results (500+ lb, 4 visits),
-  Long story short (3 cards + the question), In the field (5 photos, Mar 29 2026), Before the app (June paper list,
-  names blurred), How Give changed (9 guided screens, one page Sep 30, October 3-step redesign), The parts (6 tiles),
-  Shipped (clip slots, stills for now), The website, What I learned.
-- New blocks in src/components/v2/case/: NumberedCards, PhotoGrid, Rounds, Parts, Clips. CaseSection has `eyebrow`.
-- Images in public/images/v2/outreach/. Sources listed in the page's header comment.
-- Open: Shauna's screen recordings go into Clips (set `video` per item); the reason for the October 3-step Give;
-  a volunteer quote (no slot yet); roll the pattern out to Rescue next.
-
+## 2026-10-24 session: case studies on one pattern, one phone frame, résumé fixes (ALL LIVE)
+Reference: Brandon Lee's SoFi case study (brandonleedesigns.com/sofi). Every section is a small label, a sentence
+heading, a line or two and one big visual, so the labels and headings alone tell the story. All four cases use it.
+- **Outreach** (/work/outreach-app): hero composite, results (500+ lb, 4 visits), Long story short, In the field
+  (Mar 29 2026 photos: dogs, food, a volunteer from the shoulders up; nobody from the community), Before the app
+  (June paper list, names blurred), How Give changed (9 guided screens, one page Sep 30, October 3-step redesign:
+  "too much for field volunteers with a line of people to serve"), The parts (6 tiles), Shipped (stills), The
+  website, What I learned. Say "outreach event" or "visit", never "giveaway". Images: public/images/v2/outreach/.
+- **Rescue** (/work/rescue-platform): sections cut on 10-22 are back (from 26ef8e3) with labels, plus the real foster
+  app loop (public/video/rescue-app-loop.mp4, from faf/press-videos/app-loop) as the first Shipped clip. Audit numbers
+  kept as is (Shauna). The Aug 19 faf audit screenshots show real applicant data: never use them.
+- **Keeping AI on Brand**: labels, Long story short, the twelve-page walls in The test, one rebrand screen before and
+  after (token swap), What it means as three cards. Numbers unchanged.
+- **Retail**: leads with the $10M+ portfolio. Guidelines are "helped create", used by Nike and its partners at every
+  Nike-branded location in North America, covering stores, digital and print; she helped run the brand coordinator
+  trainings. "200 pages" is retired everywhere (homepage list, pins card, résumé). Amazon: off the case study, on
+  the résumé (settled, see DECISIONS).
+- **New case blocks** (src/components/v2/case/): NumberedCards, PhotoGrid, Rounds, Parts, Clips; CaseSection `eyebrow`.
+  Clips shows a still until `video` is set, then loops muted with a Pause button.
+- **One phone frame**: PhoneFrame.astro everywhere (homepage hover preview, rounds, clips, composer, parts), sized by
+  the `device` tokens (bezel 2.4%, corner 11%, screen 8.6% of the phone's width). Rule in DESIGN.md, specimen on
+  /system, and a seventh check:ui rule: a phone-sized screenshot outside PhoneFrame fails the build (thumbnails
+  that crop a screen carry data-thumb). Baked images (Outreach hero) use the same numbers.
+- **Résumé**: Nike lines reworded as above; education corrected (no degree): "Web Development & Design coursework,
+  Portland Community College. Self-taught since, which keeps my skills current." The wrong degree came in with the
+  first web résumé on Oct 7. PDF regenerated (2 pages). Other copies (LinkedIn, job-search files) may still be wrong.
+- Outreach volunteer quote: tabled by Shauna. Don't raise it again unless she does.
 
 ## 2026-10-24: shauna.digital's fonts (LIVE)
 - Every page except the homepage pins headline now uses DM Serif Display + LINE Seed JP (self-hosted, src/styles/fonts.css).
@@ -70,6 +54,11 @@ updated 2026-10-20 night (logo lockup spec live on both sites; shauna.digital/li
   first". New social image from the same 2 x 2. Reasoning and cuts in DECISIONS.md (2026-10-21).
 
 ## Pick up here (next session)
+- New app screenshots and recordings (Shauna is improving the Outreach app first, incl. the Give button's
+  "Log a food giveaway" label): swap them into all four case studies in one pass. Outreach clips: set `video` on the
+  Clips items; re-cut the hero and part tiles from the new screens with the same frame numbers.
+- Sources for case art: Outreach design boards in aao/aao-app/docs/designs (render without support.js), field media
+  in aao/historical_AAO/Outreach-Photos; rescue design exports in faf/_docs/design, press videos in faf/press-videos.
 - Anthropic application (Product Designer, Design Systems): brief is on the Mac at
   shauna.digital/_session-handoff/ANTHROPIC-BRIEF.md. Order: portfolio, then referral, then resume, then apply.
 - Substack post "design systems for AI" is a Claude Doc (id d09b3d61-ebdc-48c2-82e0-5f902b100d5c, rev 25): two-wall

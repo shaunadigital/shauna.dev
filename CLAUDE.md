@@ -17,7 +17,8 @@ Astro static site. Goal: personal brand
 + a lasting record of work first; freelance/FTE second. The work is the hero.
 
 ## Design system (source of truth: tokens/tokens.json + DESIGN.md)
-Updated 2026-10-18 with Shauna's approval (case study list and the end of the old system the same day, approved); homepage and header notes updated 2026-10-20 (approved). One system:
+Updated 2026-10-18 with Shauna's approval (case study list and the end of the old system the same day, approved); homepage and header notes updated 2026-10-20 (approved).
+Case study pattern and phone frame added 2026-10-24 (Shauna asked for the docs update). One system:
 - **v2:** every page is on `src/layouts/LayoutV2.astro` (`/`, `/system`, `/resume`, `/blog` and its posts,
   and the four case studies, in this order since 2026-10-21 (Shauna): `/work/rescue-platform`, `/work/ai-design-systems`
   (was `/work/ui-checks`, 301), `/work/retail-brand-programs`, `/work/outreach-app` (the composer page was deleted 2026-10-20). Every value comes from `tokens/tokens.json`;
@@ -53,6 +54,12 @@ Updated 2026-10-18 with Shauna's approval (case study list and the end of the ol
 - Case studies use the template in `src/components/v2/case/` (CaseStudy frame + CaseSection and the
   picked blocks), one page per study in `src/pages/work/`. The old `/work/[slug]` page was removed
   2026-10-18; its URLs 301 to the new pages (netlify.toml).
+- Case study pattern (2026-10-24, Shauna): every section has a small label (CaseSection `eyebrow`), a sentence
+  heading, a line or two and one big visual. Each case opens with a "Long story short" (NumberedCards + the question).
+  Blocks: NumberedCards, PhotoGrid, Rounds, Parts, Clips (still until a `video` is set). Real photos only show
+  people who agreed; blur names and anything that identifies a camp or an applicant.
+- Phone screens (2026-10-24): always `src/components/v2/PhoneFrame.astro`, never a hand-made frame; sizes come from
+  the `device` tokens. check:ui fails a phone-sized screenshot outside it (DESIGN.md, Components).
 - /card is the business card's QR target and is PRINTED: the route must never move (it lives on
   shauna.digital now; shauna.digital/card).
 - The LogoS svg is rendered by a child component, so size rules for it must be `:global(...)`.
