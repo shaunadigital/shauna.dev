@@ -15,30 +15,26 @@
  * - Rules for Claude: faf CLAUDE.md section 5 and faf-app/scripts/pre-commit.
  * - Art (icons, care card, decision sketches, tab bar, tokens): src/data/case-rescue-art.json, recoloured to tokens.
  * - The Aug 19 audit screenshots (faf/ui-audit/screens) show real applicants' names and contact details: not used.
+ * 2026-10-25 (Shauna: shorter, easier to skim, lead with outcomes): 12 sections down to 9. Shipped moved up to
+ * second; The problem folded into Long story short; Before the redesign (audit) merged into Held by the build;
+ * Messages (composer) cut; plainer words for developer terms. Results lead with what staff and fosters got.
  * Facts shared with shauna.digital/projects/rescue-platform. The client is named here, unnamed there.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
 import NumberedCards from '../../components/v2/case/NumberedCards.astro';
-import NumberedList from '../../components/v2/case/NumberedList.astro';
 import Decisions from '../../components/v2/case/Decisions.astro';
 import A11yStrip from '../../components/v2/case/A11yStrip.astro';
-import Annotated from '../../components/v2/case/Annotated.astro';
 import Clips from '../../components/v2/case/Clips.astro';
 import PhoneFrame from '../../components/v2/PhoneFrame.astro';
 import art from '../../data/case-rescue-art.json';
 import tokens from '../../../tokens/tokens.json';
 
 const line = 'Fur Angel Foundation, a dog rescue in Hawaiʻi, ran on six tools that didn’t talk to each other. I designed one system and built it into the website, the admin app and the foster app.';
-const problem = [
-  'Dogs, fosters, applications and donations lived in six separate tools, each with its own look and its own words for the same things.',
-  'The public dog listings were updated by hand, so they were often out of date.',
-  'Staff and fosters needed to see the same dog, icon and button in every app, on a laptop or one-handed on a phone.',
-];
 const audit = [
-  ['Hardcoded colours', '304 → 80', 'Colours typed straight into components instead of coming from tokens.'],
-  ['Inline styles', '1,901 → 774', 'One-off styling moved into shared system classes. Most of what is left changes at runtime.'],
-  ['Hand-typed font sizes', '679 → 184', 'Sizes typed as numbers instead of coming from the type scale.'],
+  ['Colours typed by hand', '304 → 80', 'Colours typed straight into the code instead of coming from the system.'],
+  ['One-off styles', '1,901 → 774', 'Styling written for a single element, moved into shared system parts.'],
+  ['Font sizes typed by hand', '679 → 184', 'Sizes typed as numbers instead of coming from the type scale.'],
 ];
 // The foster Home screen from the first concept to today. img = file in rescue-rounds/.
 const rounds = [
@@ -60,9 +56,9 @@ const tokenRows = [
 ];
 const restyle = [1, 2, 3, 4, 5, 6, 7];
 const forClaude = [
-  { t: 'In the file Claude reads', d: 'The rules live in the project file Claude reads before every session: which class each element uses, one primary button per dialog, and a test for when a status earns a coloured pill.' },
-  { t: 'Checked before every commit', d: 'A hook rejects inline styles and raw date handling on changed lines. The date check came from a real bug: dates saved in UTC put tomorrow’s date on care records every afternoon in Hawaiʻi.' },
-  { t: 'Counted after every batch', d: 'The drift script runs again after each round of fixes, so a fix that quietly adds a hardcoded colour shows up the same day, whether I wrote it or Claude did.' },
+  { t: 'In the file Claude reads', d: 'The rules live in the project file Claude reads before every session, like one main button per dialog and when a status gets a coloured pill.' },
+  { t: 'Checked before every save', d: 'An automatic check rejects one-off styles and risky date code. The date rule came from a real bug that put tomorrow’s date on care records every afternoon in Hawaiʻi.' },
+  { t: 'Counted after every batch', d: 'The count runs again after each round of fixes, so anything that slips through shows up the same day, whether I wrote it or Claude did.' },
 ];
 ---
 <CaseStudy
@@ -77,11 +73,11 @@ const forClaude = [
     { k: 'Where', v: 'Website, admin app, foster app' },
     { k: 'Status', v: 'Live. Foster app in pilot.' },
   ]}
-  tags={['Design systems', 'Icons and motion', 'Tokens']}
+  tags={['Design systems', 'Icons and motion', 'Mobile']}
   results={[
-    { v: '304 → 80', label: 'hardcoded colours in the app code, counted by a script after every batch of fixes' },
-    { v: '7 rounds', label: 'to restyle the whole foster app in under three hours, with old and new tokens side by side' },
-    { v: 'Instant', label: 'welcome email and booking link for every applicant. It used to take a median of 3.6 days.' },
+    { v: 'Instant', label: 'welcome email and booking link for every applicant, down from a median of 3.6 days' },
+    { v: '3 apps', label: 'the website, admin app and foster app, on one set of icons, colours and parts' },
+    { v: 'Under 3 hours', label: 'to restyle the whole foster app, in seven rounds, with nothing broken' },
   ]}
   system="In use · 956 dogs on record · 3 admins · 3 apps on 1 set of tokens"
   next={{ n: '02', name: 'Keeping AI on Brand', href: '/work/ai-design-systems/' }}
@@ -95,25 +91,25 @@ const forClaude = [
     <figcaption class="gala-cap">The foster app as I presented it at the Fur Ball Gala. The icons, motion and screens all come from one system.</figcaption>
   </figure>
 
-  <CaseSection id="short" eyebrow="Long story short" title="One system for a rescue’s three apps, written so Claude builds from it too.">
+  <CaseSection id="short" eyebrow="Long story short" title="One system for three apps, and Claude follows it too.">
     <NumberedCards
       items={[
-        { t: 'System', d: 'One set of icons, colours and components across the website, the admin app and the foster app.' },
-        { t: 'Foster app', d: 'Fosters see today’s care, ask for vacation cover and message the rescue, one-handed on a phone.' },
-        { t: 'Build', d: 'I build with Claude Code every day, so the rules live where Claude reads them and the build checks them.' },
+        { t: 'The problem', d: 'Dogs, fosters, applications and donations lived in six tools, each with its own look and its own words.' },
+        { t: 'The foster app', d: 'Fosters see today’s care, ask for vacation cover and message the rescue, one-handed on a phone.' },
+        { t: 'The system', d: 'One set of icons, colours and parts across all three apps. The rules live where Claude reads them, and the build checks them.' },
       ]}
       question="How do three apps stay one product when much of the code is written by AI?"
     />
   </CaseSection>
 
-  <CaseSection id="problem" eyebrow="The problem" layout="side" title="Six tools. No shared language.">
-    <NumberedList items={problem} />
-  </CaseSection>
-
-  <CaseSection id="audit" eyebrow="Before the redesign" tone="band" title="I measured the drift before fixing it." lede="I wrote a script that counts every place the app breaks its own rules. Then I fixed things in batches and re-ran the count after each one.">
-    <ul class="audit-grid">{audit.map(([k, v, d]) => <li class="card"><span class="meta">{k}</span><span class="audit-v">{v}</span><p class="muted">{d}</p></li>)}</ul>
-    <p class="audit-rule"><span class="nl-n">Ghosts</span> The script also finds tokens the code uses but nothing defines. Those quietly switch a style off. Once, that hid missing borders across 37 files. It’s stayed at zero since.</p>
-    <p class="audit-rule"><span class="nl-n">Words</span> One field was labelled three different ways on three screens. Now any word that shows up on more than one screen comes from one shared source.</p>
+  <CaseSection id="shipped" eyebrow="Shipped" title="What a foster sees." lede="The app fosters use every day. One hand, one glance.">
+    <Clips
+      items={[
+        { poster: '/images/v2/rescue-app-loop-poster.webp', video: '/video/rescue-app-loop.mp4', alt: 'The foster app: browsing the waitlist, opening a dog, a vacation cover request with I can help, and a celebration when the dog is adopted', t: 'From waitlist to adopted.', d: 'Say you’re interested, cover for another foster, and hear when your dog finds a home.' },
+        { poster: '/images/v2/rescue-home-2026-10-18.webp', alt: 'Foster app home: two dogs in care, each with what is due today and a Mark given button', t: 'Today’s care first.', d: 'Every dog in your care, what’s due, and one button to mark it given.' },
+        { poster: '/images/v2/rescue-messages-2026-10-18.webp', alt: 'Foster app messages: a vacation cover ask from another foster, chats with the rescue and a foster group, and an announcement', t: 'One inbox.', d: 'The rescue, foster groups and cover asks, all in the same thread style.' },
+      ]}
+    />
   </CaseSection>
 
   <section class="wrap csx rounds" aria-labelledby="rounds-h">
@@ -160,19 +156,6 @@ const forClaude = [
     </div>
   </CaseSection>
 
-  <CaseSection id="composer" eyebrow="Messages" title="One composer for every conversation." lede="Fosters talk to the rescue, to a group, or to the foster covering their dog. Every thread uses the same parts, so a request looks the same wherever it lands.">
-    <Annotated
-      img="/images/v2/rescue-thread-composer-2026-10-21.webp" w={780} h={1688} narrow
-      alt="A foster's conversation with the rescue about her dog Koa: her health question, the rescue's reply, a vet visit booked card with a date tile, and the message composer at the bottom"
-      caption="A request conversation, from the design file. Demo data."
-      items={[
-        { t: 'Requests arrive as cards.', d: 'A booked vet visit shows as a date tile with the time and clinic, and a note that it’s already on Home.', marker: { x: 6, y: 64 } },
-        { t: 'The rescue speaks with one face.', d: 'Staff replies carry the rescue’s mark and the person’s name, so a foster always knows the rescue is answering.', marker: { x: 4, y: 49 } },
-        { t: 'The same composer everywhere.', d: 'Attach on the left, one field, send on the right, every target at least 44 pixels.', marker: { x: 46, y: 91 } },
-      ]}
-    />
-  </CaseSection>
-
   <CaseSection id="tokens" eyebrow="Tokens" title="Set once. Used in all three apps." lede="Colour, type, spacing and motion are set once, and all three apps use them, so one change shows up everywhere.">
     <div class="tk">
       <div class="card">
@@ -205,9 +188,10 @@ const forClaude = [
     </div>
   </CaseSection>
 
-  <CaseSection id="claude" eyebrow="Written for Claude" tone="band" title="Held by the build, not by memory." lede="A system only stays one system if Claude can read it and the build catches what slips through.">
+  <CaseSection id="claude" eyebrow="Keeping it one system" tone="band" title="Held by the build, not by memory." lede="Before the redesign, I wrote a count of every place the app broke its own rules. Then I fixed things in batches and counted again.">
+    <ul class="audit-grid">{audit.map(([k, v, d]) => <li class="card"><span class="meta">{k}</span><span class="audit-v">{v}</span><p class="muted">{d}</p></li>)}</ul>
     <ul class="fc">{forClaude.map((f) => <li class="card"><h3>{f.t}</h3><p class="muted">{f.d}</p></li>)}</ul>
-    <p class="fc-bridge">Would a written system hold if many teams built one product with Claude at once? I tested that next. <a class="text-link" href="/work/ai-design-systems/">Read the Eval Case Study →</a></p>
+    <p class="fc-bridge">Would a written system hold if many teams built one product with Claude at once? I tested that next. <a class="text-link" href="/work/ai-design-systems/">Read the Keeping AI on Brand Case Study →</a></p>
   </CaseSection>
 
   <CaseSection tone="dark" label="Accessibility, built for one hand and one glance">
@@ -218,22 +202,12 @@ const forClaude = [
     ]} />
   </CaseSection>
 
-  <CaseSection id="shipped" eyebrow="Shipped" title="What a foster sees.">
-    <Clips
-      items={[
-        { poster: '/images/v2/rescue-app-loop-poster.webp', video: '/video/rescue-app-loop.mp4', alt: 'The foster app: browsing the waitlist, opening a dog, a vacation cover request with I can help, and a celebration when the dog is adopted', t: 'From waitlist to adopted.', d: 'Say you’re interested, cover for another foster, and hear when your dog finds a home.' },
-        { poster: '/images/v2/rescue-home-2026-10-18.webp', alt: 'Foster app home: two dogs in care, each with what is due today and a Mark given button', t: 'Today’s care first.', d: 'Every dog in your care, what’s due, and one button to mark it given.' },
-        { poster: '/images/v2/rescue-messages-2026-10-18.webp', alt: 'Foster app messages: a vacation cover ask from another foster, chats with the rescue and a foster group, and an announcement', t: 'One inbox.', d: 'The rescue, foster groups and cover asks, all in the same thread style.' },
-      ]}
-    />
-  </CaseSection>
-
   <CaseSection id="learned" eyebrow="What I learned" title="Three rules I would keep.">
     <NumberedCards
       items={[
         { t: 'Measure before you redesign', d: 'A count you can re-run turns “it feels cleaner” into a number, and catches a regression the day it lands.' },
-        { t: 'Put the rules where Claude reads them', d: 'A rule written in prose kept losing to habit. A check that fails the commit doesn’t.' },
-        { t: 'Restyle behind a switch', d: 'Old and new tokens side by side let the new look ship before it was finished, one screen at a time.' },
+        { t: 'Put the rules where Claude reads them', d: 'A rule written in prose kept losing to habit. A check that blocks the save doesn’t.' },
+        { t: 'Restyle behind a switch', d: 'Old and new styles side by side let the new look ship before it was finished, one screen at a time.' },
       ]}
     />
     <a class="text-link xlink" href="https://shauna.digital/projects/rescue-platform/">See the Whole Project on shauna.digital <span aria-hidden="true">↗</span></a>
@@ -319,6 +293,7 @@ const forClaude = [
   .mig-new { background: var(--accent); }
   .mig-nums span { text-align: center; }
 
+  .audit-grid + .fc { margin-top: var(--space-6); }
   .fc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
   .fc li { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: 24px; }
   .fc-bridge { margin-top: var(--space-6); font-size: var(--text-body-l); line-height: 1.6; max-width: 760px; }

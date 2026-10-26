@@ -7,7 +7,12 @@ was a first draft). "Tested on 150 pages" removed. Results row is three before/a
 small tap targets 8 -> 0). Added: a two-row button wall (32 vs 7, with a note on why 7 when the rule allows three) and
 an excerpt of the real guide (with-v4 Screens rules, lightly trimmed). Cut: the Problem section and the loop diagram
 (repeats); "What I changed" shows the three stages instead. Plain words (no "evals", "fresh session", "token file").
-Next: trim Rescue to about 8 sections and lead with outcomes; one plain sentence in Retail's guidelines-to-code mapping.
+Also 2026-10-25 (Shauna approved): Rescue trimmed from 12 sections to 9 and leads with outcomes (results: Instant
+applicant email, 3 apps on one system, restyle in under 3 hours; Shipped moved up to second; Problem folded into Long
+story short; the audit counts merged into "Held by the build"; Messages composer section cut; plainer words). Facts and
+numbers unchanged, so shauna.digital/projects/rescue-platform needs no change. Retail: the guidelines-to-today mapping
+and the Now line use plain words instead of "token file", "DESIGN.md" and "checks that fail the build". Links to the
+eval case now say "Keeping AI on Brand".
 
 ## 2026-10-24 session: case studies on one pattern, one phone frame, résumé fixes (ALL LIVE)
 Reference: Brandon Lee's SoFi case study (brandonleedesigns.com/sofi). Every section is a small label, a sentence
