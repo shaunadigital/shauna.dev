@@ -1,5 +1,14 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-10-25: "Keeping AI on Brand" made easy to skim (LIVE)
+Shauna: "simple and easy to read/skim." One story for the numbers: brand guidelines 0/24 and 32 button styles, first
+draft 22/24 and 21, final 24/24 and 7 (the old page showed 32 -> 7 up top and "Round 1: 21" below without saying Round 1
+was a first draft). "Tested on 150 pages" removed. Results row is three before/after numbers (buttons, pages passed,
+small tap targets 8 -> 0). Added: a two-row button wall (32 vs 7, with a note on why 7 when the rule allows three) and
+an excerpt of the real guide (with-v4 Screens rules, lightly trimmed). Cut: the Problem section and the loop diagram
+(repeats); "What I changed" shows the three stages instead. Plain words (no "evals", "fresh session", "token file").
+Next: trim Rescue to about 8 sections and lead with outcomes; one plain sentence in Retail's guidelines-to-code mapping.
+
 ## 2026-10-24 session: case studies on one pattern, one phone frame, résumé fixes (ALL LIVE)
 Reference: Brandon Lee's SoFi case study (brandonleedesigns.com/sofi). Every section is a small label, a sentence
 heading, a line or two and one big visual, so the labels and headings alone tell the story. All four cases use it.

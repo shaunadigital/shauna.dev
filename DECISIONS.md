@@ -591,3 +591,11 @@ Locked reasoning. Append new decisions; don't rewrite history.
 - The homepage pins headline keeps Unbounded Light in capitals (`--font-pins`), Shauna's call: it is the one place the
   portfolio gets its own voice. Archivo is no longer loaded.
 - Heading rules dropped their capitals transform and weights 300/500 (DM Serif has one weight); tight tracking became snug.
+
+## 2026-10-25: "Keeping AI on Brand", clarity pass (Shauna approved)
+- Goal (Shauna): simple and easy to read and skim. Every number on the page now belongs to one of three stages
+  (brand guidelines, first draft, final), so nothing appears to contradict.
+- The button wall is back in a simpler form: two rows only (brand guidelines vs the design system), no third group.
+  The 10-21 cut was about the 2 x 2 and a three-group lineup reading as written for Claude; Shauna approved the two-row version.
+- The system is shown as an excerpt of the real guide, labelled "lightly trimmed".
+- Cut as repeats: the Problem section (folded into Long story short) and the loop diagram (its one idea is now a single line).
