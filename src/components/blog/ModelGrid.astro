@@ -1,0 +1,42 @@
+---
+/**
+ * ModelGrid (2026-11-02): numbered option cards for blog posts. Each card: number, name, one line on
+ * what it is, a cost line and the one thing that limits it. Same fields on every card so they compare.
+ */
+interface Model {
+  name: string;
+  what: string;
+  cost: string;
+  limit: string;
+}
+interface Props {
+  items: Model[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="mg">
+  {items.map((m, i) => (
+    <li class="mg-card">
+      <span class="mg-num" aria-hidden="true">{i + 1}</span>
+      <h3 class="mg-name">{m.name}</h3>
+      <p class="mg-what">{m.what}</p>
+      <dl class="mg-facts">
+        <div><dt>Cost</dt><dd>{m.cost}</dd></div>
+        <div><dt>Limit</dt><dd>{m.limit}</dd></div>
+      </dl>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .mg { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-block: var(--space-6); }
+  @media (max-width: 600px) { .mg { grid-template-columns: 1fr; } }
+  .mg-card { background: var(--sand); border-radius: var(--radius-md); padding: var(--space-5); display: flex; flex-direction: column; }
+  .mg-num { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-family: var(--font-label); font-size: var(--text-small); font-weight: 500; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-3); }
+  .mg-name { margin: 0 0 var(--space-2); font-family: var(--font-body); font-size: var(--text-body); font-weight: 600; line-height: 1.3; }
+  .mg-what { margin: 0 0 var(--space-4); font-size: var(--text-small); line-height: 1.55; }
+  .mg-facts { margin: auto 0 0; display: grid; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--accent-line); }
+  .mg-facts dt { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-1); }
+  .mg-facts dd { margin: 0; font-size: var(--text-small); line-height: 1.5; }
+</style>
