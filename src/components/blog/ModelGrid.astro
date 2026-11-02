@@ -8,6 +8,7 @@ interface Model {
   what: string;
   cost: string;
   limit: string;
+  detail?: string;
 }
 interface Props {
   items: Model[];
@@ -24,6 +25,7 @@ const { items } = Astro.props;
       <dl class="mg-facts">
         <div><dt>Cost</dt><dd>{m.cost}</dd></div>
         <div><dt>Limit</dt><dd>{m.limit}</dd></div>
+        {m.detail && <div><dt>Key detail</dt><dd>{m.detail}</dd></div>}
       </dl>
     </li>
   ))}

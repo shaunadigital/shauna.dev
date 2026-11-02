@@ -1,0 +1,28 @@
+---
+/** StatTiles (2026-11-02): a row of short fact tiles for blog posts. Big line plus a small caption. */
+interface Tile {
+  big: string;
+  small: string;
+}
+interface Props {
+  items: Tile[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="st">
+  {items.map((t) => (
+    <li class="st-tile">
+      <p class="st-big">{t.big}</p>
+      <p class="st-small">{t.small}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .st { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-block: var(--space-6); }
+  @media (max-width: 600px) { .st { grid-template-columns: 1fr; } }
+  .st-tile { border-top: 3px solid var(--accent); background: var(--sand); padding: var(--space-4) var(--space-5) var(--space-5); }
+  .st-big { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.2; }
+  .st-small { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+</style>
