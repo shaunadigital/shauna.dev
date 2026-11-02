@@ -94,5 +94,5 @@ the practice.
 ## Open decisions
 
 1. Which Figma plan? Writes to variables by API and Code Connect need paid plans. Tokens Studio works on any plan.
-2. Publish the Figma library publicly (Figma Community) or share view-only links in applications only?
+2. Decided (2 Nov 2026): view-only link while it is being built; publish to Figma Community once the components and documentation page are finished.
 3. MCP server: local only (run from the repo), or hosted so a reviewer can connect without cloning?
