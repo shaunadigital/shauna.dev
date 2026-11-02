@@ -1,5 +1,9 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
+## 2026-11-02 (job-search session)
+- Blog post reframed and renamed: "Design systems now have three readers" at /blog/design-systems-three-readers/ (was "Why I design in Claude, not Figma"; old URL 301s in netlify.toml). Same UI Checks story; Figma is now framed as another reader of the same tokens, so the post works for Figma-heavy design system roles too. Homepage pin updated.
+- Resume fixed: Shauna Digital 2017 to Present, AAO Vice President (src/data/resume.ts, PDF regenerated).
+
 ## 2026-10-25: "Keeping AI on Brand" made easy to skim (LIVE)
 Shauna: "simple and easy to read/skim." One story for the numbers: brand guidelines 0/24 and 32 button styles, first
 draft 22/24 and 21, final 24/24 and 7 (the old page showed 32 -> 7 up top and "Round 1: 21" below without saying Round 1

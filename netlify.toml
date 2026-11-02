@@ -208,3 +208,13 @@
   to = "/work/ai-design-systems/"
   status = 301
   force = true
+[[redirects]]
+  from = "/blog/why-i-design-in-claude/"
+  to = "/blog/design-systems-three-readers/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/why-i-design-in-claude"
+  to = "/blog/design-systems-three-readers/"
+  status = 301
+  force = true
