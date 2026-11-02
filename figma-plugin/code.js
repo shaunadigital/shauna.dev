@@ -359,23 +359,44 @@ async function buildVariables() {
 
   const v = { color: {}, art: {}, space: {}, radius: {}, size: {}, font: {} };
 
-  // Color, with Dusk as a second mode when the plan allows it.
+  // Base: the real palette (tokens.json $colorGroups.base), hidden from pickers.
+  const G = T.$colorGroups;
+  const baseCol = figma.variables.createVariableCollection('Base');
+  const bMode = baseCol.modes[0].modeId; baseCol.renameMode(bMode, 'Value');
+  const base = {};
+  for (const [name, hex] of Object.entries(G.base)) {
+    const variable = figma.variables.createVariable(name, baseCol, 'COLOR');
+    variable.setValueForMode(bMode, hexToRgb(hex)); variable.scopes = []; base[name] = variable;
+  }
+
+  // Color roles: each points to its base by Day; Dusk (when the plan allows a second mode) uses the dusk hex.
   const color = figma.variables.createVariableCollection('Color');
   const day = color.modes[0].modeId;
   color.renameMode(day, 'Day');
   let dusk = null;
   try { dusk = color.addMode('Dusk'); } catch (e) {
-    notes.push('Dusk mode skipped: this Figma plan allows one mode per collection. Upgrade, add a Dusk mode, then run again in a new file.');
+    notes.push('Dusk mode skipped: this Figma plan allows one mode per collection. Upgrade, then run again in a new file.');
   }
-  for (const [name, hex] of Object.entries(T.color)) {
+  for (const [name, baseName] of Object.entries(G.roles)) {
     const variable = figma.variables.createVariable(name, color, 'COLOR');
-    variable.setValueForMode(day, hexToRgb(hex));
-    if (dusk) variable.setValueForMode(dusk, hexToRgb((T.dusk.color || {})[name] || hex));
+    variable.setValueForMode(day, { type: 'VARIABLE_ALIAS', id: base[baseName].id });
+    if (dusk) variable.setValueForMode(dusk, hexToRgb((T.dusk.color || {})[name] || T.color[name]));
+    variable.setVariableCodeSyntax('WEB', `var(--${name})`);
+    v.color[name] = variable;
+  }
+
+  // Component colors: one component each.
+  const comp = figma.variables.createVariableCollection('Component');
+  const cMode = comp.modes[0].modeId; comp.renameMode(cMode, 'Day');
+  for (const name of G.component) {
+    const variable = figma.variables.createVariable(name, comp, 'COLOR');
+    variable.setValueForMode(cMode, hexToRgb(T.color[name]));
+    variable.setVariableCodeSyntax('WEB', `var(--${name})`);
     v.color[name] = variable;
   }
 
   // Art colors are for artwork and swatches, never text (DESIGN.md).
-  const art = figma.variables.createVariableCollection('Art (not for text)');
+  const art = figma.variables.createVariableCollection('Art (rescue case study only)');
   const artDay = art.modes[0].modeId;
   art.renameMode(artDay, 'Day');
   let artDusk = null;
