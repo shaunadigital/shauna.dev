@@ -23,7 +23,9 @@ process.stdout.write(team.tpl.replace('{what}',what).replace('{content}',content
 fi
 prompt="$req$tail"
 echo "$prompt" > "$dir/prompt.txt"
+# macOS has no `timeout`; use it (or Homebrew's gtimeout) when present.
+T=""; command -v timeout >/dev/null && T="timeout 900"; [ -z "$T" ] && command -v gtimeout >/dev/null && T="gtimeout 900"
 cd "$dir"; start=$(date +%s)
-timeout 900 claude --safe-mode -p "$prompt" --model sonnet --tools "Read,Write,Glob" --permission-mode acceptEdits --max-turns 15 --no-session-persistence --output-format json > session.json 2> session.err
+$T claude --safe-mode -p "$prompt" --model sonnet --tools "Read,Write,Glob" --permission-mode acceptEdits --max-turns 15 --no-session-persistence --output-format json > session.json 2> session.err
 echo "{\"seconds\": $(( $(date +%s) - start ))}" > timing.json
 [ -f component.html ] && echo "done $w $cond $scr $n" || echo "MISSING $w $cond $scr $n"
