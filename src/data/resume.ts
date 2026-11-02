@@ -100,7 +100,7 @@ export const resume = {
   ],
   board: {
     org: 'Aloha Animal Outreach',
-    role: 'Vice President, Board of Directors',
+    role: 'Secretary, Board of Directors',
     text: 'Technology and financial leadership for a 501(c)(3) serving underserved pet owners across Oʻahu. Designed and built the organization’s field app and website.',
   },
   // 2026-10-24 (Shauna): no degree. Coursework at PCC, then self-taught, which has kept her current.
