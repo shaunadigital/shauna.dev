@@ -28,7 +28,7 @@ export const resume = {
   work: {
     org: 'Shauna Digital',
     role: 'Founder, Product Designer and Developer',
-    when: '2016 – Present',
+    when: '2017 – Present',
     where: 'Hawaiʻi (remote)',
     intro: 'Design, build, and ship web products for small businesses and nonprofits, owning discovery, design, architecture, code, deployment, and support with no handoffs.',
     projects: [
@@ -100,7 +100,7 @@ export const resume = {
   ],
   board: {
     org: 'Aloha Animal Outreach',
-    role: 'Secretary, Board of Directors',
+    role: 'Vice President, Board of Directors',
     text: 'Technology and financial leadership for a 501(c)(3) serving underserved pet owners across Oʻahu. Designed and built the organization’s field app and website.',
   },
   // 2026-10-24 (Shauna): no degree. Coursework at PCC, then self-taught, which has kept her current.
