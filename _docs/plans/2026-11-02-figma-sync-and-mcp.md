@@ -2,6 +2,12 @@
 
 **Status:** Draft for Shauna. Nothing built. Decisions marked OPEN need her.
 
+## Status (2 Nov 2026)
+
+- Figma file built: https://www.figma.com/design/UaYBadfQohgJvDGDvsVItd (Shauna's drafts, Starter plan). 70 variables with CSS code syntax, 12 text styles, a Tokens page, and a Components page with Button (Style x State, Label property) and Card, all bound to variables. Dusk mode skipped: Starter allows one mode per collection.
+- Built through the Figma connection. `figma-plugin/` builds the same file from tokens.json for re-runs (for example after upgrading, to get Dusk).
+- Next for Shauna: finishing pass (properties panels, spacing, a documentation page).
+
 ## Why
 
 Design system job postings (Cohere, Celigo, Anthropic, Flodesk) all ask for the same three things:
