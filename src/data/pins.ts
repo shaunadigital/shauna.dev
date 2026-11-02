@@ -50,7 +50,7 @@ export const pinItems: PinItem[] = [
     href: 'https://petreadyhawaii.com', cta: 'Visit PetReady →' },
   { title: 'Midnights', kind: 'Project', sector: 'Games', pins: ['wave', 'hibiscus'],
     line: 'A small hub of browser games.',
-    href: 'https://games.shauna.digital', cta: 'Play the Games →' },
+    href: 'https://shauna.digital/games/', cta: 'Play the Games →' },
 ];
 
 /** Pins that open the "Say hello" card instead of an item. One is picked for each drop. */
