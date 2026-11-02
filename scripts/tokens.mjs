@@ -3,6 +3,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const t = JSON.parse(readFileSync(new URL('../tokens/tokens.json', import.meta.url)));
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ');
+// Base and roles (2026-11-02): every role's Day value must be its base colour, so the palette stays small.
+const g = t.$colorGroups;
+for (const [role, base] of Object.entries(g.roles)) {
+  if (t.color[role]?.toUpperCase() !== g.base[base]?.toUpperCase()) throw new Error(`tokens.json: role ${role} (${t.color[role]}) does not match base ${base} (${g.base[base]})`);
+}
+for (const k of Object.keys(t.color)) if (!g.roles[k] && !g.component.includes(k)) throw new Error(`tokens.json: colour ${k} is not a role or a component colour`);
 const lines = ['/* GENERATED from tokens/tokens.json by scripts/tokens.mjs. Do not edit by hand. */', ':root {'];
 for (const [k, v] of Object.entries(t.color)) lines.push(`  --${k}: ${v};`, `  --${k}-rgb: ${rgb(v)};`);
 for (const [k, v] of Object.entries(t.art)) lines.push(`  --${k}: ${v};`, `  --${k}-rgb: ${rgb(v)};`);

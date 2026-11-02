@@ -7,11 +7,15 @@ Tokens live in `tokens/tokens.json`; `src/styles/tokens.css` is generated from i
 ## Colour
 - Palette (one teal with shauna.digital, 2026-10-24, Shauna; was Deep End blue #0263AC): white paper, ink, one accent
   (deep teal #1F6A75, shauna.digital's accent-ink; #5FB3BF at dusk) and `--live` (#E26D7E) for small "live" dots and the
-  second card shadow only. `--sand` is the pale teal band (#E4F0F2), the pins felt is the same pale teals.
+  second card shadow only. `--sand` is the pale teal band (#E4F0F2) and the tint behind callouts and active states;
+  `--wash` (#F6F8F8) is the lightest surface (browser frame bar, top of the pins felt).
+- Fewer colours (2026-11-02, Shauna): nine base colours, and every role uses one of them by Day (tokens.json
+  `$colorGroups`; the token build fails if a role drifts). Colours for a single component (browser frame, terminal,
+  pins card) are listed as component colours. Before adding a colour, reuse a role; add a role only when Dusk needs
+  it to differ.
 - Text uses `--ink`, `--muted` or `--accent-text` (and `--on-ink` on an ink fill). `--accent` passes
   for text by day (6.2:1) but keep text on `--accent-text`, so the two can split again later.
-- `--live` and the art palette (trade-wind, frond, pink-palace, sky, lagoon, art-sand, palm) are graphics and
-  swatches only. Never text, buttons or states. `--rescue*` is the rescue app's own purple (faf-app design-system.css), for its case study art.
+- `--live` is a graphic only. Never text, buttons or states. `--rescue*` is the rescue app's own purple (faf-app design-system.css), for its case study art.
 - Koa is for small marks only.
 - No raw hex or rgb values in component styles. Add a token instead.
 

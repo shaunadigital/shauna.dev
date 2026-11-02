@@ -3,8 +3,8 @@
  * Homepage (2026-10-20; Toolkit removed 2026-10-21): the enamel pins hero, then Selected work, the wave line, Notes and
  * About. Built from the canvas "shauna.dev + shauna.digital homepages", page "shauna.dev homepage ·
  * live vs new", board "NEW · THE FULL PAGE" (desktop and phone), decided with Shauna on 2026-10-20.
- * The Waikīkī painting homepage it replaced (v3, 2026-10-18) is in git history; WaikikiArt.astro stays
- * for now. The previous v2 homepage is _home-v2.astro.
+ * The Waikīkī painting homepage it replaced (v3, 2026-10-18) and the previous v2 homepage are in git
+ * history (deleted 2026-11-02).
  */
 import PhoneFrame from '../components/v2/PhoneFrame.astro';
 import { getCollection } from 'astro:content';
@@ -156,7 +156,7 @@ const now = 'Designing systems, drawing icons, and writing the code that ships t
     box-shadow: 0 40px 80px -30px rgba(var(--shadow-rgb), 0.5), 6px -6px 0 0 var(--accent); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-slow) var(--ease), visibility var(--dur-slow); }
   a.w-row:hover .w-prev, a.w-row:focus-visible .w-prev { opacity: 1; visibility: visible; }
   .w-br { position: absolute; left: 6%; top: 14%; width: 60%; border-radius: 10px; overflow: hidden; background: var(--card); border: 1px solid var(--line-soft); box-shadow: 0 24px 48px -26px rgba(var(--shadow-rgb), 0.45); }
-  .w-bar { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: var(--chrome-bar); border-bottom: 1px solid var(--line-soft); }
+  .w-bar { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: var(--wash); border-bottom: 1px solid var(--line-soft); }
   .w-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--chrome-dot); }
   .w-br img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
   /* The phone is the one PhoneFrame (2026-10-24); only its place in the preview is set here. */

@@ -26,9 +26,10 @@ Case study pattern and phone frame added 2026-10-24 (Shauna asked for the docs u
   and `npm run build` runs `scripts/check-ui.mjs`, which fails the build when any page breaks them.
 - **Palette (one teal, 2026-10-24, Shauna; was Deep End blue):** white paper, ink #0B1416, one accent (deep teal #1F6A75,
   the same as shauna.digital) as `--accent` / `--accent-text`, a pale teal band (`--sand` #E4F0F2), `--live` #E26D7E for small dots only.
-  The homepage pins card uses `--felt-light` / `--felt` / `--felt-deep` and `--pin-shadow` (2026-10-20).
-  Day and dusk themes from the same roles (dusk overrides in tokens.json). Art tokens (trade-wind, frond,
-  pink-palace, rescue*) are for artwork and swatches, never text. `--rescue*` is the rescue app's own purple
+  The homepage pins card uses `--wash` / `--sand` / `--felt-deep` and `--pin-shadow`. Since 2026-11-02 (Shauna: fewer
+  colours) there are nine base colours and every role maps to one (tokens.json `$colorGroups`); 10 unused art colours,
+  accent-tint, felt, felt-light and plate-hover were removed or merged.
+  Day and dusk themes from the same roles (dusk overrides in tokens.json). Art tokens (rescue*) are for artwork, never text. `--rescue*` is the rescue app's own purple
   (faf-app design-system.css), for its case study art.
 - **Type (2026-10-24, Shauna; Unbounded + Archivo before):** shauna.digital's set. DM Serif Display (400, sentence case)
   for headings and big numbers, LINE Seed JP (body, labels in spaced capitals, the wordmark), self-hosted in
@@ -46,8 +47,8 @@ Case study pattern and phone frame added 2026-10-24 (Shauna asked for the docs u
 - Homepage: `src/pages/index.astro` (2026-10-20): the enamel pins hero (`src/components/v2/PinsHero.astro`, pins
   data in `src/data/pins.ts`, art in `public/images/pins/`), then Selected work, the wave line, Notes and
   About (Toolkit removed 2026-10-21, Shauna). Design source: canvas CRouzXr7KHiGQ6yNnwELaD, page "shauna.dev homepage · live vs new", board
-  "NEW · THE FULL PAGE". The Waikīkī painting homepage it replaced is in git history (WaikikiArt.astro is unused).
-  The previous v2 homepage is parked in `_home-v2.astro`.
+  "NEW · THE FULL PAGE". The Waikīkī painting homepage and the previous v2 homepage are in git history (WaikikiArt.astro and
+  _home-v2.astro were deleted 2026-11-02 with the unused art colours).
 - Header and footer: `src/components/v2/SiteHeader.astro` (on the homepage it sits inside the top of the pins card:
   logo, X-ray (icon only since 2026-10-21), theme, Work With Me and a plain-text Menu (no pills since 2026-10-20); the full solid bar returns once the card scrolls away) and
   `SiteFooter.astro`.
