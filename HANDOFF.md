@@ -5,6 +5,15 @@
 - Figma library: https://www.figma.com/design/UaYBadfQohgJvDGDvsVItd (Shauna's drafts, Starter plan, so Day only). Base, Color roles, Component and Art collections; text styles; Tokens page; Components page (Button, Card, Icon, Menu, Dialog, Sidebar, Chat composer); Docs page. `figma-plugin/` rebuilds Button and Card from tokens.json (not the other five yet). Plan and status: _docs/plans/2026-11-02-figma-sync-and-mcp.md.
 - Blog post reframed and renamed: "Design systems now have three readers" at /blog/design-systems-three-readers/ (was "Why I design in Claude, not Figma"; old URL 301s in netlify.toml). Same UI Checks story; Figma is now framed as another reader of the same tokens, so the post works for Figma-heavy design system roles too. Homepage pin updated.
 - Resume fixed: Shauna Digital 2017 to Present, AAO Vice President (src/data/resume.ts, PDF regenerated).
+## 2026-11-02: Case study 02 is now "Testing a design system on Claude" (LIVE)
+Shauna: the old page proved the obvious (AI needs a design system) and wouldn't impress the Anthropic Design Systems
+team. New message: pages can pass every check while the product drifts; measure the whole product. Eval round 2
+(eval/round2, eval/round2-summary.json, eval/tally.mjs; run on Shauna's Mac with her linked Console org's API key,
+Sonnet 5.5 pinned, 240 builds, 0 errors): standard DESIGN.md 118/120 passed with 30 button and 16 field styles; final
+system 120/120 with 7 and 4. Button styles grow 14 -> 30 with pages built for the standard file and stay 6-7 for the
+system (the hero chart). Same vs varied wording barely mattered, so that finding was dropped (one line on the page).
+Hero, results, button wall and 12-page walls read round 2; "Every rule came from a failure" uses round 1. Title,
+homepage card, pins card, rescue Next, retail link and the OG image updated. Rerun: eval/round2.sh (skips finished builds).
 
 ## 2026-10-25: "Keeping AI on Brand" made easy to skim (LIVE)
 Shauna: "simple and easy to read/skim." One story for the numbers: brand guidelines 0/24 and 32 button styles, first

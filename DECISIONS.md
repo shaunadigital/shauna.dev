@@ -599,3 +599,15 @@ Locked reasoning. Append new decisions; don't rewrite history.
   The 10-21 cut was about the 2 x 2 and a three-group lineup reading as written for Claude; Shauna approved the two-row version.
 - The system is shown as an excerpt of the real guide, labelled "lightly trimmed".
 - Cut as repeats: the Problem section (folded into Long story short) and the loop diagram (its one idea is now a single line).
+
+
+## 2026-11-02: "Testing a design system on Claude" (case study 02, third rewrite)
+- Shauna: "Keeping AI on Brand" read as basic: of course AI needs a design system. Reframed around what testing found
+  (pages pass, product drifts), aimed at the Anthropic Product Designer, Design Systems posting (evals, Claude reading
+  the system). Title picked by Shauna. Recruiter-readable top, expert depth below.
+- New data only where the message needed it: 5 builds per page, standard DESIGN.md vs with-v4, same and varied wording.
+  Brand notes not re-run. Model pinned to claude-sonnet-5-5 (the `sonnet` alias resolved to Sonnet 5 on her Mac).
+- Wording finding dropped: 25 vs 25 button styles (standard), 6 vs 7 (system).
+- Chart colours: system in the accent, standard in muted ink and dashed, direct labels, legend, sr-only table; a
+  narrow SVG for phones so labels keep their size.
+- Cost not on the page: the logs only give an estimate (about $55); the Console has the real figure.
