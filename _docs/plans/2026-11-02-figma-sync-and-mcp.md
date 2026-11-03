@@ -6,7 +6,9 @@
 
 - Figma file built: https://www.figma.com/design/UaYBadfQohgJvDGDvsVItd (Shauna's drafts, Starter plan). 70 variables with CSS code syntax, 12 text styles, a Tokens page, and a Components page with Button (Style x State, Label property) and Card, all bound to variables. Dusk mode skipped: Starter allows one mode per collection.
 - Built through the Figma connection. `figma-plugin/` builds the same file from tokens.json for re-runs (for example after upgrading, to get Dusk).
-- Next for Shauna: finishing pass (properties panels, spacing, a documentation page).
+- Added later on 2 Nov: Icon set (the 14 dev icons plus attach and send), Menu, Dialog, Sidebar and Chat composer from the eval's component specs (eval/fixtures/with-v3/DESIGN.md), and a Docs page. Text input and disabled states were left out on purpose: they aren't in the site code yet; add them to code and DESIGN.md first.
+- The Figma plugin does not build these five yet (it builds Button and Card only).
+- Next for Shauna: finishing pass (properties panels, spacing).
 
 ## Why
 
