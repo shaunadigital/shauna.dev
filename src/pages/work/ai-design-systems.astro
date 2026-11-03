@@ -1,36 +1,49 @@
 ---
 /**
- * Case study 02: Keeping AI on Brand. URL /work/ai-design-systems (was /work/ui-checks, 301 in netlify.toml).
- * 2026-10-25 (Shauna: "simple and easy to read/skim"): clarity pass.
- * - The numbers tell one story in three stages: brand guidelines -> my first draft (with-v3) -> final (with-v4).
- *   The old page showed 32 -> 7 up top and "Round 1: 21" lower down without saying Round 1 was a first draft.
- * - "Tested on 150 pages" removed (it appeared nowhere else on the page).
- * - The button lineup is back as a simple two-row wall (brand guidelines vs the design system only; the
- *   standard DESIGN.md group stays out). Chips carry the measured values from the saved builds.
- * - The system itself is shown: an excerpt of the three rules from eval/fixtures/with-v4/DESIGN.md, lightly trimmed.
- * - The Problem section and the loop diagram were cut (both repeated other sections); "What I changed" replaces the loop.
- * - Plain words: no "evals", "fresh session", "token file" or "script" without saying what it means.
- * Sources: hero lineup = eval/suite-depts (system row with-v6, see DECISIONS 2026-10-21); numbers = eval/results.json
- * and the saved score.json files; rebrand = eval/rebrand-suite/out/summary.json.
+ * Case study 02: Testing a design system on Claude. URL /work/ai-design-systems (was /work/ui-checks, 301 in netlify.toml).
+ * 2026-11-02 rewrite (Shauna): the old "Keeping AI on Brand" page proved something the reader already believes (AI needs a
+ * design system). This version leads with what the testing found: pages can pass every check while the product drifts.
+ * - Hero: the growth chart, from eval/round2-summary.json (240 builds, Nov 2 2026): standard DESIGN.md vs the final system.
+ * - The finding: the button wall, read from round 2's inventory.json files at build time.
+ * - The test: twelve-page walls, first build of each page in the varied-wording run (not picked), from round2 shot.png.
+ * - What I changed: three real failures from round 1 (eval/README.md, eval/results.json) and the rule each one produced.
+ * - The wording test (same vs varied) is reported in one line: it barely moved the result.
+ * Round 1 sources: eval/results.json (components, spreads, suite); rebrand = eval/rebrand-suite/out/summary.json.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
 import NumberedCards from '../../components/v2/case/NumberedCards.astro';
-import evalData from '../../../eval/results.json';
+import r1 from '../../../eval/results.json';
+import r2 from '../../../eval/round2-summary.json';
 import rebrand from '../../../eval/rebrand-suite/out/summary.json';
-const S = evalData.suite;
 const R = rebrand as Record<string, { total: { screensClean: number; of: number; oldPieces: number } }>;
-const G = S.without, D1 = S['with-v3'], D2 = S['with-v4'];
+type Row = { pages: number; passed: number; buttonStyles: number; fieldStyles: number };
+const std = (r2.growth['open-spec'] as Row[]);
+const sys = (r2.growth['with-v4'] as Row[]);
+const S = std[std.length - 1], Y = sys[sys.length - 1];
+const v3 = r1.suite['with-v3'], v4 = r1.suite['with-v4'];
+const composerV2 = r1.spread['with-v2'].composer[1], composerV3 = r1.spread['with-v3'].composer[1];
+const sidebarV1 = r1.results.with.sidebar, sidebarV2 = r1.results['with-v2'].sidebar;
 
-// Pages from brand guidelines that failed the tap-size check (score.json "targets").
-const scores = import.meta.glob('../../../eval/suite-teams/without/*/*/score.json', { eager: true, import: 'default' });
-const smallTargets = Object.values(scores).filter((s) => !(s as { checks: { targets: { pass: boolean } } }).checks.targets.pass).length;
+// Hero chart geometry (viewBox units). Two sizes: wide for tablets and up, narrow for phones, so the
+// labels keep a readable size instead of shrinking with the chart.
+const maxY = 32;
+const geom = (W: number, H: number, L: number, Rm: number, T: number, B: number) => {
+  const x = (i: number) => L + (i / (std.length - 1)) * (W - L - Rm);
+  const y = (v: number) => T + (1 - v / maxY) * (H - T - B);
+  const path = (rows: Row[]) => rows.map((r, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(r.buttonStyles).toFixed(1)}`).join(' ');
+  return { W, H, L, Rm, B, x, y, path };
+};
+const charts = [
+  { cls: 'gc-svg--wide', g: geom(1000, 500, 72, 230, 40, 72), end: ['Standard', 'My system'] },
+  { cls: 'gc-svg--narrow', g: geom(400, 400, 40, 92, 20, 60), end: ['Std.', 'Mine'] },
+];
+const ticks = [0, 10, 20, 30];
 
-// Every distinct button the AI made, read from the saved builds. Each entry is
-// background | text | border | radius | height | font-size | weight | font, as measured in the browser.
-const inventories = import.meta.glob('../../../eval/suite-teams/*/*/*/inventory.json', { eager: true, import: 'default' });
+// Every distinct button Claude made in round 2, per group (both wordings, all builds).
+const inventories = import.meta.glob('../../../eval/round2/*/*/*/*/inventory.json', { eager: true, import: 'default' });
 const buttonsFor = (g: string) => [...new Set(Object.entries(inventories)
-  .filter(([p]) => p.includes(`/suite-teams/${g}/`))
+  .filter(([p]) => p.includes(`/${g}/`))
   .flatMap(([, d]) => (d as { buttons?: string[] }).buttons ?? []))].sort();
 // The chips are specimens of what the AI built, so they carry the measured values, not site tokens
 // (the `font` shorthand keeps the measured size out of the site's type-scale check, which is about site text).
@@ -41,89 +54,117 @@ const chipStyle = (sig: string) => {
   return `background:${bg === 'rgba(0, 0, 0, 0)' ? 'transparent' : bg};color:${col};border:${bw} solid ${bc.join(' ') || 'transparent'};border-radius:${rad};height:${height}px;font:${fw} ${fs}/1 ${ff}, Archivo, sans-serif`;
 };
 const walls = [
-  { name: 'With brand guidelines', b: buttonsFor('without'), sys: false },
-  { name: 'With the design system', b: buttonsFor('with-v4'), sys: true, note: 'The rule allows three. The extra four are near-misses, like a slightly different size or a tinted fill.' },
-];
-
-const depts = [
-  { key: 'sales', name: 'Sales', page: 'Deals pipeline', ask: 'Make it pop. We show this to customers in demos.' },
-  { key: 'finance', name: 'Finance', page: 'Invoices', ask: 'Precise and dense, every number visible at a glance.' },
-  { key: 'people', name: 'People', page: 'Team directory', ask: 'Warm and welcoming. New hires see it first.' },
-];
-const rows = [
-  { key: 'guide', label: 'With brand guidelines', sub: 'Three teams, three different looks.', how: 'from brand guidelines' },
-  { key: 'system', label: 'With a design system', sub: 'Same brand. One product.', how: 'from the design system' },
+  { name: 'Standard DESIGN.md', pass: `${S.passed} of ${S.pages} pages passed`, b: buttonsFor('open-spec'), sys: false },
+  { name: 'My final system', pass: `${Y.passed} of ${Y.pages} pages passed`, b: buttonsFor('with-v4'), sys: true },
 ];
 const stages = [
-  { k: 'Brand guidelines only', pass: G.passed, btn: G.buttons, d: 'Colours and fonts. Every page invented its own buttons and layout.' },
-  { k: 'My first draft', pass: D1.passed, btn: D1.buttons, d: 'Better, but some pages sat on white and some on pale blue, widths changed, and each team got a slightly different button.' },
-  { k: 'Final system', pass: D2.passed, btn: D2.buttons, d: 'I added three rules: one page layout, one field style, three kinds of button.', final: true },
+  { k: 'Round 1 · Components', v: `${sidebarV1} / 10`, l: 'sidebars passed', d: `My Title Case rule for buttons made Claude re-capitalize chat titles people had typed. Fix: a rule for text a person wrote, plus a marker both Claude and the checker read. Next run: ${sidebarV2} / 10.` },
+  { k: 'Round 2 · Sizes', v: `${composerV2}px`, l: 'spread in the composer’s height', d: `Components passed, but changed size from build to build. Fix: each component’s size and spacing written down. Next run: ${composerV3}px.` },
+  { k: 'Round 3 · The product', v: `${v3.buttons}`, l: `button styles, with ${v3.passed} of ${v3.of} pages passing`, d: `Pages passed but didn’t match. Fix: one page layout, one field style, three kinds of button. Next run: ${v4.buttons} button styles, ${v4.passed} of ${v4.of} passed.` },
 ];
-const line = 'Three teams asked AI for a page and got three different looks. I wrote a design system that makes every page look like one product, then tested it.';
+const line = `When Claude builds a product page by page, every page can pass the design system’s checks while the product falls apart. I built a test that measures the whole product, then tuned the system until ${Y.pages} pages added up to one product.`;
 ---
+
 <CaseStudy
-  title="Keeping AI on brand"
+  title="Testing a design system on Claude"
   description={line}
   n="02"
   kind="Case study · Design systems"
   line={line}
   facts={[
     { k: 'Role', v: 'Designed the system and the tests' },
-    { k: 'When', v: 'October 2026' },
-    { k: 'Where', v: 'Harbor, a made-up company app' },
-    { k: 'Tested', v: `12 pages, each built twice by Claude` },
+    { k: 'When', v: 'October to November 2026' },
+    { k: 'Where', v: 'Harbor, a made-up company app, built by Claude Code' },
+    { k: 'Tested', v: `${S.pages + Y.pages} pages in the final run` },
   ]}
-  tags={['Design systems', 'AI testing', 'Accessibility']}
+  tags={['Design systems', 'Evals', 'Accessibility']}
   results={[
-    { v: `${G.buttons} → ${D2.buttons}`, label: 'button styles across the twelve pages' },
-    { v: `${G.passed} → ${D2.passed}`, label: `of ${D2.of} pages passed every check` },
-    { v: `${smallTargets} → 0`, label: 'pages with buttons too small to tap' },
+    { v: `${S.buttonStyles} → ${Y.buttonStyles}`, label: `button styles across ${Y.pages} pages` },
+    { v: `${S.fieldStyles} → ${Y.fieldStyles}`, label: 'form field styles' },
+    { v: `${S.passed} vs ${Y.passed}`, label: `of ${Y.pages} pages passed every check. Nearly the same, which is the point` },
   ]}
   next={{ n: '03', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/' }}
   image="/images/og/ai-design-systems.jpg"
 >
-  <div slot="hero" class="lineup">
-    <ul class="lu-asks" role="list">
-      {depts.map((d) => <li><span class="lu-dept">{d.name} · {d.page}</span><span class="lu-ask">“{d.ask}”</span></li>)}
-    </ul>
-    {rows.map((r) => (
-      <div class:list={['lu-row', `lu-row--${r.key}`]}>
-        <p class="lu-label"><strong>{r.label}</strong> <span>{r.sub}</span></p>
-        <div class="lu-shots">
-          {depts.map((d) => (
-            <figure>
-              <figcaption class="lu-cap">{d.name}</figcaption>
-              <img src={`/images/v2/eval/dept6-${r.key}-${d.key}.webp`} width="1280" height="886" alt={`${d.name} ${d.page.toLowerCase()} page, built ${r.how}`} decoding="async" />
-            </figure>
-          ))}
-        </div>
-      </div>
+  <div slot="hero" class="gc">
+    <div class="gc-head">
+      <p class="gc-title">Different button styles as Claude builds more pages</p>
+      <ul class="gc-key" role="list">
+        <li><span class="gc-sw gc-sw--std" aria-hidden="true"></span>Standard DESIGN.md</li>
+        <li><span class="gc-sw gc-sw--sys" aria-hidden="true"></span>My final system</li>
+      </ul>
+    </div>
+    {charts.map(({ cls, g, end }) => (
+      <svg class:list={['gc-svg', cls]} viewBox={`0 0 ${g.W} ${g.H}`} role="img" aria-label={`Line chart. With the standard DESIGN.md, button styles grow from ${std[0].buttonStyles} to ${S.buttonStyles} as pages grow from ${std[0].pages} to ${S.pages}. With my system they stay between ${sys[0].buttonStyles} and ${Y.buttonStyles}.`}>
+        {ticks.map((t) => (
+          <g>
+            <line class="gc-grid" x1={g.L} x2={g.W - g.Rm} y1={g.y(t)} y2={g.y(t)} />
+            <text class="gc-tick" x={g.L - 12} y={g.y(t) + 6} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        {std.map((r, i) => <text class="gc-tick" x={g.x(i)} y={g.H - g.B + 32} text-anchor="middle">{r.pages}</text>)}
+        <text class="gc-axis" x={(g.L + g.W - g.Rm) / 2} y={g.H - 6} text-anchor="middle">Pages built</text>
+        <path class="gc-line gc-line--std" d={g.path(std)} />
+        <path class="gc-line gc-line--sys" d={g.path(sys)} />
+        {std.map((r, i) => <circle class="gc-dot gc-dot--std" cx={g.x(i)} cy={g.y(r.buttonStyles)} r="7"><title>{`Standard DESIGN.md: ${r.buttonStyles} button styles across ${r.pages} pages (${r.passed} passed)`}</title></circle>)}
+        {sys.map((r, i) => <circle class="gc-dot gc-dot--sys" cx={g.x(i)} cy={g.y(r.buttonStyles)} r="7"><title>{`My final system: ${r.buttonStyles} button styles across ${r.pages} pages (${r.passed} passed)`}</title></circle>)}
+        <text class="gc-end gc-end--std" x={g.x(std.length - 1) + 16} y={g.y(S.buttonStyles) + 6}>{S.buttonStyles} · {end[0]}</text>
+        <text class="gc-end gc-end--sys" x={g.x(sys.length - 1) + 16} y={g.y(Y.buttonStyles) + 6}>{Y.buttonStyles} · {end[1]}</text>
+      </svg>
     ))}
+    <table class="sr-only">
+      <caption>Button styles by pages built</caption>
+      <thead><tr><th>Pages built</th><th>Standard DESIGN.md</th><th>My final system</th></tr></thead>
+      <tbody>{std.map((r, i) => <tr><td>{r.pages}</td><td>{r.buttonStyles}</td><td>{sys[i].buttonStyles}</td></tr>)}</tbody>
+    </table>
+    <p class="gc-note">Both groups passed nearly every check: {S.passed} and {Y.passed} of {Y.pages} pages.</p>
   </div>
 
-  <CaseSection id="short" eyebrow="Long story short" title="Rules make AI pages one product.">
+  <CaseSection id="short" eyebrow="Long story short" title="Passing pages can still add up to a broken product.">
     <NumberedCards
       items={[
-        { t: 'The problem', d: 'Brand guidelines only set colours and fonts. Each team’s request decides the rest.' },
-        { t: 'The system', d: 'A short written guide Claude reads before it builds. Three rules did most of the work.' },
-        { t: 'The proof', d: `Twelve pages, built twice each. With the system, all ${D2.of} passed.` },
+        { t: 'The usual check', d: 'Test each page against the rules: type, colour, contrast, tap size. Pass or fail.' },
+        { t: 'What it misses', d: `With a standard DESIGN.md, ${S.passed} of ${S.pages} pages passed, and the product had ${S.buttonStyles} button styles.` },
+        { t: 'What I built', d: `A test that measures the whole product, and a system tuned until it held at ${Y.buttonStyles}.` },
       ]}
-      question="Can every team build its own pages with AI and still ship one product?"
+      question="How do you know Claude is actually following your design system?"
     />
   </CaseSection>
 
-  <CaseSection id="buttons" eyebrow="The proof" title="Every button, from every page." lede="Each shape below is a different button style the AI made somewhere in the app. Same brand, same twelve pages.">
+  <CaseSection id="buttons" eyebrow="The finding" title="Every page passed. The product didn’t hold." lede={`Each shape below is a different button style Claude made somewhere in ${Y.pages} pages. Both groups had the same brand values. Only the rules differed.`}>
     <div class="bw">
       {walls.map((g) => (
         <div class:list={['bw-row', { 'bw-sys': g.sys }]}>
-          <div class="bw-head"><span class="bw-n">{g.b.length}</span><span class="bw-name">{g.name}</span>{g.note && <span class="bw-note">{g.note}</span>}</div>
+          <div class="bw-head"><span class="bw-n">{g.b.length}</span><span class="bw-name">{g.name}</span><span class="bw-note">{g.pass}</span></div>
           <div class="bw-chips" role="img" aria-label={`${g.b.length} different button styles`}>{g.b.map((s) => <span class="chip" style={chipStyle(s)} aria-hidden="true">Button</span>)}</div>
         </div>
       ))}
     </div>
   </CaseSection>
 
-  <CaseSection id="system" eyebrow="The system" title="A short guide Claude reads first." layout="side" lede="A design system covers what brand guidelines leave out. Mine is a plain text file. These three rules did most of the work.">
+  <CaseSection id="test" eyebrow="The test" title="Twelve pages, ten builds each, one checker." tone="band" lede="Harbor is a made-up company app, from sign-in to billing. Claude Code built every page in a fresh session that could only see the design files: five times from one plain request, and five times worded the way a PM, a designer, an engineer or a platform team would ask. A script then checked every page against the rules and counted every distinct button and field style across the whole product.">
+    <div class="walls">
+      <figure><img src="/images/v2/eval/r2-wall-standard.webp" width="1680" height="814" loading="lazy" decoding="async" alt="Twelve Harbor pages built from the standard DESIGN.md: some pages sit on pale blue, headers and title sizes vary, and buttons change shape from page to page" /><figcaption>Standard DESIGN.md. First build of each page, not picked.</figcaption></figure>
+      <figure><img src="/images/v2/eval/r2-wall-system.webp" width="1680" height="814" loading="lazy" decoding="async" alt="Twelve Harbor pages built from my system: every page on white, the same title style, and the same dark pill buttons" /><figcaption>My final system. First build of each page, not picked.</figcaption></figure>
+    </div>
+    <p class="scope">Claude Sonnet 5.5 in Claude Code, November 2, 2026. {S.pages + Y.pages} builds, no errors, about 37 seconds each. Who asked barely mattered: my system held at 6 to 7 button styles either way. Every build, score and script is saved with this site’s code.</p>
+  </CaseSection>
+
+  <CaseSection id="changed" eyebrow="What I changed" title="Every rule came from a failure.">
+    <ol class="stages" role="list">
+      {stages.map((st) => (
+        <li class:list={{ 'is-final': st.final }}>
+          <span class="st-k">{st.k}</span>
+          <span class="st-v">{st.v}</span>
+          <span class="st-l">{st.l}</span>
+          <p>{st.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="rule-line"><strong>The rule I work by:</strong> when a page fails, fix the guide, not the page. A fix to the guide reaches every page built after it.</p>
+  </CaseSection>
+
+  <CaseSection id="system" eyebrow="The system" title="A short guide Claude reads first." layout="side" lede="The three rules that held the product together. A plain text file that sits next to the brand’s tokens.">
     <figure class="doc">
       <p class="doc-k">From the design system, lightly trimmed</p>
       <div class="doc-body">
@@ -135,42 +176,19 @@ const line = 'Three teams asked AI for a page and got three different looks. I w
     </figure>
   </CaseSection>
 
-  <CaseSection id="test" eyebrow="The test" title="Twelve pages, built from scratch." tone="band" lede="I made up a company app called Harbor, from sign-in to billing. Claude built each page in a new chat, so it couldn’t copy the others. Then an automated check counted every kind of button and field, and tested text and tap sizes.">
-    <div class="walls">
-      <figure><img src="/images/v2/eval/wall-notes.webp" width="1680" height="964" loading="lazy" decoding="async" alt="All twelve Harbor pages built from brand guidelines: headers, tables and buttons differ from page to page" /><figcaption>With brand guidelines: every page looks different.</figcaption></figure>
-      <figure><img src="/images/v2/eval/wall-tested.webp" width="1680" height="964" loading="lazy" decoding="async" alt="All twelve Harbor pages built from the design system: the same header, layout and dark buttons on every page" /><figcaption>With the design system: the same header, layout and buttons.</figcaption></figure>
-    </div>
-    <p class="scope">Claude Sonnet 5.5, October 19 to 21, 2026. Every build is saved with this site’s code. The three department pages at the top use a later version of the system with rules for tables and page titles.</p>
-  </CaseSection>
-
-  <CaseSection id="changed" eyebrow="What I changed" title="My first draft wasn’t enough.">
-    <ol class="stages" role="list">
-      {stages.map((st) => (
-        <li class:list={{ 'is-final': st.final }}>
-          <span class="st-k">{st.k}</span>
-          <span class="st-v">{st.pass} / {D2.of}</span>
-          <span class="st-l">pages passed</span>
-          <span class="st-b"><strong>{st.btn}</strong> button styles</span>
-          <p>{st.d}</p>
-        </li>
-      ))}
-    </ol>
-    <p class="rule-line"><strong>The rule I work by:</strong> when a page fails, fix the guide, not the page. A fix to the guide reaches every page built after it.</p>
-  </CaseSection>
-
-  <CaseSection id="rebrand" eyebrow="A surprise" title="The brand was the easy part." tone="band" lede={`I expected a rebrand to be hard for AI. It wasn’t. Given a new brand, Claude updated all ${R['design-md'].total.screensClean} pages and missed nothing. Keeping many teams on one product is the hard part, and that’s the system’s job.`}>
+  <CaseSection id="rebrand" eyebrow="A surprise" title="The brand was the easy part." tone="band" lede={`Swapping in a new brand worked first time: Claude updated all ${R['design-md'].total.screensClean} pages and missed nothing. Brand lives in tokens. Keeping many pages one product is the hard part, and that’s what the rules are for.`}>
     <div class="rb">
       <figure><img src="/images/v2/eval/rebrand-team-before.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Harbor's Team page in the original brand: white page, sans-serif title, black Invite Member button" /><figcaption>The Team page, original brand</figcaption></figure>
       <figure><img src="/images/v2/eval/rebrand-team-after.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The same Team page in the new brand: linen background, serif title, forest-green button" /><figcaption>New brand: one file of colours and fonts changed</figcaption></figure>
     </div>
   </CaseSection>
 
-  <CaseSection id="team" eyebrow="What it means" title="What it means for a company.">
+  <CaseSection id="team" eyebrow="What it means" title="What it means for a design system.">
     <NumberedCards
       items={[
-        { t: 'Teams move on their own', d: 'Sales, Finance and People can each build pages with AI without a designer reviewing every one.' },
-        { t: 'Accessibility is built in', d: 'Tap sizes and readable text come from the rules, so every new page gets them for free.' },
-        { t: 'Checked, not policed', d: 'An automated check counts buttons and fields on every page, so drift shows up right away.' },
+        { t: 'Measure the product, not the page', d: `Pass rates hid ${S.buttonStyles} button styles. Counting styles across every page shows drift as soon as it starts.` },
+        { t: 'Test the rules like code', d: 'A full run takes about an hour and needs no one watching, so every change to the guide can be checked before it ships.' },
+        { t: 'Turn every failure into a rule', d: 'Each fix lands in the guide, so it reaches every page Claude builds next.' },
       ]}
     />
     <p class="after">I build the apps for Fur Angel Foundation, a dog rescue, the same way. <a class="text-link" href="/work/rescue-platform/">Read the Rescue Case Study →</a></p>
@@ -178,8 +196,33 @@ const line = 'Three teams asked AI for a page and got three different looks. I w
 </CaseStudy>
 
 <style>
+  /* The 02 stamp would sit on the chart legend. */
+  :global(.cs-hero:has(.gc) .cs-stamp) { display: none; }
+
+  /* Hero: the growth chart. Standard file in muted ink, dashed; the system in the accent, solid. Labels sit on the lines. */
+  .gc { padding: clamp(20px, 4%, 48px); display: flex; flex-direction: column; gap: var(--space-4); }
+  .gc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3) var(--space-5); }
+  .gc-title { font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.3; }
+  .gc-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-small); color: var(--muted); }
+  .gc-key li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .gc-sw { width: 28px; height: 0; border-top: 3px solid var(--accent); } /* graphic */
+  .gc-sw--std { border-top: 3px dashed var(--muted); }
+  .gc-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .gc-svg--narrow { display: none; }
+  @media (max-width: 600px) { .gc-svg--wide { display: none; } .gc-svg--narrow { display: block; } }
+  .gc-grid { stroke: var(--line); stroke-width: 1; }
+  .gc-tick { fill: var(--muted); font-family: var(--font-body); font-size: var(--text-small); }
+  .gc-axis { fill: var(--muted); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .gc-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .gc-line--std { stroke: var(--muted); stroke-dasharray: 8 7; }
+  .gc-line--sys { stroke: var(--accent); }
+  .gc-dot { stroke: var(--sand); stroke-width: 3; }
+  .gc-dot--std { fill: var(--muted); }
+  .gc-dot--sys { fill: var(--accent); }
+  .gc-end { font-family: var(--font-body); font-size: var(--text-body); font-weight: 600; fill: var(--ink); }
+  .gc-end--sys { fill: var(--accent-text); }
+  .gc-note { font-size: var(--text-small); color: var(--muted); }
   /* The 02 stamp would sit on a screenshot. */
-  :global(.cs-hero:has(.lineup) .cs-stamp) { display: none; }
   .walls, .rb { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5); }
   .walls figure, .rb figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
   .walls img, .rb img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--line-soft); background: var(--white); }
@@ -188,20 +231,6 @@ const line = 'Three teams asked AI for a page and got three different looks. I w
   @media (max-width: 759px) { .walls, .rb { grid-template-columns: 1fr; } }
   .prose { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--text-body-l); line-height: 1.6; max-width: 720px; }
 
-  /* Hero: the department lineup. Asks across the top, two rows of three pages. */
-  .lineup { display: flex; flex-direction: column; gap: var(--space-6); padding: clamp(16px, 4%, 48px); }
-  .lu-asks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-  .lu-asks li { display: flex; flex-direction: column; gap: var(--space-1); }
-  .lu-dept { font-size: var(--text-body); font-weight: 600; }
-  .lu-ask { font-size: var(--text-small); line-height: 1.45; font-style: italic; color: var(--muted); }
-  .lu-row { display: flex; flex-direction: column; gap: var(--space-3); }
-  .lu-label { font-size: var(--text-small); color: var(--muted); }
-  .lu-label strong { margin-right: var(--space-2); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; font-weight: 600; color: var(--ink); }
-  .lu-row--system .lu-label strong { color: var(--accent-text); }
-  .lu-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-  .lu-shots figure { margin: 0; }
-  .lu-cap { display: none; }
-  .lu-shots img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line-soft); background: var(--white); box-shadow: 0 24px 48px -32px rgba(var(--shadow-rgb), 0.45); }
 
   .scope { margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.6; color: var(--muted); max-width: 720px; }
 
@@ -245,10 +274,5 @@ const line = 'Three teams asked AI for a page and got three different looks. I w
     .bw-row { grid-template-columns: 1fr; gap: var(--space-4); }
   }
   @media (max-width: 759px) {
-    .lineup { gap: var(--space-5); }
-    /* Phones: one department at a time, its two versions stacked. */
-    .lu-asks { display: none; }
-    .lu-shots { grid-template-columns: 1fr; gap: var(--space-4); }
-    .lu-cap { display: block; margin-bottom: var(--space-2); font-size: var(--text-small); font-weight: 600; }
   }
 </style>
