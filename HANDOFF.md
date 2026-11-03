@@ -1,6 +1,8 @@
 # HANDOFF: Portfolio (overwrite each session; keep it short)
 
 ## 2026-11-02 (job-search session)
+- Fewer colours (Shauna): nine base colours, every role maps to one (tokens.json `$colorGroups`, enforced by scripts/tokens.mjs). Removed 10 unused art colours, accent-tint and felt merged into sand, felt-light and chrome-bar merged into the new `--wash`, plate-hover removed. WaikikiArt.astro and _home-v2.astro deleted (git history keeps them).
+- Figma library: https://www.figma.com/design/UaYBadfQohgJvDGDvsVItd (Shauna's drafts, Starter plan, so Day only). Base, Color roles, Component and Art collections; text styles; Tokens page; Components page (Button, Card, Icon, Menu, Dialog, Sidebar, Chat composer); Docs page. `figma-plugin/` rebuilds Button and Card from tokens.json (not the other five yet). Plan and status: _docs/plans/2026-11-02-figma-sync-and-mcp.md.
 - Blog post reframed and renamed: "Design systems now have three readers" at /blog/design-systems-three-readers/ (was "Why I design in Claude, not Figma"; old URL 301s in netlify.toml). Same UI Checks story; Figma is now framed as another reader of the same tokens, so the post works for Figma-heavy design system roles too. Homepage pin updated.
 - Resume fixed: Shauna Digital 2017 to Present, AAO Vice President (src/data/resume.ts, PDF regenerated).
 
