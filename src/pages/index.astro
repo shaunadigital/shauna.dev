@@ -43,7 +43,7 @@ const waveText = toolLine.repeat(3);
 const posts = (await getCollection('blog')).filter((p) => p.data.category !== 'Community').sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 3);
 const now = 'Designing systems, drawing icons, and writing the code that ships them.';
 ---
-<LayoutV2 headerOverHero title="Shauna Arnold · Product designer + developer in Hawaiʻi">
+<LayoutV2 headerOverHero title="Shauna Arnold · Designer + developer in Hawaiʻi">
   <PinsHero />
 
   <section class="wrap wk-work" id="work" aria-labelledby="work-h">

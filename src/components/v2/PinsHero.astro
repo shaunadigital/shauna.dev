@@ -32,9 +32,8 @@ const projects = pinItems.map((r) => ({ title: r.title, sector: r.sector, kind: 
 
 // The zigzag (Shauna, 2026-10-20): left, right, left, with room around each line for the pins.
 const rows = [
-  { l: 'Product', r: '' },
-  { l: '', r: 'designer +' },
-  { l: 'developer.', r: '', accentL: true },
+  { l: 'Designer +', r: '' },
+  { l: '', r: 'developer.', accent: true },
 ];
 // Spaces become no-break spaces so each phrase stays on one line and keeps its width.
 const split = (w: string) => w.split('').map((c) => ({ c: c === ' ' ? '\u00a0' : c, d: (0.15 + Math.random() * 0.45).toFixed(2) }));
@@ -43,7 +42,7 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
 <section class="hg" data-hero aria-labelledby="hg-title">
   <div class="hg-card" data-hg>
     <div class="hg-top" data-hg-top></div>
-    <h1 class="hg-h1" id="hg-title" aria-label="Product designer + developer.">
+    <h1 class="hg-h1" id="hg-title" aria-label="Designer + developer.">
       {rows.map((row) => (
         <span class="hg-row" aria-hidden="true">
           <span class:list={['hg-w', { 'hg-acc': row.accentL }]}>{split(row.l).map((ch) => <span class="hg-l" style={`--d:${ch.d}s`}>{ch.c}</span>)}</span>
@@ -54,7 +53,7 @@ const data = JSON.stringify({ projects, colors: PIN_KIND_COLOR, cta: CTA, contac
 
     <div class="hg-lead-wrap">
       <div class="hg-lead-box hg-up" data-solid>
-        <p class="hg-lead">I build design systems and the software on top of them: tokens, icons, components and the checks that keep them honest.</p>
+        <p class="hg-lead">I design and build brands, websites and apps, and the design systems that keep them on brand.</p>
         <div class="hg-ctas">
           <a href="mailto:hello@shauna.digital" class="btn btn--fill">Email Me</a>
           <a href={RESUME} class="btn btn--text">Résumé (PDF)</a>
