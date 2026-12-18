@@ -1,88 +1,52 @@
 ---
 /**
- * Rebuilt 2026-10-24 (Shauna) after Brandon Lee's SoFi case study: every section is a sentence heading,
- * a line or two and one big visual, so the headings alone tell the story. Pilot for the other cases.
- * New blocks: NumberedCards, PhotoGrid, Rounds, Parts, Clips.
- * The 2026-10-22 short version (three phones + website) is in git history.
- *
- * 2026-11-10 (Shauna: plain words a non-designer can follow): three sections. Cut: Long story short, the design
- * file, six parts, the website section and the closing cards. Round 1 shows one of its nine screens. Say
- * "distribution programs", not handouts, and say the group is a nonprofit (Shauna).
+ * Case study 04: Aloha Animal Outreach, the website and the field app (2026-12-17, Shauna: "just the website and
+ * app", a couple of high-impact visuals, a paragraph and some headers, keep it simple). Replaces the three-section
+ * Outreach app page (2026-11-10 version is in git history; on GitHub it is in shauna.dev-archive).
  *
  * Sources:
- * - Numbers from Shauna 2026-10-21: 500+ lbs of food a month, 3 volunteers log about 4 visits a month.
- * - Field photos: aao/historical_AAO/Outreach-Photos/aao-outreach-april-032926 (Mar 29, 2026). Dogs, food and a
- *   volunteer in an Outreach Crew shirt only; nobody from the community is identifiable, no camp is shown.
- * - Paper log: a frame of aao/historical_AAO/AAO-new-app-test-062526/IMG_6998.MOV (June 2026). Names blurred.
- * - Give rounds: 01 = the guided boards (aao-app docs/designs/_old-guided-*.dc.html, dropped Sep 30, 2026);
- *   02 = the one-page Give (one-give.dc.html, built Sep 30, live since Oct 8); 03 = the Oct 18 AAO board, the
- *   same screens as the clips and parts below (made-up names and place). Decisions in aao-app
- *   docs/distribution-build-plan.md section 2.
- * - Hero, parts: cut from the Oct 18 screens (public/images/v2/outreach-*-2026-10-21.webp). Hero art is one image.
- * - Clips: stills until Shauna's recordings land; set `video` on each item then (Clips.astro).
+ * - Hero: public/images/v2/outreach/hero.webp (the field app's Home and Give screens, made-up names and place).
+ * - Before: aao/historical_AAO/screencapture-alohaanimaloutreach-org-2026-02-25-14_36_20.png, top of the page,
+ *   WordPress admin bar cropped off.
+ * - After: alohaanimaloutreach.org at 1440 x 900, taken 2026-12-17.
+ * - Numbers: 500+ lb a month from Shauna 2026-10-21; 12 pages to 6 from aao-website/docs/website-redesign-plan.md.
+ * - Grants: say the app gives the team the numbers funders ask for. Never credit the app with a grant won.
  */
 import CaseStudy from '../../components/v2/case/CaseStudy.astro';
 import CaseSection from '../../components/v2/case/CaseSection.astro';
-import PhoneFrame from '../../components/v2/PhoneFrame.astro';
-import Clips from '../../components/v2/case/Clips.astro';
+import BrowserFrame from '../../components/v2/BrowserFrame.astro';
 
 const o = '/images/v2/outreach';
-const line = 'Aloha Animal Outreach is a nonprofit that brings food and care to dogs living with their people in houseless communities on Oʻahu. I’m on the board and work its distribution programs, so I designed and built the app our volunteers use to log every visit.';
-
-const tries = [
-  { src: `${o}/give-step-1.webp`, alt: 'First design, screen 1 of 9: when and where the visit happened', label: 'Nine screens, one question each', when: 'Screen 1 of 9. Designed, never built.' },
-  { src: `${o}/give-one-page.webp`, alt: 'One-page version: rows for when and where, who it is for, dogs, dog food with a bag count, and anything else given, above a Save button', label: 'One long page', when: 'Built in September' },
-  { src: '/images/v2/outreach-give-2026-10-21.webp', alt: 'Step 2 of 3: the person, bags of food and dogs fed with large plus and minus buttons, and other items to tap', label: 'Three short steps', when: 'October' },
-];
+const line = 'Aloha Animal Outreach brings food, vet care and free spay and neuter to the pets of houseless families on Oʻahu. I’m on the board. I designed and built the website that brings in donations and the app our volunteers use to log each visit.';
 ---
 <CaseStudy
-  title="An app for a nonprofit’s dog food distribution, built at the folding table"
+  title="A website and field app for a dog nonprofit on Oʻahu"
   description={line}
-  n="04"
+  n="01"
   line={line}
   facts={[
     { k: 'Role', v: 'Design and code, end to end. Board member.' },
     { k: 'When', v: 'Since 2025, in phases' },
-    { k: 'Where', v: 'Field app, website, online store' },
+    { k: 'Where', v: 'Website and field app' },
     { k: 'Status', v: 'Live. Used every month.' },
   ]}
-  tags={['Mobile', 'Field research', 'Product UI']}
+  tags={['Web design', 'Brand', 'Mobile']}
   results={[
-    { v: '500+ lb', label: 'of dog food logged a month' },
-    { v: '4 visits', label: 'a month, logged by three volunteers' },
+    { v: '500+ lb', label: 'of dog food logged in the app each month' },
+    { v: '12 to 6', label: 'website pages, with giving one tap away' },
   ]}
-  next={{ n: '05', name: '808 Alerts', href: '/work/808-alerts/' }}
+  next={{ n: '02', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/' }}
   image="/images/og/outreach-app.jpg"
 >
   <img slot="hero" class="ohero" src={`${o}/hero.webp`} width="2400" height="1320" loading="eager" decoding="async" alt="The field app's Home and Give screens on two phones, with the Near you map and the Recent giving list pulled out beside them" />
 
-  <CaseSection id="before" title="Before the app, every event was a page of handwriting" lede="We distribute food from a folding table and the back of a car, and the signal comes and goes. Volunteers wrote names, dogs and sizes in pen. The app had to be about as quick as that.">
-    <div class="field">
-      <figure><img src={`${o}/field-puppy.webp`} width="1200" height="1600" loading="lazy" decoding="async" alt="A black puppy in a blue harness standing on the outreach table among bags of food" /><figcaption>An outreach event, March 2026.</figcaption></figure>
-      <figure><img src={`${o}/field-food.webp`} width="900" height="1200" loading="lazy" decoding="async" alt="Bags of dog and puppy food piled in the back of a car, ready to give out" /><figcaption>Food ready to go out from the back of a car.</figcaption></figure>
-      <figure><img src={`${o}/paper-log.webp`} width="900" height="1200" loading="lazy" decoding="async" alt="A handwritten outreach event list on lined paper, with names and dog counts blurred out" /><figcaption>The paper list from a June event. Names are blurred.</figcaption></figure>
+  <CaseSection id="app" title="Every visit is counted, even with no signal" lede="Volunteers log the food and dogs fed in a few taps at the outreach table. Each visit saves on the phone and sends when the signal returns. The team always knows what went out each month, with the numbers grant funders ask for." />
+
+  <CaseSection id="website" tone="band" title="The website went from a template to a brand of its own" lede="The old site was a stock WordPress template. I rebuilt it around the nonprofit’s own colors and logo, added hand-painted brush strokes, and made monthly giving the first button you see.">
+    <div class="ba">
+      <figure><BrowserFrame src="/images/v2/aao-website-before-2026-02.webp" alt="The old Aloha Animal Outreach home page: a centered logo, a small headline on a mostly empty white page and two plain buttons" label="alohaanimaloutreach.org" /><figcaption>Before</figcaption></figure>
+      <figure><BrowserFrame src="/images/v2/aao-website-after-2026-12.webp" alt="The new home page: a large photo of a rescued dog in a yellow-backed frame, the headline From Homeless to Home over green and yellow brush strokes, and a Give monthly button" label="alohaanimaloutreach.org" /><figcaption>After</figcaption></figure>
     </div>
-  </CaseSection>
-
-  <CaseSection id="rounds" tone="band" title="It took three tries to make logging fast enough" lede="My first design asked one question per screen, nine screens in all. I cut it to one long page, but that was still too much with a line of people waiting. The latest version is three short steps.">
-    <ol class="tries" role="list">
-      {tries.map((t, i) => (
-        <li class:list={{ 'is-now': i === tries.length - 1 }}>
-          <PhoneFrame src={t.src} alt={t.alt} />
-          <span class="tries-l">{t.label}</span>
-          <span class="tries-w">{t.when}</span>
-        </li>
-      ))}
-    </ol>
-  </CaseSection>
-
-  <CaseSection id="shipped" title="It works with one hand and no signal" lede="Big plus and minus buttons count bags of food and dogs fed, and a best guess is fine. Each visit saves on the phone first and sends when the signal comes back, so the whole team sees it.">
-    <Clips
-      items={[
-        { poster: '/images/v2/outreach-field-app-2026-10-21.webp', alt: 'Home screen: a big Give button, food given today and this month, and a note that every visit has been sent', t: 'Give comes first.', d: 'Logging food is the main job, so it gets the biggest button.' },
-        { poster: '/images/v2/outreach-field-app-recent-2026-10-21.webp', alt: 'Further down the home screen: the new visit at the top of the recent list and on a map of the last seven days', t: 'The team sees it.', d: 'Each visit shows up in the recent list and on the map.' },
-      ]}
-    />
   </CaseSection>
 </CaseStudy>
 
@@ -90,15 +54,8 @@ const tries = [
   :global(.cs-hero:has(.ohero) .cs-stamp) { display: none; }
   :global(.cs-hero:has(.ohero)) { min-height: 0; }
   .ohero { display: block; width: 100%; height: auto; }
-  .field { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-  .field figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
-  .field img { display: block; width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: var(--radius-card); }
-  .field figcaption { font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
-  @media (max-width: 759px) { .field { grid-template-columns: 1fr 1fr; } .field figure:first-child { grid-column: 1 / -1; } }
-  .tries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); max-width: 980px; align-items: start; }
-  .tries li { display: flex; flex-direction: column; gap: var(--space-1); }
-  .tries-l { margin-top: var(--space-3); font-weight: 700; }
-  .tries .is-now .tries-l { color: var(--accent-text); }
-  .tries-w { font-size: var(--text-small); color: var(--muted); }
-  @media (max-width: 759px) { .tries { gap: var(--space-3); } }
+  .ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .ba figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .ba figcaption { font-size: var(--text-small); color: var(--muted); }
+  @media (max-width: 759px) { .ba { grid-template-columns: 1fr; } }
 </style>

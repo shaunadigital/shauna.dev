@@ -17,17 +17,18 @@ const RESUME = '/shauna-arnold-resume.pdf';
 const LINKEDIN = 'https://www.linkedin.com/in/shaunaarnold/';
 const EMAIL = 'mailto:hello@shauna.digital';
 
-// One real result per case study (numbers from each case study page). Order (2026-11-03, Shauna, after a
-// recruiter and design-systems review): the eval first, then the live product, the brand system, field work.
+// One real result per case study (numbers from each case study page). Order (2026-12-17, Shauna: lead with web and
+// brand work for the Anthropic Web Designer application): AAO website and app, Nike brand programs, rescue
+// platform, the eval, 808 Alerts. Earlier order (2026-11-03): eval, rescue, Nike, outreach, 808.
 const work = [
-  { n: '01', kind: 'Design system · Tested on Claude', name: 'Testing Whether Claude Follows a Design System', href: '/work/ai-design-systems/', result: 'On screens my rules had never seen, Claude made 26 to 35 button styles with a standard design file, and 3 or 4 with my system.',
-    thumb: '/images/v2/eval/r2-chart.webp', photo: '/images/v2/eval/r2-chart.webp' },
-  { n: '02', kind: 'Design system · Live product', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'One design system across three live apps. Hardcoded colours cut from 304 to 80.',
-    thumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp' },
-  { n: '03', kind: 'Brand system · Nike and Apple', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'A $10M+ yearly portfolio, and helped create the brand guidelines used across 5,000+ Nike locations.',
+  { n: '01', kind: 'Website and field app · Nonprofit', name: 'Aloha Animal Outreach', href: '/work/outreach-app/', result: 'A new website with giving one tap away, and an app that logs 500+ lbs of food a month.',
+    thumb: '/images/v2/outreach-field-app-2026-10-21.webp', browser: '/images/v2/aao-website-after-2026-12.webp', phone: '/images/v2/outreach-field-app-2026-10-21.webp' },
+  { n: '02', kind: 'Brand system · Nike and Apple', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'A $10M+ yearly portfolio, and helped create the brand guidelines used across 5,000+ Nike locations.',
     thumb: '/images/project-nike-4x3.jpg', photo: '/images/project-nike-4x3.jpg' },
-  { n: '04', kind: 'Field app · Nonprofit', name: 'Outreach app', href: '/work/outreach-app/', result: '500+ lbs of food a month, logged in a phone-first field app.',
-    thumb: '/images/v2/outreach-field-app-2026-10-21.webp', browser: '/images/v2/outreach-website-2026-10-21.webp', phone: '/images/v2/outreach-field-app-2026-10-21.webp' },
+  { n: '03', kind: 'Design system · Live product', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'One design system across three live apps. Hardcoded colours cut from 304 to 80.',
+    thumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp' },
+  { n: '04', kind: 'Design system · Tested on Claude', name: 'Testing Whether Claude Follows a Design System', href: '/work/ai-design-systems/', result: 'On screens my rules had never seen, Claude made 26 to 35 button styles with a standard design file, and 3 or 4 with my system.',
+    thumb: '/images/v2/eval/r2-chart.webp', photo: '/images/v2/eval/r2-chart.webp' },
   { n: '05', kind: 'Alerts · Accessibility', name: '808 Alerts', href: '/work/808-alerts/', result: 'Every official Hawaiʻi storm alert in one feed, checked so screen reader users hear new warnings too.',
     thumb: '/images/v2/808-live-hero.webp', photo: '/images/v2/808-live-hero.webp' },
 ];
