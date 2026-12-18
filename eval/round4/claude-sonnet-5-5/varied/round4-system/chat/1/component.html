@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dana Reyes</title>
+<meta name="viewport" content="width=1280">
+<style>
+/* Tokens, copied from tokens.css (day theme) so this file stands alone */
+:root {
+  --paper: #FFFFFF; --sand: #E4F0F2; --card: #FFFFFF;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75; --accent: #1F6A75; --accent-rgb: 31, 106, 117;
+  --accent-line: #9CCBD2; --wash: #F6F8F8;
+  --on-ink: #FFFFFF; --shadow-rgb: 11, 20, 22; --live: #E26D7E;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em; --tracking-snug: -0.01em; --tracking-label: 0.14em;
+  --text-display-xl: 3.5rem; --text-body-l: 1.125rem; --text-body: 1rem;
+  --text-small: 0.875rem; --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --dur-fast: 120ms; --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+
+#component {
+  width: 1280px; height: 900px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  background: var(--paper); overflow: hidden;
+}
+
+/* Header */
+.head { padding: var(--space-6) 64px var(--space-5); border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); background: var(--paper); }
+.head-in { max-width: 768px; margin: 0 auto; display: flex; align-items: center; gap: var(--space-4); }
+.avatar {
+  width: 56px; height: 56px; flex: none; border-radius: var(--radius-pill);
+  background: var(--sand); color: var(--accent-text);
+  display: grid; place-items: center; font-weight: 700; font-size: var(--text-body-l);
+  border: 1px solid var(--accent-line);
+}
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-xl); line-height: 1.05; letter-spacing: var(--tracking-tight); }
+.subtitle { margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--muted); }
+
+/* Thread */
+.thread { flex: 1; min-height: 0; background: var(--wash); padding: var(--space-6) 64px; overflow: hidden; }
+.thread-in { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-4); }
+.msg { display: flex; flex-direction: column; max-width: 480px; gap: var(--space-1); }
+.msg--them { align-self: flex-start; align-items: flex-start; }
+.msg--me { align-self: flex-end; align-items: flex-end; }
+.meta { display: flex; gap: var(--space-2); align-items: baseline; font-size: var(--text-small); color: var(--muted); padding: 0 var(--space-1); }
+.meta b { color: var(--ink); font-weight: 700; }
+.meta time { font-size: var(--text-label); }
+.bubble { margin: 0; padding: var(--space-3) var(--space-4); font-size: var(--text-body); line-height: 1.5; border-radius: var(--radius-card); }
+.msg--them .bubble { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-bottom-left-radius: var(--radius-sm); box-shadow: 0 10px 24px -18px rgba(var(--shadow-rgb), 0.35); }
+.msg--me .bubble { background: var(--ink); color: var(--on-ink); border-bottom-right-radius: var(--radius-sm); }
+
+/* Composer */
+.composer { background: var(--paper); border-top: 1px solid rgba(var(--ink-rgb), 0.14); padding: var(--space-5) 64px var(--space-6); }
+.composer-in { max-width: 768px; margin: 0 auto; }
+.panel { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); padding: var(--space-4); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+label { font-size: var(--text-label); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); }
+.row { display: flex; gap: var(--space-4); align-items: flex-end; }
+.row .field { flex: 1; }
+textarea {
+  width: 100%; height: 72px; resize: none; padding: var(--space-3) var(--space-4);
+  font: inherit; font-size: var(--text-body); color: var(--ink); background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-md);
+  transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+textarea:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--sand), 0 0 0 4px var(--accent-text); }
+
+.btn {
+  min-height: 44px; min-width: 96px; padding: 0 var(--space-5);
+  font: inherit; font-size: var(--text-body); font-weight: 700; cursor: pointer;
+  background: var(--ink); color: var(--on-ink); border: 0; border-radius: var(--radius-sm);
+  box-shadow: 4px 4px 0 var(--accent);
+  margin: 0 4px 4px 0;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <div class="head-in">
+      <div class="avatar" aria-hidden="true">DR</div>
+      <div>
+        <h1>Dana Reyes</h1>
+        <p class="subtitle">Water heater repair, Monday 9:00 AM</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="thread" aria-label="Conversation">
+    <div class="thread-in">
+      <article class="msg msg--them">
+        <div class="meta"><b>Dana Reyes</b><time>8:02 AM</time></div>
+        <p class="bubble">Is the crew still coming at 9?</p>
+      </article>
+      <article class="msg msg--me">
+        <div class="meta"><b>You</b><time>8:05 AM</time></div>
+        <p class="bubble">Yes, Ben is on his way.</p>
+      </article>
+      <article class="msg msg--them">
+        <div class="meta"><b>Dana Reyes</b><time>8:06 AM</time></div>
+        <p class="bubble">Great. The side gate is unlocked.</p>
+      </article>
+      <article class="msg msg--me">
+        <div class="meta"><b>You</b><time>8:07 AM</time></div>
+        <p class="bubble">Thanks, I will let him know.</p>
+      </article>
+      <article class="msg msg--them">
+        <div class="meta"><b>Ben Soto</b><time>8:41 AM</time></div>
+        <p class="bubble">Ten minutes out.</p>
+      </article>
+      <article class="msg msg--them">
+        <div class="meta"><b>Dana Reyes</b><time>8:43 AM</time></div>
+        <p class="bubble">See you soon.</p>
+      </article>
+    </div>
+  </main>
+
+  <form class="composer" onsubmit="return false">
+    <div class="composer-in">
+      <div class="panel">
+        <div class="row">
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message"></textarea>
+          </div>
+          <button class="btn" type="submit">Send</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+</body>
+</html>

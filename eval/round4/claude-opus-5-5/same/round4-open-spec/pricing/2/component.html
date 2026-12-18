@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern pricing plans</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+    width: 1280px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* Header */
+  .pricing-header {
+    text-align: center;
+    margin: 0 0 64px;
+  }
+
+  .pricing-title {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .pricing-lead {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* Plans: 12 columns, 32px gutters, each card spans 4 */
+  .plans {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+  }
+
+  .plan {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+  }
+
+  .plan--featured {
+    border-color: var(--ink);
+  }
+
+  .plan-name {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .plan-price {
+    margin: 0 0 32px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .plan-amount {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .plan-period {
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .plan-features {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--sand);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .plan-features svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--accent);
+  }
+
+  /* Buttons */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+
+  .btn--primary {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .btn--primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn--quiet {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .btn--quiet:hover {
+    background: var(--sand);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .pricing-note {
+    margin: 48px 0 0;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="pricing-header">
+    <h1 class="pricing-title">Plans for every crew size</h1>
+    <p class="pricing-lead">Every plan includes scheduling and customer reminders.</p>
+  </header>
+
+  <ul class="plans">
+    <li class="plan">
+      <h2 class="plan-name">Solo</h2>
+      <p class="plan-price"><span class="plan-amount">$29</span><span class="plan-period">per month</span></p>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 technician</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>50 jobs a month</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Text reminders</li>
+      </ul>
+      <button type="button" class="btn btn--quiet">Choose Solo</button>
+    </li>
+
+    <li class="plan plan--featured">
+      <h2 class="plan-name">Crew</h2>
+      <p class="plan-price"><span class="plan-amount">$79</span><span class="plan-period">per month</span></p>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 8 technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Route planning</li>
+      </ul>
+      <button type="button" class="btn btn--primary">Choose Crew</button>
+    </li>
+
+    <li class="plan">
+      <h2 class="plan-name">Company</h2>
+      <p class="plan-price"><span class="plan-amount">$199</span><span class="plan-period">per month</span></p>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly reports</li>
+      </ul>
+      <button type="button" class="btn btn--quiet">Choose Company</button>
+    </li>
+  </ul>
+
+  <p class="pricing-note">Cancel anytime.</p>
+</main>
+</body>
+</html>

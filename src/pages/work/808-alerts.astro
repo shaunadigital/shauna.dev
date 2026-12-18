@@ -1,0 +1,100 @@
+---
+/**
+ * Case study 05: 808 Alerts (808alerts.com). Added 2026-11-10.
+ * Sources: 808-alert repo README and git log (first commit 2026-08-19); design file "808 Alerts Feed Home"
+ * (claude.ai artifact AWidAf7dwXebGqkiKgT3PT), states row captured 2026-11-10; live hero captured 2026-11-10.
+ * Accessibility: audit and fixes 2026-11-04 (commits 49ea431, 67003eb, 0d6662a); live check found zero axe
+ * violations at 320, 390 and 1280px. Not yet done: VoiceOver test on a phone, raising text under 12px.
+ */
+import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedCards from '../../components/v2/case/NumberedCards.astro';
+import BrowserFrame from '../../components/v2/BrowserFrame.astro';
+
+const line = 'During a storm in Hawaiʻi, warnings, road closures and power news each come from a different agency’s site. I designed and built one feed for every island that works on a phone with a weak signal.';
+const fixes = [
+  { found: 'The current alert level sat outside the main part of the page, where screen reader users jump first.', changed: 'Moved it into the main part, with the page title first and a link to skip to the alerts.' },
+  { found: 'New warnings showed up silently for people using a screen reader.', changed: 'New alerts and changes in level are now read out as they arrive.' },
+  { found: 'On the smallest phones the header ran off the screen, some links were too small to tap, and one label was too faint to read.', changed: 'Fixed all three.' },
+];
+---
+<CaseStudy
+  title="One place to check during a storm"
+  description={line}
+  n="05"
+  line={line}
+  facts={[
+    { k: 'Role', v: 'Design and code, end to end' },
+    { k: 'When', v: 'August to November 2026' },
+    { k: 'Where', v: '808alerts.com, phone first' },
+    { k: 'Status', v: 'Live' },
+  ]}
+  tags={['Mobile', 'Accessibility', 'Product UI']}
+  results={[
+    { v: '4', label: 'official sources in one feed' },
+    { v: '0', label: 'automated accessibility errors, from a small phone to a laptop' },
+  ]}
+  next={{ n: '01', name: 'Testing Whether Claude Follows a Design System', href: '/work/ai-design-systems/' }}
+  image="/images/og/808-alerts.jpg"
+>
+  <figure slot="hero" class="ahero">
+    <BrowserFrame src="/images/v2/808-live-hero.webp" alt="The 808 Alerts home page on a quiet day: the word QUIET in large split-flap letters, a line saying there are no warnings for any island and when it was last checked, buttons to make a plan, find shelters and see the kit checklist, and a live satellite loop of the islands" label="808alerts.com" loading="eager" />
+  </figure>
+
+  <CaseSection id="short" title="Storm news is spread across too many sites">
+    <NumberedCards
+      items={[
+        { t: 'The problem', d: 'Warnings come from the weather service, road closures from the county, and power news from the utility. Each has its own site.' },
+        { t: 'What people need', d: 'One place to check, on a phone, often with a weak signal.' },
+        { t: 'What I built', d: 'One feed of official alerts for every island, newest first, with the most serious level at the top.' },
+      ]}
+      question="Where do you look when a storm is coming?"
+    />
+  </CaseSection>
+
+  <CaseSection id="design-file" title="The bad days were designed first" lede="Before building anything, I drew the feed for three kinds of day: a quiet one, a warning, and a source that can’t be reached.">
+    <figure class="astates"><img src="/images/v2/design-files/808-states-design-file.webp" width="886" height="1040" loading="lazy" decoding="async" alt="Three phone screens from the 808 Alerts design file. A quiet day saying no alerts are in effect. A hurricane warning pinned to the top of the feed, above newer updates. And a yellow banner saying the National Weather Service can’t be reached, with each card marked with the time of the last good check." /><figcaption>From left: a quiet day and a hurricane warning pinned to the top. Last, the weather service out of reach, with the last good update time on each card.</figcaption></figure>
+  </CaseSection>
+
+  <CaseSection id="rules" tone="band" title="Built so a storm can’t break it">
+    <NumberedCards
+      items={[
+        { t: 'Warnings stay on top', d: 'An active warning stays pinned until it ends, so newer updates can’t bury it.' },
+        { t: 'A missing source says so', d: 'If a feed is down, the page says so and shows the last good update with its time. It never shows an empty feed as all clear.' },
+        { t: 'Every alert links back', d: 'Every card links to the agency that issued it, and every alert has its own page you can share.' },
+      ]}
+    />
+  </CaseSection>
+
+  <CaseSection id="access" title="Checked for people who can’t see the screen" lede="I ran an accessibility check on every page at three screen sizes, from a small phone to a laptop. Then I went through the site with only a keyboard.">
+    <ol class="afix" role="list">
+      {fixes.map((f) => (
+        <li><p class="afix-k">What I found</p><p>{f.found}</p><p class="afix-k">What I changed</p><p>{f.changed}</p></li>
+      ))}
+    </ol>
+    <p class="afix-note">The automated check now finds no problems at any of the three widths. Next: a full test with a phone’s screen reader, and making the smallest text larger.</p>
+  </CaseSection>
+
+  <CaseSection id="learned" title="Three rules I would keep">
+    <NumberedCards
+      items={[
+        { t: 'Design the bad day first', d: 'A storm feed is judged on its worst day, so the warning and the outage got designed before the quiet day.' },
+        { t: 'Never show silence as safe', d: 'An empty feed and a broken feed look the same unless the page says which one it is.' },
+        { t: 'One word at a glance', d: 'The status is one plain word, like Quiet or Warning, so nobody has to read a paragraph to know what’s going on.' },
+      ]}
+    />
+  </CaseSection>
+</CaseStudy>
+
+<style>
+  .ahero { margin: 0; }
+  .astates { margin: 0 auto; max-width: 760px; display: flex; flex-direction: column; gap: var(--space-3); }
+  .astates img { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); border-radius: var(--radius-card); }
+  .astates figcaption, .afix-note { font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+  .afix { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .afix li { border: 1px solid var(--line-soft); border-radius: var(--radius-card); background: var(--card); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+  .afix-k { font-size: var(--text-small); font-weight: 700; color: var(--accent-text); }
+  .afix-k + p { margin-bottom: var(--space-3); }
+  .afix-note { margin-top: var(--space-5); }
+  @media (max-width: 860px) { .afix { grid-template-columns: 1fr; } }
+</style>

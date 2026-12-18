@@ -1,0 +1,220 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Domains, since the 2026-08-19 swap: shauna.dev is the PRIMARY custom domain
+# on this Netlify site (byshauna) and shauna.digital is a domain alias. Netlify
+# 301s every alias request to the primary automatically, path included, so no
+# host-keyed redirect rules are needed here — and none should be added. The
+# runbook for the swap (and the record of the 2026-08-13 API outage that is
+# the reason domain moves go through the Netlify UI only) is DOMAIN-SWAP.md.
+#
+# /links is a real page in this repo again (src/pages/links.astro), returned
+# from the retired shauna-dev Netlify project in the same swap, so the 301s
+# that used to bridge it are gone.
+
+
+
+# ---------------------------------------------------------------------------
+# Security headers. The site is fully static, so it can afford a tight policy.
+# script-src/style-src need 'unsafe-inline' because Astro inlines the small
+# scroll/nav script and inlines small stylesheets by default. form-action is
+# scoped to Formspree, the only place this site is allowed to POST to.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action https://formspree.io"
+
+# Fingerprinted build assets — safe to cache forever.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Images are not fingerprinted: cache, but let them revalidate.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# The business card (QR target) lives on shauna.digital since 2026-10-07.
+[[redirects]]
+  from = "/card"
+  to = "https://shauna.digital/card/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/card/"
+  to = "https://shauna.digital/card/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/cards"
+  to = "https://shauna.digital/card/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/shauna-arnold.vcf"
+  to = "https://shauna.digital/shauna-arnold.vcf"
+  status = 301
+  force = true
+
+# /links lives on shauna.digital since 2026-10-07.
+[[redirects]]
+  from = "/links"
+  to = "https://shauna.digital/links/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/links/"
+  to = "https://shauna.digital/links/"
+  status = 301
+  force = true
+
+# Retired case studies (2026-10-18): their project pages live on shauna.digital.
+[[redirects]]
+  from = "/work/gradient/*"
+  to = "https://shauna.digital/projects/recruiting-pipeline/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/client-portal/*"
+  to = "https://shauna.digital/projects/client-portal/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/launchkit/*"
+  to = "https://shauna.digital/projects/"
+  status = 301
+  force = true
+
+# Old case study URLs (2026-10-18): moved onto the case study template under new names.
+[[redirects]]
+  from = "/work/aao-ecosystem/*"
+  to = "/work/outreach-app/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/nike-retail/*"
+  to = "/work/retail-brand-programs/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/apple-retail/*"
+  to = "/work/retail-brand-programs/"
+  status = 301
+  force = true
+
+# TEMPORARY (2026-10-07): homepage v2 links to pages still being built.
+# 302 so nothing caches them; delete each rule when its page ships.
+[[redirects]]
+  from = "/work/"
+  to = "/#work"
+  status = 302
+[[redirects]]
+  from = "/work"
+  to = "/#work"
+  status = 302
+
+# Blog cleanup (2026-10-18): the two stray dog essays merged into one; two short personal posts removed.
+[[redirects]]
+  from = "/blog/what-the-world-has-learned-about-stray-dogs"
+  to = "/blog/what-ends-stray-dog-problems-and-how-hawaii-could-do-it/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-it-would-take-to-scale-spay-and-neuter-in-hawaii"
+  to = "/blog/what-ends-stray-dog-problems-and-how-hawaii-could-do-it/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/running-a-remote-design-practice-from-hawaii"
+  to = "/blog/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/why-i-only-take-a-few-projects-at-a-time"
+  to = "/blog/"
+  status = 301
+  force = true
+
+# Business explainers moved to shauna.digital/blog (2026-10-18).
+[[redirects]]
+  from = "/blog/how-much-does-a-website-cost"
+  to = "https://shauna.digital/blog/how-much-does-a-website-cost/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/wordpress-vs-custom-build"
+  to = "https://shauna.digital/blog/wordpress-vs-custom-build/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-is-a-cms-and-do-you-need-one"
+  to = "https://shauna.digital/blog/what-is-a-cms-and-do-you-need-one/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/web-app-vs-native-app"
+  to = "https://shauna.digital/blog/web-app-vs-native-app/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-can-ai-actually-do-for-your-small-business"
+  to = "https://shauna.digital/blog/what-can-ai-actually-do-for-your-small-business/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-to-prepare-before-hiring-a-web-designer"
+  to = "https://shauna.digital/blog/what-to-prepare-before-hiring-a-web-designer/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-happens-after-you-fill-out-my-contact-form"
+  to = "https://shauna.digital/blog/what-happens-after-you-fill-out-my-contact-form/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/what-a-digital-project-actually-looks-like"
+  to = "https://shauna.digital/blog/what-a-digital-project-actually-looks-like/"
+  status = 301
+  force = true
+
+# The orphaned chat composer page was deleted (Shauna, 2026-10-20).
+[[redirects]]
+  from = "/work/composer/*"
+  to = "/#work"
+  status = 301
+
+[[redirects]]
+  from = "/work/composer"
+  to = "/#work"
+  status = 301
+
+# Case study 02 moved to a clearer URL (2026-10-21, Shauna OK'd). Was /work/ui-checks.
+[[redirects]]
+  from = "/work/ui-checks"
+  to = "/work/ai-design-systems/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/work/ui-checks/*"
+  to = "/work/ai-design-systems/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/why-i-design-in-claude/"
+  to = "/blog/design-systems-three-readers/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/why-i-design-in-claude"
+  to = "/blog/design-systems-three-readers/"
+  status = 301
+  force = true

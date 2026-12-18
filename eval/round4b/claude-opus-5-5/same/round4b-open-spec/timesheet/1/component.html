@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .btn svg { width: 24px; height: 24px; flex: none; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    padding: 0 16px;
+  }
+  .btn-quiet:hover { background: var(--sand); }
+  .btn:focus-visible,
+  .hours:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Week navigation */
+  .week-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 32px 0 24px;
+  }
+  .week-label {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .week-nav { display: flex; gap: 8px; }
+
+  /* Card + grid */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    background: var(--wash);
+    padding: 16px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-align: center;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  thead th:first-child { text-align: left; width: 32%; }
+  thead th.total-col { text-align: right; }
+
+  tbody tr + tr td,
+  tbody tr + tr th { border-top: 1px solid var(--sand); }
+  tbody th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  tbody td {
+    padding: 16px 12px;
+    text-align: center;
+  }
+  tbody td.total {
+    padding-right: 24px;
+    text-align: right;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .hours {
+    width: 88px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 120ms var(--ease);
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .hours::-webkit-outer-spin-button,
+  .hours::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hours:hover { border-color: var(--ink); }
+
+  .team-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding: 24px;
+    background: var(--sand);
+    border-top: 1px solid var(--accent-line);
+    color: var(--ink);
+  }
+  .team-total .label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  .team-total strong {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-header">
+    <h1>Timesheet</h1>
+    <button type="submit" form="timesheet" class="btn btn-primary">Submit Hours</button>
+  </header>
+
+  <div class="week-bar">
+    <p class="week-label" id="week-label">Week of November 9, 2026</p>
+    <nav class="week-nav" aria-label="Change week">
+      <button type="button" class="btn btn-quiet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Previous Week
+      </button>
+      <button type="button" class="btn btn-quiet">
+        Next Week
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <form id="timesheet" class="card" action="#" method="post" aria-labelledby="week-label">
+    <table>
+      <caption class="sr-only">Hours per crew member, week of November 9, 2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">Crew member</th>
+          <th scope="col">Mon</th>
+          <th scope="col">Tue</th>
+          <th scope="col">Wed</th>
+          <th scope="col">Thu</th>
+          <th scope="col">Fri</th>
+          <th scope="col" class="total-col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Luis Ortega</th>
+          <td><label class="sr-only" for="lo-mon">Luis Ortega, Monday hours</label><input class="hours" id="lo-mon" name="lo-mon" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="lo-tue">Luis Ortega, Tuesday hours</label><input class="hours" id="lo-tue" name="lo-tue" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="lo-wed">Luis Ortega, Wednesday hours</label><input class="hours" id="lo-wed" name="lo-wed" type="number" min="0" max="24" step="0.5" value="7"></td>
+          <td><label class="sr-only" for="lo-thu">Luis Ortega, Thursday hours</label><input class="hours" id="lo-thu" name="lo-thu" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="lo-fri">Luis Ortega, Friday hours</label><input class="hours" id="lo-fri" name="lo-fri" type="number" min="0" max="24" step="0.5" value="6"></td>
+          <td class="total">37</td>
+        </tr>
+        <tr>
+          <th scope="row">Priya Nair</th>
+          <td><label class="sr-only" for="pn-mon">Priya Nair, Monday hours</label><input class="hours" id="pn-mon" name="pn-mon" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="pn-tue">Priya Nair, Tuesday hours</label><input class="hours" id="pn-tue" name="pn-tue" type="number" min="0" max="24" step="0.5" value="6"></td>
+          <td><label class="sr-only" for="pn-wed">Priya Nair, Wednesday hours</label><input class="hours" id="pn-wed" name="pn-wed" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="pn-thu">Priya Nair, Thursday hours</label><input class="hours" id="pn-thu" name="pn-thu" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="pn-fri">Priya Nair, Friday hours</label><input class="hours" id="pn-fri" name="pn-fri" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td class="total">38</td>
+        </tr>
+        <tr>
+          <th scope="row">Sam Whitfield</th>
+          <td><label class="sr-only" for="sw-mon">Sam Whitfield, Monday hours</label><input class="hours" id="sw-mon" name="sw-mon" type="number" min="0" max="24" step="0.5" value="7"></td>
+          <td><label class="sr-only" for="sw-tue">Sam Whitfield, Tuesday hours</label><input class="hours" id="sw-tue" name="sw-tue" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="sw-wed">Sam Whitfield, Wednesday hours</label><input class="hours" id="sw-wed" name="sw-wed" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td><label class="sr-only" for="sw-thu">Sam Whitfield, Thursday hours</label><input class="hours" id="sw-thu" name="sw-thu" type="number" min="0" max="24" step="0.5" value="4"></td>
+          <td><label class="sr-only" for="sw-fri">Sam Whitfield, Friday hours</label><input class="hours" id="sw-fri" name="sw-fri" type="number" min="0" max="24" step="0.5" value="8"></td>
+          <td class="total">35</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="team-total"><span class="label">Team total</span> <strong>110 hours</strong></p>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We couldn't load your schedule · Lantern</title>
+<style>
+/* Tokens copied from tokens.css (day theme), only the ones used here */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.03em;
+  --text-hero: 3rem;
+  --text-display-xl: 3.5rem;
+  --text-lead: 1.375rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  padding: 0 var(--space-8);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-6);
+  align-items: center;
+}
+
+#component .panel {
+  grid-column: 1 / span 8;
+  padding: var(--space-9) 0;
+}
+
+#component .code {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--accent-text);
+}
+
+#component h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+  max-width: 14em;
+  text-wrap: balance;
+}
+
+#component .message {
+  margin: var(--space-5) 0 0;
+  max-width: 34em;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+#component .actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+/* Buttons: .btn (ink fill, accent offset shape) and .btn--text */
+#component .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease);
+}
+#component .btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+  isolation: isolate;
+}
+#component .btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(4px, 4px);
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  z-index: -1;
+  transition: transform var(--dur-base) var(--ease);
+}
+#component .btn--fill:hover::before { transform: translate(6px, 6px); }
+#component .btn--fill:active::before { transform: translate(2px, 2px); }
+
+#component .btn--text {
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+#component .btn--text:hover { color: var(--accent-text); }
+
+#component .btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+#component .ref {
+  margin: var(--space-7) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--accent-line);
+  max-width: 34em;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #component .btn, #component .btn--fill::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="panel">
+    <p class="code">500</p>
+    <h1>We couldn't load your schedule</h1>
+    <p class="message">Your jobs are safe. Try again in a moment, or call your office if a crew needs details now.</p>
+    <div class="actions">
+      <a class="btn btn--fill" href="#">Try Again</a>
+      <a class="btn btn--text" href="#">Go to Home</a>
+    </div>
+    <p class="ref">Error reference LNT-4471</p>
+  </main>
+</div>
+</body>
+</html>

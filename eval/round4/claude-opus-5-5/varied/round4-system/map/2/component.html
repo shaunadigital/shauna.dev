@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's routes · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF; --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2; --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF; --card-rgb: 255, 255, 255;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A; --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75; --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75; --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF; --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2; --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8; --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF; --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416; --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416; --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  color-scheme: light;
+}
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618; --paper-rgb: 14, 22, 24;
+  --sand: #131E21; --sand-rgb: 19, 30, 33;
+  --card: #172327; --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF; --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1; --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6; --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF; --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63; --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E; --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618; --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E; --deep-rgb: 6, 12, 14;
+  --shadow: #000000; --shadow-rgb: 0, 0, 0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+
+/* Page layout: 1280px, 64px margins, 12 columns with 32px gutters.
+   List = 5 columns, map = 7 columns. */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.page-title {
+  margin: 0 0 var(--space-7);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-6);
+  align-items: start;
+}
+
+/* ---------- Stop list ---------- */
+.stops-area {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.stop {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.stop-num {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+}
+.stop-body { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+
+/* Label style: LINE Seed JP 700, 12px, spaced capitals */
+.label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--accent-text);
+}
+/* Item title: LINE Seed JP 700, body-l, 1.35 */
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.stop-street {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* ---------- Button: .btn--fill (ink fill, accent offset shape) ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); }
+.btn--fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+}
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:hover::before { transform: translate(5px, 5px); }
+.btn:active { transform: translate(2px, 2px); }
+.btn:active::before { transform: translate(2px, 2px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+.stops-area .btn { align-self: flex-start; }
+
+/* ---------- Map panel ---------- */
+.map-panel {
+  grid-column: 6 / span 7;
+  margin: 0;
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.map {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  background-color: var(--sand);
+  /* street grid */
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 74px, var(--paper) 74px 82px),
+    repeating-linear-gradient(to right, transparent 0 90px, var(--paper) 90px 98px);
+}
+.map-park {
+  position: absolute;
+  left: 294px; top: 328px;
+  width: 90px; height: 74px;
+  background: var(--wash);
+  border-radius: var(--radius-sm);
+}
+.map-river {
+  position: absolute;
+  left: -60px; top: 455px;
+  width: 820px; height: 34px;
+  background: var(--accent-line);
+  transform: rotate(-8deg);
+  transform-origin: 0 50%;
+}
+.map-avenue {
+  position: absolute;
+  left: -40px; top: 40px;
+  width: 900px; height: 14px;
+  background: var(--paper);
+  transform: rotate(28deg);
+  transform-origin: 0 50%;
+}
+
+/* route segments between pin centres */
+.seg {
+  position: absolute;
+  height: 0;
+  border-top: 3px dashed var(--accent);
+  transform-origin: 0 50%;
+  margin-top: -1.5px;
+}
+.seg-1 { left: 120px; top: 400px; width: 186px; transform: rotate(-53.75deg); }
+.seg-2 { left: 230px; top: 250px; width: 192px; transform: rotate(-38.66deg); }
+.seg-3 { left: 380px; top: 130px; width: 178px; transform: rotate(38.16deg); }
+.seg-4 { left: 520px; top: 240px; width: 177px; transform: rotate(106.39deg); }
+
+.pin {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  border: 3px solid var(--paper);
+  box-shadow: 0 6px 14px -6px rgba(var(--shadow-rgb), 0.5);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+}
+.pin-1 { left: 120px; top: 400px; }
+.pin-2 { left: 230px; top: 250px; }
+.pin-3 { left: 380px; top: 130px; }
+.pin-4 { left: 520px; top: 240px; }
+.pin-5 { left: 470px; top: 410px; }
+
+.map-caption {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  font-weight: 700;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <h1 class="page-title">Today's routes</h1>
+
+  <div class="layout">
+    <section class="stops-area" aria-labelledby="stops-heading">
+      <h2 id="stops-heading" hidden>Stops</h2>
+      <ol class="stops">
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">1</span>
+          <div class="stop-body">
+            <span class="label">9:00 AM</span>
+            <h3 class="t-item" data-user-content>Dana Reyes</h3>
+            <span class="stop-street" data-user-content>1420 SE Oak St</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">2</span>
+          <div class="stop-body">
+            <span class="label">10:30 AM</span>
+            <h3 class="t-item" data-user-content>Omar Haddad</h3>
+            <span class="stop-street" data-user-content>88 NE Elm Ave</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">3</span>
+          <div class="stop-body">
+            <span class="label">12:00 PM</span>
+            <h3 class="t-item" data-user-content>Priya Nair</h3>
+            <span class="stop-street" data-user-content>3307 N Vine St</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">4</span>
+          <div class="stop-body">
+            <span class="label">2:00 PM</span>
+            <h3 class="t-item" data-user-content>Tom Becker</h3>
+            <span class="stop-street" data-user-content>510 SW Ash Rd</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">5</span>
+          <div class="stop-body">
+            <span class="label">3:30 PM</span>
+            <h3 class="t-item" data-user-content>Grace Oyelaran</h3>
+            <span class="stop-street" data-user-content>76 SE Birch Ln</span>
+          </div>
+        </li>
+      </ol>
+      <button type="button" class="btn btn--fill">Start Route</button>
+    </section>
+
+    <figure class="map-panel">
+      <div class="map" role="img" aria-label="Map of the route through stops 1 to 5, in order">
+        <div class="map-avenue"></div>
+        <div class="map-park"></div>
+        <div class="map-river"></div>
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <span class="pin pin-1">1</span>
+        <span class="pin pin-2">2</span>
+        <span class="pin pin-3">3</span>
+        <span class="pin pin-4">4</span>
+        <span class="pin pin-5">5</span>
+      </div>
+      <figcaption class="map-caption">5 stops, 31 miles</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

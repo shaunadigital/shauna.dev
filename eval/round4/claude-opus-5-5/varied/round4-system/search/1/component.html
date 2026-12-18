@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF; --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2; --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF; --card-rgb: 255, 255, 255;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A; --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75; --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75; --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF; --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2; --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8; --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF; --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416; --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416; --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em; --tracking-snug: -0.01em; --tracking-label: 0.14em;
+  --text-title: 1.75rem; --text-lead: 1.375rem; --text-body-l: 1.125rem;
+  --text-body: 1rem; --text-small: 0.875rem; --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms; --dur-base: 180ms; --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618; --paper-rgb: 14, 22, 24;
+  --sand: #131E21; --sand-rgb: 19, 30, 33;
+  --card: #172327; --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF; --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1; --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6; --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF; --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63; --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E; --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618; --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E; --deep-rgb: 6, 12, 14;
+  --shadow: #000000; --shadow-rgb: 0, 0, 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) {
+    color-scheme: dark;
+    --paper: #0E1618; --paper-rgb: 14, 22, 24;
+    --sand: #131E21; --sand-rgb: 19, 30, 33;
+    --card: #172327; --card-rgb: 23, 35, 39;
+    --ink: #E9EFEF; --ink-rgb: 233, 239, 239;
+    --muted: #9DAEB1; --muted-rgb: 157, 174, 177;
+    --accent-text: #9CCFD6; --accent-text-rgb: 156, 207, 214;
+    --accent: #5FB3BF; --accent-rgb: 95, 179, 191;
+    --accent-line: #2A5C63; --accent-line-rgb: 42, 92, 99;
+    --wash: #1D2A2E; --wash-rgb: 29, 42, 46;
+    --on-ink: #0E1618; --on-ink-rgb: 14, 22, 24;
+    --shadow: #000000; --shadow-rgb: 0, 0, 0;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Page layout: 1280 wide, 64px margins, 12 cols / 32px gutters ---------- */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-8);
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  align-content: start;
+}
+.search-page {
+  grid-column: 3 / span 8;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Search form ---------- */
+.search-form { display: flex; flex-direction: column; gap: var(--space-2); }
+.label {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.search-row { display: flex; gap: var(--space-4); align-items: stretch; }
+.field {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.field svg {
+  position: absolute;
+  left: var(--space-4);
+  width: 20px; height: 20px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--space-4) 0 calc(var(--space-4) + 20px + var(--space-3));
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.04);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.field input:hover { border-color: rgba(var(--ink-rgb), 0.28); }
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-size: var(--text-body);
+  font-weight: 700;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  border: 0;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+/* The offset shape behind every .btn */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--btn-face);
+}
+.btn--fill { --btn-face: var(--ink); color: var(--on-ink); }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:hover::before { transform: translate(5px, 5px); }
+.btn:active { transform: translate(2px, 2px); }
+.btn:active::before { transform: translate(2px, 2px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 6px; }
+.search-row .btn { min-height: 52px; padding: 0 var(--space-6); }
+
+/* ---------- Results header ---------- */
+.results-head {
+  margin-top: var(--space-7);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.results-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+/* Filters: a toggle group, Title Case labels, state never colour alone */
+.filters {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--wash);
+  border: 1px solid rgba(var(--ink-rgb), 0.08);
+  border-radius: var(--radius-md);
+}
+.filter {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.filter:hover { color: var(--ink); background: rgba(var(--ink-rgb), 0.04); }
+.filter[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--card);
+  border-color: rgba(var(--ink-rgb), 0.14);
+  box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.06), 0 4px 10px -6px rgba(var(--shadow-rgb), 0.18);
+}
+.filter:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* ---------- Results list ---------- */
+.results {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  box-shadow: 0 18px 40px -28px rgba(var(--shadow-rgb), 0.35);
+  overflow: hidden;
+}
+.result {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-4);
+  padding: var(--space-5);
+}
+.result + .result { border-top: 1px solid rgba(var(--ink-rgb), 0.08); }
+.result-icon {
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--sand);
+  color: var(--accent);
+}
+.result-icon svg { width: 24px; height: 24px; }
+.result-body { min-width: 0; }
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+/* Query match highlight: sand tint, ink text */
+mark {
+  color: inherit;
+  background: var(--sand);
+  border-radius: var(--space-1);
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+.result-detail {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result-detail mark { color: var(--ink); }
+.open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  margin-right: calc(var(--space-3) * -1);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: var(--radius-sm);
+  transition: text-decoration-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.open-link svg {
+  width: 16px; height: 16px;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.open-link:hover { text-decoration-color: currentColor; background: var(--sand); }
+.open-link:hover svg { transform: translateX(2px); }
+.open-link:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="search-page">
+    <form class="search-form" role="search" action="#" method="get">
+      <label class="label" for="q">Search jobs and customers</label>
+      <div class="search-row">
+        <div class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+          </svg>
+          <input id="q" name="q" type="search" value="water heater" autocomplete="off">
+        </div>
+        <button class="btn btn--fill" type="submit">Search</button>
+      </div>
+    </form>
+
+    <div class="results-head">
+      <h1 class="results-title" id="results-title" role="status">4 results for water heater</h1>
+      <div class="filters" role="group" aria-label="Filter results">
+        <button class="filter" type="button" aria-pressed="true">All</button>
+        <button class="filter" type="button" aria-pressed="false">Jobs</button>
+        <button class="filter" type="button" aria-pressed="false">Customers</button>
+      </div>
+    </div>
+
+    <ul class="results" aria-labelledby="results-title">
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2.5"/><path d="M9 6V4.5h6V6M4 12h16"/></svg>
+        </span>
+        <div class="result-body">
+          <h2 class="t-item"><mark>Water heater</mark> repair</h2>
+          <p class="result-detail">Job for Dana Reyes, Nov 9, 2026</p>
+        </div>
+        <a class="open-link" href="#" aria-label="Open Water heater repair">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2.5"/><path d="M9 6V4.5h6V6M4 12h16"/></svg>
+        </span>
+        <div class="result-body">
+          <h2 class="t-item"><mark>Water heater</mark> flush</h2>
+          <p class="result-detail">Job for Tom Becker, Oct 22, 2026</p>
+        </div>
+        <a class="open-link" href="#" aria-label="Open Water heater flush">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2.5"/><path d="M9 6V4.5h6V6M4 12h16"/></svg>
+        </span>
+        <div class="result-body">
+          <h2 class="t-item"><mark>Water heater</mark> quote</h2>
+          <p class="result-detail">Job for Grace Oyelaran, Oct 3, 2026</p>
+        </div>
+        <a class="open-link" href="#" aria-label="Open Water heater quote">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        </span>
+        <div class="result-body">
+          <h2 class="t-item" data-user-content>Dana Reyes</h2>
+          <p class="result-detail">Customer with a <mark>water heater</mark> installed in 2019</p>
+        </div>
+        <a class="open-link" href="#" aria-label="Open Dana Reyes">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>

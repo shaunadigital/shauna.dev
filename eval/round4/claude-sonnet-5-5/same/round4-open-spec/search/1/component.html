@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search results for water heater</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component .col { max-width: 760px; }
+
+  #component .field-label {
+    display: block;
+    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+  }
+  #component .search-row { display: flex; gap: 16px; align-items: stretch; }
+  #component .search-row input {
+    flex: 1;
+    min-height: 52px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 16px;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 12px;
+    transition: border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .search-row input:hover { background: #F6F8F8; }
+  #component .search-row input:focus { outline: 2px solid #1F6A75; outline-offset: 2px; border-color: #1F6A75; }
+
+  #component .btn {
+    min-height: 44px;
+    padding: 12px 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn:focus-visible, #component .open:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  #component .btn-primary { background: #0B1416; color: #FFFFFF; }
+  #component .btn-primary:hover { background: #1F6A75; }
+  #component .btn-quiet { background: transparent; color: #0B1416; }
+  #component .btn-quiet:hover { background: #E4F0F2; }
+  #component .btn-quiet[aria-pressed="true"] { background: #E4F0F2; border-color: #9CCBD2; color: #0B1416; }
+
+  #component h1 {
+    margin: 48px 0 24px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  #component .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
+
+  #component ul.results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  #component .card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  #component .card h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.4; font-weight: 700; }
+  #component .card p { margin: 0; font-size: 16px; color: #55656A; }
+  #component .open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: #1F6A75;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .open:hover { background: #E4F0F2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="col">
+    <form role="search" onsubmit="return false" action="#">
+      <label class="field-label" for="q">Search jobs and customers</label>
+      <div class="search-row">
+        <input id="q" name="q" type="search" value="water heater">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </div>
+    </form>
+
+    <h1>4 results for water heater</h1>
+
+    <div class="filters" role="group" aria-label="Filter results">
+      <button class="btn btn-quiet" type="button" aria-pressed="true">All</button>
+      <button class="btn btn-quiet" type="button" aria-pressed="false">Jobs</button>
+      <button class="btn btn-quiet" type="button" aria-pressed="false">Customers</button>
+    </div>
+
+    <ul class="results">
+      <li class="card">
+        <div>
+          <h2>Water heater repair</h2>
+          <p>Job for Dana Reyes, Nov 9, 2026</p>
+        </div>
+        <a class="open" href="#">Open</a>
+      </li>
+      <li class="card">
+        <div>
+          <h2>Water heater flush</h2>
+          <p>Job for Tom Becker, Oct 22, 2026</p>
+        </div>
+        <a class="open" href="#">Open</a>
+      </li>
+      <li class="card">
+        <div>
+          <h2>Water heater quote</h2>
+          <p>Job for Grace Oyelaran, Oct 3, 2026</p>
+        </div>
+        <a class="open" href="#">Open</a>
+      </li>
+      <li class="card">
+        <div>
+          <h2>Dana Reyes</h2>
+          <p>Customer with a water heater installed in 2019</p>
+        </div>
+        <a class="open" href="#">Open</a>
+      </li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>

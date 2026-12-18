@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Reyes · Lantern</title>
+<style>
+/* Tokens: copied verbatim from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/* Component styles: tokens only, no raw colour values. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+/* Page: 1280 wide, 12 columns, 32px gutters, 64px margins */
+#component {
+  width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-8);
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-6);
+  row-gap: var(--space-8);
+  align-items: start;
+}
+
+/* Header */
+.profile-head {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.12);
+}
+.profile-head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+.subtitle {
+  margin-top: var(--space-3);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding-bottom: var(--space-1);
+}
+
+/* Buttons: one size, 48px tall */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  transform: translate(5px, 5px);
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); }
+.btn--fill::before { background: var(--accent); }
+.btn--fill:hover { transform: translate(-2px, -2px); }
+.btn--fill:hover::before { transform: translate(7px, 7px); }
+.btn--fill:active { transform: translate(0, 0); }
+
+.btn--text {
+  background: none;
+  color: var(--ink);
+  padding: 0 var(--space-1);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.btn--text::before { content: none; }
+.btn--text:hover { text-decoration-thickness: 2px; }
+
+.btn:focus-visible,
+.contact a:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+/* Sections */
+.section h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin-bottom: var(--space-5);
+}
+.aside {
+  grid-column: 1 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.jobs { grid-column: 6 / 13; }
+
+/* Contact */
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+.contact li + li { margin-top: var(--space-1); }
+.contact svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+.contact a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  transition: text-decoration-color var(--dur-fast) var(--ease);
+}
+.contact a:hover { text-decoration-color: currentColor; }
+
+/* Home details: a quiet sand callout */
+.details {
+  background: var(--sand);
+  border-radius: var(--radius-card);
+  padding: var(--space-3) var(--space-5);
+}
+.details li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.details li + li { border-top: 1px solid rgba(var(--accent-rgb), 0.18); }
+.details li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+/* Past jobs */
+.job-list { border-top: 1px solid rgba(var(--ink-rgb), 0.12); }
+.job {
+  display: grid;
+  grid-template-columns: 136px 1fr auto;
+  align-items: baseline;
+  column-gap: var(--space-6);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.12);
+}
+.meta {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.t-item {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.amount {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before, .contact a { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+
+  <header class="profile-head">
+    <div>
+      <h1>Dana Reyes</h1>
+      <p class="subtitle">Customer since March 2024</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn--fill">Book a Job</button>
+      <button type="button" class="btn btn--text">Send Message</button>
+    </div>
+  </header>
+
+  <div class="aside">
+    <section class="section" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <ul class="contact">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <a href="mailto:dana.reyes@example.com">dana.reyes@example.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+          <a href="tel:+15035550188">503-555-0188</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>1420 SE Oak St, Portland</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="home-h">
+      <h2 id="home-h">Home details</h2>
+      <ul class="details">
+        <li>Water heater installed 2019</li>
+        <li>Side gate unlocked on job days</li>
+        <li>One dog, friendly</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="section jobs" aria-labelledby="jobs-h">
+    <h2 id="jobs-h">Past jobs</h2>
+    <ol class="job-list">
+      <li class="job">
+        <time class="meta" datetime="2026-10-14">Oct 14, 2026</time>
+        <span class="t-item">Faucet replacement</span>
+        <span class="amount">$210.00</span>
+      </li>
+      <li class="job">
+        <time class="meta" datetime="2026-06-02">Jun 2, 2026</time>
+        <span class="t-item">Drain cleaning</span>
+        <span class="amount">$145.00</span>
+      </li>
+      <li class="job">
+        <time class="meta" datetime="2026-01-19">Jan 19, 2026</time>
+        <span class="t-item">Water heater flush</span>
+        <span class="amount">$120.00</span>
+      </li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>

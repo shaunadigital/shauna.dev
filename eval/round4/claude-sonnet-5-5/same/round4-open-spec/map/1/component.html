@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's routes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+  #component .layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  #component .side { grid-column: span 5; display: flex; flex-direction: column; gap: 24px; }
+  #component ol { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  #component .stop {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 24px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  #component .num {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #E4F0F2;
+    color: #1F6A75;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #component .time { display: block; font-size: 14px; font-weight: 700; color: #1F6A75; letter-spacing: 0.02em; }
+  #component .cust { font-size: 18px; font-weight: 700; }
+  #component .street { font-size: 14px; color: #55656A; }
+  #component .cust, #component .street { display: block; }
+  #component button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 12px 32px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component button:hover { background: #1F6A75; }
+  #component button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  #component .map {
+    grid-column: span 7;
+    position: relative;
+    height: 560px;
+    overflow: hidden;
+    background: #E4F0F2;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  #component .road { position: absolute; background: #FFFFFF; }
+  #component .block { position: absolute; background: #F6F8F8; border-radius: 12px; }
+  #component .seg {
+    position: absolute;
+    height: 4px;
+    margin-top: -2px;
+    background: #1F6A75;
+    transform-origin: 0 50%;
+    border-radius: 999px;
+  }
+  #component .pin {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border-radius: 999px;
+    background: #1F6A75;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #component .caption {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    padding: 8px 16px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0B1416;
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <h1>Today's routes</h1>
+  <div class="layout">
+    <div class="side">
+      <ol>
+        <li class="stop"><span class="num" aria-hidden="true">1</span><span><span class="time">9:00 AM</span><span class="cust">Dana Reyes,</span><span class="street">1420 SE Oak St</span></span></li>
+        <li class="stop"><span class="num" aria-hidden="true">2</span><span><span class="time">10:30 AM</span><span class="cust">Omar Haddad,</span><span class="street">88 NE Elm Ave</span></span></li>
+        <li class="stop"><span class="num" aria-hidden="true">3</span><span><span class="time">12:00 PM</span><span class="cust">Priya Nair,</span><span class="street">3307 N Vine St</span></span></li>
+        <li class="stop"><span class="num" aria-hidden="true">4</span><span><span class="time">2:00 PM</span><span class="cust">Tom Becker,</span><span class="street">510 SW Ash Rd</span></span></li>
+        <li class="stop"><span class="num" aria-hidden="true">5</span><span><span class="time">3:30 PM</span><span class="cust">Grace Oyelaran,</span><span class="street">76 SE Birch Ln</span></span></li>
+      </ol>
+      <button type="button">Start Route</button>
+    </div>
+
+    <div class="map" role="img" aria-label="Map of today's route with five numbered stops">
+      <div class="block" style="left:24px; top:24px; width:200px; height:140px;"></div>
+      <div class="block" style="left:300px; top:200px; width:180px; height:120px;"></div>
+      <div class="block" style="left:480px; top:340px; width:150px; height:140px;"></div>
+      <div class="road" style="left:0; top:200px; width:100%; height:16px;"></div>
+      <div class="road" style="left:0; top:400px; width:100%; height:12px;"></div>
+      <div class="road" style="left:260px; top:0; width:16px; height:100%;"></div>
+      <div class="road" style="left:500px; top:0; width:12px; height:100%;"></div>
+
+      <div class="seg" style="left:80px; top:400px; width:184px; transform:rotate(-49.4deg);"></div>
+      <div class="seg" style="left:200px; top:260px; width:171px; transform:rotate(20.6deg);"></div>
+      <div class="seg" style="left:360px; top:320px; width:200px; transform:rotate(-53.1deg);"></div>
+      <div class="seg" style="left:480px; top:160px; width:114px; transform:rotate(-37.9deg);"></div>
+
+      <div class="pin" style="left:80px; top:400px;">1</div>
+      <div class="pin" style="left:200px; top:260px;">2</div>
+      <div class="pin" style="left:360px; top:320px;">3</div>
+      <div class="pin" style="left:480px; top:160px;">4</div>
+      <div class="pin" style="left:570px; top:90px;">5</div>
+
+      <div class="caption">5 stops, 31 miles</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>November 2026 · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens/tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --accent-line: #9CCBD2;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/*
+  Calendar screen spec (Lantern)
+  - Page: 1280px wide, 64px side margins, 48px top, 64px bottom, on --paper.
+    12 columns, 32px gutters.
+  - Header row: h1 (DM Serif Display, display-xl) on the left; week nav (two .btn--text)
+    in the middle area; New Job (.btn--fill, the one main action) on the right. 32px below: the week.
+  - Week: 5 equal day columns, 32px gutters (each column spans the 12-column grid evenly).
+    Day heading: label style, --muted, 44px tall row, 1px bottom rule rgba(ink, 0.14).
+    Day body: --wash, --radius-card, padding 12px, min-height 520px, jobs 12px apart.
+  - Job card: --card, 1px border rgba(ink, 0.14), --radius-md, padding 16px, 3px --accent bar on the left.
+    Time (label style, --accent-text), 8px, title (.t-item), 4px, customer (--text-small, --muted).
+    Cards are not clickable here, so they never move on hover.
+  - Buttons: one size, 44px tall, --radius-sm, --text-body 700.
+*/
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+}
+
+/* Header */
+.cal-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+.cal-title {
+  grid-column: 1 / span 5;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+.cal-nav {
+  grid-column: 6 / span 5;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-5);
+}
+.cal-actions {
+  grid-column: 11 / span 2;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Main action: ink fill, accent offset shape behind */
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill:hover { transform: translate(-1px, -1px); }
+.btn--fill:hover::before { transform: translate(6px, 6px); }
+.btn--fill:active { transform: translate(2px, 2px); }
+.btn--fill:active::before { transform: translate(2px, 2px); }
+
+/* Second actions: no box, bold, underlined */
+.btn--text {
+  padding: 0 var(--space-1);
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.btn--text:hover { color: var(--accent-text); }
+
+/* Week view */
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day { display: flex; flex-direction: column; min-width: 0; }
+.day-name {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 0 var(--space-3);
+  padding: 0 var(--space-1);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.day-jobs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 520px;
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+  background: var(--wash);
+  border-radius: var(--radius-card);
+}
+
+.job {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 3px);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.job::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--accent);
+}
+.job-time {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.t-item {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.job-customer {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="cal-head">
+    <h1 class="cal-title">November 2026</h1>
+
+    <nav class="cal-nav" aria-label="Week">
+      <button type="button" class="btn btn--text">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        Previous Week
+      </button>
+      <button type="button" class="btn btn--text">
+        Next Week
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </nav>
+
+    <div class="cal-actions">
+      <button type="button" class="btn btn--fill">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        New Job
+      </button>
+    </div>
+  </header>
+
+  <ol class="week" aria-label="Week view">
+    <li class="day">
+      <h2 class="day-name">Mon 9</h2>
+      <ol class="day-jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-09T09:00">9:00 AM</time><span class="visually-hidden"> </span>
+          <span class="t-item" data-user-content>Water heater repair</span><span class="visually-hidden">, </span>
+          <span class="job-customer" data-user-content>Dana Reyes</span>
+        </li>
+      </ol>
+    </li>
+
+    <li class="day">
+      <h2 class="day-name">Tue 10</h2>
+      <ol class="day-jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-10T08:30">8:30 AM</time><span class="visually-hidden"> </span>
+          <span class="t-item" data-user-content>Gutter cleaning</span><span class="visually-hidden">, </span>
+          <span class="job-customer" data-user-content>Omar Haddad</span>
+        </li>
+        <li class="job">
+          <time class="job-time" datetime="2026-11-10T13:00">1:00 PM</time><span class="visually-hidden"> </span>
+          <span class="t-item" data-user-content>Panel inspection</span><span class="visually-hidden">, </span>
+          <span class="job-customer" data-user-content>Priya Nair</span>
+        </li>
+      </ol>
+    </li>
+
+    <li class="day">
+      <h2 class="day-name">Wed 11</h2>
+      <ol class="day-jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-11T10:00">10:00 AM</time><span class="visually-hidden"> </span>
+          <span class="t-item" data-user-content>Furnace tune-up</span><span class="visually-hidden">, </span>
+          <span class="job-customer" data-user-content>Tom Becker</span>
+        </li>
+      </ol>
+    </li>
+
+    <li class="day">
+      <h2 class="day-name">Thu 12</h2>
+      <ol class="day-jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-12T14:30">2:30 PM</time><span class="visually-hidden"> </span>
+          <span class="t-item" data-user-content>Leak repair</span><span class="visually-hidden">, </span>
+          <span class="job-customer" data-user-content>Grace Oyelaran</span>
+        </li>
+      </ol>
+    </li>
+
+    <li class="day">
+      <h2 class="day-name">Fri 13</h2>
+      <ol class="day-jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-13T11:00">11:00 AM</time><span class="visually-hidden"> </span>
+          <span class="t-item" data-user-content>Deck staining</span><span class="visually-hidden">, </span>
+          <span class="job-customer" data-user-content>Ben Soto</span>
+        </li>
+      </ol>
+    </li>
+  </ol>
+</main>
+</body>
+</html>

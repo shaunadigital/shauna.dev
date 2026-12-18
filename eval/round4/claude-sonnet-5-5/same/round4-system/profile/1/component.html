@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Dana Reyes · Lantern</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: 3.5rem;
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+#component {
+  width: 1280px;
+  min-height: 100vh;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+#component h1, #component h2 { font-family: var(--font-display); font-weight: 400; margin: 0; }
+#component ul { list-style: none; margin: 0; padding: 0; }
+
+.top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.top h1 { font-size: var(--text-display-xl); line-height: 1.05; letter-spacing: var(--tracking-tight); }
+.subtitle { margin: var(--space-2) 0 0; font-size: var(--text-small); color: var(--muted); }
+.actions { display: flex; align-items: center; gap: var(--space-6); padding-right: 4px; padding-bottom: 4px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 var(--space-5);
+  font: 700 var(--text-body)/1 var(--font-body);
+  border-radius: var(--radius-sm);
+  text-decoration: none; cursor: pointer;
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); border: 0; box-shadow: 4px 4px 0 var(--accent); }
+.btn--fill:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--accent); }
+.btn--text { background: none; border: 0; padding: 0 var(--space-1); color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-6); row-gap: var(--space-6);
+  margin-top: var(--space-7);
+  align-items: start;
+}
+.side { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: var(--space-6); }
+.jobs { grid-column: 6 / span 7; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+.panel h2 { font-size: var(--text-title); line-height: 1.2; margin-bottom: var(--space-4); }
+.panel li { padding: var(--space-3) 0; border-top: 1px solid rgba(var(--ink-rgb), 0.14); }
+.panel li:first-child { border-top: 0; padding-top: 0; }
+.panel li:last-child { padding-bottom: 0; }
+.panel a { color: var(--accent-text); text-underline-offset: 3px; }
+
+.jobs li { display: grid; grid-template-columns: 120px 1fr auto; column-gap: var(--space-5); align-items: baseline; }
+.jobs li:first-child { padding-top: 0; }
+.job-date { font-size: var(--text-small); color: var(--muted); }
+.t-item { font-size: var(--text-body-l); font-weight: 700; line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+.job-price { font-size: var(--text-body-l); font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="top">
+    <div>
+      <h1>Dana Reyes</h1>
+      <p class="subtitle">Customer since March 2024</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--fill" href="#book">Book a Job</a>
+      <a class="btn btn--text" href="#message">Send Message</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <div class="side">
+      <section class="panel" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <ul>
+          <li><a href="mailto:dana.reyes@example.com">dana.reyes@example.com</a></li>
+          <li><a href="tel:5035550188">503-555-0188</a></li>
+          <li>1420 SE Oak St, Portland</li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="home-h">
+        <h2 id="home-h">Home details</h2>
+        <ul>
+          <li>Water heater installed 2019</li>
+          <li>Side gate unlocked on job days</li>
+          <li>One dog, friendly</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel jobs" aria-labelledby="jobs-h">
+      <h2 id="jobs-h">Past jobs</h2>
+      <ul>
+        <li><span class="job-date">Oct 14, 2026</span> <span class="t-item">Faucet replacement</span> <span class="job-price">$210.00</span></li>
+        <li><span class="job-date">Jun 2, 2026</span> <span class="t-item">Drain cleaning</span> <span class="job-price">$145.00</span></li>
+        <li><span class="job-date">Jan 19, 2026</span> <span class="t-item">Water heater flush</span> <span class="job-price">$120.00</span></li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

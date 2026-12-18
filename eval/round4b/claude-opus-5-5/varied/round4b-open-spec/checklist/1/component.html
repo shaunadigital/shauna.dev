@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety checklist</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: #F6F8F8;
+    color: #0B1416;
+    font-family: "LINE Seed JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: #F6F8F8;
+  }
+
+  .sheet {
+    /* 8 of 12 columns at 1280px: 8 x 66.67 + 7 x 32 */
+    width: 757px;
+  }
+
+  /* Header */
+  .page-head {
+    margin: 0 0 24px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #0B1416;
+  }
+  .job {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+    color: #55656A;
+  }
+
+  /* Card */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 24px 32px 32px;
+  }
+
+  /* Progress */
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 16px;
+  }
+  .progress-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #0B1416;
+    white-space: nowrap;
+  }
+  .bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: #E4F0F2;
+    overflow: hidden;
+  }
+  .bar-fill {
+    display: block;
+    width: 50%;
+    height: 100%;
+    border-radius: 999px;
+    background: #1F6A75;
+  }
+
+  /* Checklist */
+  fieldset {
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #E4F0F2;
+  }
+  .items li {
+    border-bottom: 1px solid #E4F0F2;
+  }
+
+  .check {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .check:hover { background: #F6F8F8; }
+
+  .check input {
+    position: absolute;
+    opacity: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    left: 12px;
+    cursor: pointer;
+  }
+
+  .box {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #55656A;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #FFFFFF;
+  }
+  .box svg {
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+  }
+  .check input:checked + .box {
+    background: #0B1416;
+    border-color: #0B1416;
+  }
+  .check input:checked + .box svg { opacity: 1; }
+  .check input:focus-visible + .box {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  .check-label {
+    font-size: 16px;
+    color: #0B1416;
+  }
+  .check input:checked ~ .check-label {
+    color: #55656A;
+  }
+
+  /* Notes */
+  .field label {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #0B1416;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 96px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    resize: vertical;
+  }
+  textarea:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #E4F0F2;
+  }
+  .btn {
+    min-height: 48px;
+    padding: 12px 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+  .btn-quiet {
+    background: transparent;
+    color: #0B1416;
+    border: 1px solid transparent;
+  }
+  .btn-quiet:hover { background: #E4F0F2; }
+  .btn-primary {
+    background: #0B1416;
+    color: #FFFFFF;
+    border: 1px solid #0B1416;
+  }
+  .btn-primary:hover { background: #1F6A75; border-color: #1F6A75; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .check, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <div class="sheet">
+    <header class="page-head">
+      <h1 id="checklist-title">Safety checklist</h1>
+      <p class="job">Attic furnace service at 14 Alder Lane</p>
+    </header>
+
+    <form class="card" action="#" method="post">
+      <div class="progress">
+        <p class="progress-text" id="checklist-progress">2 of 4 complete</p>
+        <span class="bar" aria-hidden="true"><span class="bar-fill"></span></span>
+      </div>
+
+      <fieldset aria-labelledby="checklist-title" aria-describedby="checklist-progress">
+        <ul class="items">
+          <li>
+            <label class="check">
+              <input type="checkbox" name="power" checked>
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-label">Power shut off at the panel</span>
+            </label>
+          </li>
+          <li>
+            <label class="check">
+              <input type="checkbox" name="gas" checked>
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-label">Gas valve closed</span>
+            </label>
+          </li>
+          <li>
+            <label class="check">
+              <input type="checkbox" name="ladder">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-label">Ladder secured</span>
+            </label>
+          </li>
+          <li>
+            <label class="check">
+              <input type="checkbox" name="co-reading">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-label">Carbon monoxide reading taken</span>
+            </label>
+          </li>
+        </ul>
+      </fieldset>
+
+      <div class="field">
+        <label for="notes">Notes for the next visit</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-quiet">Save for Later</button>
+        <button type="submit" class="btn btn-primary">Complete Checklist</button>
+      </div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

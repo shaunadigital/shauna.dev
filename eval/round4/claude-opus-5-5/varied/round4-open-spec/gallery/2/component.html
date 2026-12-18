@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos for Deck staining</title>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: var(--paper);
+  }
+
+  /* Header */
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  .page-head h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .meta {
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+
+  .btn svg { width: 24px; height: 24px; flex-shrink: 0; }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+    border-color: var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--accent-line);
+  }
+  .btn-quiet:hover { background: var(--sand); }
+
+  .btn:focus-visible,
+  .filter:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Filters */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+  }
+
+  .filters {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--wash);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+  }
+
+  .filter {
+    min-height: 44px;
+    min-width: 88px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .filter:hover { background: var(--sand); color: var(--ink); }
+  .filter[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+    border-color: var(--accent-line);
+  }
+
+  /* Grid: before row over after row, so each pair lines up in a column */
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 32px;
+  }
+
+  .photo {
+    margin: 0;
+    padding: 8px 8px 12px;
+    background: var(--paper);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+  }
+
+  .photo figcaption {
+    padding: 12px 4px 0;
+    font-size: 16px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .photo figcaption .tag {
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .is-after figcaption .tag { color: var(--accent); }
+
+  /* Placeholder tiles */
+  .tile {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    --sky: var(--wash);
+    --wood: var(--muted);
+    --grain: var(--accent-line);
+    --trim: var(--ink);
+    background: var(--sky);
+  }
+  .is-after .tile {
+    --sky: var(--sand);
+    --wood: var(--accent);
+  }
+
+  /* Railing close-up */
+  .tile-railing .balusters {
+    position: absolute;
+    left: 0; right: 0;
+    top: 22%;
+    bottom: 24%;
+    background: repeating-linear-gradient(90deg,
+      transparent 0 24px,
+      var(--wood) 24px 36px);
+  }
+  .tile-railing .rail {
+    position: absolute;
+    left: 0; right: 0;
+    top: 22%;
+    height: 16px;
+    background: var(--wood);
+  }
+  .tile-railing .bottom-rail {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 24%;
+    height: 8px;
+    background: var(--trim);
+  }
+  .tile-railing .floor {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 24%;
+    background: repeating-linear-gradient(180deg,
+      var(--wood) 0 12px,
+      var(--grain) 12px 16px);
+  }
+
+  /* Stairs */
+  .tile-stairs .steps {
+    position: absolute;
+    left: 12%;
+    right: 0;
+    bottom: 0;
+    height: 84%;
+    background: repeating-linear-gradient(180deg,
+      var(--wood) 0 32px,
+      var(--grain) 32px 36px);
+    clip-path: polygon(
+      0 100%, 0 80%, 16% 80%, 16% 60%, 32% 60%, 32% 40%,
+      48% 40%, 48% 20%, 64% 20%, 64% 0, 100% 0, 100% 100%);
+  }
+  .tile-stairs .post {
+    position: absolute;
+    left: 8%;
+    bottom: 0;
+    width: 12px;
+    height: 56%;
+    background: var(--trim);
+  }
+  .tile-stairs .handrail {
+    position: absolute;
+    left: 8%;
+    bottom: 56%;
+    width: 72%;
+    height: 8px;
+    background: var(--trim);
+    transform-origin: left center;
+    transform: rotate(-24deg);
+  }
+
+  /* Full deck */
+  .tile-deck .house {
+    position: absolute;
+    left: 0; top: 0;
+    width: 12%;
+    height: 52%;
+    background: repeating-linear-gradient(180deg,
+      var(--paper) 0 12px,
+      var(--accent-line) 12px 16px);
+  }
+  .tile-deck .boards {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 48%;
+    background: repeating-linear-gradient(180deg,
+      var(--wood) 0 12px,
+      var(--grain) 12px 16px);
+    clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+  }
+  .tile-deck .balusters {
+    position: absolute;
+    left: 16%; right: 16%;
+    top: 24%;
+    height: 28%;
+    background: repeating-linear-gradient(90deg,
+      var(--wood) 0 8px,
+      transparent 8px 24px);
+  }
+  .tile-deck .rail {
+    position: absolute;
+    left: 16%; right: 16%;
+    top: 24%;
+    height: 12px;
+    background: var(--trim);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="page-head">
+    <div>
+      <h1>Photos for Deck staining</h1>
+      <p class="meta">Ben Soto, Nov 13, 2026</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-quiet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Add Photos
+      </button>
+      <button type="button" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15V4M8 8l4-4 4 4"/>
+          <path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>
+        </svg>
+        Share with Customer
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter photos">
+        <button type="button" class="filter" aria-pressed="true">All</button>
+        <button type="button" class="filter" aria-pressed="false">Before</button>
+        <button type="button" class="filter" aria-pressed="false">After</button>
+      </div>
+    </div>
+
+    <ul class="grid">
+      <li>
+        <figure class="photo is-before">
+          <div class="tile tile-railing" role="img" aria-label="Placeholder photo of the weathered north railing before staining">
+            <span class="balusters"></span><span class="rail"></span><span class="bottom-rail"></span><span class="floor"></span>
+          </div>
+          <figcaption><span class="tag">Before:</span> north railing</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="photo is-before">
+          <div class="tile tile-stairs" role="img" aria-label="Placeholder photo of the weathered stairs before staining">
+            <span class="steps"></span><span class="post"></span><span class="handrail"></span>
+          </div>
+          <figcaption><span class="tag">Before:</span> stairs</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="photo is-before">
+          <div class="tile tile-deck" role="img" aria-label="Placeholder photo of the full deck before staining">
+            <span class="house"></span><span class="boards"></span><span class="balusters"></span><span class="rail"></span>
+          </div>
+          <figcaption><span class="tag">Before:</span> full deck</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="photo is-after">
+          <div class="tile tile-railing" role="img" aria-label="Placeholder photo of the north railing after staining">
+            <span class="balusters"></span><span class="rail"></span><span class="bottom-rail"></span><span class="floor"></span>
+          </div>
+          <figcaption><span class="tag">After:</span> north railing</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="photo is-after">
+          <div class="tile tile-stairs" role="img" aria-label="Placeholder photo of the stairs after staining">
+            <span class="steps"></span><span class="post"></span><span class="handrail"></span>
+          </div>
+          <figcaption><span class="tag">After:</span> stairs</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="photo is-after">
+          <div class="tile tile-deck" role="img" aria-label="Placeholder photo of the full deck after staining">
+            <span class="house"></span><span class="boards"></span><span class="balusters"></span><span class="rail"></span>
+          </div>
+          <figcaption><span class="tag">After:</span> full deck</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did we do?</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: #F6F8F8;
+    color: #0B1416;
+    font-family: "LINE Seed JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: #F6F8F8;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    align-content: start;
+  }
+
+  .survey {
+    grid-column: 4 / span 6;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 48px;
+  }
+
+  .survey__header { margin: 0 0 48px; }
+
+  h1 {
+    margin: 0 0 12px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #0B1416;
+  }
+
+  .survey__meta {
+    margin: 0;
+    font-size: 18px;
+    color: #55656A;
+  }
+
+  form { margin: 0; }
+
+  .field { margin: 0 0 32px; padding: 0; border: 0; min-width: 0; }
+
+  .field__label,
+  .field legend {
+    display: block;
+    margin: 0 0 12px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1F6A75;
+  }
+
+  /* Rating options */
+  .rating {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rating__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    background: #FFFFFF;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .rating__option:hover { background: #F6F8F8; }
+
+  .rating__option input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid #55656A;
+    border-radius: 999px;
+    background: #FFFFFF;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+  }
+
+  .rating__option input::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #1F6A75;
+    transform: scale(0);
+    transition: transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .rating__option input:checked { border-color: #1F6A75; }
+  .rating__option input:checked::before { transform: scale(1); }
+
+  .rating__option:has(input:checked) {
+    background: #E4F0F2;
+    border-color: #1F6A75;
+    font-weight: 700;
+  }
+
+  .rating__option input:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 4px;
+  }
+
+  /* Select and textarea */
+  .control {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #0B1416;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    transition: border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .control:hover { border-color: #0B1416; }
+
+  .control:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+    border-color: #1F6A75;
+  }
+
+  select.control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 48px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230B1416' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 24px 24px;
+  }
+
+  textarea.control {
+    min-height: 128px;
+    resize: vertical;
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .button:hover { transform: translateY(-1px); }
+  .button:active { transform: translateY(0); }
+
+  .button:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  .button--primary {
+    background: #0B1416;
+    color: #FFFFFF;
+  }
+
+  .button--primary:hover { background: #1F6A75; }
+
+  .button--quiet {
+    background: transparent;
+    color: #0B1416;
+  }
+
+  .button--quiet:hover { background: #E4F0F2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    .button:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <section class="survey" aria-labelledby="survey-title">
+      <header class="survey__header">
+        <h1 id="survey-title">How did we do?</h1>
+        <p class="survey__meta">Your visit with Luis Ortega on November 6</p>
+      </header>
+
+      <form action="#" method="post">
+        <fieldset class="field">
+          <legend>Rate your visit</legend>
+          <div class="rating">
+            <label class="rating__option">
+              <input type="radio" name="rating" value="great" checked>
+              <span>Great</span>
+            </label>
+            <label class="rating__option">
+              <input type="radio" name="rating" value="good">
+              <span>Good</span>
+            </label>
+            <label class="rating__option">
+              <input type="radio" name="rating" value="okay">
+              <span>Okay</span>
+            </label>
+            <label class="rating__option">
+              <input type="radio" name="rating" value="poor">
+              <span>Poor</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="mattered">What mattered most?</label>
+          <select class="control" id="mattered" name="mattered">
+            <option value="price">Price</option>
+            <option value="speed">Speed</option>
+            <option value="quality" selected>Quality of work</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="comments">Anything else to share?</label>
+          <textarea class="control" id="comments" name="comments" rows="4"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="button button--quiet">Skip</button>
+          <button type="submit" class="button button--primary">Send Feedback</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

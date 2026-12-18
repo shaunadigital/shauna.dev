@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your visit is booked</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Screen: 1280px desktop, 64px margins, 12 columns with 32px gutters */
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px;
+    background: #F6F8F8;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    align-content: start;
+  }
+
+  .confirmation {
+    grid-column: 1 / span 7;
+  }
+
+  /* Header */
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 8px;
+  }
+
+  .status-icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background: #E4F0F2;
+    color: #0B1416;
+    display: grid;
+    place-items: center;
+  }
+
+  .status-icon svg { width: 24px; height: 24px; display: block; }
+
+  h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #0B1416;
+  }
+
+  .sent {
+    margin: 0 0 32px;
+    padding-left: 64px; /* aligns with heading text: 48px icon + 16px gap */
+    font-size: 16px;
+    color: #55656A;
+  }
+
+  .sent strong {
+    font-weight: 700;
+    color: #0B1416;
+  }
+
+  /* Details panel */
+  .panel {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 8px 24px;
+    margin: 0 0 24px;
+  }
+
+  .details {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+  }
+
+  .details dt,
+  .details dd {
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid #E4F0F2;
+  }
+
+  .details dt:first-of-type,
+  .details dt:first-of-type + dd {
+    border-top: 0;
+  }
+
+  .details dt {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #55656A;
+    line-height: 24px; /* matches value line height so rows align */
+  }
+
+  .details dd {
+    font-size: 16px;
+    line-height: 24px;
+    color: #0B1416;
+  }
+
+  .details dd.price {
+    font-weight: 700;
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: #0B1416;
+    border: 1px solid #0B1416;
+  }
+
+  .btn-quiet:hover { background: #E4F0F2; }
+
+  .btn-primary {
+    background: #0B1416;
+    color: #FFFFFF;
+    border: 1px solid #0B1416;
+  }
+
+  .btn-primary:hover {
+    background: #1F6A75;
+    border-color: #1F6A75;
+  }
+
+  .cancel {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 12px;
+    padding: 0 4px;
+    font-size: 16px;
+    color: #1F6A75;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    border-radius: 8px;
+    transition: color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .cancel:hover { color: #0B1416; }
+
+  .btn:focus-visible,
+  .cancel:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <section class="confirmation" aria-labelledby="confirmation-title">
+      <div class="status">
+        <span class="status-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"/>
+          </svg>
+        </span>
+        <h1 id="confirmation-title">Your visit is booked</h1>
+      </div>
+      <p class="sent">We sent the details to <strong>dana@example.com</strong></p>
+
+      <div class="panel">
+        <dl class="details">
+          <dt>Service<span class="visually-hidden">:</span></dt>
+          <dd>Annual furnace tune-up</dd>
+
+          <dt>When<span class="visually-hidden">:</span></dt>
+          <dd>Tuesday, November 17, 9:00 to 11:00 AM</dd>
+
+          <dt>Where<span class="visually-hidden">:</span></dt>
+          <dd>14 Alder Lane</dd>
+
+          <dt>Technician<span class="visually-hidden">:</span></dt>
+          <dd>Priya Nair</dd>
+
+          <dt>Estimated price<span class="visually-hidden">:</span></dt>
+          <dd class="price">$129</dd>
+        </dl>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-quiet">Change Time</button>
+        <button type="button" class="btn btn-primary">Add to Calendar</button>
+        <a class="cancel" href="#">Cancel This Visit</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

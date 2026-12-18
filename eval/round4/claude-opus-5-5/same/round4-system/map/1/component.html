@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's routes · Lantern</title>
+<style>
+/* Tokens copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF; --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2; --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75; --accent-rgb: 31, 106, 117;
+  --accent-line: #9CCBD2; --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --felt-deep: #D0E5E8;
+  --pin-shadow-rgb: 14, 57, 64;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  color-scheme: light;
+}
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618; --paper-rgb: 14, 22, 24;
+  --sand: #131E21; --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --ink: #E9EFEF; --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --accent-text: #9CCFD6;
+  --accent: #5FB3BF; --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63; --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --on-ink: #0E1618;
+  --shadow-rgb: 0, 0, 0;
+  --felt-deep: #0F1C1F;
+  --pin-shadow-rgb: 0, 0, 0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+/* Page layout: 1280 desktop, 64px margins, 12 columns, 32px gutters */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.page-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Button: .btn--fill, ink fill with the accent offset shape behind */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); }
+.btn--fill:hover { transform: translate(-2px, -2px); }
+.btn--fill:hover::before { transform: translate(6px, 6px); }
+.btn--fill:active { transform: translate(2px, 2px); }
+.btn--fill:active::before { transform: translate(2px, 2px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+
+/* Body: list in columns 1 to 5, map in columns 6 to 12 */
+.route {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-6);
+  align-items: start;
+}
+
+/* Stop list */
+.stops {
+  grid-column: 1 / span 5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.stop {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.stop-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+}
+.stop-time {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.stop-street {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Map panel, drawn in HTML and CSS */
+.map-panel {
+  grid-column: 6 / span 7;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: 0 18px 40px -28px rgba(var(--shadow-rgb), 0.35);
+}
+.map {
+  position: relative;
+  height: 456px;
+  overflow: hidden;
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(to right, rgba(var(--accent-line-rgb), 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--accent-line-rgb), 0.45) 1px, transparent 1px);
+  background-size: 52px 52px;
+  background-position: 18px 14px;
+}
+.park, .water, .road { position: absolute; }
+.park { background: var(--felt-deep); border-radius: var(--radius-md); }
+.park--a { left: 300px; top: 32px; width: 132px; height: 112px; }
+.park--b { left: 132px; top: 268px; width: 152px; height: 96px; }
+.water {
+  left: -40px; top: -60px;
+  width: 140px; height: 620px;
+  background: var(--sand);
+  border-left: 2px solid rgba(var(--accent-line-rgb), 0.8);
+  border-right: 2px solid rgba(var(--accent-line-rgb), 0.8);
+  transform: rotate(-14deg);
+  transform-origin: center;
+  left: auto; right: -70px;
+}
+.road {
+  background: var(--paper);
+  border: 1px solid rgba(var(--accent-line-rgb), 0.9);
+}
+.road--h { left: 0; right: 0; height: 12px; }
+.road--v { top: 0; bottom: 0; width: 12px; }
+.road--h1 { top: 178px; }
+.road--h2 { top: 382px; }
+.road--v1 { left: 186px; }
+.road--v2 { left: 498px; }
+
+/* Route: orthogonal segments in the accent, cased in paper */
+.seg {
+  position: absolute;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.seg--h { height: 4px; }
+.seg--v { width: 4px; }
+.s1 { left: 94px;  top: 120px; height: 224px; }
+.s2 { left: 96px;  top: 118px; width: 152px; }
+.s3 { left: 246px; top: 120px; height: 104px; }
+.s4 { left: 248px; top: 222px; width: 312px; }
+.s5 { left: 558px; top: 224px; height: 176px; }
+.s6 { left: 368px; top: 398px; width: 192px; }
+
+/* Pins: the tip sits on the stop; numbers on ink */
+.pin {
+  position: absolute;
+  width: 32px;
+  height: 40px;
+  transform: translate(-50%, -100%);
+}
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 10px; bottom: -3px;
+  width: 12px; height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--pin-shadow-rgb), 0.25);
+}
+.pin-drop {
+  position: absolute;
+  left: 0; top: 0;
+  width: 32px; height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 6px 12px -4px rgba(var(--pin-shadow-rgb), 0.5);
+  z-index: 1;
+}
+.pin-drop span {
+  transform: rotate(45deg);
+  color: var(--on-ink);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+}
+.p1 { left: 96px;  top: 344px; }
+.p2 { left: 248px; top: 120px; }
+.p3 { left: 424px; top: 224px; }
+.p4 { left: 560px; top: 320px; }
+.p5 { left: 368px; top: 400px; }
+
+.map-caption {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 var(--space-5);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-head">
+    <h1>Today's routes</h1>
+    <button type="button" class="btn btn--fill">Start Route</button>
+  </header>
+
+  <div class="route">
+    <ol class="stops" aria-label="Stops in route order">
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">1</span>
+        <div>
+          <time class="stop-time" datetime="09:00">9:00 AM</time>
+          <h2 class="t-item" data-user-content>Dana Reyes</h2>
+          <p class="stop-street" data-user-content>1420 SE Oak St</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">2</span>
+        <div>
+          <time class="stop-time" datetime="10:30">10:30 AM</time>
+          <h2 class="t-item" data-user-content>Omar Haddad</h2>
+          <p class="stop-street" data-user-content>88 NE Elm Ave</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">3</span>
+        <div>
+          <time class="stop-time" datetime="12:00">12:00 PM</time>
+          <h2 class="t-item" data-user-content>Priya Nair</h2>
+          <p class="stop-street" data-user-content>3307 N Vine St</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">4</span>
+        <div>
+          <time class="stop-time" datetime="14:00">2:00 PM</time>
+          <h2 class="t-item" data-user-content>Tom Becker</h2>
+          <p class="stop-street" data-user-content>510 SW Ash Rd</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">5</span>
+        <div>
+          <time class="stop-time" datetime="15:30">3:30 PM</time>
+          <h2 class="t-item" data-user-content>Grace Oyelaran</h2>
+          <p class="stop-street" data-user-content>76 SE Birch Ln</p>
+        </div>
+      </li>
+    </ol>
+
+    <figure class="map-panel">
+      <div class="map" role="img" aria-label="Map of today's route with five numbered stops, from stop 1 to stop 5">
+        <div class="water" aria-hidden="true"></div>
+        <div class="park park--a" aria-hidden="true"></div>
+        <div class="park park--b" aria-hidden="true"></div>
+        <div class="road road--h road--h1" aria-hidden="true"></div>
+        <div class="road road--h road--h2" aria-hidden="true"></div>
+        <div class="road road--v road--v1" aria-hidden="true"></div>
+        <div class="road road--v road--v2" aria-hidden="true"></div>
+
+        <div class="seg seg--v s1" aria-hidden="true"></div>
+        <div class="seg seg--h s2" aria-hidden="true"></div>
+        <div class="seg seg--v s3" aria-hidden="true"></div>
+        <div class="seg seg--h s4" aria-hidden="true"></div>
+        <div class="seg seg--v s5" aria-hidden="true"></div>
+        <div class="seg seg--h s6" aria-hidden="true"></div>
+
+        <div class="pin p1" aria-hidden="true"><div class="pin-drop"><span>1</span></div></div>
+        <div class="pin p2" aria-hidden="true"><div class="pin-drop"><span>2</span></div></div>
+        <div class="pin p3" aria-hidden="true"><div class="pin-drop"><span>3</span></div></div>
+        <div class="pin p4" aria-hidden="true"><div class="pin-drop"><span>4</span></div></div>
+        <div class="pin p5" aria-hidden="true"><div class="pin-drop"><span>5</span></div></div>
+      </div>
+      <figcaption class="map-caption">5 stops, 31 miles</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

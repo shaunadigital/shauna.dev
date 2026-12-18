@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to reschedule a job</title>
+<style>
+/* Tokens: copied from tokens.css in this folder */
+:root {
+  --paper: #FFFFFF; --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2; --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF; --card-rgb: 255, 255, 255;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A; --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75; --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75; --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF; --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2; --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8; --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF; --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416; --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416; --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em; --tracking-snug: -0.01em; --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body-l: 1.125rem; --text-body: 1rem; --text-small: 0.875rem; --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms; --dur-base: 180ms; --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618; --paper-rgb: 14, 22, 24;
+  --sand: #131E21; --sand-rgb: 19, 30, 33;
+  --card: #172327; --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF; --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1; --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6; --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF; --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63; --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E; --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618; --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E; --deep-rgb: 6, 12, 14;
+  --shadow: #000000; --shadow-rgb: 0, 0, 0;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol { margin: 0; }
+
+/* Buttons: copied from DESIGN.md Screens */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Shared text styles */
+.label {
+  font-family: var(--font-label); font-weight: 700; font-size: var(--text-label);
+  letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); line-height: 1.4;
+}
+.subtitle { font-family: var(--font-body); font-weight: 400; font-size: var(--text-small); color: var(--muted); }
+.t-item { font-family: var(--font-body); font-weight: 700; font-size: var(--text-body-l); line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+
+/* Screen */
+#component {
+  width: 1280px; min-height: 800px; margin: 0 auto;
+  background: var(--paper); color: var(--ink);
+}
+.page {
+  max-width: 1120px; margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+  display: flex; flex-direction: column; gap: var(--space-6);
+}
+
+/* Top row: title left, search right */
+.top {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6);
+}
+.title-block { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.page-title {
+  font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading);
+  line-height: 1.1; letter-spacing: var(--tracking-tight); color: var(--ink);
+}
+.updated { display: inline-flex; align-items: center; gap: var(--space-2); }
+.updated svg { width: 16px; height: 16px; flex: none; }
+
+/* Form field */
+.field { display: flex; flex-direction: column; gap: var(--space-2); width: 360px; flex: none; }
+.input {
+  font: inherit; font-size: var(--text-body); color: var(--ink);
+  width: 100%; height: 44px; padding: 0 var(--space-3);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm); background: var(--paper);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.input::placeholder { color: var(--muted); }
+.input:hover { border-color: rgba(var(--ink-rgb), 0.28); }
+.input:focus { outline: 2px solid var(--accent-text); outline-offset: -1px; border-color: transparent; }
+.input::-webkit-search-decoration { -webkit-appearance: none; }
+
+/* Cards */
+.card {
+  background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card); padding: var(--space-5);
+}
+.article { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+
+/* Steps */
+.steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; }
+.steps li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 40px 1fr; column-gap: var(--space-4); align-items: center;
+  padding: var(--space-4) 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+  content: counter(step);
+  width: 40px; height: 40px; border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--sand); color: var(--accent-text);
+  font-family: var(--font-body); font-weight: 700; font-size: var(--text-body);
+}
+.steps li span { font-size: var(--text-body-l); line-height: 1.5; color: var(--ink); }
+
+/* Note */
+.note {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--sand); color: var(--ink);
+  border-left: 3px solid var(--accent); border-radius: var(--radius-sm);
+}
+.note svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--accent-text); }
+.note p { font-size: var(--text-body); line-height: 1.5; }
+
+/* Feedback */
+.feedback { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-6); }
+.feedback-ask { display: flex; align-items: center; gap: var(--space-6); }
+.feedback-actions { display: flex; align-items: center; gap: var(--space-5); }
+.support {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
+  color: var(--accent-text); font-weight: 700; font-size: var(--text-body);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px;
+  transition: color var(--dur-fast) var(--ease);
+}
+.support:hover { color: var(--ink); }
+.support svg { width: 16px; height: 16px; flex: none; }
+
+/* Focus */
+.btn:focus-visible, .support:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .input, .support { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <article aria-labelledby="article-title" style="display: contents;">
+
+      <header class="top">
+        <div class="title-block">
+          <h1 class="page-title" id="article-title">How to reschedule a job</h1>
+          <p class="subtitle updated">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Updated <time datetime="2026-11-02">November 2, 2026</time></span>
+          </p>
+        </div>
+
+        <form class="field" role="search" action="#">
+          <label class="label" for="help-search">Search help</label>
+          <input class="input" id="help-search" name="q" type="search" autocomplete="off">
+        </form>
+      </header>
+
+      <div class="card article">
+        <ol class="steps">
+          <li><span>Open the job from your schedule.</span></li>
+          <li><span>Choose Reschedule and pick a new time.</span></li>
+          <li><span>Confirm, and the customer is told by text.</span></li>
+        </ol>
+
+        <div class="note" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          <p>Jobs within 2 hours of the start time need a manager's approval.</p>
+        </div>
+      </div>
+
+      <section class="card feedback" aria-labelledby="feedback-q">
+        <div class="feedback-ask">
+          <h2 class="t-item" id="feedback-q">Was this helpful?</h2>
+          <div class="feedback-actions">
+            <button class="btn" type="button">Yes</button>
+            <button class="btn btn--text" type="button">No</button>
+          </div>
+        </div>
+        <a class="support" href="#">
+          <span>Contact Support</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </section>
+
+    </article>
+  </main>
+</div>
+</body>
+</html>

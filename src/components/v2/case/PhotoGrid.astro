@@ -1,0 +1,28 @@
+---
+/**
+ * Block: photo grid (2026-10-24). Real photos from where the work happens: one large, up to four small, all 3:4.
+ * People who didn't agree to be on the site stay out of frame; anything that names a person or a camp is blurred
+ * or cropped before it gets here.
+ */
+interface Photo { src: string; alt: string }
+interface Props { photos: Photo[]; caption?: string }
+const { photos, caption } = Astro.props;
+---
+<figure class="pg">
+  <ul class="pg-grid" role="list">
+    {photos.map((p, i) => <li class:list={{ 'pg-big': i === 0 }}><img src={p.src} alt={p.alt} width="900" height="1200" loading="lazy" decoding="async" /></li>)}
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .pg { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .pg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: auto; gap: var(--space-4); }
+  .pg-grid li { min-width: 0; }
+  .pg-grid img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-card); }
+  .pg-big { grid-row: span 2; }
+  .pg figcaption { font-size: var(--text-small); color: var(--muted); }
+  @media (max-width: 759px) {
+    .pg-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    .pg-big { grid-column: span 2; grid-row: auto; }
+  }
+</style>

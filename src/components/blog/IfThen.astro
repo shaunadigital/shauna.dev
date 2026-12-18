@@ -1,0 +1,27 @@
+---
+/** IfThen (2026-11-02): one step, then two outcomes side by side. For "do this first; if yes, if no" in blog posts. */
+interface Props {
+  step: string;
+  yes: string;
+  no: string;
+}
+const { step, yes, no } = Astro.props;
+---
+
+<div class="it">
+  <p class="it-step"><span class="it-label">First</span>{step}</p>
+  <div class="it-branches">
+    <p class="it-branch"><span class="it-label">If yes</span>{yes}</p>
+    <p class="it-branch"><span class="it-label">If no</span>{no}</p>
+  </div>
+</div>
+
+<style>
+  .it { margin-block: var(--space-6); display: grid; gap: var(--space-3); }
+  .it-step { margin: 0; background: var(--ink); color: var(--on-ink); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); font-size: var(--text-body); line-height: 1.5; }
+  .it-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  @media (max-width: 600px) { .it-branches { grid-template-columns: 1fr; } }
+  .it-branch { margin: 0; border: 1px solid var(--accent-line); background: var(--sand); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); font-size: var(--text-small); line-height: 1.55; }
+  .it-label { display: block; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: var(--space-1); color: var(--accent-text); }
+  .it-step .it-label { color: var(--on-ink); }
+</style>

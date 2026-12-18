@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Lantern: Search results</title>
+<style>
+/* Tokens from tokens.css (day theme, the ones this screen uses) */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-snug: -0.01em;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-heading: 2.875rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-9);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Label style */
+.label {
+  display: block;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 var(--space-2);
+}
+
+/* Search form: one field style, one primary button */
+.search { display: flex; align-items: flex-end; gap: var(--space-5); max-width: 760px; }
+.search-field { flex: 1; }
+.field {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-4);
+  font: 400 var(--text-body) var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+}
+.field:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font: 700 var(--text-body) var(--font-body);
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 4px -4px -4px 4px;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); isolation: isolate; }
+.btn--fill:hover { transform: translate(-1px, -1px); }
+.btn:focus-visible, .btn--text:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+.btn--text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font: 700 var(--text-body) var(--font-body);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn--text:hover { color: var(--accent-text); }
+
+/* Filters: outlined buttons, the active one has a sand fill and an ink bar */
+.filters { display: flex; gap: var(--space-2); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.btn--plain {
+  position: relative;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font: 700 var(--text-small) var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.btn--plain:hover { background: var(--sand); }
+.btn--plain:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.btn--plain[aria-pressed="true"] { background: var(--sand); border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
+
+/* Results */
+.summary {
+  margin: var(--space-7) 0 var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-6);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+}
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.detail { margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="component">
+  <main>
+    <form class="search" role="search" action="#">
+      <div class="search-field">
+        <label class="label" for="q">Search jobs and customers</label>
+        <input class="field" id="q" name="q" type="search" value="water heater">
+      </div>
+      <button class="btn btn--fill" type="submit">Search</button>
+    </form>
+
+    <ul class="filters" aria-label="Filter results">
+      <li><button class="btn--plain" type="button" aria-pressed="true">All</button></li>
+      <li><button class="btn--plain" type="button" aria-pressed="false">Jobs</button></li>
+      <li><button class="btn--plain" type="button" aria-pressed="false">Customers</button></li>
+    </ul>
+
+    <h1 class="summary" aria-live="polite">4 results for water heater</h1>
+
+    <ul class="results">
+      <li class="result">
+        <div>
+          <h2 class="t-item" data-user-content>Water heater repair</h2>
+          <p class="detail">Job for Dana Reyes, Nov 9, 2026</p>
+        </div>
+        <a class="btn--text" href="#" aria-label="Open Water heater repair">Open</a>
+      </li>
+      <li class="result">
+        <div>
+          <h2 class="t-item" data-user-content>Water heater flush</h2>
+          <p class="detail">Job for Tom Becker, Oct 22, 2026</p>
+        </div>
+        <a class="btn--text" href="#" aria-label="Open Water heater flush">Open</a>
+      </li>
+      <li class="result">
+        <div>
+          <h2 class="t-item" data-user-content>Water heater quote</h2>
+          <p class="detail">Job for Grace Oyelaran, Oct 3, 2026</p>
+        </div>
+        <a class="btn--text" href="#" aria-label="Open Water heater quote">Open</a>
+      </li>
+      <li class="result">
+        <div>
+          <h2 class="t-item" data-user-content>Dana Reyes</h2>
+          <p class="detail">Customer with a water heater installed in 2019</p>
+        </div>
+        <a class="btn--text" href="#" aria-label="Open Dana Reyes">Open</a>
+      </li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>

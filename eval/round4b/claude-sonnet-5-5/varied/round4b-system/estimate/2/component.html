@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Estimate 1042</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-title: 1.75rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  --btn-offset: 7px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+#component { width: 1280px; min-height: 100vh; background: var(--paper); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); width: 100%; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); }
+.top h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; letter-spacing: 0; }
+.subtitle { margin: var(--space-2) 0 0; font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+.actions { display: flex; align-items: center; gap: var(--space-5); padding-right: var(--btn-offset); padding-top: var(--btn-offset); }
+
+.card { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); padding: var(--space-5); }
+
+table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+th { height: 44px; text-align: left; font-family: var(--font-label); font-weight: 700; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+td { height: 52px; border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+tbody tr:last-child td { border-bottom: 0; }
+th:nth-child(2), td:nth-child(2) { width: 160px; }
+th:nth-child(3), td:nth-child(3) { width: 160px; text-align: right; }
+td:first-child { font-weight: 700; }
+td:nth-child(2) { color: var(--muted); }
+td:nth-child(3) { font-variant-numeric: tabular-nums; }
+
+.lower { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
+.field label { display: block; margin-bottom: var(--space-2); font-family: var(--font-label); font-weight: 700; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+.field textarea {
+  display: block; width: 100%; height: 112px; padding: var(--space-3); resize: none;
+  font: inherit; font-size: var(--text-body); color: var(--ink); background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm);
+}
+.field textarea::placeholder { color: var(--muted); opacity: 1; }
+.field textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 0; }
+
+.totals { margin: 0; display: flex; flex-direction: column; }
+.totals div { display: flex; justify-content: space-between; align-items: center; height: 52px; font-size: var(--text-small); border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+.totals dt, .totals dd { margin: 0; }
+.totals dt { color: var(--muted); }
+.totals dd { font-variant-numeric: tabular-nums; font-weight: 700; }
+.totals .grand { height: auto; padding-top: var(--space-4); border-bottom: 0; }
+.totals .grand dt { color: var(--ink); font-weight: 700; font-size: var(--text-body); }
+.totals .grand dd { font-family: var(--font-display); font-weight: 400; font-size: var(--text-title); line-height: 1.2; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <header class="top">
+      <div>
+        <h1>Estimate 1042</h1>
+        <p class="subtitle">Water heater replacement for Dana Reyes</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--text">Save Draft</button>
+        <button type="button" class="btn btn--fill">Send Estimate</button>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Line items">
+      <table>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50-gallon water heater</td><td>1</td><td>$1,180</td></tr>
+          <tr><td>Labor</td><td>4 hours</td><td>$480</td></tr>
+          <tr><td>Haul away old unit</td><td>1</td><td>$75</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="lower">
+      <section class="card field">
+        <label for="note">Add a note for the customer</label>
+        <textarea id="note" placeholder="Optional"></textarea>
+      </section>
+
+      <section class="card" aria-label="Totals">
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd>$1,735</dd></div>
+          <div><dt>Tax</dt><dd>$82</dd></div>
+          <div class="grand"><dt>Total</dt><dd>$1,817</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

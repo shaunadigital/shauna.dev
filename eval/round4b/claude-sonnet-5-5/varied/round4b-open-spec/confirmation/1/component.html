@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern: Your visit is booked</title>
+<meta name="viewport" content="width=1280">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 720px;
+    margin: 0 auto;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component .brand {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+    margin-bottom: 32px;
+  }
+  #component h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  #component .sent {
+    font-size: 16px;
+    color: #55656A;
+    margin-bottom: 32px;
+  }
+  #component .layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  #component .panel {
+    grid-column: 1 / span 7;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 8px 24px;
+  }
+  #component .panel h2 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+    padding: 16px 0 8px;
+  }
+  #component dl > div {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    column-gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid #9CCBD2;
+  }
+  #component dt {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #55656A;
+    padding-top: 4px;
+  }
+  #component dd { font-size: 16px; color: #0B1416; }
+  #component dd.price { font-size: 18px; font-weight: 700; }
+  #component .actions {
+    grid-column: 8 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  #component .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 8px;
+    border: 1px solid #0B1416;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn.primary { background: #0B1416; color: #FFFFFF; }
+  #component .btn.primary:hover { background: #1F6A75; border-color: #1F6A75; }
+  #component .btn.quiet { background: transparent; color: #0B1416; border-color: #9CCBD2; }
+  #component .btn.quiet:hover { background: #E4F0F2; }
+  #component .cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: #1F6A75;
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #component .cancel:hover { background: #E4F0F2; border-radius: 8px; }
+  #component a:focus-visible, #component button:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #component .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="brand">Lantern</div>
+  <h1>Your visit is booked</h1>
+  <p class="sent">We sent the details to dana@example.com</p>
+
+  <div class="layout">
+    <section class="panel" aria-label="Visit details">
+      <h2>Visit details</h2>
+      <dl>
+        <div><dt>Service</dt><dd>Annual furnace tune-up</dd></div>
+        <div><dt>When</dt><dd>Tuesday, November 17, 9:00 to 11:00 AM</dd></div>
+        <div><dt>Where</dt><dd>14 Alder Lane</dd></div>
+        <div><dt>Technician</dt><dd>Priya Nair</dd></div>
+        <div><dt>Estimated price</dt><dd class="price">$129</dd></div>
+      </dl>
+    </section>
+
+    <div class="actions">
+      <a class="btn quiet" href="#change-time" role="button">Change Time</a>
+      <a class="btn primary" href="#add-to-calendar" role="button">Add to Calendar</a>
+      <a class="cancel" href="#cancel">Cancel This Visit</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

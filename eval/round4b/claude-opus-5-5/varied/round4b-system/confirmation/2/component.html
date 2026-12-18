@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your visit is booked · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css (day theme, plus dusk) */
+:root {
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --sand: #E4F0F2;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  color-scheme: light;
+}
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --card: #172327;
+  --sand: #131E21;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --accent-text: #9CCFD6;
+  --accent: #5FB3BF;
+  --on-ink: #0E1618;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/* Buttons: copied as is from DESIGN.md > Screens */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Screen */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+}
+
+.sent-to {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+.top-row .btn { margin-top: var(--space-1); }
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+.details {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+}
+
+.details dt,
+.details dd {
+  margin: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+
+.details dt:first-of-type,
+.details dt:first-of-type + dd { border-top: 0; }
+
+.details dt {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.details dd {
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  transition: color var(--dur-fast) var(--ease);
+}
+.text-link:hover { color: var(--accent-text); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <div class="top-row">
+      <div>
+        <h1 class="page-title">Your visit is booked</h1>
+        <p class="sent-to">We sent the details to dana@example.com</p>
+      </div>
+      <button type="button" class="btn btn--fill">Add to Calendar</button>
+    </div>
+
+    <section class="card" aria-label="Visit details">
+      <dl class="details">
+        <dt>Service</dt>
+        <dd>Annual furnace tune-up</dd>
+        <dt>When</dt>
+        <dd>Tuesday, November 17, 9:00 to 11:00 AM</dd>
+        <dt>Where</dt>
+        <dd>14 Alder Lane</dd>
+        <dt>Technician</dt>
+        <dd>Priya Nair</dd>
+        <dt>Estimated price</dt>
+        <dd>$129</dd>
+      </dl>
+      <div class="card-actions">
+        <button type="button" class="btn">Change Time</button>
+        <a href="#cancel" class="text-link">Cancel This Visit</a>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload job photos</title>
+<meta name="viewport" content="width=1280">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+  body {
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0B1416;
+  }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+  }
+  .panel { width: 736px; }
+  h1 {
+    margin: 0 0 8px;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .lead { margin: 0 0 32px; font-size: 18px; color: #55656A; }
+
+  .drop {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: #E4F0F2;
+    border: 2px dashed #9CCBD2;
+    border-radius: 16px;
+  }
+  .drop svg { flex: none; width: 24px; height: 24px; color: #1F6A75; }
+  .drop-text { flex: 1; }
+  .drop-text p { margin: 0; }
+  .drop-title { font-size: 18px; font-weight: 700; }
+  .drop-note { font-size: 14px; color: #55656A; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn-primary { background: #0B1416; color: #FFFFFF; }
+  .btn-quiet { background: transparent; color: #0B1416; border-color: #9CCBD2; }
+  .btn-quiet:hover { background: #FFFFFF; }
+  .btn-primary:hover { background: #1F6A75; }
+  .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  ul.files {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .file {
+    display: grid;
+    grid-template-columns: 24px 1fr 80px 200px;
+    align-items: center;
+    column-gap: 16px;
+    min-height: 56px;
+    padding: 8px 16px;
+  }
+  .file + .file { border-top: 1px solid #9CCBD2; }
+  .file svg { width: 24px; height: 24px; }
+  .name { font-weight: 700; }
+  .size { font-size: 14px; color: #55656A; text-align: right; }
+  .status { font-size: 14px; font-weight: 700; color: #1F6A75; display: flex; flex-direction: column; gap: 4px; }
+  .done svg { color: #1F6A75; }
+  .busy { background: #F6F8F8; }
+  .busy svg { color: #55656A; }
+  .bar { height: 4px; border-radius: 999px; background: #E4F0F2; overflow: hidden; }
+  .bar i { display: block; width: 60%; height: 100%; background: #1F6A75; border-radius: 999px; }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <div class="panel">
+    <h1>Upload job photos</h1>
+    <p class="lead">Add before and after photos for Water heater repair.</p>
+
+    <div class="drop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>
+      </svg>
+      <div class="drop-text">
+        <p class="drop-title">Drag files here or browse</p>
+        <p class="drop-note">JPG or PNG, up to 10 MB each</p>
+      </div>
+      <button class="btn btn-quiet" type="button">Choose Files</button>
+    </div>
+
+    <ul class="files" aria-label="Photos">
+      <li class="file done">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+        <span class="name">before-tank.jpg</span>
+        <span class="size">2.4 MB</span>
+        <span class="status">Uploaded</span>
+      </li>
+      <li class="file done">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+        <span class="name">after-tank.jpg</span>
+        <span class="size">3.1 MB</span>
+        <span class="status">Uploaded</span>
+      </li>
+      <li class="file busy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg>
+        <span class="name">valve-closeup.png</span>
+        <span class="size">6.8 MB</span>
+        <span class="status">
+          <span>60% uploading</span>
+          <span class="bar" role="progressbar" aria-label="valve-closeup.png upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><i></i></span>
+        </span>
+      </li>
+    </ul>
+
+    <div class="actions">
+      <button class="btn btn-quiet" type="button">Cancel</button>
+      <button class="btn btn-primary" type="button">Attach to Job</button>
+    </div>
+  </div>
+</main>
+</body>
+</html>

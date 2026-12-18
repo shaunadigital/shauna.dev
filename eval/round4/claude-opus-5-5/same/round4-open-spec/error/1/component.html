@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We couldn't load your schedule</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .error {
+    /* 6 of 12 columns: 6 x 69.33px + 5 x 32px gutters */
+    width: 576px;
+    text-align: center;
+  }
+
+  .error__code {
+    margin: 0 0 16px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 84px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .error__title {
+    margin: 0 0 24px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .error__lead {
+    margin: 0 0 48px;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .error__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 0 0 48px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 180ms var(--ease),
+      border-color 180ms var(--ease),
+      color 180ms var(--ease),
+      transform 180ms var(--ease);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .button:active { transform: translateY(1px); }
+
+  .button--primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .button--primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .button--quiet {
+    background: transparent;
+    border-color: var(--accent-line);
+    color: var(--ink);
+  }
+
+  .button--quiet:hover {
+    background: var(--sand);
+    border-color: var(--accent-line);
+  }
+
+  .error__ref {
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--sand);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
+    .button:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <section class="error" aria-labelledby="error-title">
+      <p class="error__code">500</p>
+      <h1 class="error__title" id="error-title">We couldn't load your schedule</h1>
+      <p class="error__lead">Your jobs are safe. Try again in a moment, or call your office if a crew needs details now.</p>
+      <div class="error__actions">
+        <a class="button button--primary" href="">Try Again</a>
+        <a class="button button--quiet" href="/">Go to Home</a>
+      </div>
+      <p class="error__ref">Error reference LNT-4471</p>
+    </section>
+  </main>
+</body>
+</html>

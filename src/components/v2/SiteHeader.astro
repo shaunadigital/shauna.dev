@@ -1,0 +1,123 @@
+---
+import LogoS from '../LogoS.astro';
+import Icon from './Icon.astro';
+import XRay from './XRay.astro';
+import ThemeToggle from './ThemeToggle.astro';
+interface Props { overHero?: boolean }
+const { overHero = false } = Astro.props;
+const path = Astro.url.pathname;
+const items = [
+  { label: 'Work', href: '/#work', icon: 'nav-work' },
+  { label: 'System', href: '/system/', icon: 'nav-system' },
+  { label: 'Writing', href: '/blog/', icon: 'nav-writing' },
+  { label: 'About', href: '/#about', icon: 'nav-about' },
+  { label: 'Résumé', href: '/resume/', icon: 'nav-resume' },
+] as const;
+---
+<header class:list={["sh", overHero && "sh--over"]} data-over={overHero ? "" : undefined}>
+  <div class="sh-in">
+    <a href="/" class="sh-brand lockup" aria-label="Shauna Arnold, home">
+      <LogoS class="sh-mark lockup-s" /><span class="sh-name wordmark"><span>Shauna</span> <span class="wordmark-2">Arnold</span></span>
+    </a>
+    <nav class="sh-nav" aria-label="Main navigation">
+      {items.map((i) => (
+        <a href={i.href} aria-current={path === i.href ? 'page' : undefined}><Icon name={i.icon} size={18} />{i.label}</a>
+      ))}
+      <XRay />
+      <ThemeToggle />
+      <a href="https://shauna.digital/contact/" class="btn sh-cta">Work With Me<Icon name="nav-external" size={16} /><span class="sr-only">(opens shauna.digital)</span></a>
+    </nav>
+    <button type="button" class="sh-toggle" aria-expanded="false" aria-controls="sh-menu" aria-label="Open menu">
+      <Icon name="menu" size={20} class="i-open" /><Icon name="close" size={18} class="i-close" /><span class="sh-toggle-l">Menu</span>
+    </button>
+  </div>
+  <div class="xr-bar" role="status"><span><strong>X-ray on</strong><span class="xr-long">You are seeing the tokens and components behind this page.</span></span><a href="/system/">Open the System Page →</a></div>
+  <div class="sh-menu" id="sh-menu" hidden>
+    <nav aria-label="Menu">
+      <a href="/">Home</a>
+      {items.map((i) => <a href={i.href}><Icon name={i.icon} size={22} />{i.label}</a>)}
+      <XRay variant="menu" />
+      <ThemeToggle variant="menu" />
+      <a href="https://shauna.digital/contact/" class="btn">Work With Me<Icon name="nav-external" size={16} /></a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const t = document.querySelector<HTMLButtonElement>('.sh-toggle');
+  const m = document.getElementById('sh-menu');
+  const set = (open: boolean) => {
+    if (!t || !m) return;
+    m.hidden = !open; t.setAttribute('aria-expanded', String(open));
+    t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    t.classList.toggle('is-open', open); document.body.style.overflow = open ? 'hidden' : '';
+  };
+  t?.addEventListener('click', () => set(m?.hidden ?? false));
+  m?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m && !m.hidden) { set(false); t?.focus(); } });
+  matchMedia('(min-width: 980px)').addEventListener('change', (e) => { if (e.matches && !document.querySelector('.sh--over:not(.is-solid)')) set(false); });
+
+  // Over the hero: transparent while the painting is behind it, solid once it scrolls away.
+  const h = document.querySelector<HTMLElement>('.sh[data-over]');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (h && hero) {
+    // Solid only once the marker has scrolled off the top. On short windows it starts below the
+    // fold, which is also "not intersecting", and used to make the bar solid before any scroll.
+    const io = new IntersectionObserver(([e]) => h.classList.toggle('is-solid', !e.isIntersecting && e.boundingClientRect.top < 90), { rootMargin: '-90px 0px 0px 0px', threshold: 0 });
+    const s = document.createElement('div');
+    s.style.cssText = 'position:absolute;left:0;bottom:120px;height:1px;width:1px;pointer-events:none';
+    hero.appendChild(s); io.observe(s);
+  }
+</script>
+
+<style>
+  .sh { position: sticky; top: 0; z-index: 50; background: rgba(var(--paper-rgb), 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(var(--ink-rgb), 0.08); }
+  .sh-in { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); height: 76px; display: flex; align-items: center; justify-content: space-between; }
+  /* Logo: the shared lockup spec (.lockup in v2.css). Only the size and the S colour are set here. */
+  .sh-brand { min-height: 44px; font-size: var(--text-body-l); }
+  .sh-brand :global(.sh-mark) { color: var(--accent); /* graphic */ }
+  .sh-nav { display: flex; align-items: center; gap: 24px; font-size: var(--text-small); font-weight: 500; }
+  .sh-nav > a:not(.btn) { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 2px solid transparent; transition: border-color var(--dur-base) var(--ease); }
+  .sh-nav > a:not(.btn):hover, .sh-nav > a[aria-current='page'] { border-color: var(--accent); }
+  .sh-cta { --btn-offset: 5px; min-height: 44px; padding: 0 16px 0 18px; font-size: var(--text-small); }
+  .sh-cta:hover :global(svg *), .sh-menu .btn:hover :global(svg *) { fill: var(--on-ink); stroke: var(--on-ink); }
+  .sh-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink-rgb), 0.13); border-radius: 22px; background: var(--card); }
+  .sh-toggle :global(.i-close), .sh-toggle.is-open :global(.i-open) { display: none; }
+  .sh-toggle.is-open :global(.i-close) { display: inline-flex; }
+  .sh-menu { position: fixed; inset: 76px 0 0 0; background: var(--paper); padding: 24px var(--gutter); overflow-y: auto; }
+  .sh-menu nav { display: flex; flex-direction: column; }
+  .sh-menu a:not(.btn) { display: flex; align-items: center; gap: 14px; font-family: var(--font-body); font-size: var(--text-lead); font-weight: 700; letter-spacing: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .sh-menu .btn { margin-top: 32px; align-self: flex-start; }
+  /* Over the watercolour hero (homepage) */
+  .sh--over { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; border-bottom-color: transparent;
+    transition: background var(--dur-slow) var(--ease), border-color var(--dur-slow) var(--ease), backdrop-filter var(--dur-slow) var(--ease); }
+  .sh--over.is-solid { background: rgba(var(--paper-rgb), 0.94); backdrop-filter: blur(8px); border-bottom-color: rgba(var(--ink-rgb), 0.08); }
+  /* A backdrop-filter makes the header the box a fixed child sizes against, so with it on, the open menu
+     was only as tall as the bar (every page but the top of the homepage). Drop it while the menu is open. */
+  .sh:has(.sh-toggle.is-open) { backdrop-filter: none; background: var(--paper); }
+  .sh--over:has(.sh-toggle.is-open) { background: var(--paper); }
+  /* Inside the homepage pins card (2026-10-20, as on the board and on shauna.digital): the logo,
+     Work With Me and a Menu pill sit on the felt, lined up with the card's inner edge. The full bar
+     comes back once the card scrolls away (is-solid). */
+  .sh-toggle-l { display: none; }
+  .sh--over:not(.is-solid) { top: var(--space-3); }
+  .sh--over:not(.is-solid) .sh-in { max-width: 1680px; padding-inline: calc(clamp(10px, 1.4vw, 20px) + clamp(20px, 3.9vw, 56px)); }
+  .sh--over:not(.is-solid) .sh-nav > :not(.sh-cta) { display: none; }
+  .sh--over:not(.is-solid) .sh-in { gap: 12px; }
+  .sh--over:not(.is-solid) .sh-nav { margin-left: auto; }
+  .sh--over:not(.is-solid) .sh-toggle { display: inline-flex; width: auto; gap: 8px; height: 44px; padding: 0 6px; border: 0; background: none; color: var(--ink); font-size: var(--text-small); font-weight: 600; }
+  .sh--over:not(.is-solid) .sh-toggle .sh-toggle-l { display: inline; }
+  .sh--over:has(.sh-toggle.is-open) .sh-toggle { background: var(--card); color: var(--ink); border-color: rgba(var(--ink-rgb), 0.13); }
+  /* Five links plus the toggles: between the phone menu and wide screens, drop the link icons and tighten. */
+  @media (max-width: 1279px) { .sh-nav { gap: 18px; } .sh-nav > a:not(.btn) :global(svg) { display: none; } }
+  @media (max-width: 1079px) { .sh-nav { gap: 12px; } }
+  @media (max-width: 979px) {
+    .sh:not(.sh--over) { background: var(--card); }
+    .sh--over.is-solid { background: var(--card); }
+    .sh-in { height: 64px; }
+    .sh-brand { font-size: var(--text-body); }
+    .sh-nav { display: none; }
+    .sh-toggle { display: inline-flex; }
+    .sh-menu { inset: 64px 0 0 0; }
+  }
+</style>

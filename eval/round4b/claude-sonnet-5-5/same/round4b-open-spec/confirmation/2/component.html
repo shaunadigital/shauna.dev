@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your visit is booked</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+  #component { width: 1280px; min-height: 720px; padding: 96px 64px; background: #FFFFFF; }
+  main { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: start; }
+  .intro { grid-column: 1 / span 5; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; color: #0B1416; }
+  .lead { margin-top: 24px; font-size: 22px; line-height: 1.4; color: #55656A; }
+  .panel { grid-column: 7 / span 6; background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 48px; }
+  dl { display: block; }
+  .row { padding: 16px 0; border-bottom: 1px solid #E4F0F2; }
+  .row:first-child { padding-top: 0; }
+  dt { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F6A75; }
+  dd { margin-top: 4px; font-size: 18px; line-height: 1.4; color: #0B1416; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid #0B1416; font-family: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .btn-quiet { background: transparent; color: #0B1416; }
+  .btn-quiet:hover { background: #E4F0F2; }
+  .btn-primary { background: #0B1416; color: #FFFFFF; }
+  .btn-primary:hover { background: #1F6A75; border-color: #1F6A75; }
+  .btn:focus-visible, .cancel:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  .cancel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: #1F6A75; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+  .cancel:hover { background: #E4F0F2; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main>
+    <section class="intro">
+      <h1>Your visit is booked</h1>
+      <p class="lead">We sent the details to dana@example.com</p>
+    </section>
+    <section class="panel" aria-label="Visit details">
+      <dl>
+        <div class="row"><dt>Service:</dt><dd>Annual furnace tune-up</dd></div>
+        <div class="row"><dt>When:</dt><dd>Tuesday, November 17, 9:00 to 11:00 AM</dd></div>
+        <div class="row"><dt>Where:</dt><dd>14 Alder Lane</dd></div>
+        <div class="row"><dt>Technician:</dt><dd>Priya Nair</dd></div>
+        <div class="row" style="border-bottom:0;padding-bottom:0"><dt>Estimated price:</dt><dd>$129</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-quiet" href="#change">Change Time</a>
+        <a class="btn btn-primary" href="#calendar">Add to Calendar</a>
+      </div>
+      <a class="cancel" href="#cancel">Cancel This Visit</a>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did we do? · Lantern</title>
+<style>
+/* Tokens used by this screen, copied from tokens.css (day theme, plus dusk overrides) */
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --card: #172327;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --accent-text: #9CCFD6;
+  --accent: #5FB3BF;
+  --on-ink: #0E1618;
+}
+
+/* Buttons: copied as-is from DESIGN.md > Screens */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Page */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); }
+
+#component {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-7);
+}
+
+/* Top row: title left, the one primary action right */
+.top-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.top-row h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+}
+.subtitle {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  /* room for the offset shape above-right of the primary button */
+  padding: var(--btn-offset) var(--btn-offset) 0 0;
+}
+
+/* Sections stack 32px apart */
+.sections { margin-top: var(--space-6); }
+
+/* Card */
+.card {
+  max-width: 720px;
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+/* Form fields */
+.field { margin: 0; padding: 0; border: 0; min-width: 0; }
+.field + .field { margin-top: var(--space-5); }
+
+.label,
+.field > legend {
+  display: block;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+  min-height: 44px;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.control::placeholder { color: var(--muted); }
+.control:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+/* Select: native control, site chevron drawn in currentColor */
+.select-wrap { position: relative; }
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  padding-right: var(--space-7);
+  cursor: pointer;
+}
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+textarea.control {
+  height: 112px;
+  min-height: 112px;
+  padding: var(--space-3);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Radios: a row of 44px targets */
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  cursor: pointer;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+.radio input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.radio input:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.radio input:checked + span { font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .control { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <div class="top-row">
+      <div>
+        <h1>How did we do?</h1>
+        <p class="subtitle">Your visit with Luis Ortega on November 6</p>
+      </div>
+      <div class="actions">
+        <button type="submit" form="feedback" name="action" value="skip" class="btn btn--text" formnovalidate>Skip</button>
+        <button type="submit" form="feedback" name="action" value="send" class="btn btn--fill">Send Feedback</button>
+      </div>
+    </div>
+
+    <div class="sections">
+      <form id="feedback" class="card" method="post" action="#">
+        <fieldset class="field">
+          <legend>Rate your visit</legend>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="rating" value="great" checked><span>Great</span></label>
+            <label class="radio"><input type="radio" name="rating" value="good"><span>Good</span></label>
+            <label class="radio"><input type="radio" name="rating" value="okay"><span>Okay</span></label>
+            <label class="radio"><input type="radio" name="rating" value="poor"><span>Poor</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="mattered">What mattered most?</label>
+          <div class="select-wrap">
+            <select id="mattered" name="mattered" class="control">
+              <option value="price">Price</option>
+              <option value="speed">Speed</option>
+              <option value="quality" selected>Quality of work</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="notes">Anything else to share?</label>
+          <textarea id="notes" name="notes" class="control"></textarea>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

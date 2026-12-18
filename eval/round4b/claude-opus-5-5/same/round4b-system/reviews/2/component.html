@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews · Lantern</title>
+<style>
+/* tokens.css, inlined so this file is self-contained */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --chrome-dot: #D3D9DB;
+  --chrome-dot-rgb: 211, 217, 219;
+  --term-text: #E6EEF0;
+  --term-text-rgb: 230, 238, 240;
+  --term-dim: #8FA3A8;
+  --term-dim-rgb: 143, 163, 168;
+  --term-ok: #7FD3DC;
+  --term-ok-rgb: 127, 211, 220;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --live: #E26D7E;
+  --live-rgb: 226, 109, 126;
+  --felt-deep: #D0E5E8;
+  --felt-deep-rgb: 208, 229, 232;
+  --pin-shadow: #0E3940;
+  --pin-shadow-rgb: 14, 57, 64;
+  --mark-on-deep: #5FB3BF;
+  --mark-on-deep-rgb: 95, 179, 191;
+  --rescue: #7A2FB0;
+  --rescue-rgb: 122, 47, 176;
+  --rescue-text: #6E2A9E;
+  --rescue-text-rgb: 110, 42, 158;
+  --rescue-tint: #F1E8FA;
+  --rescue-tint-rgb: 241, 232, 250;
+  --rescue-ink: #1E1530;
+  --rescue-ink-rgb: 30, 21, 48;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --font-hero: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-pins: 'Unbounded', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --phone-bezel: 2.4cqw;
+  --phone-radius: 11cqw;
+  --phone-screen-radius: 8.6cqw;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-loose: 0.02em;
+  --tracking-wordmark: 0.05em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.08em;
+  --tracking-caps: 0.1em;
+  --tracking-caps-wide: 0.12em;
+  --tracking-label: 0.14em;
+  --wordmark-weight: 800;
+  --wordmark-stretch: 112%;
+  --wordmark-wdth: 112;
+  --wordmark-weight-2: 400;
+  --wordmark-mark: 1.32em;
+  --wordmark-gap: 0.4em;
+  --wordmark-dot-pull: -0.035em;
+  --wordmark-min: 14px;
+  --wordmark-clear: 0.5em;
+  --text-pins: clamp(1.875rem, 5.7vw, 5.25rem);
+  --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-statement: clamp(1.25rem, 2.22vw, 2rem);
+  --text-step: clamp(1.375rem, 1.9vw, 1.75rem);
+  --text-title: 1.75rem;
+  --text-lead: 1.375rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --chrome-dot: #3B4B50;
+  --chrome-dot-rgb: 59, 75, 80;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+  --live: #EE8D9A;
+  --live-rgb: 238, 141, 154;
+  --felt-deep: #0F1C1F;
+  --felt-deep-rgb: 15, 28, 31;
+  --pin-shadow: #000000;
+  --pin-shadow-rgb: 0, 0, 0;
+  --rescue: #B98AE0;
+  --rescue-rgb: 185, 138, 224;
+  --rescue-text: #CDB0EC;
+  --rescue-text-rgb: 205, 176, 236;
+  --rescue-tint: #2A1C38;
+  --rescue-tint-rgb: 42, 28, 56;
+}
+
+/* Buttons: copied as is from DESIGN.md (Screens) */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Page */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+#component {
+  width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Top row */
+.top-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+}
+.subtitle {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* Form fields */
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.field { display: flex; flex-direction: column; }
+.control {
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  width: 100%;
+}
+.control::placeholder { color: var(--muted); }
+.control:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 0; border-color: var(--accent-text); }
+
+.select-wrap { position: relative; width: 240px; }
+.select-wrap .control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: var(--space-7);
+  cursor: pointer;
+}
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+textarea.control {
+  height: 112px;
+  min-height: 112px;
+  padding: var(--space-3);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Reviews list card */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+.review-list { list-style: none; margin: 0; padding: 0; }
+.review {
+  padding: var(--space-5) 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.review:first-child { padding-top: 0; border-top: 0; }
+.review:last-child { padding-bottom: 0; }
+
+.review-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--accent);
+}
+.stars svg { width: 16px; height: 16px; display: block; }
+.stars .off { color: rgba(var(--ink-rgb), 0.18); }
+.rating-text {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.review-body {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-body);
+  color: var(--ink);
+  max-width: 68ch;
+}
+
+/* Reply form, under Ana's review */
+.reply-form {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.reply-actions { display: flex; justify-content: flex-start; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+
+    <header class="top-row">
+      <div>
+        <h1 class="page-title">Reviews</h1>
+        <p class="subtitle">4.7 average from 218 reviews</p>
+      </div>
+      <div class="field">
+        <label class="label" for="sort">Sort by</label>
+        <div class="select-wrap">
+          <select class="control" id="sort" name="sort">
+            <option selected>Newest</option>
+            <option>Lowest rated</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Customer reviews">
+      <ul class="review-list">
+
+        <li class="review">
+          <article aria-labelledby="r1-name">
+            <div class="review-head">
+              <div>
+                <h2 class="t-item" id="r1-name" data-user-content>Marcus Bell</h2>
+                <div class="rating">
+                  <span class="stars" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                  </span>
+                  <span class="rating-text">5 stars</span>
+                </div>
+              </div>
+              <button class="btn btn--text" type="button" aria-label="Reply to Marcus Bell">Reply</button>
+            </div>
+            <p class="review-body" data-user-content>Luis fixed our leak in under an hour.</p>
+          </article>
+        </li>
+
+        <li class="review">
+          <article aria-labelledby="r2-name">
+            <div class="review-head">
+              <div>
+                <h2 class="t-item" id="r2-name" data-user-content>Ana Cole</h2>
+                <div class="rating">
+                  <span class="stars" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg class="off" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg class="off" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                  </span>
+                  <span class="rating-text">3 stars</span>
+                </div>
+              </div>
+              <button class="btn btn--text" type="button" aria-label="Reply to Ana Cole" aria-controls="reply-ana" aria-expanded="true">Reply</button>
+            </div>
+            <p class="review-body" data-user-content>Good work but the crew arrived late.</p>
+
+            <form class="reply-form" id="reply-ana" action="#" method="post">
+              <div class="field">
+                <label class="label" for="reply-ana-text">Your reply to Ana Cole</label>
+                <textarea class="control" id="reply-ana-text" name="reply"></textarea>
+              </div>
+              <div class="reply-actions">
+                <button class="btn btn--fill" type="submit">Post Reply</button>
+              </div>
+            </form>
+          </article>
+        </li>
+
+        <li class="review">
+          <article aria-labelledby="r3-name">
+            <div class="review-head">
+              <div>
+                <h2 class="t-item" id="r3-name" data-user-content>Theo Park</h2>
+                <div class="rating">
+                  <span class="stars" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>
+                  </span>
+                  <span class="rating-text">5 stars</span>
+                </div>
+              </div>
+              <button class="btn btn--text" type="button" aria-label="Reply to Theo Park">Reply</button>
+            </div>
+            <p class="review-body" data-user-content>Clear pricing and a tidy job.</p>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

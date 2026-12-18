@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #F6F8F8;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #component {
+    width: 1280px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #F6F8F8;
+  }
+
+  /* Header */
+  .page-header {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: end;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #E4F0F2;
+  }
+  .page-header__text { grid-column: 1 / span 8; }
+  .page-header__tools {
+    grid-column: 9 / span 4;
+    display: flex;
+    justify-content: flex-end;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .summary {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    color: #55656A;
+  }
+  .summary .stars { color: #1F6A75; }
+
+  /* Sort select */
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field--inline { flex-direction: row; align-items: center; gap: 12px; }
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+  }
+  .select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 44px;
+    min-width: 192px;
+    padding: 0 48px 0 16px;
+    font: inherit;
+    font-size: 16px;
+    color: #0B1416;
+    background-color: #FFFFFF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230B1416' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 24px 24px;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .select:hover { background-color: #E4F0F2; }
+
+  /* Review list */
+  .reviews {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    row-gap: 16px;
+  }
+  .reviews > li { grid-column: 1 / span 9; }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E4F0F2;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .card--active { border-color: #9CCBD2; }
+
+  .review {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 24px;
+    align-items: start;
+  }
+  .review__meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .review__name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #55656A;
+  }
+  .stars { display: inline-flex; gap: 4px; color: #1F6A75; }
+  .stars svg { width: 16px; height: 16px; display: block; }
+  .stars .off { color: #9CCBD2; }
+  .review__body {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #0B1416;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn--quiet {
+    background: transparent;
+    color: #0B1416;
+    padding: 0 16px;
+  }
+  .btn--quiet:hover { background: #E4F0F2; }
+  .btn--quiet[aria-expanded="true"] { background: #E4F0F2; }
+  .btn--primary {
+    background: #0B1416;
+    color: #FFFFFF;
+  }
+  .btn--primary:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .select:focus-visible,
+  .btn:focus-visible,
+  .textarea:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  /* Reply composer */
+  .composer {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #E4F0F2;
+  }
+  .textarea {
+    display: block;
+    width: 100%;
+    min-height: 128px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    resize: vertical;
+  }
+  .composer__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<!-- Shared star icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5z"/>
+  </symbol>
+  <symbol id="reply" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 6 6v5"/>
+  </symbol>
+</svg>
+
+<main id="component">
+  <header class="page-header">
+    <div class="page-header__text">
+      <h1>Reviews</h1>
+      <p class="summary">
+        <span class="stars" aria-hidden="true">
+          <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+        </span>
+        <span>4.7 average from 218 reviews</span>
+      </p>
+    </div>
+    <div class="page-header__tools">
+      <div class="field field--inline">
+        <label class="label" for="sort">Sort by</label>
+        <select class="select" id="sort" name="sort">
+          <option selected>Newest</option>
+          <option>Lowest rated</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <ul class="reviews" aria-label="Customer reviews">
+    <li>
+      <article class="card review" aria-labelledby="r1-name">
+        <div>
+          <div class="review__meta">
+            <h2 class="review__name" id="r1-name">Marcus Bell</h2>
+            <span class="rating">
+              <span class="stars" aria-hidden="true">
+                <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+              </span>
+              5 stars
+            </span>
+          </div>
+          <p class="review__body">Luis fixed our leak in under an hour.</p>
+        </div>
+        <button class="btn btn--quiet" type="button" aria-label="Reply to Marcus Bell">
+          <svg aria-hidden="true"><use href="#reply"/></svg>Reply
+        </button>
+      </article>
+    </li>
+
+    <li>
+      <article class="card card--active review" aria-labelledby="r2-name">
+        <div>
+          <div class="review__meta">
+            <h2 class="review__name" id="r2-name">Ana Cole</h2>
+            <span class="rating">
+              <span class="stars" aria-hidden="true">
+                <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg class="off"><use href="#star"/></svg><svg class="off"><use href="#star"/></svg>
+              </span>
+              3 stars
+            </span>
+          </div>
+          <p class="review__body">Good work but the crew arrived late.</p>
+        </div>
+        <button class="btn btn--quiet" type="button" aria-label="Reply to Ana Cole" aria-expanded="true" aria-controls="composer">
+          <svg aria-hidden="true"><use href="#reply"/></svg>Reply
+        </button>
+
+        <form class="composer" id="composer" action="#" method="post">
+          <div class="field">
+            <label class="label" for="reply-ana">Your reply to Ana Cole</label>
+            <textarea class="textarea" id="reply-ana" name="reply"></textarea>
+          </div>
+          <div class="composer__actions">
+            <button class="btn btn--primary" type="submit">Post Reply</button>
+          </div>
+        </form>
+      </article>
+    </li>
+
+    <li>
+      <article class="card review" aria-labelledby="r3-name">
+        <div>
+          <div class="review__meta">
+            <h2 class="review__name" id="r3-name">Theo Park</h2>
+            <span class="rating">
+              <span class="stars" aria-hidden="true">
+                <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+              </span>
+              5 stars
+            </span>
+          </div>
+          <p class="review__body">Clear pricing and a tidy job.</p>
+        </div>
+        <button class="btn btn--quiet" type="button" aria-label="Reply to Theo Park">
+          <svg aria-hidden="true"><use href="#reply"/></svg>Reply
+        </button>
+      </article>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

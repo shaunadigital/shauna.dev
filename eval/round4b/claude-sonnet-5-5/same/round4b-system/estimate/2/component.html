@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Estimate 1042</title>
+<meta name="viewport" content="width=1280">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  --btn-offset: 7px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+/* Buttons (from DESIGN.md) */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Layout */
+#component { width: 1280px; background: var(--paper); min-height: 100vh; }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-6); }
+.page > * + * { margin-top: var(--space-6); }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-6); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; }
+.subtitle { margin: var(--space-2) 0 0; font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+.actions { display: flex; align-items: center; gap: var(--space-5); padding-right: 7px; }
+
+.card { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); padding: var(--space-5); }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+th {
+  height: 52px; text-align: left; font-family: var(--font-label); font-weight: 700; font-size: var(--text-label);
+  letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+td { height: 52px; border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); color: var(--ink); }
+tbody tr:last-child td { border-bottom: 0; }
+th:nth-child(2), td:nth-child(2) { width: 160px; }
+th:nth-child(3), td:nth-child(3) { width: 160px; text-align: right; }
+
+.lower { display: grid; grid-template-columns: 1fr 360px; gap: var(--space-6); align-items: start; }
+
+/* Field */
+.field label {
+  display: block; margin-bottom: var(--space-2); font-family: var(--font-label); font-weight: 700;
+  font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted);
+}
+.field textarea {
+  display: block; width: 100%; height: 112px; padding: var(--space-3); resize: none;
+  font: inherit; font-size: var(--text-body); color: var(--ink); background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm);
+}
+.field textarea::placeholder { color: var(--muted); opacity: 1; }
+.field textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 0; }
+
+/* Totals */
+.totals { margin: 0; padding: 0; list-style: none; font-size: var(--text-body); }
+.totals li { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+.totals li + li { border-top: 1px solid rgba(var(--ink-rgb), 0.1); }
+.totals .total { font-weight: 700; font-size: var(--text-body-l); }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <div class="top">
+      <div>
+        <h1>Estimate 1042</h1>
+        <p class="subtitle">Water heater replacement for Dana Reyes</p>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button">Save Draft</button>
+        <button class="btn btn--fill" type="button">Send Estimate</button>
+      </div>
+    </div>
+
+    <section class="card" aria-label="Line items">
+      <table>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50-gallon water heater</td><td>1</td><td>$1,180</td></tr>
+          <tr><td>Labor</td><td>4 hours</td><td>$480</td></tr>
+          <tr><td>Haul away old unit</td><td>1</td><td>$75</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="lower">
+      <section class="card field">
+        <label for="note">Add a note for the customer</label>
+        <textarea id="note" placeholder="Optional"></textarea>
+      </section>
+
+      <section class="card" aria-label="Totals">
+        <ul class="totals">
+          <li><span>Subtotal</span><span>$1,735</span></li>
+          <li><span>Tax</span><span>$82</span></li>
+          <li class="total"><span>Total</span><span>$1,817</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

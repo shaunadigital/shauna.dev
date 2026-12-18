@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety checklist</title>
+<style>
+  /* Tokens copied from tokens.css (day theme, the roles this screen uses) */
+  :root {
+    --paper: #FFFFFF;
+    --card: #FFFFFF;
+    --ink: #0B1416;
+    --ink-rgb: 11, 20, 22;
+    --muted: #55656A;
+    --accent-text: #1F6A75;
+    --accent: #1F6A75;
+    --white: #FFFFFF;
+    --on-ink: #FFFFFF;
+    --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+    --font-label: 'LINE Seed JP', system-ui, sans-serif;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --radius-sm: 8px;
+    --radius-card: 16px;
+    --tracking-label: 0.14em;
+    --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+    --text-body: 1rem;
+    --text-small: 0.875rem;
+    --text-label: 0.75rem;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-fast: 120ms;
+    --dur-base: 180ms;
+    --dur-slow: 320ms;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  /* Buttons: copied as-is from DESIGN.md > Screens */
+  :root { --btn-offset: 7px; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+    border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+    font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+    box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+    transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+  }
+  .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+  .btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+  .btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+  .btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+  .btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+  /* Visible keyboard focus for every button kind */
+  .btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+  /* Page layout: paper, one column, max 1120px, 48px top, 32px sides */
+  #component {
+    width: 1280px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+  }
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--space-7) var(--space-6);
+  }
+  .page-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  /* Top row: title left, actions right */
+  .page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+  .page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-heading);
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .subtitle {
+    margin: var(--space-2) 0 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    flex-shrink: 0;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(var(--ink-rgb), 0.14);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+  }
+
+  /* Checklist */
+  .checklist {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .checklist-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .checklist-items li + li {
+    border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+  }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 52px;
+    cursor: pointer;
+    font-size: var(--text-body);
+    color: var(--ink);
+  }
+  .check input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check input:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+  .progress {
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+    font-size: var(--text-small);
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Form field: label 8px above, text area 112px */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .field-label {
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field textarea {
+    display: block;
+    width: 100%;
+    height: 112px;
+    padding: var(--space-3);
+    font: inherit;
+    font-size: var(--text-body);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid rgba(var(--ink-rgb), 0.14);
+    border-radius: var(--radius-sm);
+    resize: vertical;
+  }
+  .field textarea::placeholder { color: var(--muted); }
+  .field textarea:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <form class="page-form" action="#" method="post" aria-labelledby="page-title">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="page-title">Safety checklist</h1>
+          <p class="subtitle" id="job">Attic furnace service at 14 Alder Lane</p>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn--text" name="action" value="save">Save for Later</button>
+          <button type="submit" class="btn btn--fill" name="action" value="complete">Complete Checklist</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <fieldset class="checklist" aria-labelledby="page-title" aria-describedby="job progress">
+          <ul class="checklist-items">
+            <li>
+              <label class="check">
+                <input type="checkbox" name="checks" value="power" checked>
+                <span>Power shut off at the panel</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" name="checks" value="gas" checked>
+                <span>Gas valve closed</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" name="checks" value="ladder">
+                <span>Ladder secured</span>
+              </label>
+            </li>
+            <li>
+              <label class="check">
+                <input type="checkbox" name="checks" value="co-reading">
+                <span>Carbon monoxide reading taken</span>
+              </label>
+            </li>
+          </ul>
+          <p class="progress" id="progress">2 of 4 complete</p>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <div class="field">
+          <label class="field-label" for="notes">Notes for the next visit</label>
+          <textarea id="notes" name="notes"></textarea>
+        </div>
+      </section>
+    </form>
+  </main>
+</div>
+</body>
+</html>

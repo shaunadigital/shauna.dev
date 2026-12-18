@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern plans</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 760px;
+  }
+  #component .lead {
+    margin-top: 16px;
+    font-size: 22px;
+    line-height: 1.4;
+    color: #55656A;
+  }
+  #component .plans {
+    list-style: none;
+    padding: 0;
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  #component .plan {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  #component .plan h2 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  #component .price {
+    margin-top: 16px;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .price span {
+    font-family: "LINE Seed JP", system-ui, sans-serif;
+    font-size: 16px;
+    letter-spacing: 0;
+    color: #55656A;
+  }
+  #component .features {
+    list-style: none;
+    padding: 24px 0 0;
+    margin: 24px 0 32px;
+    border-top: 1px solid #9CCBD2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  #component .features li {
+    padding-left: 28px;
+    position: relative;
+  }
+  #component .features li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    width: 12px;
+    height: 6px;
+    border-left: 2px solid #1F6A75;
+    border-bottom: 2px solid #1F6A75;
+    transform: rotate(-45deg);
+  }
+  #component .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn:hover { background: #1F6A75; }
+  #component .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  #component .note {
+    margin-top: 32px;
+    font-size: 14px;
+    color: #55656A;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #component .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <h1>Plans for every crew size</h1>
+  <p class="lead">Every plan includes scheduling and customer reminders.</p>
+
+  <ul class="plans">
+    <li class="plan">
+      <h2>Solo</h2>
+      <p class="price">$29 <span>per month</span></p>
+      <ul class="features">
+        <li>1 technician</li>
+        <li>50 jobs a month</li>
+        <li>Text reminders</li>
+      </ul>
+      <button class="btn" type="button">Choose Solo</button>
+    </li>
+    <li class="plan">
+      <h2>Crew</h2>
+      <p class="price">$79 <span>per month</span></p>
+      <ul class="features">
+        <li>Up to 8 technicians</li>
+        <li>Unlimited jobs</li>
+        <li>Route planning</li>
+      </ul>
+      <button class="btn" type="button">Choose Crew</button>
+    </li>
+    <li class="plan">
+      <h2>Company</h2>
+      <p class="price">$199 <span>per month</span></p>
+      <ul class="features">
+        <li>Unlimited technicians</li>
+        <li>Unlimited jobs</li>
+        <li>Monthly reports</li>
+      </ul>
+      <button class="btn" type="button">Choose Company</button>
+    </li>
+  </ul>
+
+  <p class="note">Cancel anytime.</p>
+</div>
+</body>
+</html>

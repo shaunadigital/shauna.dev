@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Safety checklist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+  }
+  #component .main { grid-column: 1 / span 8; }
+  #component h1 {
+    margin: 0 0 8px;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .job { margin: 0 0 32px; font-size: 22px; color: #55656A; }
+  #component .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  #component fieldset { border: 0; margin: 0; padding: 0; }
+  #component legend {
+    padding: 0;
+    margin-bottom: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+  }
+  #component .item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding: 0 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #F6F8F8;
+    cursor: pointer;
+  }
+  #component .item:hover { background: #E4F0F2; }
+  #component .item input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: #1F6A75;
+    flex: none;
+  }
+  #component .item span { font-size: 18px; }
+  #component .progress { margin: 16px 0 32px; font-size: 14px; color: #55656A; }
+  #component label.field { display: block; margin-bottom: 8px; font-weight: 700; }
+  #component textarea {
+    display: block;
+    width: 100%;
+    min-height: 128px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 16px;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    resize: vertical;
+  }
+  #component .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  #component button {
+    min-height: 44px;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid #0B1416;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .primary { background: #0B1416; color: #FFFFFF; }
+  #component .primary:hover { background: #1F6A75; border-color: #1F6A75; }
+  #component .quiet { background: transparent; color: #0B1416; }
+  #component .quiet:hover { background: #E4F0F2; }
+  #component :focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    #component button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="grid">
+    <main class="main">
+      <h1>Safety checklist</h1>
+      <p class="job">Attic furnace service at 14 Alder Lane</p>
+      <form class="card">
+        <fieldset>
+          <legend>Checks</legend>
+          <label class="item"><input type="checkbox" checked><span>Power shut off at the panel</span></label>
+          <label class="item"><input type="checkbox" checked><span>Gas valve closed</span></label>
+          <label class="item"><input type="checkbox"><span>Ladder secured</span></label>
+          <label class="item"><input type="checkbox"><span>Carbon monoxide reading taken</span></label>
+        </fieldset>
+        <p class="progress">2 of 4 complete</p>
+        <label class="field" for="notes">Notes for the next visit</label>
+        <textarea id="notes" name="notes"></textarea>
+        <div class="actions">
+          <button type="button" class="quiet">Save for Later</button>
+          <button type="button" class="primary">Complete Checklist</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>
+</body>
+</html>

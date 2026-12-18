@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign off on this job · Lantern</title>
+<style>
+/* Tokens (from tokens.css, day theme) */
+:root {
+  --paper: #FFFFFF; --sand: #E4F0F2; --card: #FFFFFF;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A; --accent-text: #1F6A75; --accent: #1F6A75;
+  --white: #FFFFFF; --on-ink: #FFFFFF; --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-snug: -0.01em; --tracking-label: 0.14em; --tracking-tight: -0.02em;
+  --text-hero: 3rem; --text-heading: 2.875rem; --text-body: 1rem; --text-small: 0.875rem; --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms; --dur-slow: 320ms;
+  --line: rgba(var(--ink-rgb), 0.14);
+  --line-soft: rgba(var(--ink-rgb), 0.1);
+}
+
+/* Buttons (as specified in DESIGN.md) */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Page */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+#component { width: 1280px; min-height: 100vh; background: var(--paper); padding: var(--space-7) 0 var(--space-9); }
+.page { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); }
+
+.label { font-weight: 700; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; letter-spacing: var(--tracking-tight); }
+.subtitle { margin: var(--space-3) 0 0; font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+
+.stack { display: flex; flex-direction: column; gap: var(--space-6); margin-top: var(--space-8); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-5); }
+
+/* Summary list */
+.summary { margin: 0; padding: 0; }
+.summary .row { display: grid; grid-template-columns: 240px 1fr; align-items: center; min-height: 52px; padding: var(--space-3) 0; border-top: 1px solid var(--line-soft); }
+.summary .row:first-child { border-top: 0; }
+.summary dt { margin: 0; }
+.summary dd { margin: 0; font-size: var(--text-body); }
+.summary .due { padding: var(--space-5) 0 var(--space-2); }
+.summary .due dd { font-family: var(--font-display); font-size: var(--text-hero); line-height: 1.1; letter-spacing: var(--tracking-tight); }
+
+/* Form */
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field + .field, .field + .agree { margin-top: var(--space-5); }
+.field-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+input[type="text"] {
+  font: inherit; font-size: var(--text-body); color: var(--ink); width: 100%; max-width: 480px; height: 44px;
+  padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper);
+}
+input[type="text"]::placeholder { color: var(--muted); }
+input[type="text"]:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 0; }
+
+.sig { position: relative; height: 160px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); }
+.sig::after { content: ""; position: absolute; left: var(--space-5); right: var(--space-5); bottom: var(--space-6); border-bottom: 1px solid var(--line); }
+
+.agree { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; font-size: var(--text-body); cursor: pointer; }
+.agree input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); flex: none; }
+.agree input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+.actions { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-6); padding-top: var(--space-2); padding-right: var(--btn-offset); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <header>
+      <h1>Sign off on this job</h1>
+      <p class="subtitle">Deck stair rebuild at 88 Pine Street</p>
+    </header>
+
+    <div class="stack">
+      <section class="card" aria-label="Job summary">
+        <dl class="summary">
+          <div class="row">
+            <dt class="label">Work finished</dt>
+            <dd>replaced 6 treads and the handrail</dd>
+          </div>
+          <div class="row">
+            <dt class="label">Time on site</dt>
+            <dd>5 hours</dd>
+          </div>
+          <div class="row due">
+            <dt class="label">Amount due</dt>
+            <dd>$1,240</dd>
+          </div>
+        </dl>
+      </section>
+
+      <form class="card" id="signoff" aria-label="Sign off">
+        <div class="field">
+          <label class="label" for="full-name">Your full name</label>
+          <input type="text" id="full-name" name="full-name" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="label" id="sig-label">Sign here</span>
+            <button type="button" class="btn btn--text">Clear Signature</button>
+          </div>
+          <div class="sig" role="img" aria-labelledby="sig-label"></div>
+        </div>
+
+        <label class="agree">
+          <input type="checkbox" name="agree">
+          <span>I agree the work is complete</span>
+        </label>
+      </form>
+
+      <div class="actions">
+        <button type="button" class="btn">Report a Problem</button>
+        <button type="submit" form="signoff" class="btn btn--fill">Approve Job</button>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

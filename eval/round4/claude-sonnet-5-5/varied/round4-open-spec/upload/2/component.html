@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload job photos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+  #component { width: 1280px; min-height: 800px; padding: 64px; background: #FFFFFF; }
+  .wrap { width: 768px; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .lead { font-size: 22px; line-height: 1.5; color: #55656A; margin-bottom: 32px; }
+  .card { background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 32px; }
+  .drop { background: #E4F0F2; border: 2px dashed #1F6A75; border-radius: 12px; padding: 48px 32px; text-align: center; }
+  .drop p { font-size: 18px; margin-bottom: 16px; }
+  .note { font-size: 14px; color: #55656A; margin-top: 12px; }
+  .drop .note { margin-top: 16px; }
+  button { font-family: inherit; font-size: 16px; min-height: 44px; padding: 8px 24px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .primary { background: #0B1416; color: #FFFFFF; }
+  .primary:hover { background: #1F6A75; }
+  .quiet { background: transparent; color: #0B1416; }
+  .quiet:hover { background: #E4F0F2; }
+  button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  ul { list-style: none; margin-top: 32px; border-top: 1px solid #9CCBD2; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid #9CCBD2; }
+  .name { font-size: 16px; font-weight: 700; }
+  .size { font-size: 14px; color: #55656A; }
+  .meta { display: flex; align-items: center; gap: 16px; }
+  .status { font-size: 14px; color: #1F6A75; font-weight: 700; }
+  .status.busy { color: #0B1416; }
+  .bar { width: 120px; height: 8px; border-radius: 4px; background: #E4F0F2; overflow: hidden; }
+  .bar span { display: block; width: 60%; height: 100%; background: #1F6A75; }
+  .actions { display: flex; justify-content: flex-end; gap: 16px; margin-top: 32px; }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="wrap">
+    <h1>Upload job photos</h1>
+    <p class="lead">Add before and after photos for Water heater repair.</p>
+
+    <section class="card" aria-label="Upload job photos">
+      <div class="drop">
+        <p>Drag files here or browse</p>
+        <button type="button" class="primary">Choose Files</button>
+        <p class="note">JPG or PNG, up to 10 MB each</p>
+      </div>
+
+      <ul aria-label="Files">
+        <li>
+          <div><span class="name">before-tank.jpg</span> <span class="size">2.4 MB</span></div>
+          <span class="status">Uploaded</span>
+        </li>
+        <li>
+          <div><span class="name">after-tank.jpg</span> <span class="size">3.1 MB</span></div>
+          <span class="status">Uploaded</span>
+        </li>
+        <li>
+          <div><span class="name">valve-closeup.png</span> <span class="size">6.8 MB</span></div>
+          <div class="meta">
+            <div class="bar" role="progressbar" aria-label="valve-closeup.png upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span></span></div>
+            <span class="status busy">60% uploading</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="actions">
+        <button type="button" class="quiet">Cancel</button>
+        <button type="button" class="primary">Attach to Job</button>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

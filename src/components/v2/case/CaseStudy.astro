@@ -1,0 +1,122 @@
+---
+/**
+ * The case study template (2026-10-18). One frame for every case study, with blocks picked per study.
+ * Design: canvas "shauna.dev + shauna.digital homepages", page "Waikīkī homepage", boards
+ * Case-study-template (+ -phone). The frame is the Waikiki-project board; the blocks are the
+ * Case-blocks board (ten blocks, four always). Always: Intro, Hero (the `hero` slot), Results, Next.
+ * Pick: put any of the blocks in ./ (NumberedList, CodeRuns, Annotated, Decisions, A11yStrip) inside
+ * <CaseSection> in the default slot, in the order the story needs.
+ * Rules: only sourced numbers in Results; no em dashes; Title Case buttons. Facts always use the same four
+ * labels: Role, When, Where, Status. Results: one stat that the system worked, one that shows real use or an
+ * outcome. Client names are fine where the client agreed (rescue and outreach named, Shauna 2026-10-21).
+ */
+import LayoutV2 from '../../../layouts/LayoutV2.astro';
+import Icon from '../Icon.astro';
+
+interface Fact { k: string; v: string }
+interface Result { v: string; label: string }
+interface Props {
+  title: string;          // page <title> and h1
+  description: string;
+  n: string;              // "01"
+  line: string;           // the one-line summary under the title
+  facts: Fact[];          // always four, in this order: Role, When, Where, Status
+  tags: string[];
+  results: Result[];      // up to three
+  system?: string;        // one line of system numbers under the results
+  next: { n: string; name: string; href: string };
+  image?: string;         // social preview, 1200 x 630, in public/images/og/
+}
+const { title, description, n, line, facts, tags, results, system, next, image } = Astro.props;
+---
+<LayoutV2 title={`${title} · Case study · Shauna Arnold`} description={description} image={image}>
+  <article class="cs">
+    <header class="wrap cs-intro">
+      <a class="cs-back" href="/#work">← All work</a>
+      <div class="cs-head">
+        <div class="cs-title">
+          <h1 data-xray="hero">{title}</h1>
+          <p class="cs-line">{line}</p>
+        </div>
+        <dl class="cs-facts">{facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
+      </div>
+      <ul class="cs-tags">{tags.map((t) => <li>{t}</li>)}</ul>
+    </header>
+
+    <div class="wrap">
+      <div class="cs-hero">
+        <slot name="hero" />
+        <span class="cs-stamp" aria-hidden="true">{n}</span>
+      </div>
+    </div>
+
+    {results.length > 0 && (
+    <section class="wrap cs-results" aria-label="Results">
+      <div class="cs-figs">{results.map((r) => <div class="cs-fig"><span class="cs-fig-v">{r.v}</span><span class="cs-fig-l">{r.label}</span></div>)}</div>
+      {system && <p class="cs-system">{system}</p>}
+    </section>
+    )}
+
+    <slot />
+
+    <nav class="wrap cs-next" aria-label="Next case study">
+      <a class="cs-next-link" href={next.href}>
+        <span class="cs-next-lbl">Next case study · {next.n}</span>
+        <span class="cs-next-name">{next.name}</span>
+      </a>
+      <a class="cs-next-go" href={next.href} aria-label={`Read the next case study: ${next.name}`} tabindex="-1"><span aria-hidden="true">→</span></a>
+    </nav>
+    <p class="wrap cs-after"><a class="text-link" href="/#work">All Case Studies</a><span aria-hidden="true">·</span><a class="btn btn--text" href="/shauna-arnold-resume.pdf"><Icon name="nav-resume" size={16} />Résumé (PDF)</a></p>
+  </article>
+</LayoutV2>
+
+<style>
+  .cs :global(.csx h2[id]) { scroll-margin-top: 150px; }
+  .cs-intro { padding-block: var(--space-8) var(--space-7); display: flex; flex-direction: column; gap: 28px; }
+  .cs-back { align-self: flex-start; font-size: var(--text-small); color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
+  .cs-back:hover { color: var(--accent-text); }
+  .cs-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
+  .cs-title { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 22px; }
+  .cs-title h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-xl); line-height: 1.06; text-wrap: balance; }
+  .cs-line { max-width: 720px; font-size: var(--text-lead); line-height: 1.5; color: var(--muted); }
+  .cs-facts { grid-column: 9 / span 4; display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--space-5); }
+  .cs-facts div { padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .cs-facts dt { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .cs-facts dd { font-size: var(--text-body); line-height: 1.4; }
+  .cs-tags { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .cs-tags li { padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid rgba(var(--ink-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+
+  .cs-hero { position: relative; min-height: 620px; border-radius: 24px; overflow: hidden; background: var(--sand); }
+  .cs-stamp { position: absolute; right: 28px; top: 28px; width: 70px; height: 82px; background: var(--accent); border: 4px solid var(--white); outline: 1px solid rgba(var(--shadow-rgb), 0.15); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); color: var(--white); transform: rotate(4deg); }
+
+  .cs-results { padding-block: var(--space-9) var(--space-6); display: flex; flex-direction: column; gap: 28px; }
+  .cs-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: var(--space-5); }
+  .cs-fig { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .cs-fig-v { font-family: var(--font-hero); font-size: var(--text-hero); line-height: 1.15; color: var(--accent-text); font-weight: 400; }
+  .cs-fig-l { font-size: var(--text-body-l); line-height: 1.5; color: var(--muted); }
+  .cs-system { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-caps-wide); text-transform: uppercase; color: var(--muted); }
+
+  .cs-next { margin-block: 120px 0; padding-block: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-5); }
+  .cs-after { margin-block: var(--space-5) 112px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); color: var(--muted); }
+  .cs-next-link { display: flex; flex-direction: column; gap: var(--space-3); }
+  .cs-next-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+  .cs-next-name { font-family: var(--font-display); font-size: var(--text-heading); line-height: 1.15; transition: color var(--dur-base) var(--ease); font-weight: 400; }
+  a.cs-next-link:hover .cs-next-name { color: var(--accent-text); }
+  .cs-next-go { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: var(--text-lead); box-shadow: 6px -6px 0 0 var(--accent); transition: box-shadow var(--dur-slow) var(--ease), background var(--dur-base) var(--ease), color var(--dur-base) var(--ease); }
+  a.cs-next-go:hover { box-shadow: 0 0 0 0 var(--accent); background: var(--ink); color: var(--on-ink); }
+
+  @media (max-width: 979px) {
+    .cs-head { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-6); }
+    .cs-hero { min-height: 420px; border-radius: 20px; }
+    .cs-stamp { display: none; }
+    .cs-figs { grid-template-columns: 1fr; }
+    .cs-results { padding-block: var(--space-8) var(--space-4); }
+  }
+  @media (max-width: 759px) {
+    .cs-intro { padding-block: var(--space-7) var(--space-6); gap: 18px; }
+    .cs-facts { gap: 16px 18px; }
+    .cs-next { margin-block: 72px 0; padding-block: 28px; }
+    .cs-after { margin-bottom: 64px; }
+    .cs-next-go { width: 52px; height: 52px; }
+  }
+</style>

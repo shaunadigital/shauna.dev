@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Reyes | Lantern</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component .serif { font-family: "DM Serif Display", Georgia, "Times New Roman", serif; font-weight: 400; }
+  #component .label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #1F6A75; line-height: 1.5;
+  }
+  #component .head {
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px;
+    align-items: end; padding-bottom: 48px;
+    border-bottom: 1px solid #9CCBD2; margin-bottom: 48px;
+  }
+  #component .who { grid-column: 1 / span 7; }
+  #component h1 {
+    font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; margin-top: 12px;
+  }
+  #component .since { color: #55656A; font-size: 18px; margin-top: 12px; }
+  #component .actions {
+    grid-column: 8 / span 5; display: flex; gap: 16px; justify-content: flex-end; flex-wrap: wrap;
+  }
+  #component .btn {
+    min-height: 44px; padding: 8px 24px; border-radius: 8px;
+    font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+    border: 1px solid #0B1416; transition: background-color 180ms cubic-bezier(0.2,0.7,0.2,1), color 180ms cubic-bezier(0.2,0.7,0.2,1);
+  }
+  #component .btn-primary { background: #0B1416; color: #FFFFFF; }
+  #component .btn-primary:hover { background: #1F6A75; border-color: #1F6A75; }
+  #component .btn-quiet { background: transparent; color: #0B1416; }
+  #component .btn-quiet:hover { background: #E4F0F2; }
+  #component .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  #component .body {
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: start;
+  }
+  #component .side { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 32px; }
+  #component .main { grid-column: 6 / span 7; }
+  #component .card {
+    background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 32px;
+  }
+  #component h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 8px 0 24px; }
+  #component .card ul { list-style: none; }
+  #component .facts li { padding: 12px 0; border-top: 1px solid #E4F0F2; }
+  #component .facts li:first-child { border-top: 0; padding-top: 0; }
+  #component .facts li:last-child { padding-bottom: 0; }
+  #component .jobs li {
+    display: grid; grid-template-columns: 140px 1fr auto; column-gap: 24px; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid #E4F0F2;
+  }
+  #component .jobs li:first-child { border-top: 0; padding-top: 0; }
+  #component .jobs li:last-child { padding-bottom: 0; }
+  #component .jobs .date { color: #55656A; font-size: 14px; }
+  #component .jobs .name { font-size: 18px; font-weight: 700; }
+  #component .jobs .amt { font-size: 16px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <div class="who">
+      <p class="label">Customer</p>
+      <h1 class="serif">Dana Reyes</h1>
+      <p class="since">Customer since March 2024</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary">Book a Job</button>
+      <button type="button" class="btn btn-quiet">Send Message</button>
+    </div>
+  </header>
+
+  <main class="body">
+    <div class="side">
+      <section class="card" aria-labelledby="contact-h">
+        <p class="label">Reach out</p>
+        <h2 id="contact-h" class="serif">Contact</h2>
+        <ul class="facts">
+          <li>dana.reyes@example.com</li>
+          <li>503-555-0188</li>
+          <li>1420 SE Oak St, Portland</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="home-h">
+        <p class="label">On site</p>
+        <h2 id="home-h" class="serif">Home details</h2>
+        <ul class="facts">
+          <li>Water heater installed 2019</li>
+          <li>Side gate unlocked on job days</li>
+          <li>One dog, friendly</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card main" aria-labelledby="jobs-h">
+      <p class="label">History</p>
+      <h2 id="jobs-h" class="serif">Past jobs</h2>
+      <ul class="jobs">
+        <li><span class="date">Oct 14, 2026</span> <span class="name">Faucet replacement</span> <span class="amt">$210.00</span></li>
+        <li><span class="date">Jun 2, 2026</span> <span class="name">Drain cleaning</span> <span class="amt">$145.00</span></li>
+        <li><span class="date">Jan 19, 2026</span> <span class="name">Water heater flush</span> <span class="amt">$120.00</span></li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

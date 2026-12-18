@@ -1,0 +1,85 @@
+---
+/**
+ * Case study 03: retail brand programs for Nike (2008 to 2014) and Apple (2016).
+ * 2026-10-24 (Shauna): on the section-label pattern with the other three cases. The 10-22 short version's photos stay;
+ * the bridge, programs and Apple sections return from c70bba3 with labels. Amazon stays off (Shauna, 10-22). The
+ * "up to 6,000 sq ft" line is dropped: it isn't in src/data/resume.ts.
+ * 2026-10-24 (Shauna): lead with the portfolio, not the page count. The guidelines are "helped create", used by Nike
+ * and its partners at every Nike-branded location in North America, covering retail plus digital and print, and she
+ * helped run the trainings for Nike brand coordinators. The "200 pages" line is retired everywhere on the site.
+ * 2026-11-10 (Shauna: plain words a non-designer can follow): two sections plus a closing line. Cut: Long story
+ * short, the guidelines-to-design-system table, the Apple section and photo (Apple is in the intro).
+ * Every other fact is from src/data/resume.ts. Nike and Apple are named because they were employers, as on the résumé.
+ */
+import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import NumberedList from '../../components/v2/case/NumberedList.astro';
+
+const line = 'At Nike, I managed a $10M+ yearly portfolio of retail projects across North America. I also helped create the brand guidelines that Nike and its partners used at more than 5,000 locations. Later, at Apple, I produced in-store brand work for Apple Stores, Target and Best Buy.';
+const programs = [
+  'A campus shop at UT Austin’s Gregory Gym that serves 10,000 students a day. It won NABO’s Reffie award.',
+  'A refresh of Macy’s Herald Square, credited with a 38% rise in sales year over year.',
+  'Redesigns of the Nike San Francisco and Nike Atlanta flagship stores, working with designers, architects, builders and store leaders.',
+];
+const photos = [
+  { src: '/images/nike-lenox-mannequins.jpg', w: 1600, h: 1067, alt: 'Suspended athlete mannequins over a reclaimed-wood floor in a Nike store', cap: 'Suspended athlete mannequins beside an athlete honor wall.' },
+  { src: '/images/nike-lenox-gold-hoop.jpg', w: 1600, h: 1066, alt: 'A gold-rimmed basketball hoop with a chain net', cap: 'A gold-rimmed hoop with a chain net, a signature store detail.' },
+];
+---
+<CaseStudy
+  title="Helping thousands of Nike stores look like one brand"
+  description={line}
+  n="03"
+  line={line}
+  facts={[
+    { k: 'Role', v: 'Project Specialist, Retail Brand Marketing' },
+    { k: 'When', v: 'Nike 2008 to 2014. Apple 2016' },
+    { k: 'Where', v: '5,000+ retail locations, North America' },
+    { k: 'Status', v: 'Used by Nike and its partners across North America' },
+  ]}
+  tags={['Retail', 'Programs', 'Brand']}
+  results={[
+    { v: '$10M+', label: 'a year in Nike retail projects I managed' },
+    { v: '5,000+', label: 'Nike locations using the guidelines I helped create' },
+    { v: '38%', label: 'more sales, year over year, after the Macy’s Herald Square refresh' },
+  ]}
+  next={{ n: '04', name: 'Outreach app', href: '/work/outreach-app/' }}
+  image="/images/og/retail-brand-programs.jpg"
+>
+  <div slot="hero" class="hero-art">
+    <img class="hero-photo" src="/images/project-nike-4x3.jpg" width="1600" height="1200" alt="A Nike store floor built like a basketball court, with college banners and a scoreboard" decoding="async" />
+  </div>
+
+  <CaseSection id="guidelines" title="One set of rules for every Nike store in North America" lede="The guidelines set how every Nike-branded space should look, from the store itself to the apps, websites and print around it. I also helped train the Nike brand coordinators who used them across the region.">
+    <div class="gallery">
+      {photos.map((p) => (
+        <figure>
+          <img src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" />
+          <figcaption>{p.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </CaseSection>
+
+  <CaseSection id="programs" tone="band" title="Projects I led from design to install">
+    <NumberedList items={programs} />
+  </CaseSection>
+
+  <section class="wrap csx closing">
+    <p class="links">Today I do the same job in software: one set of rules that people and Claude both build from. <a class="text-link" href="/work/ai-design-systems/">Read the Testing Case Study →</a></p>
+  </section>
+</CaseStudy>
+
+<style>
+  :global(.cs-hero:has(.hero-photo) .cs-stamp) { display: none; }
+  :global(.cs-hero:has(.hero-photo)) { min-height: 0; }
+  .hero-art { line-height: 0; }
+  .hero-photo { display: block; width: 100%; height: auto; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .gallery figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .gallery img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+  .gallery figcaption { font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+  .closing { padding-block: var(--space-8) 0; }
+  .links { font-size: var(--text-body-l); line-height: 1.6; max-width: 760px; }
+  @media (max-width: 759px) { .gallery { grid-template-columns: 1fr; } }
+</style>

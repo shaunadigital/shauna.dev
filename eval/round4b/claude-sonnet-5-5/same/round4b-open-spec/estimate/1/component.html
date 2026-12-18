@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Estimate 1042</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+  #component { width: 1280px; min-height: 800px; margin: 0 auto; padding: 64px 64px 96px; background: #FFFFFF; }
+  .label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F6A75; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #9CCBD2; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; margin-top: 8px; }
+  .lead { font-size: 22px; color: #55656A; margin-top: 8px; }
+  .actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn { min-height: 48px; padding: 0 24px; border-radius: 8px; font: 700 16px "LINE Seed JP", system-ui, sans-serif; cursor: pointer; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .btn-primary { background: #0B1416; color: #FFFFFF; border: 1px solid #0B1416; }
+  .btn-primary:hover { background: #1F6A75; border-color: #1F6A75; }
+  .btn-quiet { background: transparent; color: #0B1416; border: 1px solid #9CCBD2; }
+  .btn-quiet:hover { background: #E4F0F2; }
+  .btn:focus-visible, textarea:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  main { margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; row-gap: 32px; }
+  .card { background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 32px; }
+  .items { grid-column: 1 / -1; }
+  h2 { font-weight: 700; font-size: 18px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 12px 0; border-bottom: 1px solid #0B1416; }
+  td { padding: 16px 0; border-bottom: 1px solid #E4F0F2; font-size: 16px; }
+  th:nth-child(2), td:nth-child(2) { width: 200px; }
+  th:last-child, td:last-child { text-align: right; width: 200px; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .note { grid-column: 1 / span 7; }
+  .totals { grid-column: 9 / span 4; background: #F6F8F8; border-color: #F6F8F8; }
+  .note label { display: block; font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+  textarea { display: block; width: 100%; height: 128px; padding: 12px 16px; border: 1px solid #55656A; border-radius: 8px; background: #FFFFFF; color: #0B1416; font: 400 16px "LINE Seed JP", system-ui, sans-serif; resize: none; }
+  textarea::placeholder { color: #55656A; opacity: 1; }
+  dl > div { display: flex; justify-content: space-between; padding: 8px 0; }
+  dt { color: #55656A; }
+  dd { font-weight: 400; }
+  dl > div.total { margin-top: 12px; padding-top: 16px; border-top: 1px solid #0B1416; font-weight: 700; font-size: 22px; }
+  dl > div.total dt { color: #0B1416; }
+  dl > div.total dd { font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header>
+    <div>
+      <p class="label">Job estimate</p>
+      <h1>Estimate 1042</h1>
+      <p class="lead">Water heater replacement for Dana Reyes</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-quiet" type="button">Save Draft</button>
+      <button class="btn btn-primary" type="button">Send Estimate</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card items" aria-label="Line items">
+      <table>
+        <thead>
+          <tr><th class="label" scope="col">Item</th><th class="label" scope="col">Qty</th><th class="label" scope="col">Price</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50-gallon water heater</td><td>1</td><td>$1,180</td></tr>
+          <tr><td>Labor</td><td>4 hours</td><td>$480</td></tr>
+          <tr><td>Haul away old unit</td><td>1</td><td>$75</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card note">
+      <label for="note">Add a note for the customer</label>
+      <textarea id="note" placeholder="Optional"></textarea>
+    </section>
+
+    <section class="card totals" aria-label="Totals">
+      <dl>
+        <div><dt>Subtotal</dt><dd>$1,735</dd></div>
+        <div><dt>Tax</dt><dd>$82</dd></div>
+        <div class="total"><dt>Total</dt><dd>$1,817</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+</body>
+</html>

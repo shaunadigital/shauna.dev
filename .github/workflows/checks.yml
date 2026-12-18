@@ -1,0 +1,39 @@
+name: Rendered checks
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-ui:
+    # Pinned: Playwright 1.59.1 can't install on ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SHARP_IGNORE_GLOBAL_LIBVIPS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the site
+        run: npm run build
+      # Playwright is only needed here, so it stays out of package.json and Netlify's builds.
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.59.1
+          npx playwright install --with-deps chromium
+      # Without a browser, check:ui falls back to CSS rules only and can still pass, so this also
+      # fails unless the pages were actually rendered at both widths.
+      - name: Run the rendered checks at 1440px and 390px
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run check:ui | tee check-ui.log
+          grep -q '^Rendered .* at 1440px and 390px' check-ui.log

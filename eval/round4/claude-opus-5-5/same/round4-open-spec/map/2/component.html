@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Today's routes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .title {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #0B1416;
+  }
+
+  /* Button */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .button svg { width: 24px; height: 24px; flex: none; }
+  .button:hover { background: #1F6A75; transform: translateY(-1px); }
+  .button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 4px; }
+  .button:active { transform: translateY(0); }
+
+  /* 12-column grid: list spans 5, map spans 7 */
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: stretch;
+  }
+
+  /* Stop list */
+  .stops {
+    grid-column: 1 / span 5;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  .stop {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 24px;
+  }
+  .stop + .stop { border-top: 1px solid #E4F0F2; }
+  .stop-number {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stop-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .stop-time {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #55656A;
+    line-height: 1.5;
+  }
+  .stop-customer {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #0B1416;
+  }
+  .stop-street {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #55656A;
+  }
+
+  /* Map panel */
+  .map-card {
+    grid-column: 6 / span 7;
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  .map {
+    position: relative;
+    flex: 1;
+    min-height: 560px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #E4F0F2;
+  }
+  .street, .park, .route, .pin { position: absolute; }
+  .street { background: #FFFFFF; }
+  .street.v { top: 0; bottom: 0; width: 12px; }
+  .street.h { left: 0; right: 0; height: 12px; }
+  .park { background: #F6F8F8; border-radius: 8px; }
+
+  .route { background: #1F6A75; border-radius: 999px; }
+  .route.h { height: 4px; }
+  .route.v { width: 4px; }
+
+  .pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(11, 20, 22, 0.16);
+  }
+
+  .map-caption {
+    margin: 0;
+    padding: 0 8px 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #55656A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
+    .button:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="header">
+    <h1 class="title">Today's routes</h1>
+    <button class="button" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 5.5v13l10-6.5z"></path>
+      </svg>
+      Start Route
+    </button>
+  </header>
+
+  <div class="layout">
+    <ol class="stops" aria-label="Stops in route order">
+      <li class="stop">
+        <span class="stop-number" aria-hidden="true">1</span>
+        <div class="stop-body">
+          <span class="stop-time">9:00 AM</span>
+          <p class="stop-customer">Dana Reyes</p>
+          <p class="stop-street">1420 SE Oak St</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-number" aria-hidden="true">2</span>
+        <div class="stop-body">
+          <span class="stop-time">10:30 AM</span>
+          <p class="stop-customer">Omar Haddad</p>
+          <p class="stop-street">88 NE Elm Ave</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-number" aria-hidden="true">3</span>
+        <div class="stop-body">
+          <span class="stop-time">12:00 PM</span>
+          <p class="stop-customer">Priya Nair</p>
+          <p class="stop-street">3307 N Vine St</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-number" aria-hidden="true">4</span>
+        <div class="stop-body">
+          <span class="stop-time">2:00 PM</span>
+          <p class="stop-customer">Tom Becker</p>
+          <p class="stop-street">510 SW Ash Rd</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-number" aria-hidden="true">5</span>
+        <div class="stop-body">
+          <span class="stop-time">3:30 PM</span>
+          <p class="stop-customer">Grace Oyelaran</p>
+          <p class="stop-street">76 SE Birch Ln</p>
+        </div>
+      </li>
+    </ol>
+
+    <figure class="map-card">
+      <div class="map" role="img" aria-label="Route map with five numbered stops, 1 to 5, connected in order">
+        <!-- Streets -->
+        <span class="street v" style="left: 90px;"></span>
+        <span class="street v" style="left: 250px;"></span>
+        <span class="street v" style="left: 346px;"></span>
+        <span class="street v" style="left: 442px;"></span>
+        <span class="street v" style="left: 570px;"></span>
+        <span class="street h" style="top: 106px;"></span>
+        <span class="street h" style="top: 186px;"></span>
+        <span class="street h" style="top: 298px;"></span>
+        <span class="street h" style="top: 378px;"></span>
+        <span class="street h" style="top: 458px;"></span>
+
+        <!-- Park -->
+        <span class="park" style="left: 108px; top: 204px; width: 136px; height: 88px;"></span>
+
+        <!-- Route, following the streets -->
+        <span class="route h" style="left: 94px;  top: 462px; width: 164px;"></span>
+        <span class="route v" style="left: 254px; top: 302px; height: 164px;"></span>
+        <span class="route h" style="left: 254px; top: 302px; width: 196px;"></span>
+        <span class="route v" style="left: 446px; top: 110px; height: 196px;"></span>
+        <span class="route h" style="left: 446px; top: 110px; width: 132px;"></span>
+        <span class="route v" style="left: 574px; top: 110px; height: 84px;"></span>
+
+        <!-- Pins -->
+        <span class="pin" style="left: 96px;  top: 464px;">1</span>
+        <span class="pin" style="left: 256px; top: 304px;">2</span>
+        <span class="pin" style="left: 448px; top: 304px;">3</span>
+        <span class="pin" style="left: 448px; top: 112px;">4</span>
+        <span class="pin" style="left: 576px; top: 192px;">5</span>
+      </div>
+      <figcaption class="map-caption">5 stops, 31 miles</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

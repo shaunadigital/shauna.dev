@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Today's routes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: #FFFFFF; }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  .page-title {
+    margin: 0 0 32px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -0.02em;
+  }
+
+  /* 12 columns, 32px gutters: list 5, map 7 */
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: stretch;
+  }
+  .left {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .map-card {
+    grid-column: 6 / span 7;
+  }
+
+  /* Stop list */
+  .stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .stop {
+    display: grid;
+    grid-template-columns: 24px 80px 1fr;
+    column-gap: 16px;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid #E4F0F2;
+  }
+  .stop:first-child { border-top: 0; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 12px;
+    font-weight: 700;
+  }
+  .time {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .who { min-width: 0; }
+  .name {
+    display: block;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+  .street {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    color: #55656A;
+  }
+
+  /* Button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn-primary:hover { background: #1F6A75; }
+  .btn-primary:focus-visible { outline: 2px solid #1F6A75; outline-offset: 4px; }
+
+  /* Map card */
+  .map-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .map {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    background: #E4F0F2;
+    overflow: hidden;
+  }
+  .map-caption {
+    padding: 12px 24px;
+    border-top: 1px solid #E4F0F2;
+    font-size: 14px;
+    line-height: 20px;
+    color: #55656A;
+  }
+
+  /* Streets */
+  .park {
+    position: absolute;
+    background: #F6F8F8;
+    border-radius: 8px;
+  }
+  .road, .lane { position: absolute; background: #FFFFFF; }
+  .road.h { left: 0; right: 0; height: 12px; margin-top: -6px; }
+  .road.v { top: 0; bottom: 0; width: 12px; margin-left: -6px; }
+  .lane.h { left: 0; right: 0; height: 4px; margin-top: -2px; }
+  .lane.v { top: 0; bottom: 0; width: 4px; margin-left: -2px; }
+
+  /* Route */
+  .leg {
+    position: absolute;
+    background: #1F6A75;
+    border-radius: 999px;
+  }
+  .leg.h { height: 4px; margin-top: -2px; }
+  .leg.v { width: 4px; margin-left: -2px; }
+
+  /* Pins: teardrop tip sits on the stop point */
+  .pin {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin: -34px 0 0 -14px;
+  }
+  .pin-head {
+    position: absolute;
+    inset: 0;
+    background: #0B1416;
+    border: 2px solid #FFFFFF;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+  }
+  .pin-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 12px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <h1 class="page-title">Today's routes</h1>
+
+  <div class="layout">
+    <div class="left">
+      <ol class="stops" aria-label="Stops">
+        <li class="stop">
+          <span class="badge" aria-hidden="true">1</span>
+          <span class="time">9:00 AM</span>
+          <span class="who"><span class="name">Dana Reyes</span><span class="street">1420 SE Oak St</span></span>
+        </li>
+        <li class="stop">
+          <span class="badge" aria-hidden="true">2</span>
+          <span class="time">10:30 AM</span>
+          <span class="who"><span class="name">Omar Haddad</span><span class="street">88 NE Elm Ave</span></span>
+        </li>
+        <li class="stop">
+          <span class="badge" aria-hidden="true">3</span>
+          <span class="time">12:00 PM</span>
+          <span class="who"><span class="name">Priya Nair</span><span class="street">3307 N Vine St</span></span>
+        </li>
+        <li class="stop">
+          <span class="badge" aria-hidden="true">4</span>
+          <span class="time">2:00 PM</span>
+          <span class="who"><span class="name">Tom Becker</span><span class="street">510 SW Ash Rd</span></span>
+        </li>
+        <li class="stop">
+          <span class="badge" aria-hidden="true">5</span>
+          <span class="time">3:30 PM</span>
+          <span class="who"><span class="name">Grace Oyelaran</span><span class="street">76 SE Birch Ln</span></span>
+        </li>
+      </ol>
+      <button type="button" class="btn-primary">Start Route</button>
+    </div>
+
+    <figure class="map-card">
+      <div class="map" role="img" aria-label="Route map showing stops 1 to 5 in order">
+        <!-- parks -->
+        <span class="park" style="left:calc(34% + 12px); top:calc(62% + 12px); width:calc(22% - 24px); height:calc(23% - 24px);"></span>
+        <span class="park" style="left:calc(78% + 12px); top:calc(15% + 12px); width:calc(22% - 12px); height:calc(23% - 24px);"></span>
+
+        <!-- minor lanes -->
+        <span class="lane h" style="top:26.5%"></span>
+        <span class="lane h" style="top:50%"></span>
+        <span class="lane h" style="top:73.5%"></span>
+        <span class="lane v" style="left:23%"></span>
+        <span class="lane v" style="left:45%"></span>
+        <span class="lane v" style="left:67%"></span>
+        <span class="lane v" style="left:89%"></span>
+
+        <!-- main roads -->
+        <span class="road h" style="top:15%"></span>
+        <span class="road h" style="top:38%"></span>
+        <span class="road h" style="top:62%"></span>
+        <span class="road h" style="top:85%"></span>
+        <span class="road v" style="left:12%"></span>
+        <span class="road v" style="left:34%"></span>
+        <span class="road v" style="left:56%"></span>
+        <span class="road v" style="left:78%"></span>
+
+        <!-- route: 1 -> 2 -> 3 -> 4 -> 5 -->
+        <span class="leg v" style="left:12%; top:calc(15% - 2px); height:calc(70% + 4px);"></span>
+        <span class="leg h" style="top:15%; left:calc(12% - 2px); width:calc(22% + 4px);"></span>
+        <span class="leg v" style="left:34%; top:calc(15% - 2px); height:calc(23% + 4px);"></span>
+        <span class="leg h" style="top:38%; left:calc(34% - 2px); width:calc(22% + 4px);"></span>
+        <span class="leg v" style="left:56%; top:calc(38% - 2px); height:calc(24% + 4px);"></span>
+        <span class="leg h" style="top:62%; left:calc(56% - 2px); width:calc(22% + 4px);"></span>
+        <span class="leg v" style="left:78%; top:calc(62% - 2px); height:calc(23% + 4px);"></span>
+        <span class="leg h" style="top:85%; left:calc(56% - 2px); width:calc(22% + 4px);"></span>
+
+        <!-- pins -->
+        <span class="pin" style="left:12%; top:85%;" aria-hidden="true"><span class="pin-head"></span><span class="pin-num">1</span></span>
+        <span class="pin" style="left:34%; top:15%;" aria-hidden="true"><span class="pin-head"></span><span class="pin-num">2</span></span>
+        <span class="pin" style="left:56%; top:38%;" aria-hidden="true"><span class="pin-head"></span><span class="pin-num">3</span></span>
+        <span class="pin" style="left:78%; top:62%;" aria-hidden="true"><span class="pin-head"></span><span class="pin-num">4</span></span>
+        <span class="pin" style="left:56%; top:85%;" aria-hidden="true"><span class="pin-head"></span><span class="pin-num">5</span></span>
+      </div>
+      <figcaption class="map-caption">5 stops, 31 miles</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

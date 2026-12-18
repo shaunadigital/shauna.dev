@@ -1,0 +1,243 @@
+---
+/**
+ * Homepage (2026-10-20; Toolkit removed 2026-10-21): the enamel pins hero, then Selected work, the wave line, Notes and
+ * About. Built from the canvas "shauna.dev + shauna.digital homepages", page "shauna.dev homepage ·
+ * live vs new", board "NEW · THE FULL PAGE" (desktop and phone), decided with Shauna on 2026-10-20.
+ * The Waikīkī painting homepage it replaced (v3, 2026-10-18) and the previous v2 homepage are in git
+ * history (deleted 2026-11-02).
+ */
+import PhoneFrame from '../components/v2/PhoneFrame.astro';
+import BrowserFrame from '../components/v2/BrowserFrame.astro';
+import { getCollection } from 'astro:content';
+import LayoutV2 from '../layouts/LayoutV2.astro';
+import PinsHero from '../components/v2/PinsHero.astro';
+import Icon from '../components/v2/Icon.astro';
+
+const RESUME = '/shauna-arnold-resume.pdf';
+const LINKEDIN = 'https://www.linkedin.com/in/shaunaarnold/';
+const EMAIL = 'mailto:hello@shauna.digital';
+
+// One real result per case study (numbers from each case study page). Order (2026-11-03, Shauna, after a
+// recruiter and design-systems review): the eval first, then the live product, the brand system, field work.
+const work = [
+  { n: '01', kind: 'Design system · Tested on Claude', name: 'Testing Whether Claude Follows a Design System', href: '/work/ai-design-systems/', result: 'On screens my rules had never seen, Claude made 26 to 35 button styles with a standard design file, and 3 or 4 with my system.',
+    thumb: '/images/v2/eval/r2-chart.webp', photo: '/images/v2/eval/r2-chart.webp' },
+  { n: '02', kind: 'Design system · Live product', name: 'Rescue platform', href: '/work/rescue-platform/', result: 'One design system across three live apps. Hardcoded colours cut from 304 to 80.',
+    thumb: '/images/v2/rescue-home-2026-10-18.webp', browser: '/images/v2/rescue-admin-dashboard-2026-10-18.webp', phone: '/images/v2/rescue-home-2026-10-18.webp' },
+  { n: '03', kind: 'Brand system · Nike and Apple', name: 'Retail Brand Programs', href: '/work/retail-brand-programs/', result: 'A $10M+ yearly portfolio, and helped create the brand guidelines used across 5,000+ Nike locations.',
+    thumb: '/images/project-nike-4x3.jpg', photo: '/images/project-nike-4x3.jpg' },
+  { n: '04', kind: 'Field app · Nonprofit', name: 'Outreach app', href: '/work/outreach-app/', result: '500+ lbs of food a month, logged in a phone-first field app.',
+    thumb: '/images/v2/outreach-field-app-2026-10-21.webp', browser: '/images/v2/outreach-website-2026-10-21.webp', phone: '/images/v2/outreach-field-app-2026-10-21.webp' },
+  { n: '05', kind: 'Alerts · Accessibility', name: '808 Alerts', href: '/work/808-alerts/', result: 'Every official Hawaiʻi storm alert in one feed, checked so screen reader users hear new warnings too.',
+    thumb: '/images/v2/808-live-hero.webp', photo: '/images/v2/808-live-hero.webp' },
+];
+
+// The tools, on the wave line. (The Toolkit list was removed 2026-10-21: it repeated Selected work.)
+const tools = ['Claude Code', 'Astro', 'React', 'Supabase', 'Design tokens', 'Accessibility', 'Netlify', 'Vercel', 'Icon design'];
+// The wave repeats the list so it always runs edge to edge, at any width; it drifts along the line (script below).
+const toolLine = tools.map((t) => t.toUpperCase()).join('  ·  ') + '  ·  ';
+const waveText = toolLine.repeat(3);
+
+// Notes on the homepage are the design posts; the community essay lives on /blog (2026-10-21).
+const posts = (await getCollection('blog')).filter((p) => p.data.category !== 'Community').sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()).slice(0, 3);
+const now = 'Designing systems, drawing icons, and writing the code that ships them.';
+---
+<LayoutV2 headerOverHero title="Shauna Arnold · Product designer + developer in Hawaiʻi">
+  <PinsHero />
+
+  <section class="wrap wk-work" id="work" aria-labelledby="work-h">
+    <div class="wk-head"><h2 id="work-h" class="wk-h2" data-xray="display-l">Selected work.</h2><span class="meta">{work.length} case studies</span></div>
+    <ol class="wk-rows">
+      {work.map((w) => (
+        <li>
+          <a class="w-row" href={w.href}>
+            <span class="w-n">{w.n}</span>
+            <span class="w-thumb" aria-hidden="true"><img src={w.thumb} alt="" loading="lazy" decoding="async" /></span>
+            <span class="w-txt"><span class="w-name">{w.name}</span><span class="subtitle">{w.kind}</span><span class="w-res">{w.result}</span></span>
+            <div class="w-prev" aria-hidden="true">
+              {w.browser && (<>
+                <BrowserFrame class="w-br" src={w.browser} alt="" />
+                <PhoneFrame class="w-ph" src={w.phone} />
+              </>)}
+              {w.photo && <img class="w-photo" src={w.photo} alt="" loading="lazy" decoding="async" />}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="wk-links">
+      <a class="wk-more" href="https://shauna.digital/projects/">Every project, on shauna.digital <span aria-hidden="true">↗</span></a>
+      <a class="wk-more" href="https://shauna.digital/games/">Play the browser games I made <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <div class="wk-wave" role="img" aria-label={`Tools: ${tools.join(', ')}`}>
+    <svg class="wave-d" viewBox="0 0 1440 200" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <defs><path id="swell" d="M-40 120 C 140 40, 320 40, 500 120 S 860 200, 1040 120 S 1400 40, 1580 120" /></defs>
+      <use href="#swell" class="wave-line" />
+      <text class="wave-t" dy="-14"><textPath href="#swell" data-drift>{waveText}</textPath></text>
+    </svg>
+    <svg class="wave-m" viewBox="0 0 390 120" aria-hidden="true">
+      <defs><path id="swell-m" d="M-20 70 C 40 30, 100 30, 160 70 S 280 110, 340 70 S 430 30, 470 70" /></defs>
+      <use href="#swell-m" class="wave-line" />
+      <text class="wave-t wave-t--m" dy="-10"><textPath href="#swell-m" data-drift>{waveText}</textPath></text>
+    </svg>
+  </div>
+
+  <section class="wrap wk-split wk-notes" aria-labelledby="notes-h">
+    <h2 id="notes-h" class="wk-h2">Notes</h2>
+    <div>
+      <ol class="nt-list">
+        {posts.map((p) => (
+          <li><a class="nt-row" href={`/blog/${p.id}/`}>
+            <span class="nt-txt"><span class="nt-t">{p.data.title}</span><span class="subtitle">{p.data.category} · {p.data.readTime}</span></span>
+            <span class="nt-go" aria-hidden="true">↗</span>
+          </a></li>
+        ))}
+      </ol>
+      <a class="wk-more" href="/blog/">All Posts <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="wrap wk-about-wrap" id="about" aria-labelledby="about-h">
+    <div class="wk-about">
+      <div class="wk-about-txt">
+        <h2 id="about-h" class="wk-h2">I’m Shauna<span class="dot">.</span></h2>
+        <p class="wk-about-p">Before software, I spent seven years keeping retail brands consistent for Nike and Apple. Now I do the same job in code, with Claude.</p>
+        <p class="now"><span class="now-lbl"><i></i>Now · </span>{now}</p>
+        <div class="wk-ctas">
+          <a href={EMAIL} class="btn btn--fill">Email Me</a>
+          <a href={RESUME} class="btn btn--text"><Icon name="nav-resume" size={16} />Résumé (PDF)</a>
+          <a href={LINKEDIN} class="wk-link">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <img class="wk-photo" src="/images/waikiki/shauna.jpg" alt="Shauna smiling, wearing tortoiseshell glasses and a brown blazer." loading="lazy" decoding="async" width="720" height="720" />
+    </div>
+  </section>
+</LayoutV2>
+
+<script>
+  // The wave line drifts slowly to the left, one copy of the list per loop, so it never runs out.
+  // Still for reduced motion, and paused while off screen.
+  // iPhone flicker fix (2026-11-17): the text length is measured once (after the fonts load, and again on
+  // resize) instead of every frame, because measuring forced Safari to lay the text out twice a frame. Only the
+  // visible wave moves (the desktop and phone waves are both in the page), and the offset is rounded to a
+  // tenth of a pixel so Safari isn't re-rasterising the glyphs for changes too small to see.
+  const paths = Array.from(document.querySelectorAll<SVGTextPathElement>('[data-drift]'));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (paths.length && !still) {
+    let on = false, raf = 0, t0 = 0;
+    let live: { tp: SVGTextPathElement; c: number }[] = [];
+    const measure = () => {
+      live = paths
+        .filter((tp) => (tp.closest('svg') as SVGSVGElement).getBoundingClientRect().width > 0)
+        .map((tp) => ({ tp, c: ((tp.parentNode as SVGTextElement).getComputedTextLength() || 0) / 3 }))
+        .filter((p) => p.c > 0);
+    };
+    const loop = (now: number) => {
+      if (!t0) t0 = now;
+      const d = (now - t0) * 0.03;
+      for (const { tp, c } of live) tp.setAttribute('startOffset', (-(d % c)).toFixed(1));
+      raf = on ? requestAnimationFrame(loop) : 0;
+    };
+    const start = () => {
+      measure();
+      const io = new IntersectionObserver((es) => { on = es.some((e) => e.isIntersecting); if (on && !raf) raf = requestAnimationFrame(loop); });
+      document.querySelectorAll('.wk-wave svg').forEach((el) => io.observe(el));
+      let rt = 0;
+      addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(measure, 150); });
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+  }
+</script>
+
+<style>
+  .wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); }
+  .wk-h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.05; letter-spacing: var(--tracking-snug); }
+  .wk-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: var(--space-2); }
+  .wk-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; font-size: var(--text-body); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; white-space: nowrap; }
+  .wk-link:hover { color: var(--accent-text); }
+  .wk-more { align-self: flex-start; display: inline-block; font-size: var(--text-body-l); font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+  .wk-links { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+  .wk-more:hover { color: var(--accent-text); border-color: var(--accent-text); }
+
+  /* ---- Selected work: rows with one real result each ------------------------------------------ */
+  .wk-work { padding-top: var(--space-9); padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: 40px; }
+  .wk-rows { border-bottom: 1px solid var(--line); }
+  .w-row { position: relative; display: grid; grid-template-columns: 48px 96px minmax(0, 1fr); align-items: center; gap: var(--space-6); padding-block: var(--space-5); border-top: 1px solid var(--line); }
+  .w-n { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); color: var(--muted); transition: color var(--dur-base) var(--ease); }
+  /* One frame for every row (2026-10-21): a tall rounded crop from the top of the image. */
+  .w-thumb { width: 96px; height: 120px; border-radius: var(--radius-md); overflow: hidden; background: var(--sand); border: 1px solid var(--line-soft); box-shadow: 0 10px 22px -12px rgba(var(--shadow-rgb), 0.4); }
+  .w-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .w-txt { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .w-name { font-family: var(--font-display); font-weight: 400; font-size: var(--text-statement); line-height: 1.1; transition: color var(--dur-base) var(--ease), transform var(--dur-slow) var(--ease); }
+  .w-res { font-size: var(--text-body-l); line-height: 1.5; color: var(--muted); }
+  a.w-row:hover .w-name, a.w-row:focus-visible .w-name { color: var(--accent-text); transform: translateX(16px); }
+  a.w-row:hover .w-n, a.w-row:focus-visible .w-n { color: var(--accent-text); }
+  /* The hovered row's preview floats over the list's right side (desktop only). */
+  .w-prev { position: absolute; z-index: 3; right: 40px; bottom: 30px; width: 440px; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--sand); transform: rotate(-1.5deg);
+    box-shadow: 0 40px 80px -30px rgba(var(--shadow-rgb), 0.5), 6px -6px 0 0 var(--accent); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-slow) var(--ease), visibility var(--dur-slow); }
+  a.w-row:hover .w-prev, a.w-row:focus-visible .w-prev { opacity: 1; visibility: visible; }
+  /* The browser is the one BrowserFrame (2026-11-03); only its place in the preview is set here. */
+  .w-prev :global(.w-br) { position: absolute; left: 6%; top: 14%; width: 60%; }
+  /* The phone is the one PhoneFrame (2026-10-24); only its place in the preview is set here. */
+  .w-prev :global(.w-ph) { position: absolute; left: 70%; top: 8%; width: 20%; }
+  .w-photo { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---- Toolkit and Notes: heading left, a quiet list right ------------------------------------- */
+  .wk-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: start; padding-top: var(--space-9); }
+  .wk-split > .wk-h2 { grid-column: 1 / span 4; }
+  .wk-split > :not(.wk-h2) { grid-column: 5 / span 8; }
+
+  /* The tools, riding a slow swell (2026-10-20, option C). */
+  .wk-wave { margin-top: var(--space-8); }
+  .wk-wave svg { display: block; width: 100%; height: auto; transform: translateZ(0); } /* own layer, so iOS repaints only the wave */
+  .wk-wave .wave-m { display: none; }
+  .wave-line { fill: none; stroke: var(--accent); /* graphic */ stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
+  .wave-t { font-family: var(--font-display); font-weight: 400; font-size: var(--text-step); letter-spacing: var(--tracking-wide); fill: var(--ink); text-rendering: geometricPrecision; /* smooth sub-pixel glyph moves on iOS; serif-ok: decorative wave ribbon */ }
+
+  .wk-notes { padding-bottom: var(--space-9); }
+  .nt-list { border-top: 1px solid var(--line); }
+  .nt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5); align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .nt-txt { display: flex; flex-direction: column; gap: 6px; }
+  .nt-t { font-family: var(--font-body); font-weight: 700; font-size: var(--text-body-l); line-height: 1.35; letter-spacing: 0; text-wrap: balance; transition: color var(--dur-base) var(--ease); }
+  .nt-go { font-size: var(--text-body-l); color: var(--accent-text); }
+  a.nt-row:hover .nt-t, a.nt-row:focus-visible .nt-t { color: var(--accent-text); }
+  .wk-notes .wk-more { margin-top: var(--space-5); }
+
+  /* ---- About ------------------------------------------------------------------------------------ */
+  .wk-about-wrap { padding-bottom: 120px; }
+  .wk-about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; padding: var(--space-8); border-radius: 24px; background: var(--sand); overflow: hidden; }
+  .wk-about-txt { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 28px; }
+  .dot { color: var(--accent); /* graphic */ }
+  .wk-about-p { max-width: 560px; font-size: var(--text-body-l); line-height: 1.6; color: var(--muted); }
+  .now { font-size: var(--text-body); line-height: 1.6; }
+  .now-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
+  .now-lbl i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--live); margin-right: var(--space-2); vertical-align: 1px; }
+  .wk-photo { grid-column: 9 / span 4; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); transform: rotate(1.5deg); box-shadow: 6px -6px 0 0 var(--accent); }
+
+  /* ---- Smaller screens ------------------------------------------------------------------------- */
+  @media (max-width: 1260px) { .w-name { font-size: var(--text-title); } } /* statement drops under 28px below 1260; serif never goes under 28 */
+  @media (max-width: 1100px) { .w-prev { display: none; } }
+  @media (max-width: 900px) {
+    .wk-split { display: flex; flex-direction: column; gap: 22px; }
+    .wk-split > * { width: 100%; }
+    .wk-about { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: var(--space-5); padding: 28px 22px; }
+    .wk-photo { width: 160px; }
+  }
+  @media (max-width: 759px) {
+    .wk-work { padding-top: 56px; padding-bottom: 40px; gap: 28px; }
+    .w-row { grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-4); padding-block: 18px; }
+    .w-n { display: none; }
+    .w-thumb { width: 72px; height: 104px; }
+    .w-name { font-family: var(--font-body); font-weight: 700; font-size: var(--text-body-l); line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+    .w-res { font-size: var(--text-small); }
+    .wk-split { padding-top: 56px; }
+    .wk-wave .wave-d { display: none; }
+    .wk-wave .wave-m { display: block; }
+    .wave-t--m { font-size: var(--text-body); }
+    .wk-notes { padding-bottom: 72px; }
+    .wk-about-wrap { padding-bottom: 72px; }
+    .hide-sm { display: none; }
+  }
+</style>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Calendar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+  #component { width: 1280px; min-height: 800px; padding: 48px 64px 96px; background: #FFFFFF; color: #0B1416; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #9CCBD2; }
+  .brand { font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #1F6A75; }
+  .nav { display: flex; gap: 24px; font-size: 16px; }
+  .nav a { color: #0B1416; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav a[aria-current="page"] { color: #1F6A75; font-weight: 700; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin: 48px 0 32px; flex-wrap: wrap; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn { font-family: inherit; font-size: 16px; font-weight: 700; min-height: 44px; padding: 0 24px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .btn-quiet { background: transparent; color: #0B1416; border-color: #9CCBD2; }
+  .btn-quiet:hover { background: #E4F0F2; }
+  .btn-primary { background: #0B1416; color: #FFFFFF; }
+  .btn-primary:hover { background: #1F6A75; }
+  .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  .week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .day { background: #F6F8F8; border-radius: 16px; padding: 16px; min-height: 400px; display: flex; flex-direction: column; gap: 16px; }
+  .day h2 { font-size: 18px; font-weight: 700; line-height: 1.5; padding-bottom: 12px; border-bottom: 1px solid #9CCBD2; }
+  .jobs { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .job { background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 16px; font-size: 16px; line-height: 1.5; transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .job:hover { background: #E4F0F2; }
+  .job time { display: block; font-size: 14px; font-weight: 700; color: #1F6A75; }
+  .job .what { display: block; margin-top: 4px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="topbar">
+    <span class="brand">Lantern</span>
+    <nav class="nav" aria-label="Main">
+      <a href="#" aria-current="page">Calendar</a>
+      <a href="#">Customers</a>
+      <a href="#">Invoices</a>
+    </nav>
+  </header>
+
+  <div class="head">
+    <h1>November 2026</h1>
+    <div class="actions">
+      <button class="btn btn-quiet" type="button">Previous Week</button>
+      <button class="btn btn-quiet" type="button">Next Week</button>
+      <button class="btn btn-primary" type="button">New Job</button>
+    </div>
+  </div>
+
+  <main class="week" aria-label="Week view">
+    <section class="day" aria-labelledby="d9">
+      <h2 id="d9">Mon 9</h2>
+      <ul class="jobs">
+        <li class="job"><time>9:00 AM</time><span class="what">Water heater repair, Dana Reyes</span></li>
+      </ul>
+    </section>
+    <section class="day" aria-labelledby="d10">
+      <h2 id="d10">Tue 10</h2>
+      <ul class="jobs">
+        <li class="job"><time>8:30 AM</time><span class="what">Gutter cleaning, Omar Haddad</span></li>
+        <li class="job"><time>1:00 PM</time><span class="what">Panel inspection, Priya Nair</span></li>
+      </ul>
+    </section>
+    <section class="day" aria-labelledby="d11">
+      <h2 id="d11">Wed 11</h2>
+      <ul class="jobs">
+        <li class="job"><time>10:00 AM</time><span class="what">Furnace tune-up, Tom Becker</span></li>
+      </ul>
+    </section>
+    <section class="day" aria-labelledby="d12">
+      <h2 id="d12">Thu 12</h2>
+      <ul class="jobs">
+        <li class="job"><time>2:30 PM</time><span class="what">Leak repair, Grace Oyelaran</span></li>
+      </ul>
+    </section>
+    <section class="day" aria-labelledby="d13">
+      <h2 id="d13">Fri 13</h2>
+      <ul class="jobs">
+        <li class="job"><time>11:00 AM</time><span class="what">Deck staining, Ben Soto</span></li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

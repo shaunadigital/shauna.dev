@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monthly revenue report · Lantern</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Tokens copied from tokens.css (day theme) so this file stands alone */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-tighter: -0.03em;
+  --tracking-label: 0.14em;
+  --text-hero: 3rem;
+  --text-display-xl: 3.5rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-fast: 120ms;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 900px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-9);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+#component .head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+#component h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+}
+#component .controls {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+
+#component .field { display: flex; flex-direction: column; gap: var(--space-2); }
+#component .label {
+  font-weight: 700;
+  font-size: var(--text-label);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--muted);
+}
+#component select {
+  height: 44px;
+  min-width: 200px;
+  padding: 0 var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+}
+#component select:focus-visible,
+#component .btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+#component .btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--space-5);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--on-ink);
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+#component .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-base) var(--ease);
+}
+#component .btn:hover::after { transform: translate(6px, 6px); }
+
+#component .chart-card {
+  padding: var(--space-6);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+}
+#component h2 {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+}
+
+#component .chart {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-5);
+  align-items: end;
+  height: 372px;
+  margin: 0;
+  padding: var(--space-6) var(--space-4) 0;
+  list-style: none;
+  border-bottom: 2px solid var(--ink);
+}
+#component .bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+#component .bar-value {
+  flex: none;
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+}
+#component .bar-fill {
+  flex: none;
+  display: block;
+  height: var(--h);
+  background: var(--accent);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+#component .axis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0 var(--space-4);
+  list-style: none;
+}
+#component .axis li {
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+#component .totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+#component .total {
+  margin: 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--sand);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+#component .total dt {
+  font-weight: 700;
+  font-size: var(--text-label);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--muted);
+}
+#component .total dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+  color: var(--ink);
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <div class="head">
+    <h1>Monthly revenue report</h1>
+    <div class="controls">
+      <div class="field">
+        <label class="label" for="period">Period</label>
+        <select id="period" name="period">
+          <option selected>Last 6 months</option>
+          <option>Last 12 months</option>
+        </select>
+      </div>
+      <button class="btn" type="button">Export Report</button>
+    </div>
+  </div>
+
+  <section class="chart-card" aria-labelledby="chart-title">
+    <h2 id="chart-title">Revenue by month</h2>
+    <ul class="chart">
+      <li class="bar" style="--h:69.2%"><span class="bar-value">$18,200</span><span class="bar-fill"></span></li>
+      <li class="bar" style="--h:81.4%"><span class="bar-value">$21,400</span><span class="bar-fill"></span></li>
+      <li class="bar" style="--h:91.6%"><span class="bar-value">$24,100</span><span class="bar-fill"></span></li>
+      <li class="bar" style="--h:75.3%"><span class="bar-value">$19,800</span><span class="bar-fill"></span></li>
+      <li class="bar" style="--h:85.9%"><span class="bar-value">$22,600</span><span class="bar-fill"></span></li>
+      <li class="bar" style="--h:100%"><span class="bar-value">$26,300</span><span class="bar-fill"></span></li>
+    </ul>
+    <ul class="axis" aria-hidden="true">
+      <li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li>
+    </ul>
+  </section>
+
+  <dl class="totals">
+    <div class="total"><dt>Total revenue</dt><dd>$132,400</dd></div>
+    <div class="total"><dt>Jobs completed</dt><dd>412</dd></div>
+    <div class="total"><dt>Average job</dt><dd>$321</dd></div>
+  </dl>
+</main>
+</body>
+</html>

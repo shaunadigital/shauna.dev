@@ -1,0 +1,228 @@
+---
+title: "Hawaiʻi's Stray Dog Solution"
+category: "Community"
+description: "Four countries tried to fix the same problem, and only publicly funded sterilization at full scale worked. Here's what that would take in Hawaiʻi, model by model, and the one constraint that isn't money."
+readTime: "5 min read"
+publishedDate: 2026-07-27
+---
+
+import Callout from '../../components/blog/Callout.astro';
+import BlogTable from '../../components/blog/BlogTable.astro';
+import ProcessSteps from '../../components/blog/ProcessSteps.astro';
+import CountryCards from '../../components/blog/CountryCards.astro';
+import ModelGrid from '../../components/blog/ModelGrid.astro';
+import StatTiles from '../../components/blog/StatTiles.astro';
+import IfThen from '../../components/blog/IfThen.astro';
+import JumpLinks from '../../components/blog/JumpLinks.astro';
+import Collapsible from '../../components/blog/Collapsible.astro';
+
+Anyone who works in dog rescue in Hawaiʻi knows the stray dog population here is past managing, and it's still growing. Hawaiian Humane's numbers and the shelters' constant overcrowding say the same thing. The programs we have now help, but they're band-aids. None of them reach enough dogs, in the right places, fast enough to change the numbers.
+
+You can't shelter or round up your way out of a stray dog problem. One unspayed female and her offspring can produce dozens of puppies in a few years. The places that ended their stray dog problems all did it the same way: sterilization at a scale that outpaces breeding, paid for by government instead of donations.
+
+I looked at four countries that tried to fix this, and at what each approach would take on Oʻahu.
+
+<JumpLinks items={[
+  { label: 'Countries', href: '#four-countries-one-lesson' },
+  { label: 'Six models', href: '#six-ways-hawaiʻi-could-deliver-it' },
+  { label: 'The constraint', href: '#the-real-constraint-surgeon-hours' },
+  { label: 'The plan', href: '#a-realistic-order' },
+]} />
+
+## Four countries, one lesson
+
+<CountryCards items={[
+  {
+    name: 'Bahrain',
+    verdict: 'Too small',
+    worked: false,
+    stat: '$0',
+    statLabel: 'public money for spay and neuter',
+    body: 'Catch, Neuter, Return started in 2012, but rescue groups got little government help. Sterilization never caught up with breeding, and the population kept growing.',
+  },
+  {
+    name: 'The Netherlands',
+    verdict: 'Worked',
+    worked: true,
+    stat: '1st',
+    statLabel: 'country to end its stray dog population, without culling',
+    body: 'Government paid for national sterilization, taxed store and breeder dogs to push adoption, and fined abandonment up to about €16,750. No single piece did it alone.',
+  },
+  {
+    name: 'Bhutan',
+    verdict: 'Worked',
+    worked: true,
+    stat: '$58',
+    statLabel: 'per dog, with every free roaming dog sterilized in under two years',
+    body: '61,680 dogs sterilized from March 2022 to October 2023. 9,036 trained volunteers did the netting, transport, recovery and records, so vets did surgery and nothing else.',
+  },
+  {
+    name: 'Turkey',
+    verdict: 'Backfired',
+    worked: false,
+    stat: '2.5%',
+    statLabel: 'of its stray dogs could fit in its shelters',
+    body: 'A 2024 law ordered about four million dogs into shelters with room for 105,000. Reports of mass killings and protests followed, and the dogs are still there.',
+  },
+]} />
+
+<Callout>
+Everywhere it worked: funded sterilization at scale, a vaccine and microchip with every surgery, adoption first, real penalties for abandonment, and organized volunteers.
+</Callout>
+
+## Oʻahu's version of the problem
+
+<StatTiles items={[
+  { big: '2+ years', small: 'Hawaiian Humane, Honolulu’s animal control contractor, over capacity with no break' },
+  { big: 'No way out', small: 'Mainland shelters are full too, so transfers have stopped' },
+  { big: 'Wrong side', small: 'Spay and neuter is in town. Much of the need is on the Waiʻanae Coast' },
+]} />
+
+Oʻahu is at the early Bahrain stage, and the vet shortage hits an island state hard.
+
+## Six ways Hawaiʻi could deliver it
+
+Roughly from highest impact to most incremental. Every dollar figure is a planning estimate, not a quote.
+
+<ModelGrid items={[
+  {
+    name: 'A saturation campaign',
+    what: 'The Bhutan model. Surgeons rotate district by district, about two weeks each, with a trained volunteer corps doing everything but surgery.',
+    cost: '$1.5M to $3M per island for a two year push',
+    limit: 'Needs a state mandate, and nobody has counted the dogs yet',
+    detail: 'Count first, and train volunteers before launch. Rescue networks, Paw Posse ʻOhana and UH students are a start.',
+  },
+  {
+    name: 'Targeted cat TNR zones',
+    what: 'Trap, neuter, return flooded into one area until coverage crosses the threshold, then moved to the next.',
+    cost: '$60 to $90 per cat, all in',
+    limit: 'Caregiver trust, which takes a paid organizer per zone',
+    detail: 'Plan to the high number: about 80% stabilizes a colony, 93% to 95% shrinks it. The often quoted 70% is a dog figure.',
+  },
+  {
+    name: 'MASH clinic days',
+    what: 'A pop up surgery set up inside a church hall or gym. No vehicle and no building to fund.',
+    cost: '$5K to $8K per clinic day, for 40 to 80 surgeries',
+    limit: 'Visiting vet licensing, and an emergency backup clinic',
+    detail: 'PETFIX already does this on Hawaiʻi Island, close to 7,500 surgeries in 2025. Bring it to Waiʻanae, Nānākuli and Mākaha.',
+  },
+  {
+    name: 'A fixed clinic plus a mobile unit',
+    what: 'A permanent West Oʻahu or neighbor island clinic, or a surgical van.',
+    cost: '$1.5M to $3M to build, or $250K to $400K for a van, plus $400K to $700K a year',
+    limit: 'Hiring and housing 2 to 3 full time surgeons per site',
+    detail: 'A building doesn’t do surgery. A surgeon does. Wisconsin’s The Fix Is In closed over staffing.',
+  },
+  {
+    name: 'Vouchers through private vets',
+    what: 'Low income owners get surgery at participating clinics. Uses capacity that already exists.',
+    cost: 'No capital. About $150 to $200 per animal, flat',
+    limit: 'Clinics that will accept the rate. Only nine on Oʻahu do today',
+    detail: 'No surcharges. Fees for big or older dogs price out the exact dogs driving the problem.',
+  },
+  {
+    name: 'Vet student partnerships',
+    what: 'Rotating teams from mainland vet schools, scheduled year round.',
+    cost: '$2K to $4K per student block for housing and airfare',
+    limit: 'Needs Hawaiʻi licensed vets on site to supervise',
+    detail: 'Hawaiʻi has no vet school. A student who operates in Waiʻanae may practice there later.',
+  },
+]} />
+
+## The real constraint: surgeon hours
+
+Every model above fails in the same place: licensed surgeon hours. Hawaiʻi has three ways for an out of state vet to practice, and none was built for a recurring charitable clinic.
+
+<BlogTable headers={['Opening', 'Time limit', 'Why it doesn’t fit']}>
+  <tr><td>Emergency exemption, HRS § 471‑2</td><td>21 days in a row</td><td>Emergencies only. A recurring clinic isn't one.</td></tr>
+  <tr><td>Courtesy permit, § 471‑9.5</td><td>30 days, renewable once, 60 days a year</td><td>Written for temporary work tied to an out of state practice.</td></tr>
+  <tr><td>Relief permit, § 471‑9.6</td><td>30 days, 60 days a year</td><td>Covers for an absent vet. More than two requests in two years points to needing a full license.</td></tr>
+</BlogTable>
+
+<IfThen
+  step="Ask the Board of Veterinary Medicine for a written opinion: does a charitable high volume clinic qualify for the courtesy permit?"
+  yes="The MASH and student models get much cheaper overnight."
+  no="Introduce a bill creating a charitable clinic permit. It costs the state nothing."
+/>
+
+Widening vet tech scope of practice helps too: the more a technician can do, the more animals every surgical hour covers.
+
+## A realistic order
+
+<ProcessSteps steps={[
+  { title: 'Count the dogs', description: 'A baseline survey on each island. Nothing can be budgeted without it.' },
+  { title: 'Fix the city program’s rates', description: 'Flat reimbursement clinics will accept, with no surcharges.' },
+  { title: 'Run zones and clinic days', description: 'TNR zones and west side MASH days, with vouchers and the 2022 microchip law as backup.' },
+  { title: 'Build the labor supply', description: 'Vet student partnerships, and work the licensing question the whole time.' },
+]} />
+
+Nothing swims to Oʻahu. We know the playbook works. The question is whether we run it.
+
+I'm gathering this research in one place at [countdownproject.org](https://countdownproject.org/), to make the case for change in Hawaiʻi.
+
+<Collapsible title="How I checked this">
+
+The Bhutan figures, the cat sterilization thresholds, the PETFIX operations and all three Hawaiʻi statutes are checked against primary or near primary sources. Two things changed when I checked. The Bhutan push cost about $58 per dog, not the $24 you get by dividing its budget by the partnership's lifetime 150,000 sterilizations. And the 70% TNR threshold turned out to be a dog and rabies number. I haven't independently confirmed The Fix Is In figures, so check them before citing them. Every Hawaiʻi dollar range is a planning estimate built from each model's cost structure, meant to be argued with. If you have real numbers from running any of this in state, I'd like to see them.
+
+</Collapsible>
+
+<Collapsible title="Sources">
+
+**Bahrain**
+
+- PRNewswire, [BSPCA launches Catch, Neuter, Return campaign in Bahrain (2012)](https://www.prnewswire.com/news-releases/bspca-launches-campaign-to-humanely-control-strays-in-bahrain-161444075.html)
+- Animal-Kind International, [The Plight of Bahrain's Strays](https://www.animal-kind.org/post/2017/09/21/the-plight-of-bahrains-strays)
+
+**The Netherlands**
+
+- DutchReview, [How the Netherlands became the first country without stray dogs](https://dutchreview.com/culture/how-did-the-netherlands-become-the-first-country-to-have-no-stray-dogs/)
+- Every Dog Matters EU, [The Dutch CNVR model, taxes, and enforcement](https://everydogmatters.eu/how-did-the-netherlands-manage-to-become-the-first-country-with-no-stray-dogs/)
+
+**Bhutan**
+
+- World Organisation for Animal Health, [Bhutan sterilises all free roaming dogs in under two years](https://rr-asia.woah.org/en/news/bhutan-achieves-sterilisation-of-all-the-countrys-free-roaming-dogs-in-under-two-years/)
+- Humane World for Animals, [Bhutan: first country with 100% street dog sterilization](https://www.humaneworld.org/en/news/kingdom-bhutan-first-country-world)
+- Desuung National Service, [National Accelerated Dog Population Management and Rabies Control Program](https://desuung.org.bt/national-service-project/national-accelerated-dog-population-management-and-rabies-control-program/)
+
+**Turkey**
+
+- Time, [Turkey passes "massacre law" on stray dogs](https://time.com/7005319/turkey-stray-dogs-massacre-law/)
+- WellBeing International, [Turkey's homeless dog challenge: capacity versus law](https://wellbeingintl.org/turkeys-homeless-dog-challenge/)
+- Stockholm Center for Freedom, [Turkey's top court upholds stray dog law (2025)](https://stockholmcf.org/turkeys-top-court-upholds-law-allowing-killing-of-stray-dogs/)
+
+**Cats and TNR**
+
+- Animals (MDPI), [Four Years of Promising Trap Neuter Return in Córdoba, Spain](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11851652/)
+- Animals (MDPI), [Population management based on TNR and TNA in a free roaming cat colony, Federal District, Brazil](https://pmc.ncbi.nlm.nih.gov/articles/PMC11394398/)
+
+**Delivery models**
+
+- Big Island Now, [PETFIX offering free spay and neuter clinics on Hawaiʻi Island](https://bigislandnow.com/2025/12/05/petfix-offering-free-spay-and-neuter-clinics-to-address-animal-overpopulation-on-hawai%CA%BBi-island/)
+- PETFIX Big Island, [Volunteer information](https://www.petfixbigisland.org/about-5)
+- The Fix Is In, [About us](https://thefixisin.org/about-us/)
+- Wiley, [High quality, high volume spay neuter and other strategies for population management](https://onlinelibrary.wiley.com/doi/10.1002/9781119646006.ch34)
+- DVM360, [The importance of high volume spay neuter clinics](https://www.dvm360.com/view/importance-high-volume-spay-neuter-clinics-proceedings)
+
+**Hawaiʻi law and licensing**
+
+- Animal Legal and Historical Center, [Hawaiʻi Revised Statutes Chapter 471, Veterinary Medicine](https://www.animallaw.info/statute/hi-veterinary-chapter-471-veterinary-medicine)
+- Hawaiʻi DCCA Professional and Vocational Licensing, [Requirements for courtesy and relief permits, veterinarian](https://cca.hawaii.gov/pvl/files/2024/08/Require-Instruct-for-Courtesy-Relief-Permit_Veterinarian.2_08.24.pdf)
+
+**Oʻahu shelters and programs**
+
+- Honolulu Civil Beat, [Hawaiʻi shelter overcrowding, vet shortage, closed mainland transfer pipeline](https://www.civilbeat.org/2025/02/maui-residents-cant-find-housing-neither-can-their-cats-and-dogs/)
+- Honolulu Civil Beat, [Hawaiian Humane: persistently over capacity for two years](https://civilbeat.org/2025/10/packed-maui-animal-shelter-makes-desperate-plea-for-help/)
+- Hawaiian Humane Society, [2025 Advocacy Initiatives](https://www.hawaiianhumane.org/2025-advocacy-initiatives/)
+- Hawaiian Humane Society, [Neuter Now program](https://www.hawaiianhumane.org/neuter-now/)
+- Hawaiian Humane Society, [Spay, neuter, and free roaming cat services](https://www.hawaiianhumane.org/spay-neuter-frc/)
+- KHON2, [Neuter Now and Feline Fix return for Oʻahu pet owners](https://www.khon2.com/local-news/neuter-now-and-feline-fix-neuter-and-spay-programs-return-for-o%CA%BBahu-pet-owners/)
+- KHON2, [Stray dogs and animal hoarding in Waiʻanae](https://www.khon2.com/local-news/stray-dogs-and-animal-hoarding-a-problem-in-waianae/)
+
+**Honolulu's new program rules (2026)**
+
+- City and County of Honolulu, Department of Customer Services, [City invites public comment on proposed dog and cat spay and neuter rules](https://www.honolulu.gov/csd/city-invites-public-comment-on-proposed-dog-and-cat-spay-and-neuter-rules/)
+- Spectrum News Hawaiʻi, [City seeks public input on new spay and neuter program rules (July 2026)](https://spectrumlocalnews.com/hi/hawaii/news/2026/07/06/city-seeks-public-input-for-its-new-spay-and-neuter-programs)
+- Hawaiʻi Public Radio, [Oʻahu residents clash over public spay and neuter programs (July 2026)](https://www.hawaiipublicradio.org/local-news/2026-07-13/trap-neuter-return-oahuresidents-clash-over-public-spay-and-neuter-programs)
+- KITV, [Honolulu weighs new spay and neuter rules](https://www.kitv.com/news/honolulu-weighs-new-spay-and-neuter-rules-as-debate-grows-over-free-roaming-cats/article_b68230e8-3897-42c5-9538-d2b7db4d1c87.html)
+
+</Collapsible>

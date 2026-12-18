@@ -1,0 +1,36 @@
+---
+interface Step {
+  title: string;
+  description: string;
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<div class="process-steps">
+  {steps.map((step, i) => (
+    <div class="step">
+      <div class="step-left">
+        <div class="step-number">{i + 1}</div>
+        {i < steps.length - 1 && <div class="step-line" />}
+      </div>
+      <div class="step-content">
+        <p class="step-title">{step.title}</p>
+        <p class="step-desc">{step.description}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .process-steps { margin-block: var(--space-6); }
+  .step { display: flex; gap: var(--space-4); }
+  .step-left { display: flex; flex-direction: column; align-items: center; }
+  .step-number { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-family: var(--font-label); font-size: var(--text-small); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-line { width: 1px; flex: 1; background: var(--accent-line); margin-block: var(--space-1); min-height: 24px; }
+  .step-content { padding-block: var(--space-1) var(--space-5); }
+  .step-title { margin: 0 0 var(--space-1); font-size: var(--text-body); font-weight: 600; }
+  .step-desc { margin: 0; font-size: var(--text-small); line-height: 1.6; color: var(--muted); }
+</style>

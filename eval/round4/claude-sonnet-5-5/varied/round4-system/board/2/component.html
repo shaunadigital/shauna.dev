@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew board</title>
+<meta name="viewport" content="width=1280">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --live: #E26D7E;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: 3.5rem;
+  --text-body-l: 1.125rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  padding: var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Button: ink fill, accent offset shape behind */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 48px;
+  min-width: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 700 var(--text-small)/1 var(--font-body);
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(4px, 4px);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  z-index: -1;
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn:hover::before { transform: translate(6px, 6px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 6px; }
+.btn svg { width: 18px; height: 18px; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.col {
+  background: var(--sand);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+.col-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 44px;
+  padding: 0 var(--space-2);
+  margin-bottom: var(--space-2);
+}
+h2 {
+  font: 700 var(--text-label)/1 var(--font-body);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dot { width: 10px; height: 10px; border-radius: var(--radius-pill); flex: none; }
+.dot--todo { border: 2px solid var(--accent); }
+.dot--live { background: var(--live); }
+.dot--done { background: var(--accent); }
+
+.cards { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + 3px);
+  box-shadow: 0 10px 24px -18px rgba(var(--shadow-rgb), 0.35);
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent-line);
+}
+.col--progress .card::before { background: var(--accent); }
+.col--done .card::before { background: var(--ink); }
+.t-item {
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.col--done .check {
+  display: inline-block;
+  width: 16px; height: 16px;
+  vertical-align: -2px;
+  margin-right: var(--space-2);
+  color: var(--accent-text);
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <h1>Crew board</h1>
+    <button class="btn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Add Task
+    </button>
+  </header>
+
+  <main class="board">
+    <section class="col col--todo" aria-labelledby="h-todo">
+      <div class="col-head"><span class="dot dot--todo" aria-hidden="true"></span><h2 id="h-todo">To do</h2></div>
+      <ul class="cards">
+        <li class="card"><p class="t-item" data-user-content>Order 40 gallon tank, Tom Becker</p></li>
+        <li class="card"><p class="t-item" data-user-content>Call Dana Reyes about arrival time, Priya Nair</p></li>
+      </ul>
+    </section>
+
+    <section class="col col--progress" aria-labelledby="h-progress">
+      <div class="col-head"><span class="dot dot--live" aria-hidden="true"></span><h2 id="h-progress">In progress</h2></div>
+      <ul class="cards">
+        <li class="card"><p class="t-item" data-user-content>Replace bathroom valve, Ben Soto</p></li>
+        <li class="card"><p class="t-item" data-user-content>Quote for roof vent, Grace Oyelaran</p></li>
+        <li class="card"><p class="t-item" data-user-content>Restock van 2, Omar Haddad</p></li>
+      </ul>
+    </section>
+
+    <section class="col col--done" aria-labelledby="h-done">
+      <div class="col-head"><span class="dot dot--done" aria-hidden="true"></span><h2 id="h-done">Done</h2></div>
+      <ul class="cards">
+        <li class="card"><p class="t-item" data-user-content>Send invoice INV-2040, Priya Nair</p></li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

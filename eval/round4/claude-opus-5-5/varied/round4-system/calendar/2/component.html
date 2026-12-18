@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November 2026 · Calendar</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  color-scheme: light;
+}
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --sand: #131E21;
+  --card: #172327;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --accent-text: #9CCFD6;
+  --accent: #5FB3BF;
+  --accent-line: #2A5C63;
+  --on-ink: #0E1618;
+  --shadow-rgb: 0, 0, 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page layout: 1280px screen, 64px margins */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+}
+
+/* Header row: title left, actions right */
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.cal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+.cal-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Buttons: one size (44px), two kinds here */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Main action: ink fill with the accent offset shape behind */
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+  margin-right: var(--space-1);
+}
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill:hover { transform: translate(-1px, -1px); }
+.btn--fill:hover::before { transform: translate(5px, 5px); }
+.btn--fill:active { transform: translate(2px, 2px); }
+.btn--fill:active::before { transform: translate(2px, 2px); }
+
+/* Second actions: no box, bold, underlined */
+.btn--text {
+  padding: 0 var(--space-3);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.btn--text:hover { text-decoration-thickness: 2px; }
+
+/* Week grid */
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  overflow: hidden;
+}
+.day-head {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+  font-weight: 400;
+}
+.day-name {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.day-num {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.jobs {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.job {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 3px);
+  border-radius: var(--radius-md);
+  background: var(--sand);
+}
+.job::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+.job-time {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.job-title {
+  margin: 0;
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.job-client {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.job-client svg { width: 14px; height: 14px; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn--fill::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="cal-head">
+    <h1 class="cal-title">November 2026</h1>
+    <div class="cal-actions">
+      <nav class="cal-nav" aria-label="Week">
+        <button type="button" class="btn btn--text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          Previous Week
+        </button>
+        <button type="button" class="btn btn--text">
+          Next Week
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </nav>
+      <button type="button" class="btn btn--fill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New Job
+      </button>
+    </div>
+  </header>
+
+  <section class="week" aria-label="Week view">
+
+    <article class="day" aria-labelledby="d9">
+      <h2 class="day-head" id="d9"><span class="day-name">Mon</span> <span class="day-num">9</span></h2>
+      <ol class="jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-09T09:00">9:00 AM</time>
+          <h3 class="job-title" data-user-content>Water heater repair</h3>
+          <p class="job-client"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg><span data-user-content>Dana Reyes</span></p>
+        </li>
+      </ol>
+    </article>
+
+    <article class="day" aria-labelledby="d10">
+      <h2 class="day-head" id="d10"><span class="day-name">Tue</span> <span class="day-num">10</span></h2>
+      <ol class="jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-10T08:30">8:30 AM</time>
+          <h3 class="job-title" data-user-content>Gutter cleaning</h3>
+          <p class="job-client"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg><span data-user-content>Omar Haddad</span></p>
+        </li>
+        <li class="job">
+          <time class="job-time" datetime="2026-11-10T13:00">1:00 PM</time>
+          <h3 class="job-title" data-user-content>Panel inspection</h3>
+          <p class="job-client"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg><span data-user-content>Priya Nair</span></p>
+        </li>
+      </ol>
+    </article>
+
+    <article class="day" aria-labelledby="d11">
+      <h2 class="day-head" id="d11"><span class="day-name">Wed</span> <span class="day-num">11</span></h2>
+      <ol class="jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-11T10:00">10:00 AM</time>
+          <h3 class="job-title" data-user-content>Furnace tune-up</h3>
+          <p class="job-client"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg><span data-user-content>Tom Becker</span></p>
+        </li>
+      </ol>
+    </article>
+
+    <article class="day" aria-labelledby="d12">
+      <h2 class="day-head" id="d12"><span class="day-name">Thu</span> <span class="day-num">12</span></h2>
+      <ol class="jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-12T14:30">2:30 PM</time>
+          <h3 class="job-title" data-user-content>Leak repair</h3>
+          <p class="job-client"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg><span data-user-content>Grace Oyelaran</span></p>
+        </li>
+      </ol>
+    </article>
+
+    <article class="day" aria-labelledby="d13">
+      <h2 class="day-head" id="d13"><span class="day-name">Fri</span> <span class="day-num">13</span></h2>
+      <ol class="jobs">
+        <li class="job">
+          <time class="job-time" datetime="2026-11-13T11:00">11:00 AM</time>
+          <h3 class="job-title" data-user-content>Deck staining</h3>
+          <p class="job-client"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg><span data-user-content>Ben Soto</span></p>
+        </li>
+      </ol>
+    </article>
+
+  </section>
+</main>
+</body>
+</html>

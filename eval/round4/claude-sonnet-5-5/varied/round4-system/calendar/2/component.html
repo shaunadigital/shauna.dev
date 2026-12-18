@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>November 2026</title>
+<style>
+/* Tokens used here, copied from tokens.css (day theme) */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+.head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.pager { display: flex; gap: var(--space-2); }
+
+/* Buttons: one size (44px), soft corners, offset shape behind the main action */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), background var(--dur-base) var(--ease);
+}
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.btn--plain {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: rgba(var(--ink-rgb), 0.14);
+}
+.btn--plain:hover { background: var(--sand); }
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+  z-index: 0;
+  margin: 0 4px 4px 0;
+}
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(4px, 4px);
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  z-index: -1;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill:hover::before { transform: translate(6px, 6px); }
+
+/* Week */
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  background: var(--wash);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.day h2 {
+  padding: var(--space-4);
+  background: var(--sand);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+  font-family: var(--font-body);
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  padding: var(--space-3);
+}
+.job {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 40px -28px rgba(var(--shadow-rgb), 0.45);
+}
+.job::before {
+  content: "";
+  position: absolute;
+  left: 0; top: var(--space-3); bottom: var(--space-3);
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+.time {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.what {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.who {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--muted);
+}
+</style>
+</head>
+<body style="margin:0">
+<div id="component">
+  <header class="head">
+    <h1>November 2026</h1>
+    <div class="actions">
+      <div class="pager">
+        <button class="btn btn--plain" type="button">Previous Week</button>
+        <button class="btn btn--plain" type="button">Next Week</button>
+      </div>
+      <button class="btn btn--fill" type="button">New Job</button>
+    </div>
+  </header>
+
+  <ul class="week" aria-label="Week of November 9">
+    <li class="day">
+      <h2>Mon 9</h2>
+      <ul class="jobs">
+        <li class="job"><span class="time">9:00 AM</span> <p class="what" data-user-content>Water heater repair, <span class="who">Dana Reyes</span></p></li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Tue 10</h2>
+      <ul class="jobs">
+        <li class="job"><span class="time">8:30 AM</span> <p class="what" data-user-content>Gutter cleaning, <span class="who">Omar Haddad</span></p></li>
+        <li class="job"><span class="time">1:00 PM</span> <p class="what" data-user-content>Panel inspection, <span class="who">Priya Nair</span></p></li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Wed 11</h2>
+      <ul class="jobs">
+        <li class="job"><span class="time">10:00 AM</span> <p class="what" data-user-content>Furnace tune-up, <span class="who">Tom Becker</span></p></li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Thu 12</h2>
+      <ul class="jobs">
+        <li class="job"><span class="time">2:30 PM</span> <p class="what" data-user-content>Leak repair, <span class="who">Grace Oyelaran</span></p></li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Fri 13</h2>
+      <ul class="jobs">
+        <li class="job"><span class="time">11:00 AM</span> <p class="what" data-user-content>Deck staining, <span class="who">Ben Soto</span></p></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+</body>
+</html>

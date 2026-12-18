@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json) */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+/* Buttons: copied as is from DESIGN.md (Screens) */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+/* Shared text styles */
+.label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--muted);
+}
+.t-item {
+  font-family: var(--font-body);
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* Screen */
+#component {
+  width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--paper);
+}
+.page {
+  max-width: calc(1120px + var(--space-6) * 2);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Top row */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+}
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Form fields */
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.input {
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  width: 100%;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.input::placeholder { color: var(--muted); }
+.input:hover { border-color: rgba(var(--ink-rgb), 0.3); }
+.input:focus { outline: 2px solid var(--accent-text); outline-offset: 0; border-color: transparent; }
+
+.select-wrap { position: relative; width: 220px; }
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+textarea.input {
+  height: 112px;
+  min-height: 112px;
+  padding: var(--space-3);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Reviews */
+.reviews { display: flex; flex-direction: column; gap: var(--space-4); }
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+.review-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--accent);
+}
+.stars svg { width: 16px; height: 16px; display: block; }
+.stars .off { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.stars .on { fill: currentColor; }
+.review-body {
+  margin-top: var(--space-3);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 72ch;
+}
+.review-head .btn--text { margin-top: -10px; margin-right: -2px; }
+
+/* Open reply on Ana's review: active state on --sand, never colour alone */
+.card.is-replying { border-color: var(--accent-line); }
+.card.is-replying .btn--text { color: var(--accent-text); }
+.reply {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.reply-actions { display: flex; justify-content: flex-end; padding-right: var(--btn-offset); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+
+    <header class="page-head">
+      <div>
+        <h1 class="page-title">Reviews</h1>
+        <p class="summary subtitle">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+          </span>
+          4.7 average from 218 reviews
+        </p>
+      </div>
+      <div class="field">
+        <label class="label" for="sort">Sort by</label>
+        <div class="select-wrap">
+          <select id="sort" class="input">
+            <option selected>Newest</option>
+            <option>Lowest rated</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <section aria-label="Customer reviews">
+      <ul class="reviews">
+
+        <li>
+          <article class="card" aria-labelledby="r1-name">
+            <div class="review-head">
+              <div>
+                <h2 class="t-item" id="r1-name" data-user-content>Marcus Bell</h2>
+                <div class="rating">
+                  <span class="stars" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                  </span>
+                  <span class="subtitle">5 stars</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn--text" aria-label="Reply to Marcus Bell">Reply</button>
+            </div>
+            <p class="review-body" data-user-content>Luis fixed our leak in under an hour.</p>
+          </article>
+        </li>
+
+        <li>
+          <article class="card is-replying" aria-labelledby="r2-name">
+            <div class="review-head">
+              <div>
+                <h2 class="t-item" id="r2-name" data-user-content>Ana Cole</h2>
+                <div class="rating">
+                  <span class="stars" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="off" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="off" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                  </span>
+                  <span class="subtitle">3 stars</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn--text" aria-label="Reply to Ana Cole" aria-expanded="true" aria-controls="reply-ana">Reply</button>
+            </div>
+            <p class="review-body" data-user-content>Good work but the crew arrived late.</p>
+
+            <form class="reply" id="reply-ana" action="#" method="post">
+              <div class="field">
+                <label class="label" for="reply-text">Your reply to Ana Cole</label>
+                <textarea id="reply-text" class="input" name="reply"></textarea>
+              </div>
+              <div class="reply-actions">
+                <button type="submit" class="btn btn--fill">Post Reply</button>
+              </div>
+            </form>
+          </article>
+        </li>
+
+        <li>
+          <article class="card" aria-labelledby="r3-name">
+            <div class="review-head">
+              <div>
+                <h2 class="t-item" id="r3-name" data-user-content>Theo Park</h2>
+                <div class="rating">
+                  <span class="stars" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path class="on" d="M12 2.8l2.83 5.74 6.33.92-4.58 4.46 1.08 6.3L12 17.25l-5.66 2.97 1.08-6.3L2.84 9.46l6.33-.92L12 2.8z"/></svg>
+                  </span>
+                  <span class="subtitle">5 stars</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn--text" aria-label="Reply to Theo Park">Reply</button>
+            </div>
+            <p class="review-body" data-user-content>Clear pricing and a tidy job.</p>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

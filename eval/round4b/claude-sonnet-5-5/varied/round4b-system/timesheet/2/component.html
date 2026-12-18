@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timesheet · Lantern</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Tokens (from tokens.css, day theme) */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-hero: 3rem;
+  --text-heading: 2.875rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+
+/* Buttons (DESIGN.md Screens, copied as is) */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+/* Screen */
+#component { width: 1280px; min-height: 800px; background: var(--paper); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-6) var(--space-9); }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; }
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading);
+  line-height: 1.05; letter-spacing: var(--tracking-tight);
+}
+.subtitle { margin: var(--space-3) 0 0; font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+.top .btn { margin-top: var(--space-2); }
+
+.weeknav { display: flex; gap: var(--space-6); margin-top: var(--space-8); }
+
+.card {
+  margin-top: var(--space-5); background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card); padding: var(--space-5) var(--space-5) 0; overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+th {
+  height: 52px; padding: 0 var(--space-3); text-align: center; font-family: var(--font-label); font-weight: 700;
+  font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+td, tbody th {
+  height: 76px; padding: 0 var(--space-3); text-align: center;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+tbody th {
+  font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; letter-spacing: 0;
+  text-transform: none; color: var(--ink);
+}
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+th:first-child, td:first-child { text-align: left; width: 300px; padding-left: var(--space-2); }
+td.total { font-weight: 700; font-size: var(--text-body); font-variant-numeric: tabular-nums; }
+th:last-child, td:last-child { padding-right: var(--space-2); }
+
+input[type="number"] {
+  font: inherit; font-size: var(--text-body); color: var(--ink); text-align: center;
+  width: 72px; height: 44px; padding: 0 var(--space-3);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm); background: var(--paper);
+  font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"]::placeholder { color: var(--muted); }
+input[type="number"]:focus { outline: 2px solid var(--accent-text); outline-offset: 0; border-color: var(--accent-text); }
+
+.summary {
+  display: flex; justify-content: flex-end; align-items: baseline;
+  margin: 0 calc(var(--space-5) * -1); padding: var(--space-5) var(--space-6);
+  background: var(--wash); border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.summary p { margin: 0; font-size: var(--text-body); color: var(--muted); }
+.summary strong { font-family: var(--font-display); font-weight: 400; font-size: var(--text-hero); line-height: 1; color: var(--ink); padding: 0 var(--space-1); letter-spacing: var(--tracking-tight); }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <div class="top">
+      <div>
+        <h1>Timesheet</h1>
+        <p class="subtitle">Week of November 9, 2026</p>
+      </div>
+      <button class="btn btn--fill" type="button">Submit Hours</button>
+    </div>
+
+    <div class="weeknav">
+      <button class="btn btn--text" type="button">Previous Week</button>
+      <button class="btn btn--text" type="button">Next Week</button>
+    </div>
+
+    <section class="card" aria-label="Weekly hours">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Crew member</th>
+            <th scope="col">Mon</th>
+            <th scope="col">Tue</th>
+            <th scope="col">Wed</th>
+            <th scope="col">Thu</th>
+            <th scope="col">Fri</th>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-user-content>Luis Ortega</th>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Luis Ortega, Mon"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Luis Ortega, Tue"></td>
+            <td><input type="number" value="7" min="0" max="24" aria-label="Luis Ortega, Wed"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Luis Ortega, Thu"></td>
+            <td><input type="number" value="6" min="0" max="24" aria-label="Luis Ortega, Fri"></td>
+            <td class="total">37</td>
+          </tr>
+          <tr>
+            <th scope="row" data-user-content>Priya Nair</th>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Priya Nair, Mon"></td>
+            <td><input type="number" value="6" min="0" max="24" aria-label="Priya Nair, Tue"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Priya Nair, Wed"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Priya Nair, Thu"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Priya Nair, Fri"></td>
+            <td class="total">38</td>
+          </tr>
+          <tr>
+            <th scope="row" data-user-content>Sam Whitfield</th>
+            <td><input type="number" value="7" min="0" max="24" aria-label="Sam Whitfield, Mon"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Sam Whitfield, Tue"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Sam Whitfield, Wed"></td>
+            <td><input type="number" value="4" min="0" max="24" aria-label="Sam Whitfield, Thu"></td>
+            <td><input type="number" value="8" min="0" max="24" aria-label="Sam Whitfield, Fri"></td>
+            <td class="total">35</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="summary">
+        <p>Team total <strong>110</strong> hours</p>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

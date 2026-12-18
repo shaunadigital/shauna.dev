@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Services</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #E4F0F2;
+  }
+  .page-title {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .page-lead {
+    margin: 8px 0 0;
+    font-size: 18px;
+    color: #55656A;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+  .btn svg { width: 24px; height: 24px; flex: none; }
+
+  .btn-primary {
+    background: #0B1416;
+    color: #FFFFFF;
+    border: 1px solid #0B1416;
+  }
+  .btn-primary:hover {
+    background: #1F6A75;
+    border-color: #1F6A75;
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: #0B1416;
+    border: 1px solid #0B1416;
+  }
+  .btn-quiet:hover {
+    background: #E4F0F2;
+  }
+
+  /* Card grid: 12 columns, each card spans 4 */
+  .service-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+
+  .service-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .service-facts {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid #E4F0F2;
+    border-bottom: 1px solid #E4F0F2;
+  }
+  .service-facts dd { margin: 0; }
+
+  .price {
+    font-size: 14px;
+    color: #55656A;
+  }
+  .price strong {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0B1416;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    color: #55656A;
+  }
+  .duration svg { width: 24px; height: 24px; flex: none; }
+
+  .service-card .btn { width: 100%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Services</h1>
+      <p class="page-lead">Choose what you want to book.</p>
+    </div>
+    <button type="button" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      Add Service
+    </button>
+  </header>
+
+  <ul class="service-list">
+    <li class="service-card">
+      <h2 class="service-name" id="svc-1">Water heater repair</h2>
+      <dl class="service-facts">
+        <dt class="visually-hidden">Starting price</dt>
+        <dd class="price">From <strong>$180</strong></dd>
+        <dt class="visually-hidden">Usual time</dt>
+        <dd class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>2 hours</dd>
+      </dl>
+      <button type="button" class="btn btn-quiet" aria-describedby="svc-1">Book Service</button>
+    </li>
+
+    <li class="service-card">
+      <h2 class="service-name" id="svc-2">Gutter cleaning</h2>
+      <dl class="service-facts">
+        <dt class="visually-hidden">Starting price</dt>
+        <dd class="price">From <strong>$120</strong></dd>
+        <dt class="visually-hidden">Usual time</dt>
+        <dd class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>90 minutes</dd>
+      </dl>
+      <button type="button" class="btn btn-quiet" aria-describedby="svc-2">Book Service</button>
+    </li>
+
+    <li class="service-card">
+      <h2 class="service-name" id="svc-3">Panel inspection</h2>
+      <dl class="service-facts">
+        <dt class="visually-hidden">Starting price</dt>
+        <dd class="price">From <strong>$150</strong></dd>
+        <dt class="visually-hidden">Usual time</dt>
+        <dd class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>1 hour</dd>
+      </dl>
+      <button type="button" class="btn btn-quiet" aria-describedby="svc-3">Book Service</button>
+    </li>
+
+    <li class="service-card">
+      <h2 class="service-name" id="svc-4">Furnace tune-up</h2>
+      <dl class="service-facts">
+        <dt class="visually-hidden">Starting price</dt>
+        <dd class="price">From <strong>$140</strong></dd>
+        <dt class="visually-hidden">Usual time</dt>
+        <dd class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>1 hour</dd>
+      </dl>
+      <button type="button" class="btn btn-quiet" aria-describedby="svc-4">Book Service</button>
+    </li>
+
+    <li class="service-card">
+      <h2 class="service-name" id="svc-5">Leak repair</h2>
+      <dl class="service-facts">
+        <dt class="visually-hidden">Starting price</dt>
+        <dd class="price">From <strong>$160</strong></dd>
+        <dt class="visually-hidden">Usual time</dt>
+        <dd class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>2 hours</dd>
+      </dl>
+      <button type="button" class="btn btn-quiet" aria-describedby="svc-5">Book Service</button>
+    </li>
+
+    <li class="service-card">
+      <h2 class="service-name" id="svc-6">Deck staining</h2>
+      <dl class="service-facts">
+        <dt class="visually-hidden">Starting price</dt>
+        <dd class="price">From <strong>$420</strong></dd>
+        <dt class="visually-hidden">Usual time</dt>
+        <dd class="duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>1 day</dd>
+      </dl>
+      <button type="button" class="btn btn-quiet" aria-describedby="svc-6">Book Service</button>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

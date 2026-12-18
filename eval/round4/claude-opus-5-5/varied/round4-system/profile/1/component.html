@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Reyes · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (day theme, plus the dusk values of the roles used here). */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --sand: #131E21;
+  --card: #172327;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --accent-text: #9CCFD6;
+  --accent: #5FB3BF;
+  --on-ink: #0E1618;
+  --shadow-rgb: 0, 0, 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page: 1280 wide, 64px margins, 12 columns with 32px gutters */
+#component {
+  width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+/* Header band: --sand, 64px top, 64px sides, 48px bottom */
+.band {
+  background: var(--sand);
+  padding: var(--space-8) var(--space-8) var(--space-7);
+}
+.band-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.avatar {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 40px -24px rgba(var(--shadow-rgb), 0.35);
+}
+.avatar svg { width: 48px; height: 48px; }
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+.subtitle {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* Buttons: fill for the main action, text for the second; 24px apart */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn--fill:hover { transform: translate(-1px, -1px); }
+.btn--fill:hover::before { transform: translate(6px, 6px); }
+.btn--fill:active { transform: translate(2px, 2px); }
+.btn--fill:active::before { transform: translate(2px, 2px); }
+.btn--text {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.btn--text:hover { text-decoration-color: var(--accent); }
+.btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Body grid: 4 columns (details) + 8 columns (jobs) */
+.content {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  align-items: start;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+}
+.side {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.main { grid-column: span 8; }
+
+/* Card: --card, 1px border, radius-card, 32px padding, 16px under the heading */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+h2 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.15;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Detail rows: 44px min, 32px icon tile, 12px gap */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-1) 0;
+  font-size: var(--text-body);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.08);
+}
+.row:first-child { border-top: 0; }
+.row-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.row-icon svg { width: 18px; height: 18px; }
+.row a {
+  color: var(--accent-text);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Past jobs: date | title | amount, 72px rows */
+.job {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 72px;
+  padding: var(--space-4) 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.08);
+}
+.job:first-child { border-top: 1px solid rgba(var(--ink-rgb), 0.14); }
+.meta {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.t-item {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.amount {
+  font-size: var(--text-body-l);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+
+  <header class="band">
+    <div class="band-inner">
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4.5"/>
+            <path d="M3 21c0-4.4 4-7.5 9-7.5s9 3.1 9 7.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Dana Reyes</h1>
+          <p class="subtitle">Customer since March 2024</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--text">Send Message</button>
+        <button type="button" class="btn btn--fill">Book a Job</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="side">
+
+      <section class="card" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <ul class="list">
+          <li class="row">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2L12 12.2 19.4 7z"/></svg>
+            </span>
+            <a href="mailto:dana.reyes@example.com" data-user-content>dana.reyes@example.com</a>
+          </li>
+          <li class="row">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 16v1.5h4V18z"/></svg>
+            </span>
+            <a href="tel:+15035550188" data-user-content>503-555-0188</a>
+          </li>
+          <li class="row">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z"/></svg>
+            </span>
+            <span data-user-content>1420 SE Oak St, Portland</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="home-h">
+        <h2 id="home-h">Home details</h2>
+        <ul class="list">
+          <li class="row">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+            </span>
+            <span data-user-content>Water heater installed 2019</span>
+          </li>
+          <li class="row">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 11V7a4 4 0 0 1 7.9-.9l-1.9.5A2 2 0 0 0 10 7v4h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg>
+            </span>
+            <span data-user-content>Side gate unlocked on job days</span>
+          </li>
+          <li class="row">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="9" r="2.2"/><circle cx="10" cy="5" r="2.2"/><circle cx="14" cy="5" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M12 10c3 0 6 4.5 6 7.5 0 2-1.5 3-3 3-1.3 0-2-.6-3-.6s-1.7.6-3 .6c-1.5 0-3-1-3-3C6 14.5 9 10 12 10z"/></svg>
+            </span>
+            <span data-user-content>One dog, friendly</span>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+
+    <section class="card main" aria-labelledby="jobs-h">
+      <h2 id="jobs-h">Past jobs</h2>
+      <ol class="list">
+        <li class="job">
+          <time class="meta" datetime="2026-10-14">Oct 14, 2026</time>
+          <span class="t-item" data-user-content>Faucet replacement</span>
+          <span class="amount">$210.00</span>
+        </li>
+        <li class="job">
+          <time class="meta" datetime="2026-06-02">Jun 2, 2026</time>
+          <span class="t-item" data-user-content>Drain cleaning</span>
+          <span class="amount">$145.00</span>
+        </li>
+        <li class="job">
+          <time class="meta" datetime="2026-01-19">Jan 19, 2026</time>
+          <span class="t-item" data-user-content>Water heater flush</span>
+          <span class="amount">$120.00</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

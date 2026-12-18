@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern plans</title>
+<meta name="viewport" content="width=1280">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.03em;
+  --text-display-xl: 3.5rem;
+  --text-hero: 3rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+#component {
+  width: 1280px;
+  min-height: 720px;
+  padding: var(--space-8) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+}
+.intro {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-body-l);
+  color: var(--muted);
+}
+.plans {
+  list-style: none;
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+}
+.t-item {
+  margin: 0;
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.price {
+  margin: var(--space-3) 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.amount {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+.per { font-size: var(--text-small); color: var(--muted); }
+.features {
+  list-style: none;
+  margin: var(--space-4) 0 var(--space-5);
+  padding: 0;
+  flex: 1;
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+  font-size: var(--text-body);
+}
+.features li::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 6px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg) translate(1px, -2px);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 4px);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--accent);
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.note {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <h1>Plans for every crew size</h1>
+  <p class="intro">Every plan includes scheduling and customer reminders.</p>
+
+  <ul class="plans">
+    <li class="plan">
+      <h2 class="t-item">Solo</h2>
+      <p class="price"><span class="amount">$29</span><span class="per">per month</span></p>
+      <ul class="features">
+        <li>1 technician</li>
+        <li>50 jobs a month</li>
+        <li>Text reminders</li>
+      </ul>
+      <a class="btn" href="#solo">Choose Solo</a>
+    </li>
+    <li class="plan">
+      <h2 class="t-item">Crew</h2>
+      <p class="price"><span class="amount">$79</span><span class="per">per month</span></p>
+      <ul class="features">
+        <li>Up to 8 technicians</li>
+        <li>Unlimited jobs</li>
+        <li>Route planning</li>
+      </ul>
+      <a class="btn" href="#crew">Choose Crew</a>
+    </li>
+    <li class="plan">
+      <h2 class="t-item">Company</h2>
+      <p class="price"><span class="amount">$199</span><span class="per">per month</span></p>
+      <ul class="features">
+        <li>Unlimited technicians</li>
+        <li>Unlimited jobs</li>
+        <li>Monthly reports</li>
+      </ul>
+      <a class="btn" href="#company">Choose Company</a>
+    </li>
+  </ul>
+
+  <p class="note">Cancel anytime.</p>
+</div>
+</body>
+</html>

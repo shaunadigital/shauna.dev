@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did we do?</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-heading: 2.875rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  --btn-offset: 7px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+/* Buttons (from DESIGN.md) */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Page */
+#component { width: 1280px; min-height: 800px; background: var(--paper); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-6); }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; letter-spacing: var(--tracking-snug); }
+.subtitle { margin: var(--space-2) 0 0; font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+.actions { display: flex; align-items: center; gap: var(--space-5); padding-right: var(--btn-offset); }
+
+.card {
+  margin-top: var(--space-6); padding: var(--space-5);
+  background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card);
+  display: flex; flex-direction: column; gap: var(--space-5);
+}
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.label, legend, label.label {
+  display: block; padding: 0; margin: 0 0 var(--space-2);
+  font-weight: 700; font-size: var(--text-label); letter-spacing: var(--tracking-label);
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* Rating options */
+.rates { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.rate {
+  position: relative; display: flex; align-items: center; gap: var(--space-3);
+  min-height: 52px; padding: 0 var(--space-4);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm); background: var(--paper);
+  font-size: var(--text-body); cursor: pointer;
+  transition: background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.rate input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.rate:hover { background: var(--sand); }
+.rate:has(input:checked) { background: var(--sand); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+.rate:has(input:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Fields */
+.field { max-width: 100%; }
+select, textarea {
+  display: block; width: 100%; font: inherit; font-size: var(--text-body); color: var(--ink);
+  background: var(--paper); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+}
+select { height: 44px; max-width: 420px; }
+textarea { height: 112px; padding: var(--space-3); resize: vertical; line-height: 1.5; }
+textarea::placeholder { color: var(--muted); }
+select:focus, textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 0; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <form id="survey">
+      <div class="top">
+        <div>
+          <h1>How did we do?</h1>
+          <p class="subtitle">Your visit with Luis Ortega on November 6</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn--text">Skip</button>
+          <button type="submit" class="btn btn--fill">Send Feedback</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend>Rate your visit</legend>
+          <div class="rates">
+            <label class="rate"><input type="radio" name="rating" value="great" checked> Great</label>
+            <label class="rate"><input type="radio" name="rating" value="good"> Good</label>
+            <label class="rate"><input type="radio" name="rating" value="okay"> Okay</label>
+            <label class="rate"><input type="radio" name="rating" value="poor"> Poor</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="mattered">What mattered most?</label>
+          <select id="mattered" name="mattered">
+            <option>Price</option>
+            <option>Speed</option>
+            <option selected>Quality of work</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="more">Anything else to share?</label>
+          <textarea id="more" name="more"></textarea>
+        </div>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

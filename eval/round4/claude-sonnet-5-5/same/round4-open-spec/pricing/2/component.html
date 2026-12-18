@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern pricing plans</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component .head { max-width: 720px; }
+  #component .label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #1F6A75; margin-bottom: 16px;
+  }
+  #component h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  #component .lead { font-size: 22px; line-height: 1.5; color: #55656A; }
+  #component .plans {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    margin-top: 64px; list-style: none;
+  }
+  #component .card {
+    display: flex; flex-direction: column;
+    background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px;
+    padding: 32px;
+  }
+  #component .card.featured { background: #E4F0F2; border-color: #1F6A75; }
+  #component h2 { font-size: 18px; font-weight: 700; line-height: 1.5; }
+  #component .price { margin-top: 16px; display: flex; align-items: baseline; gap: 8px; }
+  #component .amount {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-size: 48px; line-height: 1.1; letter-spacing: -0.02em;
+  }
+  #component .per { font-size: 14px; color: #55656A; }
+  #component .features {
+    list-style: none; margin: 32px 0; padding-top: 24px;
+    border-top: 1px solid #9CCBD2; display: grid; gap: 12px; flex: 1;
+    align-content: start;
+  }
+  #component .features li { display: flex; align-items: center; gap: 12px; }
+  #component .features svg { flex: none; width: 24px; height: 24px; color: #1F6A75; }
+  #component .btn {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 24px; border-radius: 8px;
+    font: 700 16px/1.5 inherit; font-family: inherit; text-decoration: none;
+    border: 1px solid #0B1416; color: #0B1416; background: transparent;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    cursor: pointer;
+  }
+  #component .btn:hover { background: #E4F0F2; }
+  #component .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  #component .btn.primary { background: #0B1416; color: #FFFFFF; }
+  #component .btn.primary:hover { background: #1F6A75; border-color: #1F6A75; }
+  #component .fine { margin-top: 32px; font-size: 14px; color: #55656A; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { #component .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <p class="label">Lantern pricing</p>
+    <h1>Plans for every crew size</h1>
+    <p class="lead">Every plan includes scheduling and customer reminders.</p>
+  </header>
+
+  <ul class="plans">
+    <li class="card">
+      <h2>Solo</h2>
+      <p class="price"><span class="amount">$29</span><span class="per">per month</span></p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 technician</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>50 jobs a month</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Text reminders</li>
+      </ul>
+      <a class="btn" href="#solo">Choose Solo</a>
+    </li>
+    <li class="card featured">
+      <h2>Crew</h2>
+      <p class="price"><span class="amount">$79</span><span class="per">per month</span></p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 8 technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Route planning</li>
+      </ul>
+      <a class="btn primary" href="#crew">Choose Crew</a>
+    </li>
+    <li class="card">
+      <h2>Company</h2>
+      <p class="price"><span class="amount">$199</span><span class="per">per month</span></p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly reports</li>
+      </ul>
+      <a class="btn" href="#company">Choose Company</a>
+    </li>
+  </ul>
+
+  <p class="fine">Cancel anytime.</p>
+</div>
+</body>
+</html>

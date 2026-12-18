@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services · Lantern</title>
+<style>
+/* Tokens: copied verbatim from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-loose: 0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-title: 1.75rem;
+  --text-lead: 1.375rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/*
+  Screen spec: service catalog
+  - Page: 1280px wide, --paper, 64px side margins, 96px top, 96px bottom.
+    12 columns, 32px gutters (content 1152px).
+  - Header: h1 (DM Serif Display, display-xl, tight tracking) with the intro line
+    (body-l, --muted) 12px below. Add Service (.btn--fill) on the right, aligned to the
+    header's bottom edge. 64px from header to grid.
+  - Grid: 3 cards per row, each 4 columns, 32px gaps both ways.
+  - Service card: --card, 1px border rgba(ink, 0.12), --radius-card, padding 32px.
+    Name (.t-item), usual time 8px below (small, --muted, 16px clock icon, 8px gap).
+    Footer 48px below the time, 24px top padding over a 1px rgba(ink, 0.1) rule:
+    price on the left ("From" small --muted, amount body-l 700 ink), Book Service (.btn) on the right.
+    The card itself is not clickable, so it never moves on hover.
+  - Buttons (one size): 44px tall, 0 20px padding, --radius-sm, body 700, Title Case,
+    a 4px offset shape behind. .btn--fill: ink fill, --on-ink text, accent shape (main action).
+    .btn: --paper fill, 1px ink border, ink shape.
+*/
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+.page-intro {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-body-l);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 var(--ink);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+.btn--fill {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+.btn--fill:hover { box-shadow: 5px 5px 0 0 var(--accent); }
+.btn--fill:active { box-shadow: 2px 2px 0 0 var(--accent); }
+
+/* Grid */
+.service-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* Service card */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
+  border-radius: var(--radius-card);
+}
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.service-time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.service-time svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.service-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.service-body { margin-bottom: var(--space-7); }
+.service-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.service-price-from {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.service-price-amount {
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-head">
+    <div>
+      <h1 class="page-title">Services</h1>
+      <p class="page-intro">Choose what you want to book.</p>
+    </div>
+    <button type="button" class="btn btn--fill">Add Service</button>
+  </header>
+
+  <ul class="service-grid" aria-label="Services">
+    <li>
+      <article class="service-card" aria-labelledby="svc-1">
+        <div class="service-body">
+          <h2 class="t-item" id="svc-1">Water heater repair</h2>
+          <p class="service-time">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM11 6h2v5.4l3.4 2-1 1.7L11 12.6V6z"/></svg>
+            2 hours
+          </p>
+        </div>
+        <div class="service-foot">
+          <p class="service-price"><span class="service-price-from">From</span> <span class="service-price-amount">$180</span></p>
+          <button type="button" class="btn" aria-describedby="svc-1">Book Service</button>
+        </div>
+      </article>
+    </li>
+    <li>
+      <article class="service-card" aria-labelledby="svc-2">
+        <div class="service-body">
+          <h2 class="t-item" id="svc-2">Gutter cleaning</h2>
+          <p class="service-time">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM11 6h2v5.4l3.4 2-1 1.7L11 12.6V6z"/></svg>
+            90 minutes
+          </p>
+        </div>
+        <div class="service-foot">
+          <p class="service-price"><span class="service-price-from">From</span> <span class="service-price-amount">$120</span></p>
+          <button type="button" class="btn" aria-describedby="svc-2">Book Service</button>
+        </div>
+      </article>
+    </li>
+    <li>
+      <article class="service-card" aria-labelledby="svc-3">
+        <div class="service-body">
+          <h2 class="t-item" id="svc-3">Panel inspection</h2>
+          <p class="service-time">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM11 6h2v5.4l3.4 2-1 1.7L11 12.6V6z"/></svg>
+            1 hour
+          </p>
+        </div>
+        <div class="service-foot">
+          <p class="service-price"><span class="service-price-from">From</span> <span class="service-price-amount">$150</span></p>
+          <button type="button" class="btn" aria-describedby="svc-3">Book Service</button>
+        </div>
+      </article>
+    </li>
+    <li>
+      <article class="service-card" aria-labelledby="svc-4">
+        <div class="service-body">
+          <h2 class="t-item" id="svc-4">Furnace tune-up</h2>
+          <p class="service-time">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM11 6h2v5.4l3.4 2-1 1.7L11 12.6V6z"/></svg>
+            1 hour
+          </p>
+        </div>
+        <div class="service-foot">
+          <p class="service-price"><span class="service-price-from">From</span> <span class="service-price-amount">$140</span></p>
+          <button type="button" class="btn" aria-describedby="svc-4">Book Service</button>
+        </div>
+      </article>
+    </li>
+    <li>
+      <article class="service-card" aria-labelledby="svc-5">
+        <div class="service-body">
+          <h2 class="t-item" id="svc-5">Leak repair</h2>
+          <p class="service-time">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM11 6h2v5.4l3.4 2-1 1.7L11 12.6V6z"/></svg>
+            2 hours
+          </p>
+        </div>
+        <div class="service-foot">
+          <p class="service-price"><span class="service-price-from">From</span> <span class="service-price-amount">$160</span></p>
+          <button type="button" class="btn" aria-describedby="svc-5">Book Service</button>
+        </div>
+      </article>
+    </li>
+    <li>
+      <article class="service-card" aria-labelledby="svc-6">
+        <div class="service-body">
+          <h2 class="t-item" id="svc-6">Deck staining</h2>
+          <p class="service-time">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM11 6h2v5.4l3.4 2-1 1.7L11 12.6V6z"/></svg>
+            1 day
+          </p>
+        </div>
+        <div class="service-foot">
+          <p class="service-price"><span class="service-price-from">From</span> <span class="service-price-amount">$420</span></p>
+          <button type="button" class="btn" aria-describedby="svc-6">Book Service</button>
+        </div>
+      </article>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

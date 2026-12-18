@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results · Lantern</title>
+<style>
+/* Tokens: copied verbatim from tokens.css (generated from tokens/tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --chrome-dot: #D3D9DB;
+  --chrome-dot-rgb: 211, 217, 219;
+  --term-text: #E6EEF0;
+  --term-text-rgb: 230, 238, 240;
+  --term-dim: #8FA3A8;
+  --term-dim-rgb: 143, 163, 168;
+  --term-ok: #7FD3DC;
+  --term-ok-rgb: 127, 211, 220;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --live: #E26D7E;
+  --live-rgb: 226, 109, 126;
+  --felt-deep: #D0E5E8;
+  --felt-deep-rgb: 208, 229, 232;
+  --pin-shadow: #0E3940;
+  --pin-shadow-rgb: 14, 57, 64;
+  --mark-on-deep: #5FB3BF;
+  --mark-on-deep-rgb: 95, 179, 191;
+  --rescue: #7A2FB0;
+  --rescue-rgb: 122, 47, 176;
+  --rescue-text: #6E2A9E;
+  --rescue-text-rgb: 110, 42, 158;
+  --rescue-tint: #F1E8FA;
+  --rescue-tint-rgb: 241, 232, 250;
+  --rescue-ink: #1E1530;
+  --rescue-ink-rgb: 30, 21, 48;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --font-hero: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-pins: 'Unbounded', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-loose: 0.02em;
+  --tracking-wordmark: 0.05em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.08em;
+  --tracking-caps: 0.1em;
+  --tracking-caps-wide: 0.12em;
+  --tracking-label: 0.14em;
+  --text-title: 1.75rem;
+  --text-lead: 1.375rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/*
+  Search results screen spec (component styles below use tokens only):
+  - Page: 1280px wide, --paper, 64px side margins, 12 columns with 32px gutters.
+    Content sits in the first 8 columns, 64px from the top.
+  - Search form: field label (label style, --muted), 8px, then a row: 44px input
+    (flex 1, --paper, 1px --muted border, --radius-sm, 16px side padding, --text-body)
+    and the Search button (.btn--fill), 16px apart.
+  - Count line: --text-body, --muted, 32px below the form.
+  - Filters: 16px below the count. 44px buttons, 16px side padding, --radius-sm,
+    --text-small, 8px apart. Pressed: --sand fill, bold, 1px ink border (never colour alone).
+  - Results: 24px below the filters, a list with 1px rules in rgba(ink, 0.14).
+    Each row: 24px vertical padding; title (.t-item) then detail (.subtitle) 4px below;
+    Open link on the right, 44px tall, vertically centred.
+*/
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-9);
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--space-6);
+  align-content: start;
+}
+.main { grid-column: 1 / span 8; }
+
+/* Shared text styles */
+.label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.t-item {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  margin: 0;
+}
+.subtitle {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+  transform: translate(4px, 4px);
+  z-index: -1;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); }
+.btn--fill::before { background: var(--accent); }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:hover::before { transform: translate(5px, 5px); }
+.btn:active { transform: translate(2px, 2px); }
+.btn:active::before { transform: translate(2px, 2px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+
+/* Search form */
+.search { margin: 0; }
+.search-label { display: block; color: var(--muted); margin-bottom: var(--space-2); }
+.search-row { display: flex; gap: var(--space-4); align-items: center; }
+.search-input {
+  flex: 1;
+  height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+.search-input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Count */
+.count { margin: var(--space-6) 0 0; color: var(--muted); font-size: var(--text-body); }
+
+/* Filters */
+.filters { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+.filter {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.filter:hover { background: var(--sand); }
+.filter[aria-pressed="true"] { background: var(--sand); border-color: var(--ink); font-weight: 700; }
+.filter:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Results */
+.results {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.result-text { flex: 1; min-width: 0; }
+.result-text .subtitle { margin-top: var(--space-1); }
+.open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.open:hover { background: var(--sand); }
+.open:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="main">
+    <form class="search" role="search" action="#" method="get">
+      <label class="label search-label" for="q">Search jobs and customers</label>
+      <div class="search-row">
+        <input class="search-input" id="q" name="q" type="search" value="water heater" data-user-content>
+        <button class="btn btn--fill" type="submit">Search</button>
+      </div>
+    </form>
+
+    <p class="count" role="status">4 results for <span data-user-content>water heater</span></p>
+
+    <div class="filters" role="group" aria-label="Filter results">
+      <button class="filter" type="button" aria-pressed="true">All</button>
+      <button class="filter" type="button" aria-pressed="false">Jobs</button>
+      <button class="filter" type="button" aria-pressed="false">Customers</button>
+    </div>
+
+    <ul class="results">
+      <li class="result">
+        <div class="result-text">
+          <h2 class="t-item" data-user-content>Water heater repair</h2>
+          <p class="subtitle">Job for Dana Reyes, Nov 9, 2026</p>
+        </div>
+        <a class="open" href="#" aria-label="Open Water heater repair">Open</a>
+      </li>
+      <li class="result">
+        <div class="result-text">
+          <h2 class="t-item" data-user-content>Water heater flush</h2>
+          <p class="subtitle">Job for Tom Becker, Oct 22, 2026</p>
+        </div>
+        <a class="open" href="#" aria-label="Open Water heater flush">Open</a>
+      </li>
+      <li class="result">
+        <div class="result-text">
+          <h2 class="t-item" data-user-content>Water heater quote</h2>
+          <p class="subtitle">Job for Grace Oyelaran, Oct 3, 2026</p>
+        </div>
+        <a class="open" href="#" aria-label="Open Water heater quote">Open</a>
+      </li>
+      <li class="result">
+        <div class="result-text">
+          <h2 class="t-item" data-user-content>Dana Reyes</h2>
+          <p class="subtitle">Customer with a water heater installed in 2019</p>
+        </div>
+        <a class="open" href="#" aria-label="Open Dana Reyes">Open</a>
+      </li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>

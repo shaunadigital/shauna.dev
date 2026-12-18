@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Technician leaderboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+  #component { width: 1280px; min-height: 800px; padding: 48px 64px 96px; background: #FFFFFF; color: #0B1416; }
+  .label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F6A75; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #9CCBD2; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+  .brand svg { width: 24px; height: 24px; color: #1F6A75; }
+  nav { display: flex; gap: 32px; font-size: 16px; }
+  nav a { color: #55656A; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; transition: color 120ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  nav a:hover { color: #0B1416; }
+  nav a[aria-current="page"] { color: #0B1416; font-weight: 700; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 64px 0 48px; }
+  .head .label { display: block; margin-bottom: 12px; }
+  h1 { font-family: "DM Serif Display", Georgia, "Times New Roman", serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; }
+  .controls { display: flex; align-items: flex-end; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #55656A; }
+  select { appearance: none; -webkit-appearance: none; height: 44px; min-width: 180px; padding: 0 48px 0 16px; font: inherit; font-size: 16px; color: #0B1416; background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230B1416' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid #9CCBD2; border-radius: 8px; transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  select:hover { background-color: #E4F0F2; }
+  select:focus-visible, button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  button { height: 44px; padding: 0 24px; font: inherit; font-size: 16px; font-weight: 700; color: #FFFFFF; background: #0B1416; border: 1px solid #0B1416; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  button:hover { background: #1F6A75; border-color: #1F6A75; }
+  button svg { width: 24px; height: 24px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 48px; }
+  .card { background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 32px; }
+  .stat .label { color: #55656A; display: block; margin-bottom: 12px; }
+  .stat .value { font-family: "DM Serif Display", Georgia, serif; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; }
+  .stat:first-child { background: #E4F0F2; }
+  .stat:first-child .label { color: #1F6A75; }
+  .board { padding: 0; overflow: hidden; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 32px; border-bottom: 1px solid #9CCBD2; }
+  .board-head h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 28px; letter-spacing: -0.01em; }
+  .board-head span { font-size: 14px; color: #55656A; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 16px 32px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #55656A; background: #F6F8F8; border-bottom: 1px solid #9CCBD2; }
+  td { padding: 24px 32px; font-size: 16px; border-bottom: 1px solid #E4F0F2; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: #F6F8F8; }
+  th.num, td.num { text-align: right; }
+  td.rank { width: 120px; }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #F6F8F8; color: #0B1416; }
+  tr.first .badge { background: #1F6A75; color: #FFFFFF; }
+  .tech { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 16px; }
+  .avatar { width: 40px; height: 40px; border-radius: 999px; background: #E4F0F2; color: #1F6A75; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; }
+  .rating { display: inline-flex; align-items: center; gap: 8px; }
+  .rating svg { width: 24px; height: 24px; color: #1F6A75; }
+  .ontime { display: inline-block; min-width: 64px; padding: 4px 12px; border-radius: 999px; background: #E4F0F2; color: #0B1416; font-weight: 700; font-size: 14px; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M12 3v3M8 8h8l1 12H7z"/></svg>
+      Lantern
+    </div>
+    <nav aria-label="Main">
+      <a href="#">Dashboard</a>
+      <a href="#">Jobs</a>
+      <a href="#" aria-current="page">Technicians</a>
+      <a href="#">Reports</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="head">
+      <div>
+        <h1>Technician leaderboard</h1>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="period">Period</label>
+          <select id="period" name="period">
+            <option selected>This month</option>
+            <option>Last month</option>
+          </select>
+        </div>
+        <button type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>
+          Share Results
+        </button>
+      </div>
+    </div>
+
+    <section class="stats" aria-label="Summary">
+      <div class="card stat"><span class="label">Jobs finished</span><div class="value">412</div></div>
+      <div class="card stat"><span class="label">Average rating</span><div class="value">4.7</div></div>
+      <div class="card stat"><span class="label">On-time arrivals</span><div class="value">93%</div></div>
+    </section>
+
+    <section class="card board" aria-label="Ranking">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Technician</th>
+            <th scope="col" class="num">Jobs</th>
+            <th scope="col" class="num">Rating</th>
+            <th scope="col" class="num">On time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="first">
+            <td class="rank"><span class="badge">1</span></td>
+            <td><div class="tech"><span class="avatar" aria-hidden="true">PN</span>Priya Nair</div></td>
+            <td class="num">64</td>
+            <td class="num">4.9</td>
+            <td class="num"><span class="ontime">98%</span></td>
+          </tr>
+          <tr>
+            <td class="rank"><span class="badge">2</span></td>
+            <td><div class="tech"><span class="avatar" aria-hidden="true">LO</span>Luis Ortega</div></td>
+            <td class="num">58</td>
+            <td class="num">4.8</td>
+            <td class="num"><span class="ontime">95%</span></td>
+          </tr>
+          <tr>
+            <td class="rank"><span class="badge">3</span></td>
+            <td><div class="tech"><span class="avatar" aria-hidden="true">SW</span>Sam Whitfield</div></td>
+            <td class="num">51</td>
+            <td class="num">4.6</td>
+            <td class="num"><span class="ontime">91%</span></td>
+          </tr>
+          <tr>
+            <td class="rank"><span class="badge">4</span></td>
+            <td><div class="tech"><span class="avatar" aria-hidden="true">GL</span>Grace Lin</div></td>
+            <td class="num">47</td>
+            <td class="num">4.7</td>
+            <td class="num"><span class="ontime">89%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

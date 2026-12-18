@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Reyes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 860px;
+    margin: 0 auto;
+    padding: 0 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    padding: 32px 0 24px;
+    border-bottom: 1px solid #9CCBD2;
+  }
+  .who { display: flex; align-items: center; gap: 16px; }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 999px;
+    background: #E4F0F2; color: #1F6A75;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; letter-spacing: 0.05em;
+  }
+  h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .job { margin: 4px 0 0; font-size: 14px; color: #55656A; }
+
+  .thread {
+    list-style: none; margin: 0; padding: 32px 0;
+    display: flex; flex-direction: column; gap: 16px;
+    flex: 1;
+    width: 100%; max-width: 800px; align-self: center;
+  }
+  .msg { display: flex; flex-direction: column; max-width: 520px; }
+  .msg.them { align-items: flex-start; align-self: flex-start; }
+  .msg.me { align-items: flex-end; align-self: flex-end; }
+  .meta { display: flex; gap: 8px; align-items: baseline; margin: 0 0 4px; font-size: 14px; color: #55656A; }
+  .meta b { color: #0B1416; font-weight: 700; }
+  .bubble { margin: 0; padding: 12px 16px; font-size: 16px; border-radius: 16px; }
+  .them .bubble { background: #F6F8F8; border: 1px solid #E4F0F2; border-top-left-radius: 8px; }
+  .me .bubble { background: #0B1416; color: #FFFFFF; border: 1px solid #0B1416; border-top-right-radius: 8px; }
+  .me .meta { flex-direction: row-reverse; }
+
+  .composer {
+    width: 100%; max-width: 800px; align-self: center;
+    padding: 16px 0 32px;
+    border-top: 1px solid #E4F0F2;
+  }
+  .composer form {
+    background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 16px 16px 16px 24px;
+    display: flex; align-items: flex-end; gap: 16px;
+  }
+  .field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #1F6A75;
+  }
+  input {
+    font: inherit; font-size: 16px; color: #0B1416;
+    height: 44px; padding: 0 16px; border-radius: 12px;
+    border: 1px solid #9CCBD2; background: #F6F8F8; width: 100%;
+    transition: background 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  input:hover { background: #E4F0F2; }
+  input:focus { outline: 2px solid #1F6A75; outline-offset: 2px; background: #FFFFFF; }
+  button {
+    font: inherit; font-size: 16px; font-weight: 700;
+    height: 44px; min-width: 96px; padding: 0 24px;
+    border-radius: 8px; border: 1px solid #0B1416;
+    background: #0B1416; color: #FFFFFF; cursor: pointer;
+    transition: background 180ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  button:hover { background: #1F6A75; border-color: #1F6A75; }
+  button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <div class="who">
+      <div class="avatar" aria-hidden="true">DR</div>
+      <div>
+        <h1>Dana Reyes</h1>
+        <p class="job">Water heater repair, Monday 9:00 AM</p>
+      </div>
+    </div>
+  </header>
+
+  <ol class="thread" aria-label="Messages">
+    <li class="msg them">
+      <p class="meta"><b>Dana Reyes</b> <span>8:02 AM</span></p>
+      <p class="bubble">Is the crew still coming at 9?</p>
+    </li>
+    <li class="msg me">
+      <p class="meta"><b>You</b> <span>8:05 AM</span></p>
+      <p class="bubble">Yes, Ben is on his way.</p>
+    </li>
+    <li class="msg them">
+      <p class="meta"><b>Dana Reyes</b> <span>8:06 AM</span></p>
+      <p class="bubble">Great. The side gate is unlocked.</p>
+    </li>
+    <li class="msg me">
+      <p class="meta"><b>You</b> <span>8:07 AM</span></p>
+      <p class="bubble">Thanks, I will let him know.</p>
+    </li>
+    <li class="msg them">
+      <p class="meta"><b>Ben Soto</b> <span>8:41 AM</span></p>
+      <p class="bubble">Ten minutes out.</p>
+    </li>
+    <li class="msg them">
+      <p class="meta"><b>Dana Reyes</b> <span>8:43 AM</span></p>
+      <p class="bubble">See you soon.</p>
+    </li>
+  </ol>
+
+  <div class="composer">
+    <form>
+      <div class="field">
+        <label for="message">Message</label>
+        <input id="message" name="message" type="text" autocomplete="off">
+      </div>
+      <button type="button">Send</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

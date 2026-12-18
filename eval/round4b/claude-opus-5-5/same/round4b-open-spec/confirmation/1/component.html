@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your visit is booked</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    color: #0B1416;
+  }
+
+  #component {
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: #FFFFFF;
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-content: start;
+  }
+
+  .confirmation {
+    grid-column: 1 / span 7;
+  }
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background: #E4F0F2;
+    color: #1F6A75;
+    margin: 0 0 32px;
+  }
+
+  .mark svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #0B1416;
+  }
+
+  .lead {
+    margin: 16px 0 0;
+    font-size: 22px;
+    line-height: 1.45;
+    color: #55656A;
+  }
+
+  .lead strong {
+    font-weight: 700;
+    color: #0B1416;
+  }
+
+  .details {
+    margin: 48px 0 0;
+    padding: 8px 32px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+
+  .details dl {
+    margin: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    column-gap: 24px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 1px solid #9CCBD2;
+  }
+
+  .row:first-child {
+    border-top: 0;
+  }
+
+  .row dt {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #55656A;
+  }
+
+  .row dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0B1416;
+  }
+
+  .row.price dd {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .actions {
+    margin: 32px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+
+  .button-quiet {
+    background: transparent;
+    color: #0B1416;
+    border: 1px solid #0B1416;
+  }
+
+  .button-quiet:hover {
+    background: #E4F0F2;
+  }
+
+  .button-primary {
+    background: #0B1416;
+    color: #FFFFFF;
+    border: 1px solid #0B1416;
+  }
+
+  .button-primary:hover {
+    background: #1F6A75;
+    border-color: #1F6A75;
+  }
+
+  .cancel {
+    margin: 24px 0 0;
+  }
+
+  .cancel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    color: #1F6A75;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 120ms var(--ease);
+  }
+
+  .cancel a:hover {
+    color: #0B1416;
+  }
+
+  .button:focus-visible,
+  .cancel a:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <section class="confirmation" aria-labelledby="confirmation-title">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <path d="M5 12.5l4.5 4.5L19 7.5"/>
+        </svg>
+      </span>
+
+      <h1 id="confirmation-title">Your visit is booked</h1>
+      <p class="lead">We sent the details to <strong>dana@example.com</strong></p>
+
+      <div class="details" role="group" aria-label="Visit details">
+        <dl>
+          <div class="row">
+            <dt>Service:</dt>
+            <dd>Annual furnace tune-up</dd>
+          </div>
+          <div class="row">
+            <dt>When:</dt>
+            <dd>Tuesday, November 17, 9:00 to 11:00 AM</dd>
+          </div>
+          <div class="row">
+            <dt>Where:</dt>
+            <dd>14 Alder Lane</dd>
+          </div>
+          <div class="row">
+            <dt>Technician:</dt>
+            <dd>Priya Nair</dd>
+          </div>
+          <div class="row price">
+            <dt>Estimated price:</dt>
+            <dd>$129</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="button button-quiet">Change Time</button>
+        <button type="button" class="button button-primary">Add to Calendar</button>
+      </div>
+
+      <p class="cancel"><a href="#">Cancel This Visit</a></p>
+    </section>
+  </main>
+</body>
+</html>

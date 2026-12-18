@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System status</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    color: #0B1416;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+    width: 1280px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: var(--paper);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 64px;
+    align-items: start;
+  }
+
+  /* Header */
+  .page-header {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .overall {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-start;
+    margin: 0;
+    padding: 12px 24px 12px 16px;
+    background: var(--sand);
+    border-radius: 9999px;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .overall svg { color: var(--accent); flex: none; }
+
+  /* Main column */
+  .main {
+    grid-column: 1 / span 8;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .services {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .service {
+    display: grid;
+    grid-template-columns: 1fr auto 96px;
+    align-items: center;
+    column-gap: 32px;
+    min-height: 88px;
+    padding: 24px 32px;
+  }
+
+  .service + .service { border-top: 1px solid var(--accent-line); }
+
+  .service-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 4px 12px 4px 8px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  .state svg { flex: none; }
+
+  .state-running {
+    background: var(--sand);
+    color: var(--accent);
+  }
+
+  .state-slow {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .uptime {
+    margin: 0;
+    text-align: right;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .service-slow { background: var(--wash); }
+
+  /* Past incidents */
+  h2 {
+    margin: 0 0 24px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .incidents {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--accent-line);
+  }
+
+  .incident {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    column-gap: 32px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  .incident time {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .incident p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  /* Subscribe */
+  .aside {
+    grid-column: 9 / span 4;
+  }
+
+  .subscribe {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 32px;
+    background: var(--wash);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+  }
+
+  .subscribe label {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .subscribe input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    transition: border-color 120ms var(--ease);
+  }
+
+  .subscribe input:hover { border-color: var(--ink); }
+
+  .subscribe input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-color: var(--ink);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--on-ink);
+    background: var(--ink);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .button:hover { background: var(--accent); transform: translateY(-1px); }
+  .button:active { transform: translateY(0); }
+
+  .button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    .button:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+
+  <header class="page-header">
+    <h1>System status</h1>
+    <p class="overall">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+        <path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      All systems are running
+    </p>
+  </header>
+
+  <main class="main">
+    <section aria-labelledby="services-heading">
+      <h2 id="services-heading" class="visually-hidden">Services</h2>
+      <ul class="services">
+        <li class="service">
+          <p class="service-name">Scheduling</p>
+          <span class="state state-running">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Running
+          </span>
+          <p class="uptime">99.98%</p>
+        </li>
+        <li class="service">
+          <p class="service-name">Text messages</p>
+          <span class="state state-running">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Running
+          </span>
+          <p class="uptime">99.95%</p>
+        </li>
+        <li class="service service-slow">
+          <p class="service-name">Payments</p>
+          <span class="state state-slow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Slow
+          </span>
+          <p class="uptime">99.61%</p>
+        </li>
+        <li class="service">
+          <p class="service-name">Mobile app</p>
+          <span class="state state-running">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Running
+          </span>
+          <p class="uptime">99.99%</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="incidents-heading">
+      <h2 id="incidents-heading">Past incidents</h2>
+      <ul class="incidents">
+        <li class="incident">
+          <time datetime="11-03">November 3</time>
+          <p>Payments were slow for 40 minutes</p>
+        </li>
+        <li class="incident">
+          <time datetime="10-21">October 21</time>
+          <p>Text messages were delayed for 15 minutes</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside class="aside">
+    <form class="subscribe" action="#" method="post">
+      <label for="status-email">Get status updates</label>
+      <input id="status-email" name="email" type="email" autocomplete="email" required>
+      <button class="button" type="submit">Subscribe</button>
+    </form>
+  </aside>
+
+</div>
+</body>
+</html>

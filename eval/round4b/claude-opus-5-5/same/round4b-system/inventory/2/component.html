@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts inventory · Lantern</title>
+<style>
+/* Tokens, copied from tokens.css (day theme, the roles this screen uses) */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+/* Buttons: copied as is from DESIGN.md > Screens */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* Screen */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.page-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+}
+
+/* Label style */
+.label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+}
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field--search { width: 360px; }
+.field--select { width: 240px; }
+
+.input,
+.select {
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.input::placeholder { color: var(--muted); }
+.input:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 0;
+}
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+.select-wrap { position: relative; display: block; color: var(--muted); }
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+.table th {
+  text-align: left;
+  padding: 0 var(--space-3) var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+  white-space: nowrap;
+}
+.table td,
+.table tbody th {
+  height: 52px;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+  vertical-align: middle;
+}
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table tr > :first-child { padding-left: 0; }
+.table tr > :last-child { padding-right: 0; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; width: 120px; }
+.table .col-status { width: 180px; padding-left: var(--space-6); }
+.table .col-action { width: 120px; text-align: right; }
+
+.table .part { font-weight: 700; color: var(--ink); }
+
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  color: var(--accent-text);
+  font-size: var(--text-label);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <div class="page-top">
+      <h1 class="page-title">Parts inventory</h1>
+      <button type="button" class="btn btn--fill">Add Part</button>
+    </div>
+
+    <div class="filters" role="search" aria-label="Filter parts">
+      <div class="field field--search">
+        <label class="label" for="part-search">Search parts</label>
+        <input class="input" id="part-search" name="q" type="search" autocomplete="off">
+      </div>
+      <div class="field field--select">
+        <label class="label" for="warehouse">Warehouse</label>
+        <span class="select-wrap">
+          <select class="select" id="warehouse" name="warehouse">
+            <option selected>All warehouses</option>
+            <option>North yard</option>
+            <option>Van stock</option>
+          </select>
+        </span>
+      </div>
+    </div>
+
+    <section class="card" aria-label="Parts">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col" class="label">Part</th>
+            <th scope="col" class="label num">In stock</th>
+            <th scope="col" class="label num">Reorder at</th>
+            <th scope="col" class="label col-status">Status</th>
+            <th scope="col" class="col-action"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="part" data-user-content>Copper elbow 3/4 inch</th>
+            <td class="num">142</td>
+            <td class="num">50</td>
+            <td class="col-status"><span class="pill">In stock</span></td>
+            <td class="col-action"><button type="button" class="btn btn--text" aria-label="Reorder Copper elbow 3/4 inch">Reorder</button></td>
+          </tr>
+          <tr>
+            <th scope="row" class="part" data-user-content>Thermostat T6</th>
+            <td class="num">6</td>
+            <td class="num">10</td>
+            <td class="col-status"><span class="pill">Low</span></td>
+            <td class="col-action"><button type="button" class="btn btn--text" aria-label="Reorder Thermostat T6">Reorder</button></td>
+          </tr>
+          <tr>
+            <th scope="row" class="part" data-user-content>Ball valve 1/2 inch</th>
+            <td class="num">0</td>
+            <td class="num">20</td>
+            <td class="col-status"><span class="pill">Out of stock</span></td>
+            <td class="col-action"><button type="button" class="btn btn--text" aria-label="Reorder Ball valve 1/2 inch">Reorder</button></td>
+          </tr>
+          <tr>
+            <th scope="row" class="part" data-user-content>PVC cement</th>
+            <td class="num">31</td>
+            <td class="num">12</td>
+            <td class="col-status"><span class="pill">In stock</span></td>
+            <td class="col-action"><button type="button" class="btn btn--text" aria-label="Reorder PVC cement">Reorder</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

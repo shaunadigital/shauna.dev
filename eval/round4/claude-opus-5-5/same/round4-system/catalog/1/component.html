@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (day values, the ones this screen uses). */
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+}
+
+/*
+  Spec for this screen (page layout, service card, buttons):
+  - Page: 1280px wide, --paper, 64px side margins, 64px top, 96px... kept to 64px bottom.
+    12 columns with 32px gutters; the card grid uses 3 cards of 4 columns each.
+  - Header: h1 (DM Serif Display, display-xl) with the intro line 12px below it
+    (body-l, --muted). Add Service on the right, aligned to the bottom of the text. 48px to the grid.
+  - Service card: --card, 1px border rgba(ink, 0.14), --radius-card, padding 24px.
+    Name: item title (LINE Seed JP 700, body-l, line-height 1.35). 12px below: price (body, 700, ink)
+    and usual time (small, --muted, clock icon), 16px apart. 24px below: Book Service.
+    Cards don't move on hover; only the button does.
+  - Buttons: one size, min-height 44px, padding 0 20px, --radius-sm, text-small 700, Title Case,
+    an offset shape 4px behind. .btn--fill: ink fill, --on-ink text, accent shape (main action, Add Service).
+    .btn: --paper with a 2px ink border, ink shape (Book Service on each card).
+*/
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-8);
+  background: var(--paper);
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+
+.page-intro {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-body-l);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.btn::after {
+  /* paper face sits above the shape, below the label */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: inherit;
+}
+
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:hover::before { transform: translate(5px, 5px); }
+.btn:active { transform: translate(2px, 2px); }
+.btn:active::before { transform: translate(2px, 2px); }
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn--fill::before { background: var(--accent); }
+
+/* Catalog grid */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+}
+
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.service-facts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+}
+
+.service-price {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.service-time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.service-time svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.service-action {
+  margin-top: auto;
+  padding-top: var(--space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-head">
+    <div>
+      <h1 class="page-title">Services</h1>
+      <p class="page-intro">Choose what you want to book.</p>
+    </div>
+    <button type="button" class="btn btn--fill">Add Service</button>
+  </header>
+
+  <ul class="catalog" aria-label="Services">
+    <li class="service">
+      <h2 class="t-item" id="svc-1">Water heater repair</h2>
+      <p class="service-facts">
+        <span class="service-price">From $180</span>
+        <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 hours</span>
+      </p>
+      <div class="service-action"><button type="button" class="btn" aria-describedby="svc-1">Book Service</button></div>
+    </li>
+    <li class="service">
+      <h2 class="t-item" id="svc-2">Gutter cleaning</h2>
+      <p class="service-facts">
+        <span class="service-price">From $120</span>
+        <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 minutes</span>
+      </p>
+      <div class="service-action"><button type="button" class="btn" aria-describedby="svc-2">Book Service</button></div>
+    </li>
+    <li class="service">
+      <h2 class="t-item" id="svc-3">Panel inspection</h2>
+      <p class="service-facts">
+        <span class="service-price">From $150</span>
+        <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 hour</span>
+      </p>
+      <div class="service-action"><button type="button" class="btn" aria-describedby="svc-3">Book Service</button></div>
+    </li>
+    <li class="service">
+      <h2 class="t-item" id="svc-4">Furnace tune-up</h2>
+      <p class="service-facts">
+        <span class="service-price">From $140</span>
+        <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 hour</span>
+      </p>
+      <div class="service-action"><button type="button" class="btn" aria-describedby="svc-4">Book Service</button></div>
+    </li>
+    <li class="service">
+      <h2 class="t-item" id="svc-5">Leak repair</h2>
+      <p class="service-facts">
+        <span class="service-price">From $160</span>
+        <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 hours</span>
+      </p>
+      <div class="service-action"><button type="button" class="btn" aria-describedby="svc-5">Book Service</button></div>
+    </li>
+    <li class="service">
+      <h2 class="t-item" id="svc-6">Deck staining</h2>
+      <p class="service-facts">
+        <span class="service-price">From $420</span>
+        <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 day</span>
+      </p>
+      <div class="service-action"><button type="button" class="btn" aria-describedby="svc-6">Book Service</button></div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System status</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Tokens (from tokens.css, day theme, only those used) */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --white: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-step: clamp(1.375rem, 1.9vw, 1.75rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  --btn-offset: 7px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+/* Buttons (copied from DESIGN.md) */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+/* Layout */
+#component { width: 1280px; min-height: 100vh; background: var(--paper); padding: var(--space-7) var(--space-6); }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-6); }
+
+.top { display: flex; flex-direction: column; gap: var(--space-1); }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; }
+.summary { font-size: var(--text-body-l); font-weight: 700; display: flex; align-items: center; gap: var(--space-2); }
+.summary svg { color: var(--accent); flex: none; }
+
+h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-step); line-height: 1.2; margin-bottom: var(--space-4); }
+
+.card { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); padding: var(--space-5); }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+th { font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); text-align: left; height: 44px; padding: 0 var(--space-3); border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+td { height: 52px; padding: 0 var(--space-3); border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+tbody tr:last-child td { border-bottom: 0; }
+th:last-child, td:last-child { text-align: right; }
+td:first-child { font-weight: 700; }
+td:last-child { font-variant-numeric: tabular-nums; font-weight: 700; }
+.pill { display: inline-block; background: var(--sand); color: var(--accent-text); font-size: var(--text-label); font-weight: 700; border-radius: var(--radius-pill); padding: 2px 10px; border: 1px solid transparent; }
+.pill--slow { border-color: var(--accent-text); }
+tr.is-slow td { background: var(--sand); }
+
+/* Incidents */
+.incidents li { display: flex; align-items: center; min-height: 52px; padding: 0 var(--space-3); border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); font-size: var(--text-small); }
+.incidents li:last-child { border-bottom: 0; }
+.incidents strong { font-weight: 700; margin-right: 0.3em; }
+
+/* Form */
+.subscribe { display: flex; align-items: flex-end; gap: var(--space-4); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; max-width: 480px; }
+label { font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+input[type="email"] {
+  font: inherit; font-size: var(--text-body); color: var(--ink); height: 44px; padding: 0 var(--space-3);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm); background: var(--paper); width: 100%;
+}
+input::placeholder { color: var(--muted); }
+input:focus { outline: 2px solid var(--accent-text); outline-offset: 0; }
+.subscribe .btn { margin-right: var(--btn-offset); }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <header class="top">
+      <h1>System status</h1>
+      <p class="summary">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        All systems are running
+      </p>
+    </header>
+
+    <section class="card" aria-label="Services">
+      <table>
+        <thead>
+          <tr><th scope="col">Service</th><th scope="col">State</th><th scope="col">Uptime</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Scheduling</td><td><span class="pill">Running</span></td><td>99.98%</td></tr>
+          <tr><td>Text messages</td><td><span class="pill">Running</span></td><td>99.95%</td></tr>
+          <tr class="is-slow"><td>Payments</td><td><span class="pill pill--slow">Slow</span></td><td>99.61%</td></tr>
+          <tr><td>Mobile app</td><td><span class="pill">Running</span></td><td>99.99%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Past incidents</h2>
+      <div class="card">
+        <ul class="incidents">
+          <li><strong>November 3,</strong> Payments were slow for 40 minutes</li>
+          <li><strong>October 21,</strong> Text messages were delayed for 15 minutes</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Status updates">
+      <form class="subscribe">
+        <div class="field">
+          <label for="email">Get status updates</label>
+          <input id="email" type="email" name="email" autocomplete="email">
+        </div>
+        <button type="submit" class="btn btn--fill">Subscribe</button>
+      </form>
+    </section>
+  </main>
+</div>
+</body>
+</html>

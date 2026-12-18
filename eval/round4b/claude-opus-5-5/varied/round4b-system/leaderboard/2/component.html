@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technician leaderboard</title>
+<style>
+/* Tokens: copied from tokens.css (generated from tokens/tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --font-hero: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-loose: 0.02em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.08em;
+  --tracking-caps: 0.1em;
+  --tracking-caps-wide: 0.12em;
+  --tracking-label: 0.14em;
+  --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-title: 1.75rem;
+  --text-lead: 1.375rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Buttons: copied as is from DESIGN.md > Screens */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* Label style */
+.label {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* Page layout */
+#component {
+  width: 1280px;
+  min-height: 100vh;
+  background: var(--paper);
+}
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Top row */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink);
+}
+.top-row .btn { margin-right: var(--btn-offset); }
+
+/* Filter row */
+.filters { display: flex; align-items: flex-end; gap: var(--space-5); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); width: 240px; }
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 44px;
+  padding: 0 calc(var(--space-3) + 28px) 0 var(--space-3);
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.select:hover { border-color: rgba(var(--ink-rgb), 0.32); }
+.select:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 0; border-color: transparent; }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+/* Summary figures */
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.stat dt { margin: 0; }
+.stat dd {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Table */
+.table-card { padding: var(--space-2) var(--space-5); }
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+.table th {
+  height: 52px;
+  padding: 0 var(--space-4);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.table td {
+  height: 52px;
+  padding: 0 var(--space-4);
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+  color: var(--ink);
+}
+.table tbody tr:last-child td { border-bottom: 0; }
+.table th:first-child, .table td:first-child { padding-left: 0; }
+.table th:last-child, .table td:last-child { padding-right: 0; }
+.table .num { text-align: right; }
+.col-rank { width: 88px; }
+.col-jobs, .col-rating { width: 128px; }
+.col-ontime { width: 240px; }
+
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.rank--first { background: var(--ink); color: var(--on-ink); }
+
+.tech { font-weight: 700; }
+
+.ontime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  width: 100%;
+}
+.meter {
+  flex: none;
+  width: 120px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  overflow: hidden;
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+.ontime-value { min-width: 36px; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+
+    <div class="top-row">
+      <h1 class="page-title">Technician leaderboard</h1>
+      <button type="button" class="btn btn--fill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+        </svg>
+        Share Results
+      </button>
+    </div>
+
+    <div class="filters">
+      <div class="field">
+        <label class="label" for="period">Period</label>
+        <div class="select-wrap">
+          <select id="period" name="period" class="select">
+            <option selected>This month</option>
+            <option>Last month</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <dl class="stats">
+      <div class="card stat">
+        <dt class="label">Jobs finished</dt>
+        <dd>412</dd>
+      </div>
+      <div class="card stat">
+        <dt class="label">Average rating</dt>
+        <dd>4.7</dd>
+      </div>
+      <div class="card stat">
+        <dt class="label">On-time arrivals</dt>
+        <dd>93%</dd>
+      </div>
+    </dl>
+
+    <div class="card table-card">
+      <table class="table" aria-label="Technician leaderboard">
+        <colgroup>
+          <col class="col-rank">
+          <col>
+          <col class="col-jobs">
+          <col class="col-rating">
+          <col class="col-ontime">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" class="label">Rank</th>
+            <th scope="col" class="label">Technician</th>
+            <th scope="col" class="label num">Jobs</th>
+            <th scope="col" class="label num">Rating</th>
+            <th scope="col" class="label num">On time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="rank rank--first">1</span></td>
+            <td class="tech">Priya Nair</td>
+            <td class="num">64</td>
+            <td class="num">4.9</td>
+            <td class="num"><span class="ontime"><span class="meter" aria-hidden="true"><span style="width: 98%"></span></span><span class="ontime-value">98%</span></span></td>
+          </tr>
+          <tr>
+            <td><span class="rank">2</span></td>
+            <td class="tech">Luis Ortega</td>
+            <td class="num">58</td>
+            <td class="num">4.8</td>
+            <td class="num"><span class="ontime"><span class="meter" aria-hidden="true"><span style="width: 95%"></span></span><span class="ontime-value">95%</span></span></td>
+          </tr>
+          <tr>
+            <td><span class="rank">3</span></td>
+            <td class="tech">Sam Whitfield</td>
+            <td class="num">51</td>
+            <td class="num">4.6</td>
+            <td class="num"><span class="ontime"><span class="meter" aria-hidden="true"><span style="width: 91%"></span></span><span class="ontime-value">91%</span></span></td>
+          </tr>
+          <tr>
+            <td><span class="rank">4</span></td>
+            <td class="tech">Grace Lin</td>
+            <td class="num">47</td>
+            <td class="num">4.7</td>
+            <td class="num"><span class="ontime"><span class="meter" aria-hidden="true"><span style="width: 89%"></span></span><span class="ontime-value">89%</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

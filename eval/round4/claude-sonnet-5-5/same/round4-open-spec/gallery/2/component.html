@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photos for Deck staining</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  #component .meta { margin: 12px 0 0; color: #55656A; font-size: 16px; }
+  #component .actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  #component button {
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 44px;
+    padding: 8px 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .primary { background: #0B1416; color: #FFFFFF; }
+  #component .primary:hover { background: #1F6A75; }
+  #component .quiet { background: transparent; color: #0B1416; border-color: #9CCBD2; }
+  #component .quiet:hover { background: #E4F0F2; }
+  #component button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  #component .filters {
+    display: flex;
+    gap: 8px;
+    margin: 48px 0 32px;
+    padding-top: 24px;
+    border-top: 1px solid #9CCBD2;
+    flex-wrap: wrap;
+  }
+  #component .filters button { background: transparent; color: #0B1416; border-color: #9CCBD2; border-radius: 8px; min-width: 80px; }
+  #component .filters button:hover { background: #E4F0F2; }
+  #component .filters button[aria-pressed="true"] { background: #E4F0F2; border-color: #1F6A75; font-weight: 700; }
+
+  #component .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  #component figure {
+    margin: 0;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  #component figcaption { margin-top: 16px; font-size: 14px; color: #55656A; line-height: 1.5; }
+  #component figcaption strong { color: #0B1416; font-weight: 700; }
+
+  /* placeholder tiles */
+  #component .tile {
+    position: relative;
+    height: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #F6F8F8;
+  }
+  #component .tile.after { background: #E4F0F2; }
+  #component .tile .sky { position: absolute; left: 0; right: 0; top: 0; height: 96px; background: #FFFFFF; opacity: 0.6; }
+  #component .tile .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: #55656A; }
+  #component .tile.after .floor { background: #1F6A75; }
+  #component .tile .floor::after {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 44px, #0B1416 44px 45px);
+    opacity: 0.4;
+  }
+  /* railing */
+  #component .tile .rail-top { position: absolute; left: 24px; right: 24px; top: 72px; height: 12px; border-radius: 4px; background: #0B1416; }
+  #component .tile .balusters {
+    position: absolute; left: 32px; right: 32px; top: 84px; height: 84px;
+    background: repeating-linear-gradient(90deg, #0B1416 0 8px, transparent 8px 28px);
+  }
+  #component .tile.before .rail-top, #component .tile.before .balusters { opacity: 0.55; }
+  /* stairs */
+  #component .tile .step { position: absolute; left: 48px; height: 36px; background: #55656A; border-top: 4px solid #0B1416; }
+  #component .tile.after .step { background: #1F6A75; }
+  #component .tile .s1 { bottom: 0; width: 264px; }
+  #component .tile .s2 { bottom: 36px; width: 200px; }
+  #component .tile .s3 { bottom: 72px; width: 136px; }
+  #component .tile .s4 { bottom: 108px; width: 72px; }
+  /* full deck */
+  #component .tile .deck {
+    position: absolute; left: 24px; right: 24px; bottom: 24px; height: 112px;
+    background: #55656A;
+    border-radius: 8px;
+    background-image: repeating-linear-gradient(0deg, transparent 0 26px, #0B1416 26px 28px);
+  }
+  #component .tile.after .deck { background-color: #1F6A75; }
+  #component .tile .post { position: absolute; bottom: 136px; width: 8px; height: 56px; background: #0B1416; }
+  #component .tile .post.p1 { left: 24px; }
+  #component .tile .post.p2 { left: 50%; }
+  #component .tile .post.p3 { right: 24px; }
+  #component .tile .rail-far { position: absolute; left: 24px; right: 24px; bottom: 184px; height: 8px; background: #0B1416; border-radius: 4px; }
+  #component .tile.before .post, #component .tile.before .rail-far { opacity: 0.55; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="header">
+    <div>
+      <h1>Photos for Deck staining</h1>
+      <p class="meta">Ben Soto, Nov 13, 2026</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary">Add Photos</button>
+      <button type="button" class="quiet">Share with Customer</button>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter photos">
+    <button type="button" aria-pressed="true">All</button>
+    <button type="button" aria-pressed="false">Before</button>
+    <button type="button" aria-pressed="false">After</button>
+  </div>
+
+  <ul class="grid">
+    <li>
+      <figure>
+        <div class="tile before" role="img" aria-label="Placeholder photo of the north railing before staining">
+          <div class="sky"></div><div class="floor"></div><div class="rail-top"></div><div class="balusters"></div>
+        </div>
+        <figcaption>Before: north railing</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure>
+        <div class="tile before" role="img" aria-label="Placeholder photo of the stairs before staining">
+          <div class="sky"></div><div class="step s1"></div><div class="step s2"></div><div class="step s3"></div><div class="step s4"></div>
+        </div>
+        <figcaption>Before: stairs</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure>
+        <div class="tile before" role="img" aria-label="Placeholder photo of the full deck before staining">
+          <div class="sky"></div><div class="rail-far"></div><div class="post p1"></div><div class="post p2"></div><div class="post p3"></div><div class="deck"></div>
+        </div>
+        <figcaption>Before: full deck</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure>
+        <div class="tile after" role="img" aria-label="Placeholder photo of the north railing after staining">
+          <div class="sky"></div><div class="floor"></div><div class="rail-top"></div><div class="balusters"></div>
+        </div>
+        <figcaption>After: north railing</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure>
+        <div class="tile after" role="img" aria-label="Placeholder photo of the stairs after staining">
+          <div class="sky"></div><div class="step s1"></div><div class="step s2"></div><div class="step s3"></div><div class="step s4"></div>
+        </div>
+        <figcaption>After: stairs</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure>
+        <div class="tile after" role="img" aria-label="Placeholder photo of the full deck after staining">
+          <div class="sky"></div><div class="rail-far"></div><div class="post p1"></div><div class="post p2"></div><div class="post p3"></div><div class="deck"></div>
+        </div>
+        <figcaption>After: full deck</figcaption>
+      </figure>
+    </li>
+  </ul>
+</div>
+</body>
+</html>

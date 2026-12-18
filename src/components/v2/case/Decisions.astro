@@ -1,0 +1,30 @@
+---
+/**
+ * Block: decisions. What was chosen, next to what wasn't, with a one-line reason. Two or three.
+ * Optional `art`: an SVG/HTML sketch of the options, shown above the text (trusted, from src/data).
+ * Inside the art, label the options "Chosen" and "Not chosen", the same words as the text (2026-10-21).
+ */
+interface D { t: string; not: string; art?: string }
+interface Props { items: D[] }
+const { items } = Astro.props;
+---
+<div class="dc">
+  {items.map((d) => (
+    <div class="dc-card">
+      {d.art && <div class="dc-art" aria-hidden="true" set:html={d.art} />}
+      <h3>{d.t}</h3>
+      <p><span class="dc-not">Not chosen:</span> {d.not}</p>
+    </div>
+  ))}
+</div>
+<style>
+  .dc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-6); }
+  .dc-card { padding: 28px; border-radius: 20px; border: 1px solid var(--ink); background: var(--card); display: flex; flex-direction: column; gap: 14px; box-shadow: 6px -6px 0 0 var(--accent); }
+  .dc-art { min-height: 190px; overflow: hidden; padding-bottom: var(--space-4); margin-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+  .dc-art > :global(div) { min-height: 0 !important; }
+  .dc-art :global(svg) { max-width: 100%; }
+  .dc-card h3 { font-family: var(--font-body); font-weight: 700; font-size: var(--text-body-l); line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+  .dc-card p { font-size: var(--text-body); line-height: 1.55; color: var(--muted); }
+  .dc-not { color: var(--ink); font-weight: 500; }
+  @media (max-width: 759px) { .dc-card { padding: 20px; } .dc-art { min-height: 0; } }
+</style>

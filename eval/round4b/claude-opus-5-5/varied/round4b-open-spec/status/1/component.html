@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System status · Lantern</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 12 columns, 32px gutters inside 64px margins */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  /* ---------- Header ---------- */
+  .page-header {
+    grid-column: 1 / span 8;
+    margin-bottom: 64px;
+  }
+  .page-header h1 {
+    margin: 0 0 24px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .overall {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* ---------- Status dots ---------- */
+  .dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--accent);
+  }
+  .dot--lead {
+    width: 12px;
+    height: 12px;
+    box-shadow: 0 0 0 4px var(--sand);
+  }
+  .dot--slow {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+  }
+
+  /* ---------- Main column ---------- */
+  .main { grid-column: 1 / span 8; }
+  .aside { grid-column: 9 / span 4; }
+
+  /* Services card */
+  .services {
+    margin: 0 0 96px;
+    padding: 8px 32px;
+    list-style: none;
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 1fr 160px 96px;
+    align-items: center;
+    gap: 24px;
+    min-height: 64px;
+    padding: 16px 0;
+  }
+  .service + .service { border-top: 1px solid var(--sand); }
+  .service__name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .service__state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .service__state--slow {
+    padding: 4px 12px;
+    margin-left: -12px;
+    border-radius: 9999px;
+    background: var(--sand);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .service__uptime {
+    justify-self: end;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  /* Past incidents */
+  .incidents h2 {
+    margin: 0 0 32px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .incident-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--sand);
+  }
+  .incident {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--sand);
+  }
+  .incident time {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .incident p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  /* ---------- Subscribe ---------- */
+  .subscribe {
+    padding: 32px;
+    background: var(--wash);
+    border-radius: 16px;
+  }
+  .subscribe label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .subscribe input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin-bottom: 16px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    transition: border-color 120ms var(--ease), box-shadow 120ms var(--ease);
+  }
+  .subscribe input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--sand);
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--on-ink);
+    background: var(--ink);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .button:hover { background: var(--accent); transform: translateY(-1px); }
+  .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component * { transition: none !important; }
+    .button:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="grid">
+    <header class="page-header">
+      <h1>System status</h1>
+      <p class="overall"><span class="dot dot--lead" aria-hidden="true"></span>All systems are running</p>
+    </header>
+
+    <main class="main">
+      <ul class="services" aria-label="Services">
+        <li class="service">
+          <p class="service__name">Scheduling</p>
+          <span class="service__state"><span class="dot" aria-hidden="true"></span>Running</span>
+          <span class="service__uptime">99.98%</span>
+        </li>
+        <li class="service">
+          <p class="service__name">Text messages</p>
+          <span class="service__state"><span class="dot" aria-hidden="true"></span>Running</span>
+          <span class="service__uptime">99.95%</span>
+        </li>
+        <li class="service">
+          <p class="service__name">Payments</p>
+          <span class="service__state service__state--slow"><span class="dot dot--slow" aria-hidden="true"></span>Slow</span>
+          <span class="service__uptime">99.61%</span>
+        </li>
+        <li class="service">
+          <p class="service__name">Mobile app</p>
+          <span class="service__state"><span class="dot" aria-hidden="true"></span>Running</span>
+          <span class="service__uptime">99.99%</span>
+        </li>
+      </ul>
+
+      <section class="incidents" aria-labelledby="incidents-title">
+        <h2 id="incidents-title">Past incidents</h2>
+        <ul class="incident-list">
+          <li class="incident">
+            <time>November 3</time>
+            <p>Payments were slow for 40 minutes</p>
+          </li>
+          <li class="incident">
+            <time>October 21</time>
+            <p>Text messages were delayed for 15 minutes</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <aside class="aside">
+      <form class="subscribe" action="#" method="post">
+        <label for="status-email">Get status updates</label>
+        <input id="status-email" name="email" type="email" autocomplete="email" required>
+        <button class="button" type="submit">Subscribe</button>
+      </form>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

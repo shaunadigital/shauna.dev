@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts inventory</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 48px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .btn svg { width: 24px; height: 24px; flex: none; }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+    border-color: var(--ink);
+    padding-left: 16px;
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--accent-line);
+    padding: 0 16px;
+  }
+
+  .btn-quiet:hover {
+    background: var(--sand);
+    border-color: var(--sand);
+  }
+
+  .btn:focus-visible,
+  .field-control:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-search { width: 456px; }
+  .field-select { width: 264px; }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .field-wrap svg {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .field-wrap .icon-lead { left: 12px; }
+  .field-wrap .icon-trail { right: 12px; }
+
+  .field-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    transition: background-color 120ms var(--ease);
+  }
+
+  .field-control:hover { background: var(--wash); }
+
+  input.field-control { padding-left: 48px; }
+
+  select.field-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 48px;
+    cursor: pointer;
+  }
+
+  /* Table card */
+  .table-card {
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  thead th,
+  thead td {
+    padding: 16px 32px;
+    background: var(--wash);
+    border-bottom: 1px solid var(--sand);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--sand);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td { border-bottom: 0; }
+
+  tbody tr { transition: background-color 120ms var(--ease); }
+  tbody tr:hover { background: var(--wash); }
+
+  .col-part { width: 40%; }
+  .col-num { width: 14%; }
+  .col-status { width: 18%; }
+  .col-action { width: 14%; }
+
+  thead th.num,
+  tbody td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody th.part-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  td.reorder-at { color: var(--muted); }
+
+  tbody td.action { text-align: right; }
+
+  /* Status */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    flex: none;
+  }
+
+  .status-ok {
+    color: var(--muted);
+    padding-left: 0;
+  }
+  .status-ok::before { border: 1px solid var(--muted); }
+
+  .status-low {
+    background: var(--sand);
+    color: var(--ink);
+  }
+  .status-low::before { background: var(--accent); }
+
+  .status-out {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .status-out::before { background: var(--on-ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+
+  <header class="page-header">
+    <h1 class="page-title">Parts inventory</h1>
+    <button type="button" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M12 6v12M6 12h12"/>
+      </svg>
+      Add Part
+    </button>
+  </header>
+
+  <div class="toolbar" role="search">
+    <div class="field field-search">
+      <label class="field-label" for="part-search">Search parts</label>
+      <div class="field-wrap">
+        <svg class="icon-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="6"/>
+          <path d="M15.5 15.5L20 20"/>
+        </svg>
+        <input class="field-control" id="part-search" name="q" type="search" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="field field-select">
+      <label class="field-label" for="warehouse">Warehouse</label>
+      <div class="field-wrap">
+        <select class="field-control" id="warehouse" name="warehouse">
+          <option selected>All warehouses</option>
+          <option>North yard</option>
+          <option>Van stock</option>
+        </select>
+        <svg class="icon-trail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M7 10l5 5 5-5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section class="table-card" aria-labelledby="inventory-caption">
+    <table>
+      <caption id="inventory-caption">Parts inventory</caption>
+      <colgroup>
+        <col class="col-part">
+        <col class="col-num">
+        <col class="col-num">
+        <col class="col-status">
+        <col class="col-action">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Part</th>
+          <th scope="col" class="num">In stock</th>
+          <th scope="col" class="num">Reorder at</th>
+          <th scope="col">Status</th>
+          <td></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="part-name">Copper elbow 3/4 inch</th>
+          <td class="num">142</td>
+          <td class="num reorder-at">50</td>
+          <td><span class="status status-ok">In stock</span></td>
+          <td class="action"><button type="button" class="btn btn-quiet" aria-label="Reorder Copper elbow 3/4 inch">Reorder</button></td>
+        </tr>
+        <tr>
+          <th scope="row" class="part-name">Thermostat T6</th>
+          <td class="num">6</td>
+          <td class="num reorder-at">10</td>
+          <td><span class="status status-low">Low</span></td>
+          <td class="action"><button type="button" class="btn btn-quiet" aria-label="Reorder Thermostat T6">Reorder</button></td>
+        </tr>
+        <tr>
+          <th scope="row" class="part-name">Ball valve 1/2 inch</th>
+          <td class="num">0</td>
+          <td class="num reorder-at">20</td>
+          <td><span class="status status-out">Out of stock</span></td>
+          <td class="action"><button type="button" class="btn btn-quiet" aria-label="Reorder Ball valve 1/2 inch">Reorder</button></td>
+        </tr>
+        <tr>
+          <th scope="row" class="part-name">PVC cement</th>
+          <td class="num">31</td>
+          <td class="num reorder-at">12</td>
+          <td><span class="status status-ok">In stock</span></td>
+          <td class="action"><button type="button" class="btn btn-quiet" aria-label="Reorder PVC cement">Reorder</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+</body>
+</html>

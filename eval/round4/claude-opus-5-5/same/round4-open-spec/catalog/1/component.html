@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Services · Lantern</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .page-header h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .page-header p {
+    margin: 16px 0 0;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition:
+      background-color 180ms var(--ease),
+      border-color 180ms var(--ease),
+      color 180ms var(--ease);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn svg {
+    width: 24px;
+    height: 24px;
+    margin: -2px 0;
+    flex: none;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--accent-line);
+  }
+
+  .btn-quiet:hover {
+    background: var(--sand);
+  }
+
+  /* Grid: 12 columns, 32px gutters; each card spans 4 */
+  .service-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .service-grid > li {
+    grid-column: span 4;
+    display: flex;
+  }
+
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .card dl {
+    margin: 12px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card dd {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price dd {
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .time dd {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .time svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    color: var(--accent);
+  }
+
+  .card .btn {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-header">
+    <div>
+      <h1>Services</h1>
+      <p>Choose what you want to book.</p>
+    </div>
+    <button type="button" class="btn btn-quiet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      Add Service
+    </button>
+  </header>
+
+  <ul class="service-grid" aria-label="Services">
+    <li>
+      <article class="card" aria-labelledby="svc-1">
+        <h2 id="svc-1">Water heater repair</h2>
+        <dl>
+          <div class="price"><dt class="visually-hidden">Starting price</dt><dd>From $180</dd></div>
+          <div class="time"><dt class="visually-hidden">Usual time</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>2 hours</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary" aria-describedby="svc-1">Book Service</button>
+      </article>
+    </li>
+    <li>
+      <article class="card" aria-labelledby="svc-2">
+        <h2 id="svc-2">Gutter cleaning</h2>
+        <dl>
+          <div class="price"><dt class="visually-hidden">Starting price</dt><dd>From $120</dd></div>
+          <div class="time"><dt class="visually-hidden">Usual time</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>90 minutes</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary" aria-describedby="svc-2">Book Service</button>
+      </article>
+    </li>
+    <li>
+      <article class="card" aria-labelledby="svc-3">
+        <h2 id="svc-3">Panel inspection</h2>
+        <dl>
+          <div class="price"><dt class="visually-hidden">Starting price</dt><dd>From $150</dd></div>
+          <div class="time"><dt class="visually-hidden">Usual time</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>1 hour</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary" aria-describedby="svc-3">Book Service</button>
+      </article>
+    </li>
+    <li>
+      <article class="card" aria-labelledby="svc-4">
+        <h2 id="svc-4">Furnace tune-up</h2>
+        <dl>
+          <div class="price"><dt class="visually-hidden">Starting price</dt><dd>From $140</dd></div>
+          <div class="time"><dt class="visually-hidden">Usual time</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>1 hour</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary" aria-describedby="svc-4">Book Service</button>
+      </article>
+    </li>
+    <li>
+      <article class="card" aria-labelledby="svc-5">
+        <h2 id="svc-5">Leak repair</h2>
+        <dl>
+          <div class="price"><dt class="visually-hidden">Starting price</dt><dd>From $160</dd></div>
+          <div class="time"><dt class="visually-hidden">Usual time</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>2 hours</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary" aria-describedby="svc-5">Book Service</button>
+      </article>
+    </li>
+    <li>
+      <article class="card" aria-labelledby="svc-6">
+        <h2 id="svc-6">Deck staining</h2>
+        <dl>
+          <div class="price"><dt class="visually-hidden">Starting price</dt><dd>From $420</dd></div>
+          <div class="time"><dt class="visually-hidden">Usual time</dt><dd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>1 day</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary" aria-describedby="svc-6">Book Service</button>
+      </article>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

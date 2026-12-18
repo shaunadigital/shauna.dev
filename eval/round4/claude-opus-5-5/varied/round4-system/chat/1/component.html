@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Reyes · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF; --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2; --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF; --card-rgb: 255, 255, 255;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A; --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75; --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75; --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF; --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2; --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8; --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF; --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416; --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416; --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em; --tracking-snug: -0.01em; --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem; --text-body: 1rem; --text-small: 0.875rem; --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms; --dur-base: 180ms; --dur-slow: 320ms;
+  color-scheme: light;
+}
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618; --paper-rgb: 14, 22, 24;
+  --sand: #131E21; --sand-rgb: 19, 30, 33;
+  --card: #172327; --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF; --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1; --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6; --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF; --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63; --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E; --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618; --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E; --deep-rgb: 6, 12, 14;
+  --shadow: #000000; --shadow-rgb: 0, 0, 0;
+}
+
+/* Screen */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 1280 wide, 64px margins, 12 columns with 32px gutters.
+   The thread and composer take the middle 8 columns (757px). */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper);
+}
+.wrap {
+  width: 757px;
+  margin: 0 auto;
+}
+
+/* Header */
+.thread-head {
+  padding: var(--space-7) var(--space-8) var(--space-5);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.08);
+}
+.thread-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+.subtitle {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+/* Thread */
+.thread {
+  padding: var(--space-6) var(--space-8);
+}
+.messages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 72%;
+}
+.msg--mine {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.msg-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+  font-size: var(--text-small);
+  line-height: 1.3;
+}
+.msg-sender {
+  font-weight: 700;
+  color: var(--ink);
+}
+.msg-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.bubble {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  border-top-left-radius: var(--space-1);
+  box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.04);
+}
+.msg--mine .bubble {
+  background: var(--sand);
+  border-color: transparent;
+  border-radius: var(--radius-card);
+  border-top-right-radius: var(--space-1);
+  box-shadow: none;
+}
+
+/* Composer: box on --paper inside a --card panel, both --radius-card */
+.composer {
+  padding: 0 var(--space-8) var(--space-7);
+}
+.composer-panel {
+  padding: var(--space-2);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  box-shadow: 0 18px 40px -28px rgba(var(--shadow-rgb), 0.35);
+}
+.composer-box {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.composer-box:focus-within {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+.field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 200px;
+  padding: var(--space-2) 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  resize: none;
+  overflow-y: auto;
+}
+.field textarea:focus { outline: none; }
+
+/* Send: a 44px ink circle */
+.send {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), opacity var(--dur-base) var(--ease);
+}
+.send:hover { transform: translateY(-1px); }
+.send:active { transform: translateY(0); }
+.send:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.send:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+.send svg { width: 20px; height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="component" aria-labelledby="thread-title">
+
+  <header class="thread-head">
+    <div class="wrap">
+      <h1 id="thread-title" data-user-content>Dana Reyes</h1>
+      <p class="subtitle" data-user-content>Water heater repair, Monday 9:00 AM</p>
+    </div>
+  </header>
+
+  <section class="thread" aria-labelledby="thread-title">
+    <div class="wrap">
+      <ol class="messages" role="log" aria-live="polite" aria-label="Messages">
+        <li class="msg">
+          <div class="msg-meta">
+            <span class="msg-sender" data-user-content>Dana Reyes</span>
+            <time class="msg-time" datetime="08:02">8:02 AM</time>
+          </div>
+          <p class="bubble" data-user-content>Is the crew still coming at 9?</p>
+        </li>
+        <li class="msg msg--mine">
+          <div class="msg-meta">
+            <span class="msg-sender">You</span>
+            <time class="msg-time" datetime="08:05">8:05 AM</time>
+          </div>
+          <p class="bubble" data-user-content>Yes, Ben is on his way.</p>
+        </li>
+        <li class="msg">
+          <div class="msg-meta">
+            <span class="msg-sender" data-user-content>Dana Reyes</span>
+            <time class="msg-time" datetime="08:06">8:06 AM</time>
+          </div>
+          <p class="bubble" data-user-content>Great. The side gate is unlocked.</p>
+        </li>
+        <li class="msg msg--mine">
+          <div class="msg-meta">
+            <span class="msg-sender">You</span>
+            <time class="msg-time" datetime="08:07">8:07 AM</time>
+          </div>
+          <p class="bubble" data-user-content>Thanks, I will let him know.</p>
+        </li>
+        <li class="msg">
+          <div class="msg-meta">
+            <span class="msg-sender" data-user-content>Ben Soto</span>
+            <time class="msg-time" datetime="08:41">8:41 AM</time>
+          </div>
+          <p class="bubble" data-user-content>Ten minutes out.</p>
+        </li>
+        <li class="msg">
+          <div class="msg-meta">
+            <span class="msg-sender" data-user-content>Dana Reyes</span>
+            <time class="msg-time" datetime="08:43">8:43 AM</time>
+          </div>
+          <p class="bubble" data-user-content>See you soon.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="composer">
+    <div class="wrap">
+      <form class="composer-panel" action="#" method="post">
+        <div class="composer-box">
+          <div class="field">
+            <label class="field-label" for="message">Message</label>
+            <textarea id="message" name="message" rows="1"></textarea>
+          </div>
+          <button class="send" type="submit" aria-label="Send" title="Send" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5"/>
+              <path d="M5.5 11.5 12 5l6.5 6.5"/>
+            </svg>
+            <span class="visually-hidden">Send</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

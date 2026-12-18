@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate 1042</title>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* 1280px desktop: 12 columns, 32px gutters, 64px margins */
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    row-gap: 48px;
+    align-items: start;
+  }
+
+  /* Header */
+  .header {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .subline {
+    margin: 12px 0 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-quiet:hover {
+    background: var(--sand);
+  }
+
+  .btn:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .main {
+    grid-column: 1 / span 8;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .side {
+    grid-column: 9 / span 4;
+  }
+
+  /* Line items table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    padding: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: left;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  td {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--accent-line);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
+
+  .num { text-align: right; }
+  .col-qty, .col-price { width: 128px; }
+
+  /* Note field */
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 128px;
+    padding: 12px 16px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  textarea::placeholder { color: var(--muted); opacity: 1; }
+
+  /* Totals */
+  .totals {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .totals .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+  }
+  .totals .row:first-child { padding-top: 0; }
+
+  .totals dt, .totals dd { margin: 0; }
+  .totals dt { color: var(--muted); }
+
+  .totals .grand {
+    margin-top: 12px;
+    padding-top: 24px;
+    padding-bottom: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .totals .grand dt {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .totals .grand dd {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="header">
+    <div>
+      <h1>Estimate 1042</h1>
+      <p class="subline">Water heater replacement for Dana Reyes</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-quiet">Save Draft</button>
+      <button type="submit" form="estimate-form" class="btn btn-primary">Send Estimate</button>
+    </div>
+  </header>
+
+  <form id="estimate-form" class="main" action="#" method="post">
+    <section class="card">
+      <table>
+        <caption class="visually-hidden">Line items</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" class="num col-qty">Qty</th>
+            <th scope="col" class="num col-price">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>50-gallon water heater</td>
+            <td class="num">1</td>
+            <td class="num">$1,180</td>
+          </tr>
+          <tr>
+            <td>Labor</td>
+            <td class="num">4 hours</td>
+            <td class="num">$480</td>
+          </tr>
+          <tr>
+            <td>Haul away old unit</td>
+            <td class="num">1</td>
+            <td class="num">$75</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card field">
+      <label for="customer-note">Add a note for the customer</label>
+      <textarea id="customer-note" name="customer-note" placeholder="Optional"></textarea>
+    </section>
+  </form>
+
+  <aside class="side card" aria-label="Estimate totals">
+    <dl class="totals">
+      <div class="row">
+        <dt>Subtotal</dt>
+        <dd>$1,735</dd>
+      </div>
+      <div class="row">
+        <dt>Tax</dt>
+        <dd>$82</dd>
+      </div>
+      <div class="row grand">
+        <dt>Total</dt>
+        <dd>$1,817</dd>
+      </div>
+    </dl>
+  </aside>
+</main>
+</body>
+</html>

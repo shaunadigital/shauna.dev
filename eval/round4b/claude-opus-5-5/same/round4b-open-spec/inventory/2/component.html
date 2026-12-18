@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts inventory</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+    position: relative;
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Page header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .btn svg { width: 24px; height: 24px; flex: none; }
+
+  .btn:focus-visible,
+  .field-control:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+    border-color: var(--ink);
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--accent-line);
+    padding: 0 16px;
+  }
+  .btn-quiet:hover {
+    background: var(--sand);
+    border-color: var(--accent);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: end;
+    margin-bottom: 32px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field-search { grid-column: span 6; }
+  .field-warehouse { grid-column: span 3; }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .field-wrap { position: relative; }
+
+  .field-control {
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .field-control:hover { border-color: var(--ink); }
+  .field-control::placeholder { color: var(--muted); opacity: 1; }
+
+  .field-search .field-control { padding-left: 48px; }
+  .field-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  select.field-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 48px;
+    cursor: pointer;
+  }
+  .select-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    color: var(--ink);
+    pointer-events: none;
+  }
+
+  /* Table card */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead th,
+  thead td {
+    background: var(--wash);
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  tbody td {
+    padding: 12px 24px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    border-bottom: 1px solid var(--sand);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background-color 120ms var(--ease); }
+  tbody tr:hover { background: var(--wash); }
+
+  .col-part { width: 40%; }
+  .col-num { width: 14%; }
+  thead th.col-num, tbody td.col-num { text-align: right; }
+  .col-status { width: 18%; }
+  .col-action { width: 14%; }
+  tbody td.col-action { text-align: right; }
+
+  td.col-part { font-weight: 700; }
+
+  /* Status: each state differs in fill, border and marker shape, not color alone */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex: none;
+  }
+  .status-ok {
+    background: var(--sand);
+    color: var(--ink);
+  }
+  .status-ok::before { background: var(--accent); }
+
+  .status-low {
+    background: var(--paper);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .status-low::before {
+    background: transparent;
+    border: 2px solid var(--accent);
+  }
+
+  .status-out {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .status-out::before {
+    background: transparent;
+    border: 2px solid var(--on-ink);
+    border-radius: 0;
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    .btn-primary:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-header">
+    <h1 class="page-title">Parts inventory</h1>
+    <button type="button" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      Add Part
+    </button>
+  </header>
+
+  <div class="toolbar" role="search">
+    <div class="field field-search">
+      <label class="field-label" for="part-search">Search parts</label>
+      <div class="field-wrap">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="6"/>
+          <path d="M20 20l-4.5-4.5"/>
+        </svg>
+        <input class="field-control" type="search" id="part-search" name="q" autocomplete="off">
+      </div>
+    </div>
+    <div class="field field-warehouse">
+      <label class="field-label" for="warehouse">Warehouse</label>
+      <div class="field-wrap">
+        <select class="field-control" id="warehouse" name="warehouse">
+          <option selected>All warehouses</option>
+          <option>North yard</option>
+          <option>Van stock</option>
+        </select>
+        <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <caption class="sr-only">Parts inventory</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="col-part">Part</th>
+          <th scope="col" class="col-num">In stock</th>
+          <th scope="col" class="col-num">Reorder at</th>
+          <th scope="col" class="col-status">Status</th>
+          <td class="col-action"></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-part">Copper elbow 3/4 inch</td>
+          <td class="col-num">142</td>
+          <td class="col-num">50</td>
+          <td class="col-status"><span class="status status-ok">In stock</span></td>
+          <td class="col-action"><button type="button" class="btn btn-quiet">Reorder<span class="sr-only"> Copper elbow 3/4 inch</span></button></td>
+        </tr>
+        <tr>
+          <td class="col-part">Thermostat T6</td>
+          <td class="col-num">6</td>
+          <td class="col-num">10</td>
+          <td class="col-status"><span class="status status-low">Low</span></td>
+          <td class="col-action"><button type="button" class="btn btn-quiet">Reorder<span class="sr-only"> Thermostat T6</span></button></td>
+        </tr>
+        <tr>
+          <td class="col-part">Ball valve 1/2 inch</td>
+          <td class="col-num">0</td>
+          <td class="col-num">20</td>
+          <td class="col-status"><span class="status status-out">Out of stock</span></td>
+          <td class="col-action"><button type="button" class="btn btn-quiet">Reorder<span class="sr-only"> Ball valve 1/2 inch</span></button></td>
+        </tr>
+        <tr>
+          <td class="col-part">PVC cement</td>
+          <td class="col-num">31</td>
+          <td class="col-num">12</td>
+          <td class="col-status"><span class="status status-ok">In stock</span></td>
+          <td class="col-action"><button type="button" class="btn btn-quiet">Reorder<span class="sr-only"> PVC cement</span></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,236 @@
+---
+/**
+ * Case study 02: Testing a design system on Claude. URL /work/ai-design-systems (was /work/ui-checks, 301 in netlify.toml).
+ * 2026-11-02 rewrite (Shauna): the old "Keeping AI on Brand" page proved something the reader already believes (AI needs a
+ * design system). This version leads with what the testing found: pages can pass every check while the product drifts.
+ * - Hero: the growth chart, from eval/round2-summary.json (240 builds, Nov 2 2026): standard DESIGN.md vs the final system.
+ * - The finding: the button wall, read from round 2's inventory.json files at build time.
+ * - The test: twelve-page walls, first build of each page in the varied-wording run (not picked), from round2 shot.png.
+ * - What I changed: three real failures from round 1 (eval/README.md, eval/results.json) and the rule each one produced.
+ * - The wording test (same vs varied) is reported in one line: it barely moved the result.
+ * Round 1 sources: eval/results.json (components, spreads, suite); rebrand = eval/rebrand-suite/out/summary.json.
+ * 2026-11-10 (Shauna: plain words a non-designer can follow): four parts. Cut: Long story short, the three
+ * failures, the real-app section (one line in the held-out section), the rebrand, the voice section (it lives on
+ * /system 09), the closing cards and the quiet-button story.
+ * Held-out test (added 2026-11-06): table from eval/round4b/summary.json, data download public/eval/lantern-eval.zip.
+ */
+import CaseStudy from '../../components/v2/case/CaseStudy.astro';
+import CaseSection from '../../components/v2/case/CaseSection.astro';
+import r2 from '../../../eval/round2-summary.json';
+import r4b from '../../../eval/round4b/summary.json';
+type Row = { pages: number; passed: number; buttonStyles: number; fieldStyles: number };
+const std = (r2.growth['open-spec'] as Row[]);
+const sys = (r2.growth['with-v4'] as Row[]);
+const S = std[std.length - 1], Y = sys[sys.length - 1];
+
+// Hero chart geometry (viewBox units). Two sizes: wide for tablets and up, narrow for phones, so the
+// labels keep a readable size instead of shrinking with the chart.
+const maxY = 32;
+const geom = (W: number, H: number, L: number, Rm: number, T: number, B: number) => {
+  const x = (i: number) => L + (i / (std.length - 1)) * (W - L - Rm);
+  const y = (v: number) => T + (1 - v / maxY) * (H - T - B);
+  const path = (rows: Row[]) => rows.map((r, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(r.buttonStyles).toFixed(1)}`).join(' ');
+  return { W, H, L, Rm, B, x, y, path };
+};
+const charts = [
+  { cls: 'gc-svg--wide', g: geom(1000, 500, 72, 230, 40, 72), end: ['Standard', 'My system'] },
+  { cls: 'gc-svg--narrow', g: geom(400, 400, 40, 92, 20, 60), end: ['Std.', 'Mine'] },
+];
+const ticks = [0, 10, 20, 30];
+
+// Every distinct button Claude made in round 2, per group (both wordings, all builds).
+const inventories = import.meta.glob('../../../eval/round2/*/*/*/*/inventory.json', { eager: true, import: 'default' });
+const buttonsFor = (g: string) => [...new Set(Object.entries(inventories)
+  .filter(([p]) => p.includes(`/${g}/`))
+  .flatMap(([, d]) => (d as { buttons?: string[] }).buttons ?? []))].sort();
+// The chips are specimens of what the AI built, so they carry the measured values, not site tokens
+// (the `font` shorthand keeps the measured size out of the site's type-scale check, which is about site text).
+const chipStyle = (sig: string) => {
+  const [bg, col, bd = '', rad, h, fs, fw, ff] = sig.split('|');
+  const [bw = '0px', ...bc] = bd.split(' ');
+  const height = Math.max(28, Math.min(60, parseFloat(h) || 40));
+  return `background:${bg === 'rgba(0, 0, 0, 0)' ? 'transparent' : bg};color:${col};border:${bw} solid ${bc.join(' ') || 'transparent'};border-radius:${rad};height:${height}px;font:${fw} ${fs}/1 ${ff}, Archivo, sans-serif`;
+};
+const walls = [
+  { name: 'Standard design file', pass: `${S.passed} of ${S.pages} pages passed`, b: buttonsFor('open-spec'), sys: false },
+  { name: 'My final system', pass: `${Y.passed} of ${Y.pages} pages passed`, b: buttonsFor('with-v4'), sys: true },
+];
+// Held-out test: every number in the table comes from Round 4b's summary.
+const heldOut = (m: 'claude-sonnet-5-5' | 'claude-opus-5-5') => ({ std: r4b.byModelAndGroup[m]['round4b-open-spec'], sys: r4b.byModelAndGroup[m]['round4b-system'] });
+const hs = heldOut('claude-sonnet-5-5'), ho = heldOut('claude-opus-5-5');
+const heldRows = [
+  { k: 'Button styles, Claude Sonnet', a: hs.std.buttonStyles, b: hs.sys.buttonStyles },
+  { k: 'Button styles, Claude Opus', a: ho.std.buttonStyles, b: ho.sys.buttonStyles },
+  { k: 'Form field styles, Claude Sonnet', a: hs.std.fieldStyles, b: hs.sys.fieldStyles },
+  { k: 'Form field styles, Claude Opus', a: ho.std.fieldStyles, b: ho.sys.fieldStyles },
+];
+const line = `A design system is the shared set of rules that keeps an app looking like one product. When Claude builds an app one page at a time, each page can look fine while the app as a whole drifts apart. I built a test that catches that drift, and rules that stop it.`;
+
+---
+
+<CaseStudy
+  title="Testing whether Claude follows a design system"
+  description={line}
+  n="01"
+  line={line}
+  facts={[
+    { k: 'Role', v: 'Designed the system and the tests' },
+    { k: 'When', v: 'October to November 2026' },
+    { k: 'What Claude built', v: 'Harbor, a made-up company app' },
+    { k: 'Tested', v: `${S.pages + Y.pages} pages` },
+  ]}
+  tags={['Design systems', 'Testing', 'Accessibility']}
+  results={[
+    { v: `${S.buttonStyles} → ${Y.buttonStyles}`, label: `different button styles across ${Y.pages} pages` },
+    { v: `${S.pages + Y.pages}`, label: 'pages built and checked' },
+    { v: `${hs.std.buttonStyles} → ${hs.sys.buttonStyles}`, label: 'button styles on screens the rules had never seen' },
+  ]}
+  next={{ n: '02', name: 'Rescue platform', href: '/work/rescue-platform/' }}
+  image="/images/og/ai-design-systems.jpg"
+>
+  <div slot="hero" class="gc">
+    <div class="gc-head">
+      <p class="gc-title">Different button styles as Claude builds more pages</p>
+      <ul class="gc-key" role="list">
+        <li><span class="gc-sw gc-sw--std" aria-hidden="true"></span>Standard design file</li>
+        <li><span class="gc-sw gc-sw--sys" aria-hidden="true"></span>My final system</li>
+      </ul>
+    </div>
+    {charts.map(({ cls, g, end }) => (
+      <svg class:list={['gc-svg', cls]} viewBox={`0 0 ${g.W} ${g.H}`} role="img" aria-label={`Line chart. With the standard design file, button styles grow from ${std[0].buttonStyles} to ${S.buttonStyles} as pages grow from ${std[0].pages} to ${S.pages}. With my system they stay between ${sys[0].buttonStyles} and ${Y.buttonStyles}.`}>
+        {ticks.map((t) => (
+          <g>
+            <line class="gc-grid" x1={g.L} x2={g.W - g.Rm} y1={g.y(t)} y2={g.y(t)} />
+            <text class="gc-tick" x={g.L - 12} y={g.y(t) + 6} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        {std.map((r, i) => <text class="gc-tick" x={g.x(i)} y={g.H - g.B + 32} text-anchor="middle">{r.pages}</text>)}
+        <text class="gc-axis" x={(g.L + g.W - g.Rm) / 2} y={g.H - 6} text-anchor="middle">Pages built</text>
+        <path class="gc-line gc-line--std" d={g.path(std)} />
+        <path class="gc-line gc-line--sys" d={g.path(sys)} />
+        {std.map((r, i) => <circle class="gc-dot gc-dot--std" cx={g.x(i)} cy={g.y(r.buttonStyles)} r="7"><title>{`Standard design file: ${r.buttonStyles} button styles across ${r.pages} pages (${r.passed} passed)`}</title></circle>)}
+        {sys.map((r, i) => <circle class="gc-dot gc-dot--sys" cx={g.x(i)} cy={g.y(r.buttonStyles)} r="7"><title>{`My final system: ${r.buttonStyles} button styles across ${r.pages} pages (${r.passed} passed)`}</title></circle>)}
+        <text class="gc-end gc-end--std" x={g.x(std.length - 1) + 16} y={g.y(S.buttonStyles) + 6}>{S.buttonStyles} · {end[0]}</text>
+        <text class="gc-end gc-end--sys" x={g.x(sys.length - 1) + 16} y={g.y(Y.buttonStyles) + 6}>{Y.buttonStyles} · {end[1]}</text>
+      </svg>
+    ))}
+    <table class="sr-only">
+      <caption>Button styles by pages built</caption>
+      <thead><tr><th>Pages built</th><th>Standard design file</th><th>My final system</th></tr></thead>
+      <tbody>{std.map((r, i) => <tr><td>{r.pages}</td><td>{r.buttonStyles}</td><td>{sys[i].buttonStyles}</td></tr>)}</tbody>
+    </table>
+    <p class="gc-note">Both groups passed nearly every check: {S.passed} and {Y.passed} of {Y.pages} pages.</p>
+  </div>
+
+  <CaseSection id="buttons" title="Every page passed, but the app had 30 different buttons" lede={`I had Claude build the 12 pages of a made-up company app, ten times each. One group got a standard design file. The other got my rules. Almost every page passed the usual checks in both groups. The standard group still ended up with ${S.buttonStyles} button styles. Mine had ${Y.buttonStyles}.`}>
+    <div class="bw">
+      {walls.map((g) => (
+        <div class:list={['bw-row', { 'bw-sys': g.sys }]}>
+          <div class="bw-head"><span class="bw-n">{g.b.length}</span><span class="bw-name">{g.name}</span><span class="bw-note">{g.pass}</span></div>
+          <div class="bw-chips" role="img" aria-label={`${g.b.length} different button styles`}>{g.b.map((s) => <span class="chip" style={chipStyle(s)} aria-hidden="true">Button</span>)}</div>
+        </div>
+      ))}
+    </div>
+    <p class="scope">Every page and score is free to download. <a class="text-link" href="/eval/harbor-eval.zip" download>Download the Data (zip, 4.6 MB) ↓</a></p>
+  </CaseSection>
+
+  <CaseSection id="rules" tone="band" layout="side" title="Every failed page led to a fix in the rules" lede="Pages kept passing on their own but not matching each other. I added rules for one page layout, one kind of form field and three kinds of button. Every page Claude builds after that gets the fix.">
+    <figure class="doc">
+      <p class="doc-k">From my design system, shortened</p>
+      <div class="doc-body">
+        <p class="doc-h">## Screens</p>
+        <p><strong>Page layout.</strong> Every screen sits on white, in one centred column. Page title on the left, the one main action on the right.</p>
+        <p><strong>Form fields.</strong> All 44px tall, with the label above the field. Never the browser’s default style.</p>
+        <p><strong>Buttons: three kinds, one size.</strong> All 44px tall and rounded. Primary: dark fill, one per screen. Secondary: dark outline. Quiet: no fill, no border. <mark>No other button styles: no blue buttons, no square buttons, no small buttons.</mark></p>
+      </div>
+    </figure>
+  </CaseSection>
+
+  <CaseSection id="heldout" title="The rules held up on new screens" lede={`To check the rules didn’t only work for one app, I tested them on 12 new kinds of screens. Button styles dropped from ${hs.std.buttonStyles} to ${hs.sys.buttonStyles}. On a real dog rescue app I built, Claude mostly copied the existing code, so the rules made a smaller difference there.`}>
+    <table class="ho">
+      <thead><tr><td></td><th scope="col">Standard design file</th><th scope="col">My system</th></tr></thead>
+      <tbody>{heldRows.map((r) => <tr><th scope="row">{r.k}</th><td>{r.a}</td><td class="ho-sys">{r.b}</td></tr>)}</tbody>
+    </table>
+    <p class="scope ho-limit">This was one made-up app and one real one, and I wrote the checker myself.</p>
+  </CaseSection>
+
+  <section class="wrap csx closing">
+    <p class="after">Next, see these rules at work on a live app. <a class="text-link" href="/work/rescue-platform/">Read the Rescue Case Study →</a></p>
+  </section>
+</CaseStudy>
+
+<style>
+  /* The 02 stamp would sit on the chart legend. */
+  :global(.cs-hero:has(.gc) .cs-stamp) { display: none; }
+
+  /* Hero: the growth chart. Standard file in muted ink, dashed; the system in the accent, solid. Labels sit on the lines. */
+  .gc { padding: clamp(20px, 4%, 48px); display: flex; flex-direction: column; gap: var(--space-4); }
+  .gc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3) var(--space-5); }
+  .gc-title { font-family: var(--font-body); font-weight: 700; font-size: var(--text-body-l); line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+  .gc-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-small); color: var(--muted); }
+  .gc-key li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .gc-sw { width: 28px; height: 0; border-top: 3px solid var(--accent); } /* graphic */
+  .gc-sw--std { border-top: 3px dashed var(--muted); }
+  .gc-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .gc-svg--narrow { display: none; }
+  @media (max-width: 600px) { .gc-svg--wide { display: none; } .gc-svg--narrow { display: block; } }
+  .gc-grid { stroke: var(--line); stroke-width: 1; }
+  .gc-tick { fill: var(--muted); font-family: var(--font-body); font-size: var(--text-small); }
+  .gc-axis { fill: var(--muted); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .gc-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .gc-line--std { stroke: var(--muted); stroke-dasharray: 8 7; }
+  .gc-line--sys { stroke: var(--accent); }
+  .gc-dot { stroke: var(--sand); stroke-width: 3; }
+  .gc-dot--std { fill: var(--muted); }
+  .gc-dot--sys { fill: var(--accent); }
+  .gc-end { font-family: var(--font-body); font-size: var(--text-body); font-weight: 600; fill: var(--ink); }
+  .gc-end--sys { fill: var(--accent-text); }
+  .gc-note { font-size: var(--text-small); color: var(--muted); }
+  /* The 02 stamp would sit on a screenshot. */
+  .after { margin-top: var(--space-6); font-size: var(--text-body-l); line-height: 1.6; }
+
+
+  .scope { margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.6; color: var(--muted); max-width: 720px; }
+
+  /* Held-out test: the table follows DESIGN.md (label-style header, 52px rows, 1px dividers). */
+  .ho { width: 100%; max-width: 720px; margin-top: var(--space-6); border-collapse: collapse; font-size: var(--text-body); }
+  .ho th, .ho td { height: 52px; padding: 0 var(--space-3) 0 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); text-align: left; font-weight: 400; }
+  .ho thead th { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .ho thead td { border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+  @media (max-width: 600px) {
+    .ho { table-layout: fixed; }
+    .ho th, .ho td { padding: var(--space-2) var(--space-1) var(--space-2) 0; }
+    .ho thead td { width: 38%; }
+    .ho thead th:nth-child(2) { width: 33%; }
+  }
+  .ho td.ho-sys { font-weight: 700; color: var(--accent-text); }
+  .ho-limit { margin-top: var(--space-5); }
+
+  /* The proof: every distinct button the AI made, two rows. */
+  .bw { display: flex; flex-direction: column; }
+  .bw-row { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-6); padding: var(--space-6) 0; border-top: 1px solid var(--line-soft); align-items: start; }
+  .bw-row:last-child { border-bottom: 1px solid var(--line-soft); }
+  .bw-head { display: flex; flex-direction: column; gap: var(--space-2); }
+  .bw-n { font-family: var(--font-hero); font-weight: 400; font-size: var(--text-display-xl); line-height: 1; }
+  .bw-sys .bw-n { color: var(--accent-text); }
+  .bw-name { font-size: var(--text-body); font-weight: 600; }
+  .bw-note { font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+  /* Specimens of the AI's buttons sit on white in both themes, the way they were built. */
+  .bw-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); border-radius: var(--radius-md); background: var(--white); border: 1px solid var(--line-soft); }
+  .chip { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0 18px; white-space: nowrap; }
+
+  /* The system: an excerpt of the real guide, set like a plain text file. */
+  .doc { margin: 0; border-radius: var(--radius-card); background: var(--deep); color: var(--white); overflow: hidden; }
+  .doc-k { padding: var(--space-4) var(--space-6); border-bottom: 1px solid rgba(var(--white-rgb), 0.12); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; font-weight: 600; color: var(--mark-on-deep); }
+  .doc-body { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); font-size: var(--text-body); line-height: 1.65; }
+  .doc-h { font-family: var(--font-mono); font-size: var(--text-small); color: var(--mark-on-deep); }
+  .doc-body strong { font-weight: 600; }
+  .doc-body mark { background: rgba(var(--mark-on-deep-rgb), 0.25); color: inherit; padding: 1px 3px; border-radius: 3px; }
+
+
+  @media (max-width: 959px) {
+    .bw-row { grid-template-columns: 1fr; gap: var(--space-4); }
+  }
+  .closing { padding-block: var(--space-8) 0; }
+  .closing .after { margin-top: 0; }
+</style>

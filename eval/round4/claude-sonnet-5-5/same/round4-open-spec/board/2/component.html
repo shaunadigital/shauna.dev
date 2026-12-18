@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  #component h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font: 700 16px/1 "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn:hover { background: #1F6A75; }
+  #component .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 4px; }
+  #component .columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  #component .column {
+    background: #F6F8F8;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  #component h2 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+    margin-bottom: 16px;
+  }
+  #component ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  #component .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  #component .card p {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #0B1416;
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <h1>Crew board</h1>
+    <button class="btn" type="button">Add Task</button>
+  </header>
+
+  <main class="columns">
+    <section class="column" aria-labelledby="col-todo">
+      <h2 id="col-todo">To do</h2>
+      <ul>
+        <li class="card"><p>Order 40 gallon tank, Tom Becker</p></li>
+        <li class="card"><p>Call Dana Reyes about arrival time, Priya Nair</p></li>
+      </ul>
+    </section>
+
+    <section class="column" aria-labelledby="col-progress">
+      <h2 id="col-progress">In progress</h2>
+      <ul>
+        <li class="card"><p>Replace bathroom valve, Ben Soto</p></li>
+        <li class="card"><p>Quote for roof vent, Grace Oyelaran</p></li>
+        <li class="card"><p>Restock van 2, Omar Haddad</p></li>
+      </ul>
+    </section>
+
+    <section class="column" aria-labelledby="col-done">
+      <h2 id="col-done">Done</h2>
+      <ul>
+        <li class="card"><p>Send invoice INV-2040, Priya Nair</p></li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

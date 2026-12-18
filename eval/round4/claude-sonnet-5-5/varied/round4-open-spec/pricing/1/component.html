@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern plans</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .lead { margin-top: 16px; font-size: 16px; color: #55656A; }
+  #component .plans {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  #component .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  #component .card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  #component .price {
+    margin-top: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #9CCBD2;
+  }
+  #component .amount {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .per { font-size: 14px; color: #55656A; }
+  #component ul {
+    list-style: none;
+    margin: 24px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  #component li { display: flex; align-items: center; gap: 12px; }
+  #component li svg { flex: none; width: 24px; height: 24px; color: #1F6A75; }
+  #component .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn:hover { background: #1F6A75; }
+  #component .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  #component .fine { margin-top: 32px; font-size: 14px; color: #55656A; }
+</style>
+</head>
+<body>
+<div id="component">
+  <h1>Plans for every crew size</h1>
+  <p class="lead">Every plan includes scheduling and customer reminders.</p>
+
+  <div class="plans">
+    <section class="card">
+      <h2>Solo</h2>
+      <p class="price"><span class="amount">$29</span><span class="per">per month</span></p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 technician</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>50 jobs a month</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Text reminders</li>
+      </ul>
+      <a class="btn" href="#">Choose Solo</a>
+    </section>
+
+    <section class="card">
+      <h2>Crew</h2>
+      <p class="price"><span class="amount">$79</span><span class="per">per month</span></p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 8 technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Route planning</li>
+      </ul>
+      <a class="btn" href="#">Choose Crew</a>
+    </section>
+
+    <section class="card">
+      <h2>Company</h2>
+      <p class="price"><span class="amount">$199</span><span class="per">per month</span></p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly reports</li>
+      </ul>
+      <a class="btn" href="#">Choose Company</a>
+    </section>
+  </div>
+
+  <p class="fine">Cancel anytime.</p>
+</div>
+</body>
+</html>

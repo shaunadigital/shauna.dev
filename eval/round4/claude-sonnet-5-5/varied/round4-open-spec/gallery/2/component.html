@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photos for Deck staining</title>
+<meta name="viewport" content="width=1280">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+  #component { width: 1280px; padding: 48px 64px 64px; background: #FFFFFF; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; }
+  .meta { font-size: 16px; color: #55656A; margin-top: 8px; }
+  .actions { display: flex; gap: 12px; }
+
+  .btn { min-height: 44px; padding: 8px 24px; border-radius: 8px; font-family: inherit; font-size: 16px; line-height: 1.5; cursor: pointer; border: 1px solid transparent; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .primary { background: #0B1416; color: #FFFFFF; }
+  .primary:hover { background: #1F6A75; }
+  .quiet { background: transparent; color: #0B1416; border-color: #9CCBD2; }
+  .quiet:hover { background: #E4F0F2; }
+
+  .toolbar { display: flex; gap: 8px; margin-top: 32px; padding-bottom: 16px; border-bottom: 1px solid #9CCBD2; }
+  .filter { min-width: 80px; }
+  .filter[aria-pressed="true"] { background: #E4F0F2; border-color: #1F6A75; color: #0B1416; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 24px; list-style: none; }
+  .card { background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 12px; }
+  .tile { position: relative; height: 240px; border-radius: 12px; overflow: hidden; }
+  .before .tile { background: #F6F8F8; border: 1px solid #55656A; }
+  .after .tile { background: #E4F0F2; border: 1px solid #1F6A75; }
+  .cap { font-size: 14px; line-height: 1.5; margin-top: 12px; padding: 0 4px; color: #0B1416; font-weight: 700; }
+
+  /* railing: top rail, bottom rail, balusters */
+  .rail .top, .rail .bot { position: absolute; left: 16px; right: 16px; height: 12px; background: #55656A; border-radius: 4px; }
+  .rail .top { top: 48px; }
+  .rail .bot { top: 188px; }
+  .rail .bal { position: absolute; top: 60px; width: 8px; height: 128px; background: #55656A; }
+  .after .rail .top, .after .rail .bot, .after .rail .bal { background: #1F6A75; }
+
+  /* stairs: stepped blocks */
+  .stairs .step { position: absolute; bottom: 16px; height: 32px; right: 16px; background: #55656A; border-radius: 4px; }
+  .stairs .s1 { width: 84%; bottom: 16px; }
+  .stairs .s2 { width: 68%; bottom: 52px; }
+  .stairs .s3 { width: 52%; bottom: 88px; }
+  .stairs .s4 { width: 36%; bottom: 124px; }
+  .stairs .s5 { width: 20%; bottom: 160px; }
+  .after .stairs .step, .after.stairs .step { background: #1F6A75; }
+
+  /* full deck: boards */
+  .deck .board { position: absolute; left: 16px; right: 16px; height: 24px; background: #55656A; border-radius: 4px; }
+  .after .deck .board { background: #1F6A75; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <div>
+      <h1>Photos for Deck staining</h1>
+      <p class="meta">Ben Soto, Nov 13, 2026</p>
+    </div>
+    <div class="actions">
+      <button class="btn quiet" type="button">Add Photos</button>
+      <button class="btn primary" type="button">Share with Customer</button>
+    </div>
+  </header>
+
+  <div class="toolbar" role="group" aria-label="Filter photos">
+    <button class="btn quiet filter" type="button" aria-pressed="true">All</button>
+    <button class="btn quiet filter" type="button" aria-pressed="false">Before</button>
+    <button class="btn quiet filter" type="button" aria-pressed="false">After</button>
+  </div>
+
+  <ul class="grid">
+    <li class="card before">
+      <div class="tile rail" role="img" aria-label="Placeholder photo: Before, north railing">
+        <span class="top"></span><span class="bot"></span>
+        <span class="bal" style="left:40px"></span><span class="bal" style="left:96px"></span><span class="bal" style="left:152px"></span><span class="bal" style="left:208px"></span><span class="bal" style="left:264px"></span><span class="bal" style="left:320px"></span><span class="bal" style="left:376px"></span><span class="bal" style="left:432px"></span><span class="bal" style="left:488px"></span><span class="bal" style="left:544px"></span>
+      </div>
+      <p class="cap">Before: north railing</p>
+    </li>
+    <li class="card before">
+      <div class="tile stairs" role="img" aria-label="Placeholder photo: Before, stairs">
+        <span class="step s1"></span><span class="step s2"></span><span class="step s3"></span><span class="step s4"></span><span class="step s5"></span>
+      </div>
+      <p class="cap">Before: stairs</p>
+    </li>
+    <li class="card before">
+      <div class="tile deck" role="img" aria-label="Placeholder photo: Before, full deck">
+        <span class="board" style="top:16px"></span><span class="board" style="top:56px"></span><span class="board" style="top:96px"></span><span class="board" style="top:136px"></span><span class="board" style="top:176px"></span>
+      </div>
+      <p class="cap">Before: full deck</p>
+    </li>
+    <li class="card after">
+      <div class="tile rail" role="img" aria-label="Placeholder photo: After, north railing">
+        <span class="top"></span><span class="bot"></span>
+        <span class="bal" style="left:40px"></span><span class="bal" style="left:96px"></span><span class="bal" style="left:152px"></span><span class="bal" style="left:208px"></span><span class="bal" style="left:264px"></span><span class="bal" style="left:320px"></span><span class="bal" style="left:376px"></span><span class="bal" style="left:432px"></span><span class="bal" style="left:488px"></span><span class="bal" style="left:544px"></span>
+      </div>
+      <p class="cap">After: north railing</p>
+    </li>
+    <li class="card after">
+      <div class="tile stairs" role="img" aria-label="Placeholder photo: After, stairs">
+        <span class="step s1"></span><span class="step s2"></span><span class="step s3"></span><span class="step s4"></span><span class="step s5"></span>
+      </div>
+      <p class="cap">After: stairs</p>
+    </li>
+    <li class="card after">
+      <div class="tile deck" role="img" aria-label="Placeholder photo: After, full deck">
+        <span class="board" style="top:16px"></span><span class="board" style="top:56px"></span><span class="board" style="top:96px"></span><span class="board" style="top:136px"></span><span class="board" style="top:176px"></span>
+      </div>
+      <p class="cap">After: full deck</p>
+    </li>
+  </ul>
+</div>
+</body>
+</html>

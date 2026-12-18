@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Lantern calendar</title>
+<style>
+/* Tokens from tokens.css (day theme), inlined so the file is self-contained */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-caps: 0.1em;
+  --text-display-xl: 3.5rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+body { font-family: var(--font-body); font-size: var(--text-body); color: var(--ink); line-height: 1.5; }
+
+#component {
+  width: 1280px;
+  min-height: 720px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+}
+
+/* Page header */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+.actions { display: flex; align-items: center; gap: var(--space-5); }
+
+/* Buttons: one filled main action, the rest are text buttons */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+.btn--fill { background: var(--ink); color: var(--on-ink); }
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn--fill:hover::before { transform: translate(6px, 6px); }
+.btn--text {
+  background: none;
+  color: var(--ink);
+  padding: 0 var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.btn--text:hover { color: var(--accent-text); }
+
+/* Week view */
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 400px;
+  padding: var(--space-4);
+  background: var(--sand);
+  border-radius: var(--radius-card);
+}
+.day h2 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.jobs { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.job {
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 40px -28px rgba(var(--shadow-rgb), 0.45);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.job::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  width: 3px;
+  background: var(--ink);
+  border-radius: 0 3px 3px 0;
+}
+.job .time {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.job .what { display: block; font-weight: 700; text-wrap: balance; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main>
+    <header class="page-head">
+      <h1>November 2026</h1>
+      <div class="actions">
+        <button type="button" class="btn btn--text">Previous Week</button>
+        <button type="button" class="btn btn--text">Next Week</button>
+        <button type="button" class="btn btn--fill">New Job</button>
+      </div>
+    </header>
+
+    <ol class="week" aria-label="Week view">
+      <li class="day">
+        <h2>Mon 9</h2>
+        <ul class="jobs">
+          <li class="job" data-user-content><span class="time">9:00 AM</span> <span class="what">Water heater repair, Dana Reyes</span></li>
+        </ul>
+      </li>
+      <li class="day">
+        <h2>Tue 10</h2>
+        <ul class="jobs">
+          <li class="job" data-user-content><span class="time">8:30 AM</span> <span class="what">Gutter cleaning, Omar Haddad</span></li>
+          <li class="job" data-user-content><span class="time">1:00 PM</span> <span class="what">Panel inspection, Priya Nair</span></li>
+        </ul>
+      </li>
+      <li class="day">
+        <h2>Wed 11</h2>
+        <ul class="jobs">
+          <li class="job" data-user-content><span class="time">10:00 AM</span> <span class="what">Furnace tune-up, Tom Becker</span></li>
+        </ul>
+      </li>
+      <li class="day">
+        <h2>Thu 12</h2>
+        <ul class="jobs">
+          <li class="job" data-user-content><span class="time">2:30 PM</span> <span class="what">Leak repair, Grace Oyelaran</span></li>
+        </ul>
+      </li>
+      <li class="day">
+        <h2>Fri 13</h2>
+        <ul class="jobs">
+          <li class="job" data-user-content><span class="time">11:00 AM</span> <span class="what">Deck staining, Ben Soto</span></li>
+        </ul>
+      </li>
+    </ol>
+  </main>
+</div>
+</body>
+</html>

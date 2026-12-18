@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet · Lantern</title>
+<style>
+/* tokens.css (copied from this folder so the file is self-contained) */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --chrome-dot: #D3D9DB;
+  --chrome-dot-rgb: 211, 217, 219;
+  --term-text: #E6EEF0;
+  --term-text-rgb: 230, 238, 240;
+  --term-dim: #8FA3A8;
+  --term-dim-rgb: 143, 163, 168;
+  --term-ok: #7FD3DC;
+  --term-ok-rgb: 127, 211, 220;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --live: #E26D7E;
+  --live-rgb: 226, 109, 126;
+  --felt-deep: #D0E5E8;
+  --felt-deep-rgb: 208, 229, 232;
+  --pin-shadow: #0E3940;
+  --pin-shadow-rgb: 14, 57, 64;
+  --mark-on-deep: #5FB3BF;
+  --mark-on-deep-rgb: 95, 179, 191;
+  --rescue: #7A2FB0;
+  --rescue-rgb: 122, 47, 176;
+  --rescue-text: #6E2A9E;
+  --rescue-text-rgb: 110, 42, 158;
+  --rescue-tint: #F1E8FA;
+  --rescue-tint-rgb: 241, 232, 250;
+  --rescue-ink: #1E1530;
+  --rescue-ink-rgb: 30, 21, 48;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --font-hero: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-pins: 'Unbounded', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --phone-bezel: 2.4cqw;
+  --phone-radius: 11cqw;
+  --phone-screen-radius: 8.6cqw;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-loose: 0.02em;
+  --tracking-wordmark: 0.05em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.08em;
+  --tracking-caps: 0.1em;
+  --tracking-caps-wide: 0.12em;
+  --tracking-label: 0.14em;
+  --wordmark-weight: 800;
+  --wordmark-stretch: 112%;
+  --wordmark-wdth: 112;
+  --wordmark-weight-2: 400;
+  --wordmark-mark: 1.32em;
+  --wordmark-gap: 0.4em;
+  --wordmark-dot-pull: -0.035em;
+  --wordmark-min: 14px;
+  --wordmark-clear: 0.5em;
+  --text-pins: clamp(1.875rem, 5.7vw, 5.25rem);
+  --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-statement: clamp(1.25rem, 2.22vw, 2rem);
+  --text-step: clamp(1.375rem, 1.9vw, 1.75rem);
+  --text-title: 1.75rem;
+  --text-lead: 1.375rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --chrome-dot: #3B4B50;
+  --chrome-dot-rgb: 59, 75, 80;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+  --live: #EE8D9A;
+  --live-rgb: 238, 141, 154;
+  --felt-deep: #0F1C1F;
+  --felt-deep-rgb: 15, 28, 31;
+  --pin-shadow: #000000;
+  --pin-shadow-rgb: 0, 0, 0;
+  --rescue: #B98AE0;
+  --rescue-rgb: 185, 138, 224;
+  --rescue-text: #CDB0EC;
+  --rescue-text-rgb: 205, 176, 236;
+  --rescue-tint: #2A1C38;
+  --rescue-tint-rgb: 42, 28, 56;
+}
+
+/* Buttons: copied as-is from DESIGN.md > Screens */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Screen */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+#component {
+  width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Top row: page title left, one primary action right */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.top h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink);
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+.t-item {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  /* room for the secondary button's offset shape */
+  padding-right: var(--space-2);
+}
+
+/* Table */
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+.grid th[scope="col"] {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 0 var(--space-3) var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.grid th[scope="col"].num { text-align: center; }
+.grid th[scope="col"].total { text-align: right; }
+
+.grid tbody tr { height: 52px; }
+.grid tbody th,
+.grid tbody td {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+  vertical-align: middle;
+}
+.grid tbody th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink);
+}
+.grid td.num { text-align: center; width: 112px; }
+.grid td.total {
+  text-align: right;
+  width: 112px;
+  font-weight: 700;
+  font-size: var(--text-body);
+}
+
+/* Form field (Screens spec), sized for a grid cell */
+.field {
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  width: 72px;
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.field::-webkit-outer-spin-button,
+.field::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field::placeholder { color: var(--muted); }
+.field:focus { outline: 2px solid var(--accent-text); outline-offset: 0; border-color: transparent; }
+
+.team-total {
+  margin: var(--space-5) 0 0;
+  padding: 0 var(--space-3);
+  text-align: right;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+.team-total strong { font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <header class="top">
+      <h1>Timesheet</h1>
+      <button type="submit" form="timesheet" class="btn btn--fill">Submit Hours</button>
+    </header>
+
+    <section class="card" aria-labelledby="week-label">
+      <div class="card-head">
+        <h2 id="week-label" class="t-item">Week of November 9, 2026</h2>
+        <div class="week-nav">
+          <button type="button" class="btn btn--text">Previous Week</button>
+          <button type="button" class="btn">Next Week</button>
+        </div>
+      </div>
+
+      <form id="timesheet" action="#" method="post">
+        <table class="grid">
+          <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Hours per crew member, week of November 9, 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Crew member</th>
+              <th scope="col" class="num">Mon</th>
+              <th scope="col" class="num">Tue</th>
+              <th scope="col" class="num">Wed</th>
+              <th scope="col" class="num">Thu</th>
+              <th scope="col" class="num">Fri</th>
+              <th scope="col" class="total">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-user-content>Luis Ortega</th>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="luis-mon" value="8" aria-label="Luis Ortega, Monday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="luis-tue" value="8" aria-label="Luis Ortega, Tuesday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="luis-wed" value="7" aria-label="Luis Ortega, Wednesday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="luis-thu" value="8" aria-label="Luis Ortega, Thursday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="luis-fri" value="6" aria-label="Luis Ortega, Friday hours"></td>
+              <td class="total">37</td>
+            </tr>
+            <tr>
+              <th scope="row" data-user-content>Priya Nair</th>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="priya-mon" value="8" aria-label="Priya Nair, Monday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="priya-tue" value="6" aria-label="Priya Nair, Tuesday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="priya-wed" value="8" aria-label="Priya Nair, Wednesday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="priya-thu" value="8" aria-label="Priya Nair, Thursday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="priya-fri" value="8" aria-label="Priya Nair, Friday hours"></td>
+              <td class="total">38</td>
+            </tr>
+            <tr>
+              <th scope="row" data-user-content>Sam Whitfield</th>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="sam-mon" value="7" aria-label="Sam Whitfield, Monday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="sam-tue" value="8" aria-label="Sam Whitfield, Tuesday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="sam-wed" value="8" aria-label="Sam Whitfield, Wednesday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="sam-thu" value="4" aria-label="Sam Whitfield, Thursday hours"></td>
+              <td class="num"><input class="field" type="number" inputmode="decimal" min="0" max="24" step="0.5" name="sam-fri" value="8" aria-label="Sam Whitfield, Friday hours"></td>
+              <td class="total">35</td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+
+      <p class="team-total">Team total <strong>110</strong> hours</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

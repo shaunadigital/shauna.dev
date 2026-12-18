@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew board</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:hover { background: #1F6A75; }
+  .btn:focus-visible, .card:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .column {
+    background: #F6F8F8;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .column h2 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+    margin-bottom: 16px;
+  }
+  .cards { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 24px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #0B1416;
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="top">
+    <h1>Crew board</h1>
+    <button type="button" class="btn">Add Task</button>
+  </header>
+  <main class="board">
+    <section class="column" aria-labelledby="col-todo">
+      <h2 id="col-todo">To do</h2>
+      <ul class="cards">
+        <li class="card">Order 40 gallon tank, Tom Becker</li>
+        <li class="card">Call Dana Reyes about arrival time, Priya Nair</li>
+      </ul>
+    </section>
+    <section class="column" aria-labelledby="col-progress">
+      <h2 id="col-progress">In progress</h2>
+      <ul class="cards">
+        <li class="card">Replace bathroom valve, Ben Soto</li>
+        <li class="card">Quote for roof vent, Grace Oyelaran</li>
+        <li class="card">Restock van 2, Omar Haddad</li>
+      </ul>
+    </section>
+    <section class="column" aria-labelledby="col-done">
+      <h2 id="col-done">Done</h2>
+      <ul class="cards">
+        <li class="card">Send invoice INV-2040, Priya Nair</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

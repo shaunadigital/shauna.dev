@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign off on this job</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component h1 {
+    margin: 0 0 8px;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .job {
+    margin: 0 0 32px;
+    font-size: 22px;
+    line-height: 1.3;
+    color: #55656A;
+  }
+  #component .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  #component .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  #component .summary { grid-column: 1 / span 5; }
+  #component .sign { grid-column: 6 / span 7; }
+  #component .label {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+    line-height: 1.5;
+  }
+  #component ul.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #component ul.list li {
+    padding: 16px 0;
+    border-top: 1px solid #9CCBD2;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  #component ul.list li:first-child { border-top: 0; padding-top: 0; }
+  #component ul.list li:last-child { padding-bottom: 0; }
+  #component ul.list strong { font-weight: 700; }
+  #component ul.list li.due { font-size: 22px; }
+  #component .field { margin: 0 0 24px; }
+  #component input[type="text"] {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 16px;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+  }
+  #component input[type="text"]:focus,
+  #component input[type="checkbox"]:focus-visible,
+  #component button:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+  #component .sigrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 8px;
+  }
+  #component .sigrow .label { margin: 0; }
+  #component .sigbox {
+    height: 160px;
+    background: #F6F8F8;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+  }
+  #component .sigfield { margin: 0 0 24px; }
+  #component .agree {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin: 0 0 24px;
+    font-size: 16px;
+  }
+  #component .agree input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: #1F6A75;
+  }
+  #component .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid #9CCBD2;
+  }
+  #component button {
+    min-height: 44px;
+    padding: 0 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component button.primary { background: #0B1416; color: #FFFFFF; }
+  #component button.primary:hover { background: #1F6A75; }
+  #component button.quiet { background: transparent; color: #0B1416; border-color: #55656A; }
+  #component button.quiet:hover { background: #E4F0F2; }
+  #component button.small { padding: 0 16px; color: #1F6A75; border-color: #9CCBD2; background: transparent; }
+  #component button.small:hover { background: #E4F0F2; }
+  @media (prefers-reduced-motion: reduce) {
+    #component button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <h1>Sign off on this job</h1>
+  <p class="job">Deck stair rebuild at 88 Pine Street</p>
+
+  <div class="grid">
+    <section class="card summary" aria-label="Job summary">
+      <span class="label">Summary</span>
+      <ul class="list">
+        <li><strong>Work finished:</strong> replaced 6 treads and the handrail</li>
+        <li><strong>Time on site:</strong> 5 hours</li>
+        <li class="due"><strong>Amount due:</strong> $1,240</li>
+      </ul>
+    </section>
+
+    <section class="card sign" aria-label="Sign off">
+      <div class="field">
+        <label class="label" for="name">Your full name</label>
+        <input type="text" id="name" name="name" autocomplete="off">
+      </div>
+
+      <div class="sigfield">
+        <div class="sigrow">
+          <span class="label" id="siglabel">Sign here</span>
+          <button type="button" class="small">Clear Signature</button>
+        </div>
+        <div class="sigbox" role="img" aria-labelledby="siglabel"></div>
+      </div>
+
+      <label class="agree">
+        <input type="checkbox" name="agree">
+        <span>I agree the work is complete</span>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="quiet">Report a Problem</button>
+        <button type="button" class="primary">Approve Job</button>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

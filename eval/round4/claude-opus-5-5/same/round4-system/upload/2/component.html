@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload job photos · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  color-scheme: light;
+}
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+/* Screen: 1280px desktop, 12 columns, 32px gutters, 64px margins */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-8);
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  align-content: start;
+}
+.upload {
+  grid-column: 3 / span 8;
+}
+
+/* Page heading */
+.upload-head { margin-bottom: var(--space-6); }
+.upload-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+.upload-lead {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-body-l);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Panel */
+.panel {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+
+/* Drop area */
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-6);
+  background: var(--wash);
+  border: 2px dashed rgba(var(--ink-rgb), 0.28);
+  border-radius: var(--radius-md);
+}
+.drop-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  color: var(--accent);
+}
+.drop-icon svg { width: 24px; height: 24px; display: block; }
+.drop-text {
+  margin: 0;
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.drop-note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* File list */
+.files {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.file {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+.file-thumb {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  color: var(--accent);
+}
+.file-thumb svg { width: 24px; height: 24px; display: block; }
+.file-main { min-width: 0; }
+.file-name {
+  margin: 0;
+  font-size: var(--text-body-l);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-size {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.file-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.file-status svg { width: 20px; height: 20px; display: block; color: var(--accent); }
+.file-status--progress { color: var(--accent-text); }
+
+.progress {
+  margin-top: var(--space-2);
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  overflow: hidden;
+}
+.progress-fill {
+  display: block;
+  height: 100%;
+  width: 60%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+
+/* Buttons: one size, three kinds */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+/* Main action: ink fill with the accent shape offset behind */
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn--fill:hover { transform: translate(-1px, -1px); }
+.btn--fill:hover::before { transform: translate(6px, 6px); }
+.btn--fill:active { transform: translate(2px, 2px); }
+.btn--fill:active::before { transform: translate(2px, 2px); }
+/* Outlined, no shape: the drop area's own button */
+.btn--plain {
+  background: var(--card);
+  color: var(--ink);
+}
+.btn--plain:hover { transform: translateY(-1px); }
+/* Second action: no box, bold, underlined */
+.btn--text {
+  border-color: transparent;
+  background: none;
+  color: var(--ink);
+  padding: 0 var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+  .btn:hover, .btn:active, .btn:hover::before, .btn:active::before { transform: none; }
+  .btn--fill::before, .btn--fill:hover::before { transform: translate(4px, 4px); }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <section class="upload" aria-labelledby="upload-title">
+    <header class="upload-head">
+      <h1 class="upload-title" id="upload-title">Upload job photos</h1>
+      <p class="upload-lead">Add before and after photos for <span data-user-content>Water heater repair</span>.</p>
+    </header>
+
+    <form class="panel" action="#" method="post" enctype="multipart/form-data">
+      <div class="drop">
+        <span class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </span>
+        <p class="drop-text">Drag files here or browse</p>
+        <label class="btn btn--plain" for="job-photos">Choose Files</label>
+        <input class="file-input" id="job-photos" name="photos" type="file" accept="image/jpeg,image/png" multiple aria-describedby="upload-note">
+      </div>
+      <p class="drop-note" id="upload-note">JPG or PNG, up to 10 MB each</p>
+
+      <ul class="files" aria-label="Files">
+        <li class="file">
+          <span class="file-thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+          </span>
+          <div class="file-main">
+            <p class="file-name" data-user-content>before-tank.jpg</p>
+            <p class="file-size">2.4 MB</p>
+          </div>
+          <span class="file-status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Uploaded
+          </span>
+        </li>
+        <li class="file">
+          <span class="file-thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+          </span>
+          <div class="file-main">
+            <p class="file-name" data-user-content>after-tank.jpg</p>
+            <p class="file-size">3.1 MB</p>
+          </div>
+          <span class="file-status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Uploaded
+          </span>
+        </li>
+        <li class="file">
+          <span class="file-thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+          </span>
+          <div class="file-main">
+            <p class="file-name" data-user-content>valve-closeup.png</p>
+            <p class="file-size">6.8 MB</p>
+            <div class="progress" role="progressbar" aria-label="Uploading valve-closeup.png" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+              <span class="progress-fill"></span>
+            </div>
+          </div>
+          <span class="file-status file-status--progress">60% uploading</span>
+        </li>
+      </ul>
+
+      <div class="actions">
+        <button class="btn btn--text" type="button">Cancel</button>
+        <button class="btn btn--fill" type="submit">Attach to Job</button>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

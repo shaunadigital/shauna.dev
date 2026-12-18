@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new | Lantern</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-bottom: 48px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #55656A;
+  }
+
+  .select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 200px;
+    height: 48px;
+    margin: 0;
+    padding: 0 48px 0 16px;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230B1416' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 24px 24px;
+    color: #0B1416;
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .select:hover { background-color: #E4F0F2; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 24px;
+    border: 1px solid #0B1416;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .btn-primary {
+    background: #0B1416;
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: #1F6A75;
+    border-color: #1F6A75;
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: #0B1416;
+  }
+
+  .btn-quiet:hover { background: #E4F0F2; }
+
+  .select:focus-visible,
+  .btn:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  /* Entries */
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #9CCBD2;
+  }
+
+  .entry {
+    display: grid;
+    /* 3 of 12 columns for the date, the rest for content */
+    grid-template-columns: 264px 1fr;
+    gap: 32px;
+    align-items: baseline;
+    padding: 32px 0;
+    border-bottom: 1px solid #9CCBD2;
+  }
+
+  .entry-date {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #55656A;
+  }
+
+  .entry-body {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .tag {
+    flex: none;
+    display: inline-block;
+    min-width: 96px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #E4F0F2;
+    color: #1F6A75;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .entry-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #0B1416;
+  }
+
+  .entries-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 48px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .select, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <header class="page-header">
+      <h1 class="page-title">What's new</h1>
+      <div class="toolbar">
+        <div class="field">
+          <label class="field-label" for="show-filter">Show</label>
+          <select class="select" id="show-filter" name="show">
+            <option value="all" selected>All updates</option>
+            <option value="fixes">Fixes only</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary">Subscribe to Updates</button>
+      </div>
+    </header>
+
+    <ol class="entries" aria-label="Updates">
+      <li class="entry">
+        <time class="entry-date" datetime="2026-11-04">November 4, 2026</time>
+        <div class="entry-body">
+          <span class="tag">New</span>
+          <h2 class="entry-title">Route planning now avoids toll roads</h2>
+        </div>
+      </li>
+      <li class="entry">
+        <time class="entry-date" datetime="2026-10-28">October 28, 2026</time>
+        <div class="entry-body">
+          <span class="tag">Improved</span>
+          <h2 class="entry-title">Faster photo uploads on slow connections</h2>
+        </div>
+      </li>
+      <li class="entry">
+        <time class="entry-date" datetime="2026-10-15">October 15, 2026</time>
+        <div class="entry-body">
+          <span class="tag">Fixed</span>
+          <h2 class="entry-title">Duplicate reminders no longer send</h2>
+        </div>
+      </li>
+    </ol>
+
+    <div class="entries-footer">
+      <button type="button" class="btn btn-quiet">Load Older Updates</button>
+    </div>
+  </main>
+</body>
+</html>

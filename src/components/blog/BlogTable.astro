@@ -1,0 +1,40 @@
+---
+interface Props {
+  headers: string[];
+}
+const { headers } = Astro.props;
+---
+
+<div class="blog-table-wrap">
+  <table class="blog-table">
+    <thead>
+      <tr>
+        {headers.map((header, i) => (
+          <th class:list={[
+            { 'first': i === 0 },
+            { 'last': i === headers.length - 1 },
+          ]}>
+            {header}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      <slot />
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .blog-table-wrap { overflow-x: auto; margin-bottom: var(--space-5); }
+  .blog-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: 1.5; }
+  .blog-table th { background: var(--ink); color: var(--on-ink); font-weight: 500; padding: 10px 14px; text-align: left; }
+  .blog-table th.first { border-radius: var(--radius-sm) 0 0 0; }
+  .blog-table th.last { border-radius: 0 var(--radius-sm) 0 0; }
+  .blog-table :global(td) { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .blog-table :global(tbody tr:nth-child(even)) { background: var(--sand); }
+  .blog-table :global(tr.total-row td) { font-weight: 600; background: var(--sand); border-top: 1px solid var(--accent-line); }
+  .blog-table :global(.positive) { color: var(--accent-text); font-weight: 500; }
+  .blog-table :global(.warn) { color: var(--muted); }
+  .blog-table :global(.negative) { color: var(--ink); font-weight: 600; }
+</style>

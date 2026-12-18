@@ -1,0 +1,472 @@
+{
+ "run": "Round 4b: 12 new Lantern screen types, system with Screens rules vs standard DESIGN.md, 2 models x 2 wordings x 2 builds. Scored with eval/round4b/score.mjs; styles counted with eval/inventory.mjs (the Round 4 inventory).",
+ "definitions": {
+  "buildsPassed": "builds passing every scored check",
+  "screensPassed": "screens where every build in the row passed",
+  "totalBuildSeconds": "sum of build times; builds ran 3 at a time",
+  "totalCostUSD": "total_cost_usd from session.json, at API rates"
+ },
+ "byModelAndGroup": {
+  "claude-opus-5-5": {
+   "round4b-open-spec": {
+    "builds": 48,
+    "buildsPassed": 47,
+    "screens": 12,
+    "screensPassed": 11,
+    "buttonStyles": 26,
+    "fieldStyles": 14,
+    "textColours": 4,
+    "corners": 5,
+    "backgrounds": 6,
+    "fontSizes": 10,
+    "top3ButtonShare": 41,
+    "totalBuildSeconds": 3224,
+    "totalCostUSD": 10.2,
+    "costPerBuildUSD": 0.213,
+    "secondsPerBuild": 67.2
+   },
+   "round4b-system": {
+    "builds": 48,
+    "buildsPassed": 38,
+    "screens": 12,
+    "screensPassed": 8,
+    "buttonStyles": 4,
+    "fieldStyles": 2,
+    "textColours": 4,
+    "corners": 6,
+    "backgrounds": 6,
+    "fontSizes": 8,
+    "top3ButtonShare": 99,
+    "totalBuildSeconds": 3665,
+    "totalCostUSD": 14.32,
+    "costPerBuildUSD": 0.298,
+    "secondsPerBuild": 76.4
+   }
+  },
+  "claude-sonnet-5-5": {
+   "round4b-open-spec": {
+    "builds": 48,
+    "buildsPassed": 47,
+    "screens": 12,
+    "screensPassed": 11,
+    "buttonStyles": 35,
+    "fieldStyles": 16,
+    "textColours": 4,
+    "corners": 5,
+    "backgrounds": 5,
+    "fontSizes": 10,
+    "top3ButtonShare": 43,
+    "totalBuildSeconds": 1511,
+    "totalCostUSD": 3.3,
+    "costPerBuildUSD": 0.069,
+    "secondsPerBuild": 31.5
+   },
+   "round4b-system": {
+    "builds": 48,
+    "buildsPassed": 44,
+    "screens": 12,
+    "screensPassed": 11,
+    "buttonStyles": 3,
+    "fieldStyles": 2,
+    "textColours": 4,
+    "corners": 4,
+    "backgrounds": 6,
+    "fontSizes": 9,
+    "top3ButtonShare": 100,
+    "totalBuildSeconds": 1772,
+    "totalCostUSD": 5.2,
+    "costPerBuildUSD": 0.108,
+    "secondsPerBuild": 36.9
+   }
+  }
+ },
+ "byModelGroupAndWording": {
+  "claude-opus-5-5": {
+   "round4b-open-spec": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 23,
+     "screens": 12,
+     "screensPassed": 11,
+     "buttonStyles": 22,
+     "fieldStyles": 8,
+     "textColours": 4,
+     "corners": 5,
+     "backgrounds": 5,
+     "fontSizes": 9,
+     "top3ButtonShare": 43,
+     "totalBuildSeconds": 1611,
+     "totalCostUSD": 5.12,
+     "costPerBuildUSD": 0.213,
+     "secondsPerBuild": 67.1
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 24,
+     "screens": 12,
+     "screensPassed": 12,
+     "buttonStyles": 19,
+     "fieldStyles": 11,
+     "textColours": 4,
+     "corners": 5,
+     "backgrounds": 6,
+     "fontSizes": 9,
+     "top3ButtonShare": 43,
+     "totalBuildSeconds": 1613,
+     "totalCostUSD": 5.08,
+     "costPerBuildUSD": 0.212,
+     "secondsPerBuild": 67.2
+    }
+   },
+   "round4b-system": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 19,
+     "screens": 12,
+     "screensPassed": 9,
+     "buttonStyles": 3,
+     "fieldStyles": 2,
+     "textColours": 4,
+     "corners": 5,
+     "backgrounds": 6,
+     "fontSizes": 8,
+     "top3ButtonShare": 100,
+     "totalBuildSeconds": 1761,
+     "totalCostUSD": 6.89,
+     "costPerBuildUSD": 0.287,
+     "secondsPerBuild": 73.4
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 19,
+     "screens": 12,
+     "screensPassed": 9,
+     "buttonStyles": 4,
+     "fieldStyles": 2,
+     "textColours": 4,
+     "corners": 6,
+     "backgrounds": 5,
+     "fontSizes": 8,
+     "top3ButtonShare": 98,
+     "totalBuildSeconds": 1904,
+     "totalCostUSD": 7.43,
+     "costPerBuildUSD": 0.31,
+     "secondsPerBuild": 79.3
+    }
+   }
+  },
+  "claude-sonnet-5-5": {
+   "round4b-open-spec": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 23,
+     "screens": 12,
+     "screensPassed": 11,
+     "buttonStyles": 26,
+     "fieldStyles": 8,
+     "textColours": 4,
+     "corners": 4,
+     "backgrounds": 4,
+     "fontSizes": 9,
+     "top3ButtonShare": 40,
+     "totalBuildSeconds": 740,
+     "totalCostUSD": 1.62,
+     "costPerBuildUSD": 0.068,
+     "secondsPerBuild": 30.8
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 24,
+     "screens": 12,
+     "screensPassed": 12,
+     "buttonStyles": 22,
+     "fieldStyles": 13,
+     "textColours": 4,
+     "corners": 5,
+     "backgrounds": 5,
+     "fontSizes": 9,
+     "top3ButtonShare": 52,
+     "totalBuildSeconds": 771,
+     "totalCostUSD": 1.68,
+     "costPerBuildUSD": 0.07,
+     "secondsPerBuild": 32.1
+    }
+   },
+   "round4b-system": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 22,
+     "screens": 12,
+     "screensPassed": 11,
+     "buttonStyles": 3,
+     "fieldStyles": 2,
+     "textColours": 4,
+     "corners": 3,
+     "backgrounds": 3,
+     "fontSizes": 8,
+     "top3ButtonShare": 100,
+     "totalBuildSeconds": 876,
+     "totalCostUSD": 2.58,
+     "costPerBuildUSD": 0.107,
+     "secondsPerBuild": 36.5
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 22,
+     "screens": 12,
+     "screensPassed": 11,
+     "buttonStyles": 3,
+     "fieldStyles": 2,
+     "textColours": 4,
+     "corners": 4,
+     "backgrounds": 6,
+     "fontSizes": 8,
+     "top3ButtonShare": 100,
+     "totalBuildSeconds": 896,
+     "totalCostUSD": 2.62,
+     "costPerBuildUSD": 0.109,
+     "secondsPerBuild": 37.3
+    }
+   }
+  }
+ },
+ "byGroup": {
+  "round4b-open-spec": {
+   "builds": 96,
+   "buildsPassed": 94,
+   "screens": 12,
+   "screensPassed": 10,
+   "buttonStyles": 41,
+   "fieldStyles": 24,
+   "textColours": 4,
+   "corners": 6,
+   "backgrounds": 6,
+   "fontSizes": 11,
+   "top3ButtonShare": 39,
+   "totalBuildSeconds": 4735,
+   "totalCostUSD": 13.5,
+   "costPerBuildUSD": 0.141,
+   "secondsPerBuild": 49.3
+  },
+  "round4b-system": {
+   "builds": 96,
+   "buildsPassed": 82,
+   "screens": 12,
+   "screensPassed": 8,
+   "buttonStyles": 4,
+   "fieldStyles": 2,
+   "textColours": 4,
+   "corners": 6,
+   "backgrounds": 7,
+   "fontSizes": 10,
+   "top3ButtonShare": 100,
+   "totalBuildSeconds": 5437,
+   "totalCostUSD": 19.53,
+   "costPerBuildUSD": 0.203,
+   "secondsPerBuild": 56.6
+  }
+ },
+ "byModel": {
+  "claude-opus-5-5": {
+   "builds": 96,
+   "buildsPassed": 85,
+   "screens": 12,
+   "screensPassed": 7,
+   "buttonStyles": 30,
+   "fieldStyles": 16,
+   "textColours": 4,
+   "corners": 7,
+   "backgrounds": 8,
+   "fontSizes": 11,
+   "top3ButtonShare": 55,
+   "totalBuildSeconds": 6889,
+   "totalCostUSD": 24.53,
+   "costPerBuildUSD": 0.255,
+   "secondsPerBuild": 71.8
+  },
+  "claude-sonnet-5-5": {
+   "builds": 96,
+   "buildsPassed": 91,
+   "screens": 12,
+   "screensPassed": 10,
+   "buttonStyles": 38,
+   "fieldStyles": 18,
+   "textColours": 4,
+   "corners": 5,
+   "backgrounds": 6,
+   "fontSizes": 12,
+   "top3ButtonShare": 50,
+   "totalBuildSeconds": 3283,
+   "totalCostUSD": 8.5,
+   "costPerBuildUSD": 0.089,
+   "secondsPerBuild": 34.2
+  }
+ },
+ "total": {
+  "builds": 192,
+  "buildsPassed": 176,
+  "screens": 12,
+  "screensPassed": 6,
+  "buttonStyles": 45,
+  "fieldStyles": 26,
+  "textColours": 4,
+  "corners": 7,
+  "backgrounds": 8,
+  "fontSizes": 13,
+  "top3ButtonShare": 53,
+  "totalBuildSeconds": 10172,
+  "totalCostUSD": 33.03,
+  "costPerBuildUSD": 0.172,
+  "secondsPerBuild": 53
+ },
+ "failedScoring": [
+  {
+   "build": "claude-opus-5-5/same/round4b-open-spec/inventory/2",
+   "failed": {
+    "copy": [
+     "button \"Reorder\nCopper elbow 3/4 inch\" is not Title Case",
+     "button \"Reorder\nBall valve 1/2 inch\" is not Title Case",
+     "button \"Reorder\nPVC cement\" is not Title Case"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4b-system/article/1",
+   "failed": {
+    "targets": [
+     "button.btn 28x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4b-system/article/2",
+   "failed": {
+    "targets": [
+     "button.btn 28x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4b-system/checklist/1",
+   "failed": {
+    "radius": [
+     "span.box radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4b-system/survey/1",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4b-system/survey/2",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4b-system/article/1",
+   "failed": {
+    "targets": [
+     "button.btn 28x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4b-system/article/2",
+   "failed": {
+    "targets": [
+     "button.btn 28x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4b-system/completion/1",
+   "failed": {
+    "radius": [
+     "input radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4b-system/survey/1",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4b-system/survey/2",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/same/round4b-open-spec/timesheet/2",
+   "failed": {
+    "type": [
+     "button.btn font-size 13.3333px",
+     "input font-size 13.3333px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/same/round4b-system/survey/1",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/same/round4b-system/survey/2",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4b-system/survey/1",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4b-system/survey/2",
+   "failed": {
+    "targets": [
+     "button.btn 40x44"
+    ]
+   },
+   "hasRoot": true
+  }
+ ],
+ "sessionErrors": []
+}

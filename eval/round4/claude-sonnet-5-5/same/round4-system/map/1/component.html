@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today's routes · Lantern</title>
+<meta name="viewport" content="width=1280">
+<style>
+:root {
+  --paper: #FFFFFF; --sand: #E4F0F2; --card: #FFFFFF;
+  --ink: #0B1416; --ink-rgb: 11, 20, 22;
+  --muted: #55656A; --accent-text: #1F6A75; --accent: #1F6A75; --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF; --accent-line: #9CCBD2; --wash: #F6F8F8;
+  --on-ink: #FFFFFF; --shadow-rgb: 11, 20, 22;
+  --felt-deep: #D0E5E8; --pin-shadow-rgb: 14, 57, 64;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em; --tracking-snug: -0.01em; --tracking-label: 0.14em;
+  --text-display-xl: 3.2rem; --text-body-l: 1.125rem; --text-body: 1rem;
+  --text-small: 0.875rem; --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --dur-base: 180ms;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); }
+#component { width: 1280px; min-height: 800px; padding: var(--space-7) var(--space-8) var(--space-8); background: var(--paper); }
+h1 { margin: 0 0 var(--space-6); font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-xl); line-height: 1.1; letter-spacing: var(--tracking-tight); }
+.layout { display: grid; grid-template-columns: 461px 691px; gap: var(--space-6); align-items: start; }
+.side { display: flex; flex-direction: column; gap: var(--space-6); }
+ol.stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.stop { display: flex; gap: var(--space-4); align-items: flex-start; min-height: 64px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--wash); }
+.num { flex: none; width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--accent); color: var(--white); font-weight: 700; font-size: var(--text-small); display: grid; place-items: center; margin-top: 2px; }
+.when { display: block; font-weight: 700; font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--accent-text); margin-bottom: var(--space-1); }
+.who { font-size: var(--text-body); line-height: 1.35; }
+.who b { font-weight: 700; }
+.who span { color: var(--muted); }
+.btn { position: relative; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-sm); background: var(--ink); color: var(--on-ink); font-family: var(--font-body); font-weight: 700; font-size: var(--text-body); cursor: pointer; isolation: isolate; transition: transform var(--dur-base) var(--ease); }
+.btn::before { content: ""; position: absolute; inset: 4px -4px -4px 4px; border-radius: var(--radius-sm); background: var(--accent); z-index: -1; }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 6px; }
+.map { position: relative; height: 560px; overflow: hidden; border-radius: var(--radius-card); border: 1px solid rgba(var(--ink-rgb), 0.14); background: linear-gradient(180deg, var(--wash), var(--felt-deep)); }
+.road { position: absolute; background: var(--white); }
+.h { left: 0; right: 0; height: 14px; }
+.v { top: 0; bottom: 0; width: 14px; }
+.park { position: absolute; background: var(--sand); border-radius: var(--radius-md); }
+.river { position: absolute; left: -40px; right: -40px; top: 455px; height: 26px; background: var(--accent-line); transform: rotate(-4deg); opacity: 0.6; }
+.leg { position: absolute; height: 4px; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 16px); }
+.pin { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: var(--radius-pill); background: var(--accent); color: var(--white); border: 3px solid var(--white); font-weight: 700; font-size: var(--text-body); display: grid; place-items: center; box-shadow: 0 6px 12px -4px rgba(var(--pin-shadow-rgb), 0.5); }
+.caption { position: absolute; left: var(--space-4); bottom: var(--space-4); margin: 0; padding: var(--space-3) var(--space-4); background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-md); font-weight: 700; font-size: var(--text-small); box-shadow: 0 18px 40px -20px rgba(var(--shadow-rgb), 0.45); }
+</style>
+</head>
+<body>
+<div id="component">
+  <h1>Today's routes</h1>
+  <div class="layout">
+    <div class="side">
+      <ol class="stops" aria-label="Stops">
+        <li class="stop"><span class="num" aria-hidden="true">1</span><div><span class="when">9:00 AM</span><div class="who"><b>Dana Reyes,</b> <span>1420 SE Oak St</span></div></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">2</span><div><span class="when">10:30 AM</span><div class="who"><b>Omar Haddad,</b> <span>88 NE Elm Ave</span></div></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">3</span><div><span class="when">12:00 PM</span><div class="who"><b>Priya Nair,</b> <span>3307 N Vine St</span></div></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">4</span><div><span class="when">2:00 PM</span><div class="who"><b>Tom Becker,</b> <span>510 SW Ash Rd</span></div></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">5</span><div><span class="when">3:30 PM</span><div class="who"><b>Grace Oyelaran,</b> <span>76 SE Birch Ln</span></div></div></li>
+      </ol>
+      <button class="btn" type="button">Start Route</button>
+    </div>
+
+    <div class="map" role="img" aria-label="Route map with five numbered stops">
+      <div class="park" style="left:300px;top:380px;width:150px;height:60px"></div>
+      <div class="park" style="left:40px;top:60px;width:120px;height:90px"></div>
+      <div class="river"></div>
+      <div class="road h" style="top:90px"></div>
+      <div class="road h" style="top:300px"></div>
+      <div class="road h" style="top:500px"></div>
+      <div class="road v" style="left:170px"></div>
+      <div class="road v" style="left:350px"></div>
+      <div class="road v" style="left:540px"></div>
+
+      <div class="leg" style="left:110px;top:398px;width:192px;transform:rotate(-51.3deg)"></div>
+      <div class="leg" style="left:230px;top:248px;width:188px;transform:rotate(25.2deg)"></div>
+      <div class="leg" style="left:400px;top:328px;width:197px;transform:rotate(-66deg)"></div>
+      <div class="leg" style="left:480px;top:148px;width:156px;transform:rotate(45deg)"></div>
+
+      <div class="pin" style="left:110px;top:400px">1</div>
+      <div class="pin" style="left:230px;top:250px">2</div>
+      <div class="pin" style="left:400px;top:330px">3</div>
+      <div class="pin" style="left:480px;top:150px">4</div>
+      <div class="pin" style="left:590px;top:260px">5</div>
+
+      <p class="caption">5 stops, 31 miles</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Monthly revenue report</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #F6F8F8;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: #F6F8F8;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #9CCBD2;
+  }
+  .page-title {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #55656A;
+  }
+  .select-wrap { position: relative; display: block; }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-right: 2px solid #0B1416;
+    border-bottom: 2px solid #0B1416;
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+  }
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 224px;
+    height: 48px;
+    padding: 0 48px 0 16px;
+    font: inherit;
+    font-size: 16px;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  select:hover { background: #E4F0F2; }
+  select:focus-visible, .button:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #0B1416;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .button:hover { background: #1F6A75; }
+  .button svg { width: 24px; height: 24px; flex: none; }
+
+  /* Totals */
+  .totals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .total {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  .total-value {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Chart */
+  .chart-card {
+    margin: 0;
+    padding: 24px 32px 32px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  .chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .chart-title {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .chart {
+    --plot: 320px;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 16px;
+  }
+  .axis {
+    position: relative;
+    height: var(--plot);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .axis li {
+    position: absolute;
+    right: 0;
+    bottom: var(--at);
+    transform: translateY(50%);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #55656A;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plot { position: relative; }
+  .gridlines {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: var(--plot);
+    pointer-events: none;
+  }
+  .gridlines span {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: var(--at);
+    border-top: 1px solid #E4F0F2;
+  }
+  .gridlines span.base { border-top-color: #55656A; }
+
+  .bars {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 32px;
+    margin: 0;
+    padding: 0 16px;
+    list-style: none;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bar-track {
+    position: relative;
+    width: 100%;
+    height: var(--plot);
+  }
+  .bar {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 64px;
+    height: var(--v);
+    margin-left: -32px;
+    background: #1F6A75;
+    border-radius: 8px 8px 0 0;
+  }
+  .bar-value {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: calc(var(--v) + 8px);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #0B1416;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-month {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #0B1416;
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <header class="page-header">
+      <h1 class="page-title">Monthly revenue report</h1>
+      <div class="toolbar">
+        <div class="field">
+          <label class="label" for="period">Period</label>
+          <span class="select-wrap">
+            <select id="period" name="period">
+              <option value="6" selected>Last 6 months</option>
+              <option value="12">Last 12 months</option>
+            </select>
+          </span>
+        </div>
+        <button class="button" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 4v11"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+          Export Report
+        </button>
+      </div>
+    </header>
+
+    <ul class="totals" aria-label="Totals">
+      <li class="total">
+        <span class="label">Total revenue</span>
+        <span class="total-value">$132,400</span>
+      </li>
+      <li class="total">
+        <span class="label">Jobs completed</span>
+        <span class="total-value">412</span>
+      </li>
+      <li class="total">
+        <span class="label">Average job</span>
+        <span class="total-value">$321</span>
+      </li>
+    </ul>
+
+    <figure class="chart-card" aria-labelledby="chart-title">
+      <div class="chart-head">
+        <h2 class="chart-title" id="chart-title">Revenue by month</h2>
+      </div>
+
+      <div class="chart">
+        <ul class="axis" aria-hidden="true">
+          <li style="--at: 0%;">$0</li>
+          <li style="--at: 33.333%;">$10,000</li>
+          <li style="--at: 66.667%;">$20,000</li>
+          <li style="--at: 100%;">$30,000</li>
+        </ul>
+
+        <div class="plot">
+          <div class="gridlines" aria-hidden="true">
+            <span style="--at: 100%;"></span>
+            <span style="--at: 66.667%;"></span>
+            <span style="--at: 33.333%;"></span>
+            <span class="base" style="--at: 0%;"></span>
+          </div>
+
+          <ol class="bars">
+            <li class="bar-col" style="--v: 60.667%;">
+              <div class="bar-track">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar-value">$18,200</span>
+              </div>
+              <span class="bar-month">Jun</span>
+            </li>
+            <li class="bar-col" style="--v: 71.333%;">
+              <div class="bar-track">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar-value">$21,400</span>
+              </div>
+              <span class="bar-month">Jul</span>
+            </li>
+            <li class="bar-col" style="--v: 80.333%;">
+              <div class="bar-track">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar-value">$24,100</span>
+              </div>
+              <span class="bar-month">Aug</span>
+            </li>
+            <li class="bar-col" style="--v: 66%;">
+              <div class="bar-track">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar-value">$19,800</span>
+              </div>
+              <span class="bar-month">Sep</span>
+            </li>
+            <li class="bar-col" style="--v: 75.333%;">
+              <div class="bar-track">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar-value">$22,600</span>
+              </div>
+              <span class="bar-month">Oct</span>
+            </li>
+            <li class="bar-col" style="--v: 87.667%;">
+              <div class="bar-track">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar-value">$26,300</span>
+              </div>
+              <span class="bar-month">Nov</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </figure>
+  </main>
+</body>
+</html>

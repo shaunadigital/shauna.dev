@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Reyes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #component h1,
+  #component h2,
+  #component p,
+  #component ul,
+  #component ol,
+  #component dl,
+  #component dd {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ---------- Header ---------- */
+  .profile-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid #E4F0F2;
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .avatar {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 9999px;
+    background: #E4F0F2;
+    color: #1F6A75;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar svg { width: 48px; height: 48px; }
+
+  .profile-header h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .since {
+    margin-top: 8px;
+    font-size: 18px;
+    color: #55656A;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid #0B1416;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .button svg { width: 24px; height: 24px; flex: none; }
+
+  .button-primary {
+    background: #0B1416;
+    color: #FFFFFF;
+  }
+
+  .button-primary:hover { transform: translateY(-1px); }
+
+  .button-quiet {
+    background: transparent;
+    color: #0B1416;
+  }
+
+  .button-quiet:hover {
+    background: #E4F0F2;
+    transform: translateY(-1px);
+  }
+
+  .button:focus-visible,
+  .contact-list a:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 32px;
+    align-items: start;
+  }
+
+  .side {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .main {
+    grid-column: span 8;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .card h2 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+  }
+
+  .contact-list svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: #55656A;
+  }
+
+  .contact-list a {
+    color: #1F6A75;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: #9CCBD2;
+    border-radius: 8px;
+    transition: text-decoration-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    word-break: break-word;
+  }
+
+  .contact-list a:hover {
+    color: #0B1416;
+    text-decoration-color: #0B1416;
+  }
+
+  /* ---------- Home details ---------- */
+  .details-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .details-list li {
+    padding: 12px 0;
+    border-top: 1px solid #E4F0F2;
+  }
+
+  .details-list li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .details-list li:last-child { padding-bottom: 0; }
+
+  /* ---------- Past jobs ---------- */
+  .jobs-list {
+    list-style: none;
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid #E4F0F2;
+  }
+
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job:last-child { padding-bottom: 0; }
+
+  .job-date {
+    font-size: 16px;
+    color: #55656A;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .job-service {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0B1416;
+  }
+
+  .job-amount {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0B1416;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    .button-primary:hover,
+    .button-quiet:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <header class="profile-header">
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Dana Reyes</h1>
+          <p class="since">Customer since March 2024</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="button button-primary" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15" rx="2"></rect>
+            <path d="M3.5 10h17M8 3v4M16 3v4"></path>
+          </svg>
+          Book a Job
+        </a>
+        <a class="button button-quiet" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h16v11H9l-5 4z"></path>
+          </svg>
+          Send Message
+        </a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="side">
+        <section class="card" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact</h2>
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3.5 6.5 12 13l8.5-6.5"></path>
+              </svg>
+              <a href="mailto:dana.reyes@example.com">dana.reyes@example.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path>
+              </svg>
+              <a href="tel:+15035550188">503-555-0188</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path>
+                <circle cx="12" cy="9.5" r="2.5"></circle>
+              </svg>
+              <span>1420 SE Oak St, Portland</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="home-heading">
+          <h2 id="home-heading">Home details</h2>
+          <ul class="details-list">
+            <li>Water heater installed 2019</li>
+            <li>Side gate unlocked on job days</li>
+            <li>One dog, friendly</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="card main" aria-labelledby="jobs-heading">
+        <h2 id="jobs-heading">Past jobs</h2>
+        <ol class="jobs-list">
+          <li class="job">
+            <time class="job-date" datetime="2026-10-14">Oct 14, 2026</time>
+            <span class="job-service">Faucet replacement</span>
+            <span class="job-amount">$210.00</span>
+          </li>
+          <li class="job">
+            <time class="job-date" datetime="2026-06-02">Jun 2, 2026</time>
+            <span class="job-service">Drain cleaning</span>
+            <span class="job-amount">$145.00</span>
+          </li>
+          <li class="job">
+            <time class="job-date" datetime="2026-01-19">Jan 19, 2026</time>
+            <span class="job-service">Water heater flush</span>
+            <span class="job-amount">$120.00</span>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

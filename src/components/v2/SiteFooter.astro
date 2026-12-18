@@ -1,0 +1,46 @@
+---
+import LogoS from '../LogoS.astro';
+const index = [
+  { label: 'Selected Work', href: '/#work' },
+  { label: 'System', href: '/system/' },
+  { label: 'Writing', href: '/blog/' },
+  { label: 'Résumé', href: '/resume/' },
+  { label: 'About', href: '/#about' },
+  { label: 'Work With Me ↗', href: 'https://shauna.digital/contact/' },
+];
+const elsewhere = [
+  { label: 'shauna.digital/links', href: 'https://shauna.digital/links/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shaunaarnold/' },
+  { label: 'GitHub', href: 'https://github.com/shaunadigital' },
+  { label: 'Games', href: 'https://shauna.digital/games/' },
+];
+---
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-grid">
+      <div>
+        <div class="sf-brand lockup"><LogoS class="sf-mark lockup-s" /><span class="sf-name wordmark"><span>Shauna</span> <span class="wordmark-2">Arnold</span></span></div>
+        <p class="sf-line">Product designer and developer based in Hawaiʻi. I design and build software around the way people actually work.</p>
+      </div>
+      <nav class="sf-col" aria-labelledby="sf-i"><div class="sf-lbl" id="sf-i">Index</div>{index.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+      <nav class="sf-col" aria-labelledby="sf-e"><div class="sf-lbl" id="sf-e">Elsewhere</div>{elsewhere.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    </div>
+    <div class="sf-base"><div class="sf-lbl">© {new Date().getFullYear()} Shauna Arnold</div><div class="sf-lbl">Designed and built in Hawaiʻi</div></div>
+  </div>
+</footer>
+<style>
+  .sf { background: var(--deep); color: var(--white); }
+  .sf-in { max-width: var(--max); margin: 0 auto; padding: 72px clamp(20px, calc(17.5vw - 112px), 140px) 40px; }
+  .sf-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(var(--white-rgb), 0.16); }
+  /* Wordmark: LINE Seed JP caps, same as the header; replaced the script signature 2026-10-18. */
+  .sf-brand { font-size: var(--text-title); }
+  .sf-brand :global(.sf-mark) { color: var(--mark-on-deep); /* graphic */ }
+  .sf-line { margin-top: 16px; max-width: 300px; font-size: var(--text-body); line-height: 1.6; color: rgba(var(--white-rgb), 0.8); }
+  .sf-col { display: flex; flex-direction: column; gap: 12px; }
+  .sf-col .sf-lbl { margin-bottom: 6px; }
+  .sf-col a { font-size: var(--text-body); align-self: flex-start; border-bottom: 1px solid transparent; }
+  .sf-col a:hover { border-color: var(--white); }
+  .sf-lbl { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: rgba(var(--white-rgb), 0.58); }
+  .sf-base { padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  @media (max-width: 760px) { .sf-grid { grid-template-columns: 1fr; } .sf-brand { font-size: var(--text-lead); } }
+</style>

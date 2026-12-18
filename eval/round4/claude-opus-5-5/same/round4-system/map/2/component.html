@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's routes · Lantern</title>
+<style>
+/* Tokens: copied unchanged from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --chrome-dot: #D3D9DB;
+  --chrome-dot-rgb: 211, 217, 219;
+  --term-text: #E6EEF0;
+  --term-text-rgb: 230, 238, 240;
+  --term-dim: #8FA3A8;
+  --term-dim-rgb: 143, 163, 168;
+  --term-ok: #7FD3DC;
+  --term-ok-rgb: 127, 211, 220;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --live: #E26D7E;
+  --live-rgb: 226, 109, 126;
+  --felt-deep: #D0E5E8;
+  --felt-deep-rgb: 208, 229, 232;
+  --pin-shadow: #0E3940;
+  --pin-shadow-rgb: 14, 57, 64;
+  --mark-on-deep: #5FB3BF;
+  --mark-on-deep-rgb: 95, 179, 191;
+  --rescue: #7A2FB0;
+  --rescue-rgb: 122, 47, 176;
+  --rescue-text: #6E2A9E;
+  --rescue-text-rgb: 110, 42, 158;
+  --rescue-tint: #F1E8FA;
+  --rescue-tint-rgb: 241, 232, 250;
+  --rescue-ink: #1E1530;
+  --rescue-ink-rgb: 30, 21, 48;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --font-hero: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-pins: 'Unbounded', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-loose: 0.02em;
+  --tracking-wordmark: 0.05em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.08em;
+  --tracking-caps: 0.1em;
+  --tracking-caps-wide: 0.12em;
+  --tracking-label: 0.14em;
+  --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-statement: clamp(1.25rem, 2.22vw, 2rem);
+  --text-step: clamp(1.375rem, 1.9vw, 1.75rem);
+  --text-title: 1.75rem;
+  --text-lead: 1.375rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+  --felt-deep: #0F1C1F;
+  --felt-deep-rgb: 15, 28, 31;
+}
+
+/* Component styles: tokens only, no raw colour values. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+/* Page title: serif, display-xl */
+.page-title {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* 12 columns, 32px gutters: list on 5, map on 7 */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  align-items: start;
+}
+.stops-area { grid-column: 1 / span 5; }
+.map-area { grid-column: 6 / span 7; margin: 0; }
+
+/* Stop list */
+.stops {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.stop {
+  display: grid;
+  grid-template-columns: 32px 88px minmax(0, 1fr);
+  column-gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.stop-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+}
+.stop-time {
+  padding-top: var(--space-2);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.t-item {
+  display: block;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.stop-street {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Button: .btn with the offset accent shape behind, ink fill for the main action */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: inherit;
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:hover::before { transform: translate(5px, 5px); }
+.btn:active { transform: translate(2px, 2px); }
+.btn:active::before { transform: translate(2px, 2px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 6px; }
+
+/* Map panel, drawn with HTML and CSS */
+.map {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  background-color: var(--sand);
+  background-image:
+    repeating-linear-gradient(to right, rgba(var(--paper-rgb), 0.75) 0 2px, transparent 2px 40px),
+    repeating-linear-gradient(to bottom, rgba(var(--paper-rgb), 0.75) 0 2px, transparent 2px 40px);
+  background-position: -1px 0, 0 -1px;
+}
+.map > * { position: absolute; }
+
+.park { background: var(--felt-deep); border-radius: var(--radius-sm); }
+.park--a { left: 44px; top: 124px; width: 72px; height: 72px; }
+.park--b { left: 564px; top: 204px; width: 112px; height: 72px; }
+.park--c { left: 404px; top: 444px; width: 72px; height: 72px; }
+
+.river {
+  left: 272px; top: -10px;
+  width: 36px; height: 540px;
+  background: var(--accent-line);
+}
+
+.street { background: var(--paper); }
+.street--h { left: 0; right: 0; height: 8px; }
+.street--v { top: 0; bottom: 0; width: 8px; }
+.street--h1 { top: 236px; }
+.street--h2 { top: 396px; }
+.street--v1 { left: 156px; }
+.street--v2 { left: 436px; }
+
+/* Route: Manhattan segments along the streets, in the accent */
+.seg { background: var(--accent); border-radius: var(--radius-pill); }
+.seg--h { height: 4px; }
+.seg--v { width: 4px; }
+.seg-a { left: 438px; top: 118px; height: 204px; }
+.seg-b { left: 438px; top: 118px; width: 84px; }
+.seg-c { left: 518px; top: 78px;  height: 44px; }
+.seg-d { left: 358px; top: 78px;  width: 164px; }
+.seg-e { left: 358px; top: 78px;  height: 324px; }
+.seg-f { left: 198px; top: 398px; width: 164px; }
+.seg-g { left: 198px; top: 398px; height: 44px; }
+.seg-h { left: 198px; top: 438px; width: 324px; }
+
+/* Pins: a zero-size anchor at the tip; the head is a turned teardrop */
+.pin { width: 0; height: 0; }
+.pin-head {
+  position: absolute;
+  left: -16px;
+  top: -39px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--paper);
+  border-radius: 50% 50% 50% 0;
+  background: var(--ink);
+  box-shadow: 0 6px 12px -4px rgba(var(--shadow-rgb), 0.4);
+  transform: rotate(-45deg);
+}
+.pin-head span {
+  transform: rotate(45deg);
+  color: var(--on-ink);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+}
+.pin-1 { left: 440px; top: 320px; }
+.pin-2 { left: 520px; top: 120px; }
+.pin-3 { left: 360px; top: 80px; }
+.pin-4 { left: 200px; top: 400px; }
+.pin-5 { left: 520px; top: 440px; }
+
+.map-caption {
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <h1 class="page-title">Today's routes</h1>
+
+  <div class="layout">
+    <section class="stops-area" aria-label="Stops">
+      <ol class="stops">
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">1</span>
+          <span class="stop-time">9:00 AM</span>
+          <div>
+            <span class="t-item">Dana Reyes</span>
+            <span class="stop-street">1420 SE Oak St</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">2</span>
+          <span class="stop-time">10:30 AM</span>
+          <div>
+            <span class="t-item">Omar Haddad</span>
+            <span class="stop-street">88 NE Elm Ave</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">3</span>
+          <span class="stop-time">12:00 PM</span>
+          <div>
+            <span class="t-item">Priya Nair</span>
+            <span class="stop-street">3307 N Vine St</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">4</span>
+          <span class="stop-time">2:00 PM</span>
+          <div>
+            <span class="t-item">Tom Becker</span>
+            <span class="stop-street">510 SW Ash Rd</span>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="stop-num" aria-hidden="true">5</span>
+          <span class="stop-time">3:30 PM</span>
+          <div>
+            <span class="t-item">Grace Oyelaran</span>
+            <span class="stop-street">76 SE Birch Ln</span>
+          </div>
+        </li>
+      </ol>
+      <button class="btn btn--fill" type="button">Start Route</button>
+    </section>
+
+    <figure class="map-area">
+      <div class="map" role="img" aria-label="Route map with five numbered stops, in list order from 1 to 5">
+        <div class="park park--a"></div>
+        <div class="park park--b"></div>
+        <div class="park park--c"></div>
+        <div class="river"></div>
+        <div class="street street--v street--v1"></div>
+        <div class="street street--v street--v2"></div>
+        <div class="street street--h street--h1"></div>
+        <div class="street street--h street--h2"></div>
+
+        <div class="seg seg--v seg-a"></div>
+        <div class="seg seg--h seg-b"></div>
+        <div class="seg seg--v seg-c"></div>
+        <div class="seg seg--h seg-d"></div>
+        <div class="seg seg--v seg-e"></div>
+        <div class="seg seg--h seg-f"></div>
+        <div class="seg seg--v seg-g"></div>
+        <div class="seg seg--h seg-h"></div>
+
+        <div class="pin pin-1"><div class="pin-head"><span>1</span></div></div>
+        <div class="pin pin-2"><div class="pin-head"><span>2</span></div></div>
+        <div class="pin pin-3"><div class="pin-head"><span>3</span></div></div>
+        <div class="pin pin-4"><div class="pin-head"><span>4</span></div></div>
+        <div class="pin pin-5"><div class="pin-head"><span>5</span></div></div>
+      </div>
+      <figcaption class="map-caption">5 stops, 31 miles</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

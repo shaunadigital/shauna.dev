@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern: search results</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+
+    /* 12 columns, 32px gutters, 64px margins */
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-content: start;
+  }
+
+  .main {
+    grid-column: 3 / 11;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Search form */
+  .search {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .label {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .field {
+    position: relative;
+    flex: 1;
+  }
+
+  .field svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .field input {
+    width: 100%;
+    height: 56px;
+    padding: 0 16px 0 48px;
+    border: 1px solid var(--muted);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    letter-spacing: 0;
+    transition: border-color 120ms var(--ease), box-shadow 120ms var(--ease);
+  }
+
+  .field input:hover { border-color: var(--ink); }
+
+  .field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--sand);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease),
+                border-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .btn-primary {
+    height: 56px;
+    padding: 0 32px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Results header */
+  .results-head {
+    margin-top: 64px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-filter {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 400;
+    padding: 0 16px;
+  }
+
+  .btn-filter:hover { background: var(--wash); }
+
+  .btn-filter[aria-pressed="true"] {
+    background: var(--sand);
+    border-color: var(--accent-line);
+    font-weight: 700;
+  }
+
+  /* Results list */
+  .results {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 32px;
+    transition: background-color 120ms var(--ease);
+  }
+
+  .result + .result { border-top: 1px solid var(--sand); }
+
+  .result:hover { background: var(--wash); }
+
+  .result-icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--sand);
+    color: var(--accent);
+  }
+
+  .result-icon svg { width: 24px; height: 24px; }
+
+  .result-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .result-title {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .result-detail {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .open {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    margin-right: -12px;
+    border-radius: 8px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .open svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 120ms var(--ease);
+  }
+
+  .open:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .open:hover svg { transform: translateX(4px); }
+
+  .open:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="main">
+
+    <form class="search" role="search" action="#">
+      <label class="label" for="q">Search jobs and customers</label>
+      <div class="search-row">
+        <div class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="M16 16l4.5 4.5"/>
+          </svg>
+          <input id="q" name="q" type="search" value="water heater" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </div>
+    </form>
+
+    <div class="results-head">
+      <h1 id="results-heading">4 results for water heater</h1>
+      <div class="filters" role="group" aria-label="Filter results">
+        <button class="btn btn-filter" type="button" aria-pressed="true">All</button>
+        <button class="btn btn-filter" type="button" aria-pressed="false">Jobs</button>
+        <button class="btn btn-filter" type="button" aria-pressed="false">Customers</button>
+      </div>
+    </div>
+
+    <ul class="results" aria-labelledby="results-heading">
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3.5" y="7" width="17" height="12.5" rx="2"/>
+            <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+            <path d="M3.5 12.5h17"/>
+          </svg>
+        </span>
+        <div class="result-body">
+          <h2 class="result-title" id="r1">Water heater repair</h2>
+          <p class="result-detail">Job for Dana Reyes, Nov 9, 2026</p>
+        </div>
+        <a class="open" href="#" aria-describedby="r1">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        </a>
+      </li>
+
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3.5" y="7" width="17" height="12.5" rx="2"/>
+            <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+            <path d="M3.5 12.5h17"/>
+          </svg>
+        </span>
+        <div class="result-body">
+          <h2 class="result-title" id="r2">Water heater flush</h2>
+          <p class="result-detail">Job for Tom Becker, Oct 22, 2026</p>
+        </div>
+        <a class="open" href="#" aria-describedby="r2">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        </a>
+      </li>
+
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3.5" y="7" width="17" height="12.5" rx="2"/>
+            <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+            <path d="M3.5 12.5h17"/>
+          </svg>
+        </span>
+        <div class="result-body">
+          <h2 class="result-title" id="r3">Water heater quote</h2>
+          <p class="result-detail">Job for Grace Oyelaran, Oct 3, 2026</p>
+        </div>
+        <a class="open" href="#" aria-describedby="r3">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        </a>
+      </li>
+
+      <li class="result">
+        <span class="result-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <circle cx="12" cy="8.5" r="4"/>
+            <path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>
+          </svg>
+        </span>
+        <div class="result-body">
+          <h2 class="result-title" id="r4">Dana Reyes</h2>
+          <p class="result-detail">Customer with a water heater installed in 2019</p>
+        </div>
+        <a class="open" href="#" aria-describedby="r4">Open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        </a>
+      </li>
+    </ul>
+
+  </main>
+</div>
+</body>
+</html>

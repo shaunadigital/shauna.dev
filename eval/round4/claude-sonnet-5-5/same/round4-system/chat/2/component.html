@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Dana Reyes · Lantern</title>
+<style>
+/* Tokens copied from tokens.css (day theme, the ones this screen uses) */
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0;
+  padding: var(--space-7) var(--space-8) var(--space-6);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+#component .head {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+#component h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+#component .subtitle {
+  margin: var(--space-2) 0 0;
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+#component .thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+  max-width: 800px;
+  width: 100%;
+  align-self: center;
+}
+#component .msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 560px;
+  align-items: flex-start;
+}
+#component .msg--you {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+#component .meta {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  font-size: var(--text-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--muted);
+}
+#component .meta time { font-weight: 400; }
+#component .bubble {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--wash);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+#component .msg--you .bubble {
+  background: var(--sand);
+  border-right: 3px solid var(--ink);
+}
+
+#component .composer {
+  max-width: 800px;
+  width: 100%;
+  align-self: center;
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+#component .composer label {
+  font-size: var(--text-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--muted);
+}
+#component .row {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+#component .field {
+  flex: 1;
+  min-height: 44px;
+  height: 44px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: 1.25;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  resize: none;
+}
+#component .field:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 1px;
+}
+#component .btn {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-size: var(--text-body);
+  font-weight: 700;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 4px 4px 0 var(--accent);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+#component .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); }
+#component .btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #component .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <h1>Dana Reyes</h1>
+    <p class="subtitle">Water heater repair, Monday 9:00 AM</p>
+  </header>
+
+  <ol class="thread" aria-label="Messages with Dana Reyes">
+    <li class="msg">
+      <div class="meta"><span data-user-content>Dana Reyes</span><time>8:02 AM</time></div>
+      <p class="bubble">Is the crew still coming at 9?</p>
+    </li>
+    <li class="msg msg--you">
+      <div class="meta"><span>You</span><time>8:05 AM</time></div>
+      <p class="bubble">Yes, Ben is on his way.</p>
+    </li>
+    <li class="msg">
+      <div class="meta"><span data-user-content>Dana Reyes</span><time>8:06 AM</time></div>
+      <p class="bubble">Great. The side gate is unlocked.</p>
+    </li>
+    <li class="msg msg--you">
+      <div class="meta"><span>You</span><time>8:07 AM</time></div>
+      <p class="bubble">Thanks, I will let him know.</p>
+    </li>
+    <li class="msg">
+      <div class="meta"><span data-user-content>Ben Soto</span><time>8:41 AM</time></div>
+      <p class="bubble">Ten minutes out.</p>
+    </li>
+    <li class="msg">
+      <div class="meta"><span data-user-content>Dana Reyes</span><time>8:43 AM</time></div>
+      <p class="bubble">See you soon.</p>
+    </li>
+  </ol>
+
+  <form class="composer">
+    <label for="message">Message</label>
+    <div class="row">
+      <input class="field" id="message" name="message" type="text" autocomplete="off">
+      <button class="btn btn--fill" type="submit">Send</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

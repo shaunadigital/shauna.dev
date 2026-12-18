@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search results | Lantern</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+
+  #component {
+    width: 1280px;
+    min-height: 900px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+  }
+  #component .main { grid-column: 1 / span 9; }
+
+  /* Search */
+  #component form { margin: 0; }
+  #component label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1F6A75;
+  }
+  #component .search-row { display: flex; gap: 16px; }
+  #component input[type="text"] {
+    flex: 1;
+    height: 56px;
+    padding: 0 24px;
+    border: 1px solid #9CCBD2;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font: 400 16px/24px "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    transition: border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component input[type="text"]:focus { outline: 2px solid #1F6A75; outline-offset: 2px; border-color: #1F6A75; }
+
+  /* Buttons */
+  #component button {
+    min-height: 44px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    font: 400 16px/24px "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component button:focus-visible, #component a:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  #component .primary { height: 56px; padding: 0 32px; background: #0B1416; color: #FFFFFF; font-weight: 700; }
+  #component .primary:hover { background: #1F6A75; }
+  #component .quiet { background: transparent; color: #0B1416; }
+  #component .quiet:hover { background: #F6F8F8; }
+  #component .quiet[aria-pressed="true"] { background: #E4F0F2; font-weight: 700; }
+
+  /* Summary + filters */
+  #component .summary {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 64px;
+    padding-bottom: 24px;
+  }
+  #component h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .filters { display: flex; gap: 8px; }
+
+  /* Results */
+  #component ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  #component li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 32px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  #component h2 { margin: 0 0 4px; font-size: 18px; line-height: 28px; font-weight: 700; }
+  #component p { margin: 0; font-size: 16px; line-height: 24px; color: #55656A; }
+  #component a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    color: #1F6A75;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    border-radius: 8px;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component a:hover { background: #E4F0F2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="grid">
+    <main class="main">
+      <form role="search" action="#">
+        <label for="q">Search jobs and customers</label>
+        <div class="search-row">
+          <input type="text" id="q" name="q" value="water heater">
+          <button type="submit" class="primary">Search</button>
+        </div>
+      </form>
+
+      <div class="summary">
+        <h1>4 results for water heater</h1>
+        <div class="filters" role="group" aria-label="Filter results">
+          <button type="button" class="quiet" aria-pressed="true">All</button>
+          <button type="button" class="quiet" aria-pressed="false">Jobs</button>
+          <button type="button" class="quiet" aria-pressed="false">Customers</button>
+        </div>
+      </div>
+
+      <ul>
+        <li>
+          <div>
+            <h2>Water heater repair</h2>
+            <p>Job for Dana Reyes, Nov 9, 2026</p>
+          </div>
+          <a href="#" aria-label="Open Water heater repair">Open</a>
+        </li>
+        <li>
+          <div>
+            <h2>Water heater flush</h2>
+            <p>Job for Tom Becker, Oct 22, 2026</p>
+          </div>
+          <a href="#" aria-label="Open Water heater flush">Open</a>
+        </li>
+        <li>
+          <div>
+            <h2>Water heater quote</h2>
+            <p>Job for Grace Oyelaran, Oct 3, 2026</p>
+          </div>
+          <a href="#" aria-label="Open Water heater quote">Open</a>
+        </li>
+        <li>
+          <div>
+            <h2>Dana Reyes</h2>
+            <p>Customer with a water heater installed in 2019</p>
+          </div>
+          <a href="#" aria-label="Open Dana Reyes">Open</a>
+        </li>
+      </ul>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+---
+// TEMPORARY: renders the Outreach hero with the real PhoneFrame, then gets deleted.
+import '../styles/tokens.css';
+import PhoneFrame from '../components/v2/PhoneFrame.astro';
+---
+<html><head><style is:global>
+  html, body { margin: 0; }
+  .stage { position: relative; width: 2400px; height: 1320px; background: var(--sand); overflow: hidden; }
+  .left { position: absolute; left: 0; top: 0; width: 934px; height: 1320px; }
+  .p { position: absolute; }
+  .p1 { left: 936px; top: 88px; width: 536px; }
+  .p2 { left: 1640px; top: 185px; width: 504px; }
+</style></head><body>
+<div class="stage" id="stage">
+  <img class="left" src="/bake-left.png" alt="" />
+  <PhoneFrame class="p p1" src="/images/v2/outreach-field-app-2026-10-21.webp" loading="eager" />
+  <PhoneFrame class="p p2" src="/images/v2/outreach-give-2026-10-21.webp" loading="eager" />
+</div>
+</body></html>

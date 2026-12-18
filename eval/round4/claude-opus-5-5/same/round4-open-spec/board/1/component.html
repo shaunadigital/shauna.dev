@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew board</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .board-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .board-title {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #0B1416;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 24px 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .button:hover { background: #1F6A75; }
+  .button:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 4px;
+  }
+  .button svg { width: 24px; height: 24px; flex: none; }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+
+  .column {
+    background: #F6F8F8;
+    border-radius: 16px;
+    padding: 24px 16px 16px;
+  }
+
+  .column-title {
+    margin: 0 0 16px;
+    padding: 0 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1F6A75;
+  }
+
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E4F0F2;
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: #0B1416;
+  }
+
+  .card-person {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #55656A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <header class="board-header">
+      <h1 class="board-title">Crew board</h1>
+      <button class="button" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Add Task
+      </button>
+    </header>
+
+    <div class="columns">
+      <section class="column" aria-labelledby="col-todo">
+        <h2 class="column-title" id="col-todo">To do</h2>
+        <ul class="cards">
+          <li class="card">
+            <h3 class="card-title">Order 40 gallon tank</h3>
+            <p class="card-person">Tom Becker</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title">Call Dana Reyes about arrival time</h3>
+            <p class="card-person">Priya Nair</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="column" aria-labelledby="col-progress">
+        <h2 class="column-title" id="col-progress">In progress</h2>
+        <ul class="cards">
+          <li class="card">
+            <h3 class="card-title">Replace bathroom valve</h3>
+            <p class="card-person">Ben Soto</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title">Quote for roof vent</h3>
+            <p class="card-person">Grace Oyelaran</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title">Restock van 2</h3>
+            <p class="card-person">Omar Haddad</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="column" aria-labelledby="col-done">
+        <h2 class="column-title" id="col-done">Done</h2>
+        <ul class="cards">
+          <li class="card">
+            <h3 class="card-title">Send invoice INV-2040</h3>
+            <p class="card-person">Priya Nair</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

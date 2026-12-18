@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>We couldn't load your schedule</title>
+<meta name="viewport" content="width=1280">
+<style>
+/* Tokens from tokens.css (day theme), inlined so the file is self-contained */
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --accent-line: #9CCBD2;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-wordmark: 0.05em;
+  --wordmark-weight: 800;
+  --wordmark-weight-2: 400;
+  --wordmark-mark: 1.32em;
+  --wordmark-gap: 0.4em;
+  --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--wash); font-family: var(--font-body); color: var(--ink); }
+
+#component {
+  position: relative;
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* soft teal band behind the card */
+#component::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 520px;
+  background: linear-gradient(180deg, var(--sand) 0%, var(--paper) 100%);
+  z-index: 0;
+}
+
+.top {
+  position: relative;
+  z-index: 1;
+  height: 80px;
+  padding: 0 var(--space-8);
+  display: flex;
+  align-items: center;
+}
+.lockup { display: inline-flex; align-items: center; gap: var(--wordmark-gap); font-size: var(--text-body-l); line-height: 1; text-transform: uppercase; }
+.lockup-s { height: var(--wordmark-mark); width: var(--wordmark-mark); color: var(--accent); flex: none; }
+.wordmark { font-weight: var(--wordmark-weight); letter-spacing: var(--tracking-wordmark); }
+.wordmark-2 { font-weight: var(--wordmark-weight-2); }
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-7) var(--space-8) var(--space-9);
+}
+
+.card {
+  width: 600px;
+  padding: var(--space-8) var(--space-8) var(--space-7);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  box-shadow: 0 24px 48px -24px rgba(var(--shadow-rgb), 0.35);
+}
+
+.code {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1;
+  letter-spacing: var(--tracking-tighter);
+  color: var(--accent-text);
+  display: inline-block;
+  padding-bottom: var(--space-3);
+  border-bottom: 3px solid var(--ink);
+}
+
+h1 {
+  margin-top: var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.lead {
+  margin-top: var(--space-4);
+  font-size: var(--text-body-l);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.actions {
+  margin-top: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Buttons: soft-cornered rectangle with the offset shape behind it */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn--fill { background: var(--ink); color: var(--on-ink); }
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(4px, 4px);
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  z-index: -1;
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn--fill:hover::before { transform: translate(6px, 6px); }
+.btn--fill:active::before { transform: translate(2px, 2px); transition-duration: var(--dur-fast); }
+
+.btn--text {
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.btn--text:hover { color: var(--accent-text); }
+
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+
+.ref {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="top">
+    <span class="lockup" aria-label="Lantern">
+      <svg class="lockup-s" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect width="24" height="24" rx="6"/><path d="M15.5 8.2c-.8-.9-2-1.4-3.5-1.4-2 0-3.4 1-3.4 2.6 0 1.5 1.1 2.1 3.2 2.6 1.6.4 2 .7 2 1.3 0 .7-.7 1.1-1.8 1.1-1.1 0-2-.4-2.7-1.2l-1.4 1.5c.9 1 2.3 1.7 4.1 1.7 2.2 0 3.7-1.1 3.7-2.8 0-1.6-1.2-2.2-3.3-2.7-1.4-.3-1.9-.6-1.9-1.2 0-.6.6-1 1.5-1 .9 0 1.6.3 2.2 1z" fill="var(--paper)"/></svg>
+      <span><span class="wordmark">Lantern</span></span>
+    </span>
+  </header>
+
+  <main>
+    <section class="card" role="alert" aria-labelledby="err-title">
+      <p class="code">500</p>
+      <h1 id="err-title">We couldn't load your schedule</h1>
+      <p class="lead">Your jobs are safe. Try again in a moment, or call your office if a crew needs details now.</p>
+      <div class="actions">
+        <button class="btn btn--fill" type="button">Try Again</button>
+        <button class="btn btn--text" type="button">Go to Home</button>
+      </div>
+      <p class="ref">Error reference LNT-4471</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Reviews · Lantern</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  --btn-offset: 7px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+/* Buttons (from DESIGN.md) */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Page */
+#component { width: 1280px; background: var(--paper); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; }
+.summary { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-small); }
+
+.card { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); padding: var(--space-5); }
+
+/* Form fields */
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field + .field, .field + .actions { margin-top: var(--space-5); }
+.field label { font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+select, textarea {
+  font: inherit; font-size: var(--text-body); color: var(--ink); background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm);
+  padding: 0 var(--space-3); height: 44px;
+}
+select { width: 240px; }
+textarea { width: 100%; height: 112px; padding: var(--space-3); resize: vertical; }
+textarea::placeholder { color: var(--muted); }
+select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 0; }
+.actions { display: flex; justify-content: flex-end; }
+
+/* List */
+.list { list-style: none; margin: 0; padding: 0; }
+.review { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: 52px; padding: var(--space-4) 0; border-top: 1px solid rgba(var(--ink-rgb), 0.1); }
+.review:first-child { border-top: 0; padding-top: 0; }
+.review:last-child { padding-bottom: 0; }
+.who { margin: 0; font-size: var(--text-body-l); font-weight: 700; line-height: 1.35; }
+.stars { margin: 0; color: var(--muted); font-size: var(--text-small); }
+.text { margin: var(--space-2) 0 0; font-size: var(--text-body); }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <header>
+      <h1>Reviews</h1>
+      <p class="summary">4.7 average from 218 reviews</p>
+    </header>
+
+    <section class="card" aria-label="Sort reviews">
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option selected>Newest</option>
+          <option>Lowest rated</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Customer reviews">
+      <ul class="list">
+        <li class="review">
+          <div>
+            <p class="who" data-user-content>Marcus Bell</p>
+            <p class="stars">5 stars</p>
+            <p class="text">Luis fixed our leak in under an hour.</p>
+          </div>
+          <button type="button" class="btn btn--text" aria-label="Reply to Marcus Bell">Reply</button>
+        </li>
+        <li class="review">
+          <div>
+            <p class="who" data-user-content>Ana Cole</p>
+            <p class="stars">3 stars</p>
+            <p class="text">Good work but the crew arrived late.</p>
+          </div>
+          <button type="button" class="btn btn--text" aria-label="Reply to Ana Cole">Reply</button>
+        </li>
+        <li class="review">
+          <div>
+            <p class="who" data-user-content>Theo Park</p>
+            <p class="stars">5 stars</p>
+            <p class="text">Clear pricing and a tidy job.</p>
+          </div>
+          <button type="button" class="btn btn--text" aria-label="Reply to Theo Park">Reply</button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Reply">
+      <div class="field">
+        <label for="reply">Your reply to Ana Cole</label>
+        <textarea id="reply" name="reply"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--fill">Post Reply</button>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

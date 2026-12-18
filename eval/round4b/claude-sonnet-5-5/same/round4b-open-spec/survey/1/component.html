@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did we do? | Lantern</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+  body {
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.5; color: #0B1416;
+  }
+  #component {
+    width: 1280px; min-height: 800px; margin: 0 auto;
+    padding: 64px; background: #FFFFFF; color: #0B1416;
+  }
+  .brand {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #1F6A75; margin: 0 0 48px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; }
+  .intro { grid-column: 1 / span 5; }
+  .card-wrap { grid-column: 6 / span 7; }
+  h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .lead { font-size: 22px; line-height: 1.4; margin: 0; color: #55656A; }
+  form.card {
+    background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px;
+    padding: 48px; display: flex; flex-direction: column; gap: 32px;
+  }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend, label.field-label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #1F6A75; padding: 0; margin: 0 0 12px;
+    display: block;
+  }
+  .options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .option {
+    display: flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 8px 16px; border: 1px solid #55656A; border-radius: 8px;
+    background: #FFFFFF; cursor: pointer; font-size: 16px;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .option:hover { background: #E4F0F2; }
+  .option:has(input:checked) { background: #E4F0F2; border-color: #1F6A75; }
+  .option:has(input:focus-visible) { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  .option input { margin: 0; width: 20px; height: 20px; accent-color: #1F6A75; }
+  select, textarea {
+    width: 100%; font-family: inherit; font-size: 16px; line-height: 1.5; color: #0B1416;
+    background: #FFFFFF; border: 1px solid #55656A; border-radius: 8px; padding: 10px 16px;
+  }
+  select { min-height: 44px; }
+  textarea { min-height: 128px; resize: vertical; }
+  select:focus-visible, textarea:focus-visible, button:focus-visible {
+    outline: 2px solid #1F6A75; outline-offset: 2px;
+  }
+  .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 0; }
+  button {
+    font-family: inherit; font-size: 16px; font-weight: 700; min-height: 44px;
+    padding: 10px 24px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .quiet { background: transparent; color: #0B1416; }
+  .quiet:hover { background: #E4F0F2; }
+  .primary { background: #0B1416; color: #FFFFFF; }
+  .primary:hover { background: #1F6A75; }
+</style>
+</head>
+<body>
+<div id="component">
+  <p class="brand">Lantern</p>
+  <main class="grid">
+    <div class="intro">
+      <h1>How did we do?</h1>
+      <p class="lead">Your visit with Luis Ortega on November 6</p>
+    </div>
+    <div class="card-wrap">
+      <form class="card" action="#" method="post">
+        <fieldset>
+          <legend>Rate your visit</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="rating" value="great" checked> Great</label>
+            <label class="option"><input type="radio" name="rating" value="good"> Good</label>
+            <label class="option"><input type="radio" name="rating" value="okay"> Okay</label>
+            <label class="option"><input type="radio" name="rating" value="poor"> Poor</label>
+          </div>
+        </fieldset>
+        <div>
+          <label class="field-label" for="mattered">What mattered most?</label>
+          <select id="mattered" name="mattered">
+            <option value="price">Price</option>
+            <option value="speed">Speed</option>
+            <option value="quality" selected>Quality of work</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="more">Anything else to share?</label>
+          <textarea id="more" name="more"></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" class="quiet">Skip</button>
+          <button type="submit" class="primary">Send Feedback</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

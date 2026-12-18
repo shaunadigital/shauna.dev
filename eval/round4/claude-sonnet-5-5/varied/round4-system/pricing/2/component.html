@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Plans</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Tokens copied from tokens.css */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.03em;
+  --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.head { max-width: 760px; }
+.head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+  text-wrap: balance;
+}
+.head p {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-body-l);
+  color: var(--muted);
+}
+
+.plans {
+  list-style: none;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+}
+.plan h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+}
+.price strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+.price span {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.features {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-body);
+}
+.features li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+.features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 var(--space-5);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  text-decoration: none;
+  color: var(--on-ink);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 4px 4px 0 var(--accent);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.cta { margin-top: var(--space-7); }
+
+.note {
+  margin: var(--space-7) 0 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <h1>Plans for every crew size</h1>
+    <p>Every plan includes scheduling and customer reminders.</p>
+  </header>
+
+  <ul class="plans">
+    <li class="plan">
+      <h2>Solo</h2>
+      <p class="price"><strong>$29</strong><span>per month</span></p>
+      <ul class="features">
+        <li>1 technician</li>
+        <li>50 jobs a month</li>
+        <li>Text reminders</li>
+      </ul>
+      <div class="cta"><button class="btn btn--fill" type="button">Choose Solo</button></div>
+    </li>
+    <li class="plan">
+      <h2>Crew</h2>
+      <p class="price"><strong>$79</strong><span>per month</span></p>
+      <ul class="features">
+        <li>Up to 8 technicians</li>
+        <li>Unlimited jobs</li>
+        <li>Route planning</li>
+      </ul>
+      <div class="cta"><button class="btn btn--fill" type="button">Choose Crew</button></div>
+    </li>
+    <li class="plan">
+      <h2>Company</h2>
+      <p class="price"><strong>$199</strong><span>per month</span></p>
+      <ul class="features">
+        <li>Unlimited technicians</li>
+        <li>Unlimited jobs</li>
+        <li>Monthly reports</li>
+      </ul>
+      <div class="cta"><button class="btn btn--fill" type="button">Choose Company</button></div>
+    </li>
+  </ul>
+
+  <p class="note">Cancel anytime.</p>
+</div>
+</body>
+</html>

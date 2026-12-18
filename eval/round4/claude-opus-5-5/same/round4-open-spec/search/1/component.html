@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    color: #0B1416;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: var(--paper);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+
+  /* 12 columns, 32px gutters inside 64px margins */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .span-8 { grid-column: 1 / span 8; }
+
+  /* Search form */
+  .search-label {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    font-family: var(--sans);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 12px;
+    transition: border-color 120ms var(--ease);
+  }
+  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+
+  .button-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+    border: 1px solid var(--ink);
+  }
+  .button-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* Results summary */
+  .summary {
+    margin: 48px 0 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .filter {
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--accent-line);
+    font-weight: 400;
+  }
+  .filter:hover { background: var(--sand); }
+  .filter[aria-pressed="true"] {
+    background: var(--sand);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Results */
+  .results {
+    display: grid;
+    gap: 16px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 32px;
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+  }
+
+  .result-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .result-detail {
+    margin: 4px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .open-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 12px;
+    margin-right: -12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    border-radius: 8px;
+    transition: background-color 120ms var(--ease);
+  }
+  .open-link svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 120ms var(--ease);
+  }
+  .open-link:hover { background: var(--sand); }
+  .open-link:hover svg { transform: translateX(4px); }
+
+  /* Focus */
+  .search-input:focus-visible,
+  .button:focus-visible,
+  .open-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <div class="grid">
+    <div class="span-8">
+      <form role="search" action="#" method="get">
+        <label class="search-label" for="search-input">Search jobs and customers</label>
+        <div class="search-row">
+          <input class="search-input" id="search-input" name="q" type="search" value="water heater" autocomplete="off">
+          <button class="button button-primary" type="submit">Search</button>
+        </div>
+      </form>
+
+      <h1 class="summary" id="summary">4 results for water heater</h1>
+
+      <ul class="filters" aria-label="Filter results">
+        <li><button class="button filter" type="button" aria-pressed="true">All</button></li>
+        <li><button class="button filter" type="button" aria-pressed="false">Jobs</button></li>
+        <li><button class="button filter" type="button" aria-pressed="false">Customers</button></li>
+      </ul>
+
+      <ul class="results" aria-labelledby="summary">
+        <li class="result">
+          <div>
+            <h2 class="result-title" id="r1">Water heater repair</h2>
+            <p class="result-detail">Job for Dana Reyes, Nov 9, 2026</p>
+          </div>
+          <a class="open-link" href="#" aria-describedby="r1">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="result">
+          <div>
+            <h2 class="result-title" id="r2">Water heater flush</h2>
+            <p class="result-detail">Job for Tom Becker, Oct 22, 2026</p>
+          </div>
+          <a class="open-link" href="#" aria-describedby="r2">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="result">
+          <div>
+            <h2 class="result-title" id="r3">Water heater quote</h2>
+            <p class="result-detail">Job for Grace Oyelaran, Oct 3, 2026</p>
+          </div>
+          <a class="open-link" href="#" aria-describedby="r3">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="result">
+          <div>
+            <h2 class="result-title" id="r4">Dana Reyes</h2>
+            <p class="result-detail">Customer with a water heater installed in 2019</p>
+          </div>
+          <a class="open-link" href="#" aria-describedby="r4">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

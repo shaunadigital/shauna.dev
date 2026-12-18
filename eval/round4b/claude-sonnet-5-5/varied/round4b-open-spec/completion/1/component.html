@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern: Sign off on this job</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 900px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 32px 64px 96px;
+  }
+  #component .topbar {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    margin-bottom: 64px;
+  }
+  #component .brand {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    color: #0B1416;
+  }
+  #component .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  #component .intro { grid-column: 1 / span 5; }
+  #component .label {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+  }
+  #component h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: 16px;
+  }
+  #component .lead {
+    font-size: 22px;
+    line-height: 1.4;
+    color: #55656A;
+    margin-top: 16px;
+  }
+  #component .summary {
+    list-style: none;
+    margin-top: 64px;
+    border-top: 1px solid #9CCBD2;
+  }
+  #component .summary li {
+    padding: 24px 0;
+    border-bottom: 1px solid #9CCBD2;
+    font-size: 16px;
+    color: #0B1416;
+  }
+  #component .summary .k {
+    font-weight: 700;
+    color: #0B1416;
+  }
+  #component .summary li.due {
+    font-size: 18px;
+  }
+  #component .card {
+    grid-column: 7 / span 6;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 48px;
+  }
+  #component .field + .field { margin-top: 32px; }
+  #component label.l,
+  #component .l {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+    margin-bottom: 8px;
+  }
+  #component input[type="text"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+  }
+  #component input[type="text"]:focus {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+  #component .sig-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+  }
+  #component .sig-head .l { margin-bottom: 0; }
+  #component .sig-box {
+    height: 176px;
+    background: #F6F8F8;
+    border: 1px dashed #1F6A75;
+    border-radius: 12px;
+  }
+  #component .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  #component .btn.primary { background: #0B1416; color: #FFFFFF; font-weight: 700; }
+  #component .btn.primary:hover { background: #1F6A75; }
+  #component .btn.quiet { background: transparent; color: #0B1416; border-color: #9CCBD2; }
+  #component .btn.quiet:hover { background: #E4F0F2; }
+  #component .btn.small { padding: 0 16px; color: #1F6A75; }
+  #component .agree {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 32px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #component .agree input {
+    width: 24px;
+    height: 24px;
+    accent-color: #1F6A75;
+    flex: none;
+  }
+  #component .actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #E4F0F2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #component .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="topbar"><span class="brand">Lantern</span></div>
+
+  <div class="grid">
+    <section class="intro">
+      <p class="label">Work completion</p>
+      <h1>Sign off on this job</h1>
+      <p class="lead">Deck stair rebuild at 88 Pine Street</p>
+
+      <ul class="summary">
+        <li><span class="k">Work finished:</span> replaced 6 treads and the handrail</li>
+        <li><span class="k">Time on site:</span> 5 hours</li>
+        <li class="due"><span class="k">Amount due:</span> $1,240</li>
+      </ul>
+    </section>
+
+    <form class="card" onsubmit="return false">
+      <div class="field">
+        <label class="l" for="name">Your full name</label>
+        <input type="text" id="name" name="name" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <div class="sig-head">
+          <span class="l" id="sig-label">Sign here</span>
+          <button type="button" class="btn quiet small">Clear Signature</button>
+        </div>
+        <div class="sig-box" role="img" aria-labelledby="sig-label"></div>
+      </div>
+
+      <label class="agree">
+        <input type="checkbox" name="agree">
+        <span>I agree the work is complete</span>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn quiet">Report a Problem</button>
+        <button type="submit" class="btn primary">Approve Job</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

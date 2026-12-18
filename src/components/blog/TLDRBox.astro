@@ -1,0 +1,13 @@
+---
+---
+
+<div class="tldr-box">
+  <span class="tldr-label">TL;DR</span>
+  <slot />
+</div>
+
+<style>
+  .tldr-box { border-left: 3px solid var(--accent); background: var(--sand); padding: var(--space-4) var(--space-5); margin-block: var(--space-6); }
+  .tldr-label { display: block; font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-2); }
+  .tldr-box :global(p) { margin: 0; font-size: var(--text-body); line-height: 1.6; }
+</style>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet · Lantern</title>
+<style>
+/* Tokens: copied from tokens.css (day theme, the roles this screen uses) */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Buttons: copied from DESIGN.md Screens, as it is */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+/* Shared text styles */
+.label {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Screen */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-9);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Top row: title left, actions right */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-bottom: var(--space-2);
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink);
+}
+.page-head .subtitle {
+  margin: var(--space-2) 0 0;
+}
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page-actions .btn--fill {
+  margin-left: var(--space-4);
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+/* Timesheet grid */
+.sheet {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-small);
+}
+.sheet col.c-name { width: auto; }
+.sheet col.c-day { width: 120px; }
+.sheet col.c-total { width: 112px; }
+
+.sheet th,
+.sheet td {
+  height: 52px;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+  vertical-align: middle;
+  text-align: left;
+}
+.sheet thead th {
+  height: 44px;
+  padding-top: 0;
+}
+.sheet th.num,
+.sheet td.num { text-align: right; }
+.sheet tbody tr:last-child th,
+.sheet tbody tr:last-child td { border-bottom: 0; }
+
+.sheet tbody th {
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--ink);
+}
+.sheet .total {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  padding-right: var(--space-3);
+}
+
+/* Form field (Screens spec), sized to sit in a 52px row */
+.field {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  -moz-appearance: textfield;
+  appearance: textfield;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.field::-webkit-outer-spin-button,
+.field::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field::placeholder { color: var(--muted); }
+.field:hover { border-color: rgba(var(--ink-rgb), 0.3); }
+.field:focus,
+.field:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+/* Team total */
+.sheet-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-5) var(--space-3) 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.sheet-foot p {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.sheet-foot .big {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1;
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .field { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+
+    <header class="page-head">
+      <div>
+        <h1 class="page-title">Timesheet</h1>
+        <p class="subtitle" id="week-label">Week of November 9, 2026</p>
+      </div>
+      <div class="page-actions">
+        <nav aria-label="Week">
+          <ul class="week-nav">
+            <li><button type="button" class="btn btn--text">Previous Week</button></li>
+            <li><button type="button" class="btn btn--text">Next Week</button></li>
+          </ul>
+        </nav>
+        <button type="submit" form="timesheet" class="btn btn--fill">Submit Hours</button>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="week-label">
+      <form id="timesheet" action="#" method="post">
+        <table class="sheet">
+          <caption class="visually-hidden">Hours by crew member, Week of November 9, 2026</caption>
+          <colgroup>
+            <col class="c-name">
+            <col class="c-day"><col class="c-day"><col class="c-day"><col class="c-day"><col class="c-day">
+            <col class="c-total">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="label">Crew member</th>
+              <th scope="col" class="label num">Mon</th>
+              <th scope="col" class="label num">Tue</th>
+              <th scope="col" class="label num">Wed</th>
+              <th scope="col" class="label num">Thu</th>
+              <th scope="col" class="label num">Fri</th>
+              <th scope="col" class="label num">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-user-content>Luis Ortega</th>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="luis-mon" value="8" aria-label="Luis Ortega, Mon hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="luis-tue" value="8" aria-label="Luis Ortega, Tue hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="luis-wed" value="7" aria-label="Luis Ortega, Wed hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="luis-thu" value="8" aria-label="Luis Ortega, Thu hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="luis-fri" value="6" aria-label="Luis Ortega, Fri hours"></td>
+              <td class="num total">37</td>
+            </tr>
+            <tr>
+              <th scope="row" data-user-content>Priya Nair</th>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="priya-mon" value="8" aria-label="Priya Nair, Mon hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="priya-tue" value="6" aria-label="Priya Nair, Tue hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="priya-wed" value="8" aria-label="Priya Nair, Wed hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="priya-thu" value="8" aria-label="Priya Nair, Thu hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="priya-fri" value="8" aria-label="Priya Nair, Fri hours"></td>
+              <td class="num total">38</td>
+            </tr>
+            <tr>
+              <th scope="row" data-user-content>Sam Whitfield</th>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="sam-mon" value="7" aria-label="Sam Whitfield, Mon hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="sam-tue" value="8" aria-label="Sam Whitfield, Tue hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="sam-wed" value="8" aria-label="Sam Whitfield, Wed hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="sam-thu" value="4" aria-label="Sam Whitfield, Thu hours"></td>
+              <td><input class="field" type="number" min="0" max="24" step="0.5" inputmode="decimal" name="sam-fri" value="8" aria-label="Sam Whitfield, Fri hours"></td>
+              <td class="num total">35</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sheet-foot">
+          <p>Team total <span class="big">110</span> hours</p>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

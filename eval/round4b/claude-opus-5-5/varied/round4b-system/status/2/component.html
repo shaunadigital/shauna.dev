@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System status · Lantern</title>
+<style>
+/* tokens.css (inlined, day theme) */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  color-scheme: light;
+}
+
+/* Buttons: copied from DESIGN.md Screens */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Page */
+html, body { margin: 0; background: var(--paper); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+
+#component {
+  width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Top row: title left, the one primary action right */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.summary {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+/* Label style */
+.label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Form field (Screens spec) */
+.subscribe { display: flex; flex-direction: column; }
+.subscribe .label { display: block; margin-bottom: var(--space-2); }
+.subscribe-row { display: flex; align-items: center; gap: var(--space-4); }
+.field {
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  width: 280px;
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.field::placeholder { color: var(--muted); }
+.field:focus { outline: 2px solid var(--accent-text); outline-offset: 0; border-color: transparent; }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+.section-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* Table (Screens spec) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+.table th {
+  text-align: left;
+  padding: 0 var(--space-3) var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.table td {
+  height: 52px;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+  vertical-align: middle;
+}
+.table tr:last-child td { border-bottom: 0; }
+.table th:first-child, .table td:first-child { padding-left: 0; }
+.table th:last-child, .table td:last-child { padding-right: 0; }
+.col-service { width: 50%; }
+.col-state { width: 30%; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table th.num { text-align: right; }
+.service-name { font-weight: 700; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  color: var(--accent-text);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Incidents list */
+.incidents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-small);
+}
+.incidents li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+.incidents li:last-child { border-bottom: 0; }
+.incidents time { font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+
+    <header class="top">
+      <div>
+        <h1 class="page-title">System status</h1>
+        <p class="summary">All systems are running</p>
+      </div>
+      <form class="subscribe" action="#" method="post">
+        <label class="label" for="status-email">Get status updates</label>
+        <div class="subscribe-row">
+          <input class="field" id="status-email" name="email" type="email" autocomplete="email">
+          <button class="btn btn--fill" type="submit">Subscribe</button>
+        </div>
+      </form>
+    </header>
+
+    <section class="card" aria-label="Services">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col" class="label col-service">Service</th>
+            <th scope="col" class="label col-state">State</th>
+            <th scope="col" class="label num">Uptime</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="service-name">Scheduling</td>
+            <td><span class="pill">Running</span></td>
+            <td class="num">99.98%</td>
+          </tr>
+          <tr>
+            <td class="service-name">Text messages</td>
+            <td><span class="pill">Running</span></td>
+            <td class="num">99.95%</td>
+          </tr>
+          <tr>
+            <td class="service-name">Payments</td>
+            <td><span class="pill">Slow</span></td>
+            <td class="num">99.61%</td>
+          </tr>
+          <tr>
+            <td class="service-name">Mobile app</td>
+            <td><span class="pill">Running</span></td>
+            <td class="num">99.99%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" aria-labelledby="incidents-title">
+      <h2 class="section-title" id="incidents-title">Past incidents</h2>
+      <ul class="incidents">
+        <li>
+          <time datetime="2026-11-03">November 3</time>
+          <span>Payments were slow for 40 minutes</span>
+        </li>
+        <li>
+          <time datetime="2026-10-21">October 21</time>
+          <span>Text messages were delayed for 15 minutes</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

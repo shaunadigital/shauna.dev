@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to reschedule a job · Lantern Help</title>
+<meta name="viewport" content="width=1280">
+<style>
+/* Tokens (light theme), copied from tokens.css */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-wordmark: 0.05em;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+
+/* Buttons, copied from DESIGN.md */
+:root { --btn-offset: 7px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+
+/* Screen */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+#component {
+  width: 1280px;
+  min-height: 900px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.topbar {
+  height: 64px;
+  display: flex; align-items: center;
+  padding: 0 var(--space-6);
+  background: var(--paper);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.wordmark {
+  font-weight: 800; text-transform: uppercase; letter-spacing: var(--tracking-wordmark);
+  font-size: var(--text-body-l); line-height: 1; color: var(--ink);
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-9);
+}
+.column { max-width: 720px; margin: 0 auto; }
+
+/* Search */
+.field label {
+  display: block; margin-bottom: var(--space-2);
+  font-family: var(--font-label); font-weight: 700; font-size: var(--text-label);
+  letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted);
+}
+.field input {
+  display: block; width: 100%; height: 44px; padding: 0 var(--space-3);
+  font: inherit; font-size: var(--text-body); color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm);
+}
+.field input::placeholder { color: var(--muted); }
+.field input:focus { outline: 2px solid var(--accent-text); outline-offset: 0; }
+
+/* Article */
+article { margin-top: var(--space-9); }
+h1 {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--text-heading); line-height: 1.1; letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+.subtitle {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-small); font-weight: 400; color: var(--muted);
+}
+
+ol.steps {
+  list-style: none; counter-reset: step;
+  margin: var(--space-8) 0 0; padding: 0;
+}
+ol.steps li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 56px 1fr; align-items: baseline;
+  padding: var(--space-5) 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+  font-size: var(--text-body-l); line-height: 1.5;
+}
+ol.steps li:last-child { border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+ol.steps li::before {
+  content: counter(step);
+  font-family: var(--font-display); font-size: var(--text-title); line-height: 1;
+  color: var(--accent-text);
+}
+
+.note {
+  margin: var(--space-7) 0 0;
+  padding: var(--space-5);
+  background: var(--sand);
+  border-left: 3px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body); color: var(--ink);
+}
+
+/* Feedback */
+.feedback {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-6);
+}
+.feedback-left { display: flex; align-items: center; gap: var(--space-6); }
+.feedback p {
+  margin: 0; font-weight: 700; font-size: var(--text-body-l); line-height: 1.35;
+}
+.answers { display: flex; gap: var(--space-5); }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="topbar">
+    <span class="wordmark">Lantern</span>
+  </header>
+
+  <main class="page">
+    <div class="column">
+      <form class="field" role="search" onsubmit="return false">
+        <label for="search">Search help</label>
+        <input id="search" type="search" name="q" placeholder="Search help">
+      </form>
+
+      <article>
+        <h1>How to reschedule a job</h1>
+        <p class="subtitle">Updated November 2, 2026</p>
+
+        <ol class="steps">
+          <li>Open the job from your schedule.</li>
+          <li>Choose Reschedule and pick a new time.</li>
+          <li>Confirm, and the customer is told by text.</li>
+        </ol>
+
+        <p class="note">Jobs within 2 hours of the start time need a manager's approval.</p>
+
+        <div class="feedback">
+          <div class="feedback-left">
+            <p>Was this helpful?</p>
+            <div class="answers">
+              <button class="btn" type="button">Yes</button>
+              <button class="btn" type="button">No</button>
+            </div>
+          </div>
+          <a class="btn btn--text" href="#contact">Contact Support</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technician leaderboard</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --sand: #E4F0F2;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --white: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-sm: 8px; --radius-card: 16px;
+  --tracking-label: 0.14em;
+  --text-hero: 3rem;
+  --text-heading: 2.875rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  --btn-offset: 7px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--fill { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --shape: var(--accent); }
+.btn--fill:hover, .btn--fill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+#component { width: 1280px; background: var(--paper); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; letter-spacing: -0.02em; }
+
+.label { font-family: var(--font-label); font-weight: 700; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); width: 240px; }
+.field select {
+  font: inherit; font-size: var(--text-body); color: var(--ink); height: 44px; padding: 0 var(--space-3);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm); background: var(--paper);
+}
+.field select:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 0; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin: 0; }
+.card { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); padding: var(--space-5); }
+.stat { display: flex; flex-direction: column; gap: var(--space-2); }
+.stat dt { order: 1; }
+.stat dd { order: 2; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-hero); line-height: 1.1; }
+
+.table-card { padding: 0; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+th, td { height: 52px; padding: 0 var(--space-5); text-align: left; border-bottom: 1px solid rgba(var(--ink-rgb), 0.1); }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-family: var(--font-label); font-weight: 700; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+th.num, td.num { text-align: right; }
+td.name { font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <div class="top">
+      <h1>Technician leaderboard</h1>
+      <button type="button" class="btn btn--fill">Share Results</button>
+    </div>
+
+    <div class="field">
+      <label class="label" for="period">Period</label>
+      <select id="period" name="period">
+        <option selected>This month</option>
+        <option>Last month</option>
+      </select>
+    </div>
+
+    <dl class="summary">
+      <div class="card stat"><dt class="label">Jobs finished</dt><dd>412</dd></div>
+      <div class="card stat"><dt class="label">Average rating</dt><dd>4.7</dd></div>
+      <div class="card stat"><dt class="label">On-time arrivals</dt><dd>93%</dd></div>
+    </dl>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Technician</th>
+            <th scope="col" class="num">Jobs</th>
+            <th scope="col" class="num">Rating</th>
+            <th scope="col" class="num">On time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td class="name" data-user-content>Priya Nair</td><td class="num">64</td><td class="num">4.9</td><td class="num">98%</td></tr>
+          <tr><td>2</td><td class="name" data-user-content>Luis Ortega</td><td class="num">58</td><td class="num">4.8</td><td class="num">95%</td></tr>
+          <tr><td>3</td><td class="name" data-user-content>Sam Whitfield</td><td class="num">51</td><td class="num">4.6</td><td class="num">91%</td></tr>
+          <tr><td>4</td><td class="name" data-user-content>Grace Lin</td><td class="num">47</td><td class="num">4.7</td><td class="num">89%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

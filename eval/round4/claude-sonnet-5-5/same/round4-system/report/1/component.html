@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Monthly revenue report · Lantern</title>
+<style>
+/* Tokens from tokens.css (day theme), inlined so the file is self-contained */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-hero: 3rem;
+  --text-display-xl: 3.5rem;
+  --text-title: 1.75rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+#component {
+  width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-9);
+  background: var(--paper);
+}
+
+.label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Page header */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+.page-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+}
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+}
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field select {
+  width: 200px;
+  height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+}
+.field select:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* Button: .btn--fill, ink fill with the accent shape behind */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-small);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.btn--fill:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); }
+
+/* Chart card */
+.chart-card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.chart-card h2 {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-6);
+  align-items: end;
+  height: 320px;
+  border-bottom: 2px solid var(--ink);
+}
+.bar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+.bar-value {
+  margin-bottom: var(--space-2);
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--ink);
+}
+.bar-fill {
+  background: var(--accent);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.months {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-6);
+  text-align: center;
+}
+
+/* Totals */
+.totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin: 0;
+}
+.total {
+  background: var(--sand);
+  border-radius: var(--radius-card);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.total dt { margin: 0; }
+.total dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main>
+    <header class="page-head">
+      <h1>Monthly revenue report</h1>
+      <div class="controls">
+        <div class="field">
+          <label class="label" for="period">Period</label>
+          <select id="period" name="period">
+            <option selected>Last 6 months</option>
+            <option>Last 12 months</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn--fill">Export Report</button>
+      </div>
+    </header>
+
+    <section class="chart-card" aria-labelledby="chart-title">
+      <h2 id="chart-title">Revenue by month</h2>
+      <ul class="bars">
+        <li class="bar"><span class="bar-value">$18,200</span><span class="bar-fill" style="height: 69.2%"></span></li>
+        <li class="bar"><span class="bar-value">$21,400</span><span class="bar-fill" style="height: 81.4%"></span></li>
+        <li class="bar"><span class="bar-value">$24,100</span><span class="bar-fill" style="height: 91.6%"></span></li>
+        <li class="bar"><span class="bar-value">$19,800</span><span class="bar-fill" style="height: 75.3%"></span></li>
+        <li class="bar"><span class="bar-value">$22,600</span><span class="bar-fill" style="height: 85.9%"></span></li>
+        <li class="bar"><span class="bar-value">$26,300</span><span class="bar-fill" style="height: 100%"></span></li>
+      </ul>
+      <ul class="months label">
+        <li>Jun</li>
+        <li>Jul</li>
+        <li>Aug</li>
+        <li>Sep</li>
+        <li>Oct</li>
+        <li>Nov</li>
+      </ul>
+    </section>
+
+    <dl class="totals">
+      <div class="total"><dt class="label">Total revenue</dt><dd>$132,400</dd></div>
+      <div class="total"><dt class="label">Jobs completed</dt><dd>412</dd></div>
+      <div class="total"><dt class="label">Average job</dt><dd>$321</dd></div>
+    </dl>
+  </main>
+</div>
+</body>
+</html>

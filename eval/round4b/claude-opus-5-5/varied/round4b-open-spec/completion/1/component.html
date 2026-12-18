@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign off on this job</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+
+    width: 1280px;
+    min-height: 832px;
+    margin: 0 auto;
+    padding: 96px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  /* ---------- Job summary (left) ---------- */
+  .summary {
+    grid-column: 1 / span 5;
+    padding-top: 24px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 16px 0 0;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .label {
+    display: block;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .facts {
+    margin: 64px 0 0;
+    padding: 0;
+  }
+
+  .fact {
+    padding: 24px 0;
+    border-top: 1px solid var(--sand);
+  }
+
+  .fact:last-child {
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .fact dt { margin: 0 0 8px; }
+
+  .fact dd {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .fact--total dd {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- Sign-off card (right) ---------- */
+  .card {
+    grid-column: 7 / span 6;
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    padding: 48px;
+  }
+
+  .field + .field { margin-top: 32px; }
+
+  .field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-bottom: 4px;
+  }
+
+  .field > .label { margin-bottom: 12px; }
+
+  .input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    font-family: var(--sans);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    transition: border-color 120ms var(--ease), box-shadow 120ms var(--ease);
+  }
+
+  .input:hover { border-color: var(--ink); }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+  }
+
+  .signature {
+    position: relative;
+    height: 192px;
+    background: var(--wash);
+    border: 1px dashed var(--muted);
+    border-radius: 12px;
+  }
+
+  .signature-mark {
+    position: absolute;
+    left: 32px;
+    bottom: 56px;
+    width: 24px;
+    height: 24px;
+    color: var(--muted);
+  }
+
+  .signature-line {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 48px;
+    height: 1px;
+    background: var(--accent-line);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn--primary {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .btn--primary:hover { background: var(--accent); }
+
+  .btn--quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--accent-line);
+  }
+
+  .btn--quiet:hover { background: var(--sand); }
+
+  .btn--small {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    border-color: transparent;
+    margin-right: -16px;
+  }
+
+  /* ---------- Checkbox ---------- */
+  .agree {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 32px;
+    font-size: 16px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .agree input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background: var(--paper);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+
+  .agree input::after {
+    content: "";
+    width: 12px;
+    height: 8px;
+    border-left: 2px solid var(--on-ink);
+    border-bottom: 2px solid var(--on-ink);
+    transform: translateY(-1px) rotate(-45deg);
+    opacity: 0;
+  }
+
+  .agree:hover input { border-color: var(--ink); }
+
+  .agree input:checked {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .agree input:checked::after { opacity: 1; }
+
+  .agree input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--sand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <main id="component">
+    <div class="layout">
+
+      <section class="summary" aria-labelledby="page-title">
+        <h1 id="page-title">Sign off on this job</h1>
+        <p class="lead">Deck stair rebuild at 88 Pine Street</p>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt class="label">Work finished</dt>
+            <dd>replaced 6 treads and the handrail</dd>
+          </div>
+          <div class="fact">
+            <dt class="label">Time on site</dt>
+            <dd>5 hours</dd>
+          </div>
+          <div class="fact fact--total">
+            <dt class="label">Amount due</dt>
+            <dd>$1,240</dd>
+          </div>
+        </dl>
+      </section>
+
+      <form class="card" action="#" method="post" aria-labelledby="page-title">
+        <div class="field">
+          <label class="label" for="full-name">Your full name</label>
+          <input class="input" id="full-name" name="full-name" type="text" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="label" id="signature-label">Sign here</span>
+            <button class="btn btn--quiet btn--small" type="button">Clear Signature</button>
+          </div>
+          <div class="signature" role="img" aria-labelledby="signature-label">
+            <svg class="signature-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M7 7l10 10M17 7L7 17"/>
+            </svg>
+            <span class="signature-line" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <label class="agree">
+          <input type="checkbox" name="agree">
+          <span>I agree the work is complete</span>
+        </label>
+
+        <div class="actions">
+          <button class="btn btn--quiet" type="button">Report a Problem</button>
+          <button class="btn btn--primary" type="submit">Approve Job</button>
+        </div>
+      </form>
+
+    </div>
+  </main>
+</body>
+</html>

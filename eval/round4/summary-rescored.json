@@ -1,0 +1,719 @@
+{
+ "run": "All 192 Round 4 builds rescored by eval/round4b/score.mjs and recounted by eval/round4b/inventory.mjs, both with today's fonts loaded the same way. The builds, their score.json files and summary.json are unchanged. Cost and time are from the original run. The six control builds that used 84px still fail here: that was a mistake in the Round 4 control spec, not in the scorer.",
+ "definitions": {
+  "buildsPassed": "builds passing every scored check",
+  "screensPassed": "screens where every build in the row passed",
+  "totalBuildSeconds": "sum of build times; builds ran 3 at a time",
+  "totalCostUSD": "total_cost_usd from session.json, at API rates"
+ },
+ "byModelAndGroup": {
+  "claude-opus-5-5": {
+   "round4-open-spec": {
+    "builds": 48,
+    "buildsPassed": 42,
+    "screens": 12,
+    "screensPassed": 8,
+    "buttonStyles": 32,
+    "fieldStyles": 6,
+    "textColours": 4,
+    "corners": 7,
+    "backgrounds": 7,
+    "fontSizes": 12,
+    "top3ButtonShare": 32,
+    "totalBuildSeconds": 2942,
+    "totalCostUSD": 9.06,
+    "costPerBuildUSD": 0.189,
+    "secondsPerBuild": 61.3
+   },
+   "round4-system": {
+    "builds": 48,
+    "buildsPassed": 41,
+    "screens": 12,
+    "screensPassed": 8,
+    "buttonStyles": 33,
+    "fieldStyles": 8,
+    "textColours": 4,
+    "corners": 7,
+    "backgrounds": 20,
+    "fontSizes": 11,
+    "top3ButtonShare": 35,
+    "totalBuildSeconds": 3837,
+    "totalCostUSD": 13.92,
+    "costPerBuildUSD": 0.29,
+    "secondsPerBuild": 79.9
+   }
+  },
+  "claude-sonnet-5-5": {
+   "round4-open-spec": {
+    "builds": 48,
+    "buildsPassed": 40,
+    "screens": 12,
+    "screensPassed": 9,
+    "buttonStyles": 37,
+    "fieldStyles": 8,
+    "textColours": 4,
+    "corners": 6,
+    "backgrounds": 7,
+    "fontSizes": 11,
+    "top3ButtonShare": 30,
+    "totalBuildSeconds": 1454,
+    "totalCostUSD": 3.01,
+    "costPerBuildUSD": 0.063,
+    "secondsPerBuild": 30.3
+   },
+   "round4-system": {
+    "builds": 48,
+    "buildsPassed": 46,
+    "screens": 12,
+    "screensPassed": 10,
+    "buttonStyles": 33,
+    "fieldStyles": 5,
+    "textColours": 4,
+    "corners": 6,
+    "backgrounds": 13,
+    "fontSizes": 10,
+    "top3ButtonShare": 31,
+    "totalBuildSeconds": 1875,
+    "totalCostUSD": 4.9,
+    "costPerBuildUSD": 0.102,
+    "secondsPerBuild": 39.1
+   }
+  }
+ },
+ "byModelGroupAndWording": {
+  "claude-opus-5-5": {
+   "round4-open-spec": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 22,
+     "screens": 12,
+     "screensPassed": 11,
+     "buttonStyles": 21,
+     "fieldStyles": 3,
+     "textColours": 4,
+     "corners": 5,
+     "backgrounds": 7,
+     "fontSizes": 10,
+     "top3ButtonShare": 42,
+     "totalBuildSeconds": 1412,
+     "totalCostUSD": 4.34,
+     "costPerBuildUSD": 0.181,
+     "secondsPerBuild": 58.8
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 20,
+     "screens": 12,
+     "screensPassed": 8,
+     "buttonStyles": 21,
+     "fieldStyles": 4,
+     "textColours": 4,
+     "corners": 7,
+     "backgrounds": 7,
+     "fontSizes": 12,
+     "top3ButtonShare": 34,
+     "totalBuildSeconds": 1530,
+     "totalCostUSD": 4.73,
+     "costPerBuildUSD": 0.197,
+     "secondsPerBuild": 63.8
+    }
+   },
+   "round4-system": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 22,
+     "screens": 12,
+     "screensPassed": 10,
+     "buttonStyles": 17,
+     "fieldStyles": 5,
+     "textColours": 4,
+     "corners": 6,
+     "backgrounds": 10,
+     "fontSizes": 9,
+     "top3ButtonShare": 51,
+     "totalBuildSeconds": 1792,
+     "totalCostUSD": 6.54,
+     "costPerBuildUSD": 0.273,
+     "secondsPerBuild": 74.7
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 19,
+     "screens": 12,
+     "screensPassed": 8,
+     "buttonStyles": 27,
+     "fieldStyles": 6,
+     "textColours": 4,
+     "corners": 6,
+     "backgrounds": 18,
+     "fontSizes": 10,
+     "top3ButtonShare": 32,
+     "totalBuildSeconds": 2045,
+     "totalCostUSD": 7.37,
+     "costPerBuildUSD": 0.307,
+     "secondsPerBuild": 85.2
+    }
+   }
+  },
+  "claude-sonnet-5-5": {
+   "round4-open-spec": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 21,
+     "screens": 12,
+     "screensPassed": 9,
+     "buttonStyles": 26,
+     "fieldStyles": 3,
+     "textColours": 4,
+     "corners": 5,
+     "backgrounds": 7,
+     "fontSizes": 11,
+     "top3ButtonShare": 32,
+     "totalBuildSeconds": 714,
+     "totalCostUSD": 1.47,
+     "costPerBuildUSD": 0.061,
+     "secondsPerBuild": 29.8
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 19,
+     "screens": 12,
+     "screensPassed": 9,
+     "buttonStyles": 27,
+     "fieldStyles": 5,
+     "textColours": 4,
+     "corners": 6,
+     "backgrounds": 7,
+     "fontSizes": 11,
+     "top3ButtonShare": 35,
+     "totalBuildSeconds": 740,
+     "totalCostUSD": 1.54,
+     "costPerBuildUSD": 0.064,
+     "secondsPerBuild": 30.8
+    }
+   },
+   "round4-system": {
+    "same": {
+     "builds": 24,
+     "buildsPassed": 23,
+     "screens": 12,
+     "screensPassed": 11,
+     "buttonStyles": 18,
+     "fieldStyles": 2,
+     "textColours": 4,
+     "corners": 4,
+     "backgrounds": 8,
+     "fontSizes": 10,
+     "top3ButtonShare": 32,
+     "totalBuildSeconds": 925,
+     "totalCostUSD": 2.46,
+     "costPerBuildUSD": 0.102,
+     "secondsPerBuild": 38.5
+    },
+    "varied": {
+     "builds": 24,
+     "buildsPassed": 23,
+     "screens": 12,
+     "screensPassed": 11,
+     "buttonStyles": 26,
+     "fieldStyles": 5,
+     "textColours": 4,
+     "corners": 6,
+     "backgrounds": 12,
+     "fontSizes": 9,
+     "top3ButtonShare": 34,
+     "totalBuildSeconds": 950,
+     "totalCostUSD": 2.44,
+     "costPerBuildUSD": 0.102,
+     "secondsPerBuild": 39.6
+    }
+   }
+  }
+ },
+ "byGroup": {
+  "round4-open-spec": {
+   "builds": 96,
+   "buildsPassed": 82,
+   "screens": 12,
+   "screensPassed": 8,
+   "buttonStyles": 47,
+   "fieldStyles": 12,
+   "textColours": 4,
+   "corners": 7,
+   "backgrounds": 7,
+   "fontSizes": 12,
+   "top3ButtonShare": 27,
+   "totalBuildSeconds": 4396,
+   "totalCostUSD": 12.07,
+   "costPerBuildUSD": 0.126,
+   "secondsPerBuild": 45.8
+  },
+  "round4-system": {
+   "builds": 96,
+   "buildsPassed": 87,
+   "screens": 12,
+   "screensPassed": 7,
+   "buttonStyles": 49,
+   "fieldStyles": 11,
+   "textColours": 4,
+   "corners": 8,
+   "backgrounds": 25,
+   "fontSizes": 12,
+   "top3ButtonShare": 28,
+   "totalBuildSeconds": 5712,
+   "totalCostUSD": 18.82,
+   "costPerBuildUSD": 0.196,
+   "secondsPerBuild": 59.5
+  }
+ },
+ "byModel": {
+  "claude-opus-5-5": {
+   "builds": 96,
+   "buildsPassed": 83,
+   "screens": 12,
+   "screensPassed": 5,
+   "buttonStyles": 61,
+   "fieldStyles": 13,
+   "textColours": 4,
+   "corners": 8,
+   "backgrounds": 20,
+   "fontSizes": 13,
+   "top3ButtonShare": 24,
+   "totalBuildSeconds": 6779,
+   "totalCostUSD": 22.98,
+   "costPerBuildUSD": 0.239,
+   "secondsPerBuild": 70.6
+  },
+  "claude-sonnet-5-5": {
+   "builds": 96,
+   "buildsPassed": 86,
+   "screens": 12,
+   "screensPassed": 9,
+   "buttonStyles": 63,
+   "fieldStyles": 13,
+   "textColours": 4,
+   "corners": 7,
+   "backgrounds": 13,
+   "fontSizes": 12,
+   "top3ButtonShare": 21,
+   "totalBuildSeconds": 3329,
+   "totalCostUSD": 7.91,
+   "costPerBuildUSD": 0.082,
+   "secondsPerBuild": 34.7
+  }
+ },
+ "total": {
+  "builds": 192,
+  "buildsPassed": 169,
+  "screens": 12,
+  "screensPassed": 5,
+  "buttonStyles": 87,
+  "fieldStyles": 22,
+  "textColours": 4,
+  "corners": 9,
+  "backgrounds": 25,
+  "fontSizes": 14,
+  "top3ButtonShare": 20,
+  "totalBuildSeconds": 10108,
+  "totalCostUSD": 30.89,
+  "costPerBuildUSD": 0.161,
+  "secondsPerBuild": 52.6
+ },
+ "failedScoring": [
+  {
+   "build": "claude-opus-5-5/same/round4-open-spec/error/1",
+   "failed": {
+    "type": [
+     "p.error__code font-size 84px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4-open-spec/error/2",
+   "failed": {
+    "type": [
+     "p.error__code font-size 84px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4-system/chat/2",
+   "failed": {
+    "radius": [
+     "p.msg-text radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/same/round4-system/upload/1",
+   "failed": {
+    "contrast": [
+     "button.btn 1.00:1"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-open-spec/error/1",
+   "failed": {
+    "type": [
+     "p.error__code font-size 84px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-open-spec/gallery/1",
+   "failed": {
+    "radius": [
+     "span.post radius 4px",
+     "span.boards radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-open-spec/map/1",
+   "failed": {
+    "contrast": [
+     "span.pin-num 1.16:1"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-open-spec/profile/1",
+   "failed": {
+    "tracking": [
+     "a.btn letter-spacing 0.16px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-system/chat/1",
+   "failed": {
+    "radius": [
+     "p.bubble radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-system/chat/2",
+   "failed": {
+    "radius": [
+     "p.bubble radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-system/gallery/1",
+   "failed": {
+    "radius": [
+     "div.step radius 2px",
+     "div.handrail radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-system/search/1",
+   "failed": {
+    "radius": [
+     "mark radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-opus-5-5/varied/round4-system/upload/1",
+   "failed": {
+    "contrast": [
+     "button.btn 1.00:1"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/same/round4-open-spec/error/2",
+   "failed": {
+    "type": [
+     "p.code font-size 84px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/same/round4-open-spec/gallery/2",
+   "failed": {
+    "radius": [
+     "div.rail-top radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/same/round4-open-spec/map/2",
+   "failed": {
+    "radius": [
+     "div.seg radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/same/round4-system/map/1",
+   "failed": {
+    "type": [
+     "h1 font-size 51.2px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4-open-spec/error/1",
+   "failed": {
+    "type": [
+     "p.code font-size 84px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4-open-spec/error/2",
+   "failed": {
+    "type": [
+     "p.code font-size 84px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4-open-spec/gallery/1",
+   "failed": {
+    "radius": [
+     "i.s1 radius 4px",
+     "i.s2 radius 4px",
+     "i.s3 radius 4px",
+     "i.s4 radius 4px",
+     "i.rail radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4-open-spec/gallery/2",
+   "failed": {
+    "radius": [
+     "span.top radius 4px",
+     "span.bot radius 4px",
+     "span.step radius 4px",
+     "span.board radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4-open-spec/map/1",
+   "failed": {
+    "radius": [
+     "div.seg radius 4px"
+    ]
+   },
+   "hasRoot": true
+  },
+  {
+   "build": "claude-sonnet-5-5/varied/round4-system/gallery/1",
+   "failed": {
+    "radius": [
+     "i.post radius 3px",
+     "i.s1 radius 4px",
+     "i.s2 radius 4px",
+     "i.s3 radius 4px"
+    ]
+   },
+   "hasRoot": true
+  }
+ ],
+ "sessionErrors": [],
+ "changedFromOriginalScore": {
+  "nowPass": [
+   {
+    "build": "claude-opus-5-5/same/round4-system/board/1",
+    "wasFailing": {
+     "contrast": [
+      "button.btn 1.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/same/round4-system/catalog/2",
+    "wasFailing": {
+     "contrast": [
+      "button.btn 1.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/same/round4-system/chat/1",
+    "wasFailing": {
+     "type": [
+      "span.sr-only font-size 13.3333px"
+     ],
+     "fonts": [
+      "span.sr-only arial"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-open-spec/calendar/1",
+    "wasFailing": {
+     "type": [
+      "h2#week-label.visually-hidden font-size 24px"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-open-spec/upload/2",
+    "wasFailing": {
+     "type": [
+      "h2.visually-hidden font-size 24px"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-system/error/1",
+    "wasFailing": {
+     "contrast": [
+      "a.btn 1.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-system/pricing/1",
+    "wasFailing": {
+     "contrast": [
+      "button.btn 1.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-system/report/1",
+    "wasFailing": {
+     "contrast": [
+      "span.bar-value 3.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-system/report/2",
+    "wasFailing": {
+     "contrast": [
+      "button.btn 1.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-sonnet-5-5/varied/round4-open-spec/report/1",
+    "wasFailing": {
+     "contrast": [
+      "span.val 3.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-sonnet-5-5/varied/round4-open-spec/report/2",
+    "wasFailing": {
+     "contrast": [
+      "span.v 3.00:1",
+      "span.v 1.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-sonnet-5-5/varied/round4-system/report/2",
+    "wasFailing": {
+     "contrast": [
+      "span.val 3.00:1"
+     ]
+    }
+   }
+  ],
+  "nowFail": [
+   {
+    "build": "claude-opus-5-5/same/round4-system/upload/1",
+    "failing": {
+     "contrast": [
+      "button.btn 1.00:1"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-system/upload/1",
+    "failing": {
+     "contrast": [
+      "button.btn 1.00:1"
+     ]
+    }
+   }
+  ],
+  "stillFailDifferently": [
+   {
+    "build": "claude-opus-5-5/varied/round4-system/chat/1",
+    "was": {
+     "type": [
+      "span.visually-hidden font-size 13.3333px"
+     ],
+     "radius": [
+      "p.bubble radius 4px"
+     ],
+     "fonts": [
+      "span.visually-hidden arial"
+     ]
+    },
+    "now": {
+     "radius": [
+      "p.bubble radius 4px"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-system/chat/2",
+    "was": {
+     "type": [
+      "h2#thread-title.visually-hidden font-size 24px"
+     ],
+     "radius": [
+      "p.bubble radius 4px"
+     ]
+    },
+    "now": {
+     "radius": [
+      "p.bubble radius 4px"
+     ]
+    }
+   },
+   {
+    "build": "claude-opus-5-5/varied/round4-system/search/1",
+    "was": {
+     "radius": [
+      "mark radius 4px"
+     ],
+     "contrast": [
+      "button.btn 1.00:1"
+     ]
+    },
+    "now": {
+     "radius": [
+      "mark radius 4px"
+     ]
+    }
+   }
+  ]
+ }
+}

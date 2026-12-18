@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly revenue report</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component h1, #component h2 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    margin: 0;
+  }
+  #component h1 { font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; }
+  #component .head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 32px; flex-wrap: wrap; margin-bottom: 48px;
+  }
+  #component .tools { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  #component .field { display: flex; flex-direction: column; gap: 8px; }
+  #component label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #1F6A75;
+  }
+  #component select {
+    font: inherit; font-size: 16px; color: #0B1416;
+    height: 44px; min-width: 200px; padding: 0 16px;
+    background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 12px;
+  }
+  #component .btn {
+    font: inherit; font-size: 16px; font-weight: 700;
+    height: 44px; padding: 0 24px; border: 0; border-radius: 8px;
+    background: #0B1416; color: #FFFFFF; cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn:hover { background: #1F6A75; }
+  #component select:focus-visible, #component .btn:focus-visible {
+    outline: 2px solid #1F6A75; outline-offset: 2px;
+  }
+  #component .card {
+    background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 32px;
+  }
+  #component .chart h2 { font-size: 28px; line-height: 1.2; margin-bottom: 32px; }
+  #component .plot {
+    list-style: none; margin: 0; padding: 0 16px;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px;
+    align-items: end; height: 288px;
+    border-bottom: 1px solid #55656A;
+    background: #F6F8F8; border-radius: 12px 12px 0 0;
+  }
+  #component .plot li {
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    gap: 8px; height: 100%;
+  }
+  #component .val { font-size: 14px; font-weight: 700; color: #0B1416; }
+  #component .bar { width: 100%; background: #1F6A75; border-radius: 8px 8px 0 0; }
+  #component .months {
+    list-style: none; margin: 0; padding: 8px 16px 0;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px;
+    font-size: 14px; color: #55656A; text-align: center;
+  }
+  #component .totals {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px;
+  }
+  #component .totals .card { background: #E4F0F2; border-color: #9CCBD2; padding: 24px 32px; }
+  #component .totals dt {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #1F6A75; margin: 0 0 8px;
+  }
+  #component .totals dd {
+    margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: 46px;
+    line-height: 1.1; letter-spacing: -0.01em;
+  }
+  @media (prefers-reduced-motion: reduce) { #component .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <h1>Monthly revenue report</h1>
+    <div class="tools">
+      <div class="field">
+        <label for="period">Period</label>
+        <select id="period" name="period">
+          <option selected>Last 6 months</option>
+          <option>Last 12 months</option>
+        </select>
+      </div>
+      <button class="btn" type="button">Export Report</button>
+    </div>
+  </header>
+
+  <section class="card chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Revenue by month</h2>
+    <ul class="plot">
+      <li><span class="val">$18,200</span><span class="bar" style="height:166px"></span></li>
+      <li><span class="val">$21,400</span><span class="bar" style="height:195px"></span></li>
+      <li><span class="val">$24,100</span><span class="bar" style="height:220px"></span></li>
+      <li><span class="val">$19,800</span><span class="bar" style="height:181px"></span></li>
+      <li><span class="val">$22,600</span><span class="bar" style="height:206px"></span></li>
+      <li><span class="val">$26,300</span><span class="bar" style="height:240px"></span></li>
+    </ul>
+    <ul class="months">
+      <li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li>
+    </ul>
+  </section>
+
+  <dl class="totals">
+    <div class="card"><dt>Total revenue</dt><dd>$132,400</dd></div>
+    <div class="card"><dt>Jobs completed</dt><dd>412</dd></div>
+    <div class="card"><dt>Average job</dt><dd>$321</dd></div>
+  </dl>
+</div>
+</body>
+</html>

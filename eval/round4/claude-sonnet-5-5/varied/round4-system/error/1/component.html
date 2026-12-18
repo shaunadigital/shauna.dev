@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern: Error 500</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Tokens used here, copied from tokens.css (day theme) */
+  :root {
+    color-scheme: light;
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --ink: #0B1416;
+    --ink-rgb: 11, 20, 22;
+    --muted: #55656A;
+    --accent-text: #1F6A75;
+    --accent: #1F6A75;
+    --on-ink: #FFFFFF;
+    --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --radius-sm: 8px;
+    --tracking-tight: -0.02em;
+    --tracking-label: 0.14em;
+    --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+    --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+    --text-lead: 1.375rem;
+    --text-body: 1rem;
+    --text-small: 0.875rem;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-base: 180ms;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: var(--space-9) var(--space-8);
+    display: flex;
+    align-items: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  /* Content sits in the first 7 of 12 columns */
+  #component .err {
+    width: 680px;
+    padding-left: var(--space-6);
+    border-left: 3px solid var(--ink);
+  }
+
+  #component .err-code {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-hero);
+    line-height: 1;
+    color: var(--accent-text);
+  }
+
+  #component h1 {
+    margin: var(--space-4) 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-display-xl);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  #component .err-line {
+    margin: var(--space-4) 0 0;
+    max-width: 560px;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  #component .actions {
+    margin-top: var(--space-7);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  /* Buttons: .btn with the offset shape behind it */
+  #component .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--dur-base) var(--ease);
+  }
+  #component .btn--fill {
+    background: var(--ink);
+    color: var(--on-ink);
+    isolation: isolate;
+  }
+  #component .btn--fill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    transform: translate(4px, 4px);
+  }
+  #component .btn--text {
+    background: none;
+    padding: var(--space-3) var(--space-2);
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #component .btn:hover { transform: translate(-1px, -1px); }
+  #component .btn:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 4px;
+  }
+
+  #component .err-ref {
+    margin: var(--space-7) 0 0;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component .btn { transition: none; }
+    #component .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="err">
+    <p class="err-code">500</p>
+    <h1>We couldn't load your schedule</h1>
+    <p class="err-line">Your jobs are safe. Try again in a moment, or call your office if a crew needs details now.</p>
+    <div class="actions">
+      <button type="button" class="btn btn--fill">Try Again</button>
+      <a href="/" class="btn btn--text">Go to Home</a>
+    </div>
+    <p class="err-ref">Error reference LNT-4471</p>
+  </main>
+</div>
+</body>
+</html>

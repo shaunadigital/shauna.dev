@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+  body {
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0B1416;
+  }
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+  }
+  header.top { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #9CCBD2; }
+  h1 {
+    margin: 0 0 8px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .summary { margin: 0; font-size: 18px; color: #55656A; }
+  .sort { display: flex; flex-direction: column; gap: 8px; width: 256px; }
+  label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #55656A; }
+  select, textarea {
+    font-family: inherit;
+    font-size: 16px;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    transition: border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  select { height: 48px; padding: 0 16px; width: 100%; }
+  textarea { width: 100%; min-height: 128px; padding: 12px 16px; line-height: 1.5; resize: vertical; }
+  select:hover, textarea:hover { background: #F6F8F8; }
+  select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  main { grid-column: 1 / span 8; padding-top: 48px; }
+  ul.reviews { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 700; line-height: 1.4; }
+  .rating { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; color: #55656A; }
+  .stars { display: flex; gap: 4px; color: #1F6A75; }
+  .stars svg { width: 16px; height: 16px; display: block; }
+  .card p.quote { margin: 0; font-size: 16px; }
+
+  button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .quiet { background: transparent; color: #0B1416; border: 1px solid #9CCBD2; flex: none; }
+  .quiet:hover { background: #E4F0F2; }
+  .primary { background: #0B1416; color: #FFFFFF; border: 1px solid #0B1416; }
+  .primary:hover { background: #1F6A75; border-color: #1F6A75; }
+
+  aside { grid-column: 9 / span 4; padding-top: 48px; }
+  .reply-card {
+    background: #F6F8F8;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .reply-card button { align-self: flex-start; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="grid">
+    <header class="top">
+      <div>
+        <h1>Reviews</h1>
+        <p class="summary">4.7 average from 218 reviews</p>
+      </div>
+      <div class="sort">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option selected>Newest</option>
+          <option>Lowest rated</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <ul class="reviews">
+        <li class="card">
+          <div>
+            <h2>Marcus Bell</h2>
+            <p class="rating">
+              <span class="stars" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+              </span>
+              5 stars
+            </p>
+            <p class="quote">Luis fixed our leak in under an hour.</p>
+          </div>
+          <button type="button" class="quiet" aria-label="Reply to Marcus Bell">Reply</button>
+        </li>
+        <li class="card">
+          <div>
+            <h2>Ana Cole</h2>
+            <p class="rating">
+              <span class="stars" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#55656A" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#55656A" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+              </span>
+              3 stars
+            </p>
+            <p class="quote">Good work but the crew arrived late.</p>
+          </div>
+          <button type="button" class="quiet" aria-label="Reply to Ana Cole">Reply</button>
+        </li>
+        <li class="card">
+          <div>
+            <h2>Theo Park</h2>
+            <p class="rating">
+              <span class="stars" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.3L12 17.9 5.5 21.9l1.7-7.3-5.7-5 7.5-.7z"/></svg>
+              </span>
+              5 stars
+            </p>
+            <p class="quote">Clear pricing and a tidy job.</p>
+          </div>
+          <button type="button" class="quiet" aria-label="Reply to Theo Park">Reply</button>
+        </li>
+      </ul>
+    </main>
+
+    <aside>
+      <form class="reply-card">
+        <label for="reply">Your reply to Ana Cole</label>
+        <textarea id="reply" name="reply"></textarea>
+        <button type="button" class="primary">Post Reply</button>
+      </form>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

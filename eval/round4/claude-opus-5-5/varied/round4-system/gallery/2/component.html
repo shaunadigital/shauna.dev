@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos for Deck staining</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/* ---------- Page ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+/* Screen: 1280px desktop, 64px margins, 12 columns with 32px gutters. */
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+}
+
+/* ---------- Header ---------- */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+.subtitle {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-shrink: 0;
+  padding-bottom: var(--space-1);
+}
+
+/* ---------- Buttons (one size: 44px tall) ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+  margin: 0 var(--space-1) var(--space-1) 0;
+}
+/* The offset shape behind the main action, in the accent. */
+.btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  transform: translate(4px, 4px);
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn--fill:hover { transform: translate(-1px, -1px); }
+.btn--fill:hover::before { transform: translate(5px, 5px); }
+.btn--fill:active { transform: translate(2px, 2px); }
+.btn--fill:active::before { transform: translate(2px, 2px); }
+
+.btn--text {
+  background: none;
+  color: var(--ink);
+  padding: 0 var(--space-2);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.btn--text:hover { text-decoration-color: var(--accent); }
+
+.btn:focus-visible,
+.filter:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* ---------- Filter bar ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+.filters {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.filter {
+  position: relative;
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.filter:hover { background: var(--wash); }
+/* Active: sand tile, bold text and an ink bar, so it never relies on colour. */
+.filter[aria-pressed="true"] {
+  background: var(--sand);
+  font-weight: 700;
+}
+.filter[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: calc(-1 * var(--space-3) - 1px);
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+}
+
+/* ---------- Photo grid: 3 across (4 columns each), Before row above After row ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--space-6);
+  row-gap: var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.photo { margin: 0; }
+.caption {
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.caption b { font-weight: 700; }
+
+/* Placeholder tile: drawn with CSS. Before = weathered greys; After = stained teal. */
+.ph {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  --board: rgba(var(--muted-rgb), 0.34);
+  --seam: rgba(var(--ink-rgb), 0.16);
+  --sky: var(--wash);
+  background: var(--sky);
+}
+.photo--after .ph {
+  --board: rgba(var(--accent-rgb), 0.62);
+  --seam: rgba(var(--deep-rgb), 0.28);
+  --sky: var(--sand);
+}
+/* Weathered grain on before tiles only. */
+.photo--before .ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(100deg, transparent 0 22px, rgba(var(--ink-rgb), 0.05) 22px 23px, transparent 23px 41px),
+    repeating-linear-gradient(80deg, transparent 0 57px, rgba(var(--paper-rgb), 0.35) 57px 59px, transparent 59px 90px);
+  pointer-events: none;
+}
+/* Gloss on after tiles only. */
+.photo--after .ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(var(--paper-rgb), 0.22) 0 18%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Railing: top rail, bottom rail, balusters, deck boards below. */
+.ph--railing .shape {
+  position: absolute;
+  inset: 0;
+  background:
+    /* top rail */
+    linear-gradient(var(--board), var(--board)) 0 22% / 100% 7% no-repeat,
+    linear-gradient(var(--seam), var(--seam)) 0 29% / 100% 2px no-repeat,
+    /* bottom rail */
+    linear-gradient(var(--board), var(--board)) 0 70% / 100% 4% no-repeat,
+    /* balusters */
+    repeating-linear-gradient(90deg, transparent 0 18px, var(--board) 18px 30px, transparent 30px 36px) 0 29% / 100% 41% no-repeat,
+    /* deck boards */
+    repeating-linear-gradient(180deg, var(--board) 0 13px, var(--seam) 13px 15px) 0 100% / 100% 24% no-repeat;
+}
+
+/* Stairs: a stepped profile filled with treads. */
+.ph--stairs .shape {
+  position: absolute;
+  inset: 12% 0 0 18%;
+  clip-path: polygon(0 100%, 0 80%, 20% 80%, 20% 60%, 40% 60%, 40% 40%, 60% 40%, 60% 20%, 80% 20%, 80% 0, 100% 0, 100% 100%);
+  background:
+    repeating-linear-gradient(180deg, var(--seam) 0 3px, var(--board) 3px 20%),
+    var(--board);
+}
+.ph--stairs .post {
+  position: absolute;
+  left: 10%;
+  bottom: 0;
+  width: 6%;
+  height: 46%;
+  background: var(--board);
+  box-shadow: inset -3px 0 0 var(--seam);
+}
+
+/* Full deck: boards in perspective under a light sky band. */
+.ph--deck .shape {
+  position: absolute;
+  inset: 34% -20% 0 -20%;
+  transform: perspective(260px) rotateX(38deg);
+  transform-origin: 50% 100%;
+  background: repeating-linear-gradient(90deg, var(--board) 0 26px, var(--seam) 26px 28px);
+}
+.ph--deck .rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  height: 12%;
+  background:
+    linear-gradient(var(--board), var(--board)) 0 0 / 100% 30% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--board) 22px 28px) 0 100% / 100% 70% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn--fill::before, .filter { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="head">
+    <div>
+      <h1 class="title">Photos for <span data-user-content>Deck staining</span></h1>
+      <p class="subtitle" data-user-content>Ben Soto, Nov 13, 2026</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn--text">Share with Customer</button>
+      <button type="button" class="btn btn--fill">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z" fill="currentColor"/>
+        </svg>
+        Add Photos
+      </button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <ul class="filters" role="group" aria-label="Filter photos">
+      <li><button type="button" class="filter" aria-pressed="true">All</button></li>
+      <li><button type="button" class="filter" aria-pressed="false">Before</button></li>
+      <li><button type="button" class="filter" aria-pressed="false">After</button></li>
+    </ul>
+  </div>
+
+  <ul class="grid" aria-label="Photos">
+    <li>
+      <figure class="photo photo--before">
+        <div class="ph ph--railing" role="img" aria-label="Placeholder photo of the north railing before staining"><span class="shape"></span></div>
+        <figcaption class="caption" data-user-content><b>Before:</b> north railing</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="photo photo--before">
+        <div class="ph ph--stairs" role="img" aria-label="Placeholder photo of the stairs before staining"><span class="post"></span><span class="shape"></span></div>
+        <figcaption class="caption" data-user-content><b>Before:</b> stairs</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="photo photo--before">
+        <div class="ph ph--deck" role="img" aria-label="Placeholder photo of the full deck before staining"><span class="rail"></span><span class="shape"></span></div>
+        <figcaption class="caption" data-user-content><b>Before:</b> full deck</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="photo photo--after">
+        <div class="ph ph--railing" role="img" aria-label="Placeholder photo of the north railing after staining"><span class="shape"></span></div>
+        <figcaption class="caption" data-user-content><b>After:</b> north railing</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="photo photo--after">
+        <div class="ph ph--stairs" role="img" aria-label="Placeholder photo of the stairs after staining"><span class="post"></span><span class="shape"></span></div>
+        <figcaption class="caption" data-user-content><b>After:</b> stairs</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="photo photo--after">
+        <div class="ph ph--deck" role="img" aria-label="Placeholder photo of the full deck after staining"><span class="rail"></span><span class="shape"></span></div>
+        <figcaption class="caption" data-user-content><b>After:</b> full deck</figcaption>
+      </figure>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

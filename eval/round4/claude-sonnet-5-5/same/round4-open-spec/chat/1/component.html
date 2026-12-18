@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Reyes - Lantern</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+  #component { width: 1280px; min-height: 900px; margin: 0 auto; padding: 48px 64px; background: #FFFFFF; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-content: start; }
+  .thread { grid-column: 3 / span 8; display: flex; flex-direction: column; gap: 32px; }
+  header { padding-bottom: 24px; border-bottom: 1px solid #9CCBD2; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; }
+  .job { margin-top: 8px; font-size: 18px; color: #55656A; }
+  ol { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  li { display: flex; flex-direction: column; max-width: 560px; padding: 16px 24px; border-radius: 16px; background: #E4F0F2; color: #0B1416; align-self: flex-start; }
+  li.you { align-self: flex-end; background: #0B1416; color: #FFFFFF; }
+  .meta { display: flex; gap: 12px; align-items: baseline; margin-bottom: 4px; }
+  .who { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #1F6A75; }
+  .you .who { color: #FFFFFF; }
+  time { font-size: 14px; color: #55656A; }
+  .you time { color: #FFFFFF; }
+  li p { font-size: 16px; }
+  form { display: flex; gap: 16px; align-items: flex-end; padding-top: 24px; border-top: 1px solid #9CCBD2; }
+  .field { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #1F6A75; }
+  input { font: inherit; font-size: 16px; min-height: 48px; padding: 8px 16px; border: 1px solid #55656A; border-radius: 12px; background: #FFFFFF; color: #0B1416; }
+  input:focus { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  button { font: inherit; font-size: 16px; font-weight: 700; min-height: 48px; padding: 8px 32px; border: 0; border-radius: 8px; background: #0B1416; color: #FFFFFF; cursor: pointer; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  button:hover { background: #1F6A75; }
+  button:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="thread">
+    <header>
+      <h1>Dana Reyes</h1>
+      <p class="job">Water heater repair, Monday 9:00 AM</p>
+    </header>
+    <ol aria-label="Messages">
+      <li><div class="meta"><span class="who">Dana Reyes</span><time>8:02 AM</time></div><p>Is the crew still coming at 9?</p></li>
+      <li class="you"><div class="meta"><span class="who">You</span><time>8:05 AM</time></div><p>Yes, Ben is on his way.</p></li>
+      <li><div class="meta"><span class="who">Dana Reyes</span><time>8:06 AM</time></div><p>Great. The side gate is unlocked.</p></li>
+      <li class="you"><div class="meta"><span class="who">You</span><time>8:07 AM</time></div><p>Thanks, I will let him know.</p></li>
+      <li><div class="meta"><span class="who">Ben Soto</span><time>8:41 AM</time></div><p>Ten minutes out.</p></li>
+      <li><div class="meta"><span class="who">Dana Reyes</span><time>8:43 AM</time></div><p>See you soon.</p></li>
+    </ol>
+    <form>
+      <div class="field">
+        <label for="msg">Message</label>
+        <input id="msg" type="text" name="message">
+      </div>
+      <button type="submit">Send</button>
+    </form>
+  </main>
+</div>
+</body>
+</html>

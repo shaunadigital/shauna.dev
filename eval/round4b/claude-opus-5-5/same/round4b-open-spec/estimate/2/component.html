@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate 1042</title>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: var(--paper);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+    border-color: var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+
+  .btn-quiet:hover {
+    background: var(--sand);
+  }
+
+  /* Layout grid: 12 columns, 32px gutters */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .main { grid-column: 1 / span 8; }
+  .aside { grid-column: 9 / span 4; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .label {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* Line items table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    text-align: left;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  td {
+    padding: 24px 0;
+    font-size: 16px;
+    border-bottom: 1px solid var(--accent-line);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
+
+  .col-item { width: 60%; }
+  .col-qty { width: 20%; }
+  .col-price { width: 20%; text-align: right; }
+
+  td.item { font-weight: 700; }
+  td.qty { color: var(--muted); }
+  td.price { text-align: right; }
+
+  /* Note field */
+  .field {
+    margin-top: 32px;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 128px;
+    padding: 12px 16px;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    resize: vertical;
+    transition: border-color 120ms var(--ease);
+  }
+
+  textarea::placeholder { color: var(--muted); opacity: 1; }
+
+  textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-color: var(--accent);
+  }
+
+  /* Totals */
+  .totals {
+    background: var(--wash);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .totals h2 {
+    margin: 0 0 16px;
+  }
+
+  .totals dl {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+  }
+
+  .row dt { color: var(--muted); }
+  .row dd { margin: 0; }
+
+  .row.total {
+    margin-top: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--accent-line);
+  }
+
+  .row.total dt,
+  .row.total dd {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div id="component">
+    <header class="header">
+      <div>
+        <h1>Estimate 1042</h1>
+        <p class="lead">Water heater replacement for Dana Reyes</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-quiet">Save Draft</button>
+        <button type="button" class="btn btn-primary">Send Estimate</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="main" aria-label="Line items">
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="col-item label">Item</th>
+                <th scope="col" class="col-qty label">Qty</th>
+                <th scope="col" class="col-price label">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="item">50-gallon water heater</td>
+                <td class="qty">1</td>
+                <td class="price">$1,180</td>
+              </tr>
+              <tr>
+                <td class="item">Labor</td>
+                <td class="qty">4 hours</td>
+                <td class="price">$480</td>
+              </tr>
+              <tr>
+                <td class="item">Haul away old unit</td>
+                <td class="qty">1</td>
+                <td class="price">$75</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="field">
+          <label for="customer-note" class="label">Add a note for the customer</label>
+          <textarea id="customer-note" name="customer-note" placeholder="Optional"></textarea>
+        </div>
+      </section>
+
+      <aside class="aside" aria-label="Totals">
+        <div class="totals">
+          <dl>
+            <div class="row">
+              <dt>Subtotal</dt>
+              <dd>$1,735</dd>
+            </div>
+            <div class="row">
+              <dt>Tax</dt>
+              <dd>$82</dd>
+            </div>
+            <div class="row total">
+              <dt>Total</dt>
+              <dd>$1,817</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

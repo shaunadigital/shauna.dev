@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new · Lantern</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    width: 1280px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* ---------- Header ---------- */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 44px;
+    min-width: 192px;
+    padding: 0 48px 0 16px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230B1416' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 24px 24px;
+    border: 1px solid var(--accent-line);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 120ms var(--ease);
+  }
+
+  .select:hover { border-color: var(--accent); }
+
+  /* ---------- Buttons ---------- */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+
+  .button svg { width: 24px; height: 24px; flex: none; }
+
+  .button--primary {
+    background: var(--ink);
+    color: var(--on-ink);
+    border: 1px solid var(--ink);
+  }
+  .button--primary:hover { background: var(--accent); border-color: var(--accent); }
+
+  .button--quiet {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--accent-line);
+  }
+  .button--quiet:hover { background: var(--sand); border-color: var(--accent); }
+
+  .select:focus-visible,
+  .button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Entries ---------- */
+  .updates {
+    margin-top: 24px;
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  col.col-date { width: 224px; }
+  col.col-type { width: 160px; }
+
+  tbody td,
+  tbody th {
+    padding: 16px 24px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  tbody tr:last-child td,
+  tbody tr:last-child th { border-bottom: 0; }
+
+  .date {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entry-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tag--new      { background: var(--ink);   color: var(--on-ink); border-color: var(--ink); }
+  .tag--improved { background: var(--sand);  color: var(--accent); border-color: var(--accent-line); }
+  .tag--fixed    { background: var(--paper); color: var(--ink);    border-color: var(--accent-line); }
+
+  /* ---------- Footer ---------- */
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component *, #component *::before, #component *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+
+  <header class="page-header">
+    <h1>What's new</h1>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="show-filter">Show</label>
+        <select id="show-filter" class="select" name="show">
+          <option value="all" selected>All updates</option>
+          <option value="fixes">Fixes only</option>
+        </select>
+      </div>
+
+      <button type="button" class="button button--primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+        </svg>
+        Subscribe to Updates
+      </button>
+    </div>
+  </header>
+
+  <section class="updates" aria-labelledby="h-updates">
+    <table>
+      <caption id="h-updates" class="visually-hidden">Updates, newest first</caption>
+      <colgroup>
+        <col class="col-date">
+        <col class="col-type">
+        <col>
+      </colgroup>
+      <thead class="visually-hidden">
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Type</th>
+          <th scope="col">Update</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date"><time datetime="2026-11-04">November 4, 2026</time></td>
+          <td><span class="tag tag--new">New</span></td>
+          <th scope="row" class="entry-title">Route planning now avoids toll roads</th>
+        </tr>
+        <tr>
+          <td class="date"><time datetime="2026-10-28">October 28, 2026</time></td>
+          <td><span class="tag tag--improved">Improved</span></td>
+          <th scope="row" class="entry-title">Faster photo uploads on slow connections</th>
+        </tr>
+        <tr>
+          <td class="date"><time datetime="2026-10-15">October 15, 2026</time></td>
+          <td><span class="tag tag--fixed">Fixed</span></td>
+          <th scope="row" class="entry-title">Duplicate reminders no longer send</th>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="more">
+    <button type="button" class="button button--quiet">Load Older Updates</button>
+  </div>
+
+</main>
+</body>
+</html>

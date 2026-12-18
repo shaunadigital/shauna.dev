@@ -1,0 +1,51 @@
+---
+/**
+ * Block: clips (2026-10-24). Up to three phone recordings of the finished product, one per task, each with a
+ * short title and line. Give `video` (an MP4 in public/video/) and the clip loops muted with a Pause button;
+ * without it the `poster` still shows, so a page can ship before its recordings exist and swap them in later.
+ * Reduced motion: clips don't autoplay and the button reads Play.
+ */
+import PhoneFrame from '../PhoneFrame.astro';
+interface Clip { poster: string; video?: string; alt: string; t: string; d: string }
+interface Props { items: Clip[] }
+const { items } = Astro.props;
+---
+<ol class="clips" role="list">
+  {items.map((c) => (
+    <li>
+      {c.video ? (
+        <div class="clip-phone">
+          <PhoneFrame><video class="clip-video" src={c.video} poster={c.poster} width="780" height="1688" autoplay muted loop playsinline preload="metadata" aria-label={c.alt}></video></PhoneFrame>
+          <button class="clip-pause" type="button" data-pause aria-pressed="false">Pause</button>
+        </div>
+      ) : (
+        <PhoneFrame src={c.poster} alt={c.alt} />
+      )}
+      <strong>{c.t}</strong>
+      <span>{c.d}</span>
+    </li>
+  ))}
+</ol>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.clip-phone').forEach((w) => {
+    const v = w.querySelector('video');
+    const b = w.querySelector<HTMLButtonElement>('.clip-pause');
+    if (!v || !b) return;
+    const sync = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(v.paused)); };
+    if (reduce) { v.pause(); v.removeAttribute('autoplay'); }
+    b.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); sync(); });
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+  });
+</script>
+
+<style>
+  .clips { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
+  .clips li { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .clips strong { margin-top: var(--space-4); font-size: var(--text-lead); line-height: 1.25; font-weight: 600; }
+  .clips span { font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
+  .clip-phone { position: relative; container-type: inline-size; }
+  .clip-pause { position: absolute; right: 8cqw; bottom: 8cqw; min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: rgba(var(--white-rgb), 0.92); color: var(--ink); font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; cursor: pointer; }
+  @media (max-width: 759px) { .clips { grid-template-columns: 1fr; max-width: 300px; } }
+</style>

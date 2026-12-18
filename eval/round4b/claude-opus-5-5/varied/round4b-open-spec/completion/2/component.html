@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign off on this job</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: #FFFFFF; }
+
+  #component {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    width: 1280px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* Header */
+  .page-head {
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  .page-head h1 {
+    margin: 0 0 8px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .page-head p {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* 12-column grid, 32px gutters */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  .summary { grid-column: 1 / span 5; }
+  .signoff { grid-column: 6 / span 7; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  /* Summary list */
+  .summary dl { margin: 0; }
+  .summary .row {
+    display: grid;
+    grid-template-columns: 144px 1fr;
+    column-gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  .summary .row:first-child { padding-top: 0; }
+  .summary .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .summary dt {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+  .summary dd {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .summary .row.total {
+    margin-top: 12px;
+    padding: 16px;
+    background: var(--sand);
+    border-radius: 8px;
+    border-bottom: 0;
+    align-items: baseline;
+  }
+  .summary .row.total dt { color: var(--ink); }
+  .summary .row.total dd {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sign-off form */
+  .field + .field { margin-top: 24px; }
+  .field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .text-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    transition: border-color 120ms var(--ease);
+  }
+  .text-input:hover { border-color: var(--ink); }
+  .text-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-color: var(--accent);
+  }
+
+  .sig-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .sig-head .field-label { margin-bottom: 0; }
+  .sig-box {
+    height: 160px;
+    background: var(--wash);
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    position: relative;
+  }
+  .sig-box::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 32px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  /* Checkbox */
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 8px 12px;
+    margin-left: -12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 120ms var(--ease);
+  }
+  .check:hover { background: var(--sand); }
+  .check input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+  .check input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--on-ink);
+    border: 1px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--muted);
+  }
+  .btn-quiet:hover { background: var(--sand); border-color: var(--ink); }
+  .btn-small {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .btn-small:hover { border-color: transparent; }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--accent-line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-head">
+    <h1>Sign off on this job</h1>
+    <p>Deck stair rebuild at 88 Pine Street</p>
+  </header>
+
+  <div class="grid">
+    <section class="card summary" aria-label="Job summary">
+      <dl>
+        <div class="row">
+          <dt>Work finished:</dt>
+          <dd>replaced 6 treads and the handrail</dd>
+        </div>
+        <div class="row">
+          <dt>Time on site:</dt>
+          <dd>5 hours</dd>
+        </div>
+        <div class="row total">
+          <dt>Amount due:</dt>
+          <dd>$1,240</dd>
+        </div>
+      </dl>
+    </section>
+
+    <form class="card signoff" action="#" aria-label="Sign off">
+      <div class="field">
+        <label class="field-label" for="full-name">Your full name</label>
+        <input class="text-input" id="full-name" name="full-name" type="text" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <div class="sig-head">
+          <span class="field-label" id="sig-label">Sign here</span>
+          <button type="button" class="btn btn-quiet btn-small" aria-describedby="sig-label">Clear Signature</button>
+        </div>
+        <div class="sig-box" role="img" aria-labelledby="sig-label"></div>
+      </div>
+
+      <label class="check" for="agree">
+        <input type="checkbox" id="agree" name="agree">
+        <span>I agree the work is complete</span>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn btn-quiet">Report a Problem</button>
+        <button type="submit" class="btn btn-primary">Approve Job</button>
+      </div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern · Plans</title>
+<style>
+/* Tokens: copied from tokens.css in this folder (generated from tokens.json). */
+:root {
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --sand: #E4F0F2;
+  --sand-rgb: 228, 240, 242;
+  --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --muted-rgb: 85, 101, 106;
+  --accent-text: #1F6A75;
+  --accent-text-rgb: 31, 106, 117;
+  --accent: #1F6A75;
+  --accent-rgb: 31, 106, 117;
+  --white: #FFFFFF;
+  --white-rgb: 255, 255, 255;
+  --accent-line: #9CCBD2;
+  --accent-line-rgb: 156, 203, 210;
+  --wash: #F6F8F8;
+  --wash-rgb: 246, 248, 248;
+  --on-ink: #FFFFFF;
+  --on-ink-rgb: 255, 255, 255;
+  --deep: #0B1416;
+  --deep-rgb: 11, 20, 22;
+  --shadow: #0B1416;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --font-hero: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-loose: 0.02em;
+  --tracking-label: 0.14em;
+  --text-hero: clamp(1.5rem, 3.34vw, 3rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-title: 1.75rem;
+  --text-lead: 1.375rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+}
+:root { color-scheme: light; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #0E1618;
+  --paper-rgb: 14, 22, 24;
+  --sand: #131E21;
+  --sand-rgb: 19, 30, 33;
+  --card: #172327;
+  --card-rgb: 23, 35, 39;
+  --ink: #E9EFEF;
+  --ink-rgb: 233, 239, 239;
+  --muted: #9DAEB1;
+  --muted-rgb: 157, 174, 177;
+  --accent-text: #9CCFD6;
+  --accent-text-rgb: 156, 207, 214;
+  --accent: #5FB3BF;
+  --accent-rgb: 95, 179, 191;
+  --accent-line: #2A5C63;
+  --accent-line-rgb: 42, 92, 99;
+  --wash: #1D2A2E;
+  --wash-rgb: 29, 42, 46;
+  --on-ink: #0E1618;
+  --on-ink-rgb: 14, 22, 24;
+  --deep: #060C0E;
+  --deep-rgb: 6, 12, 14;
+  --shadow: #000000;
+  --shadow-rgb: 0, 0, 0;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul { margin: 0; }
+
+/* Screen: 1280px, 12 columns, 32px gutters, 64px margins */
+#component {
+  display: block;
+  width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-9);
+  background: var(--paper);
+}
+
+/* Page header */
+.page-head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+.page-intro {
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+/* Plan grid: three cards, 4 of 12 columns each */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--space-6);
+  list-style: none;
+  padding: 0;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+}
+
+/* Item title: LINE Seed JP 700, body-l */
+.t-item {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+/* Big number: serif at hero size */
+.plan-amount {
+  font-family: var(--font-hero);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+.plan-period {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.plan-features {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  list-style: none;
+}
+.plan-features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink);
+}
+/* Icon: solid accent disc with a paper cut-out check */
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+.icon .disc { fill: currentColor; }
+.icon .cut {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buttons: .btn with the offset shape behind; .btn--fill = ink fill, accent shape */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn::before { z-index: -2; transform: translate(4px, 4px); }
+.btn::after { z-index: -1; }
+.btn--fill { color: var(--on-ink); }
+.btn--fill::before { background: var(--accent); }
+.btn--fill::after { background: var(--ink); }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:hover::before { transform: translate(5px, 5px); }
+.btn:active { transform: translate(2px, 2px); }
+.btn:active::before { transform: translate(2px, 2px); }
+.btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before, .btn::after { transition: none; }
+}
+
+.plan .btn {
+  width: calc(100% - var(--space-1));
+  margin-top: var(--space-5);
+}
+
+.page-foot {
+  margin-top: var(--space-5);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="page-head">
+    <h1 class="page-title">Plans for every crew size</h1>
+    <p class="page-intro">Every plan includes scheduling and customer reminders.</p>
+  </header>
+
+  <ul class="plans" aria-label="Plans">
+    <li class="plan">
+      <h2 class="t-item">Solo</h2>
+      <p class="plan-price"><span class="plan-amount">$29</span> <span class="plan-period">per month</span></p>
+      <ul class="plan-features">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>1 technician</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>50 jobs a month</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>Text reminders</li>
+      </ul>
+      <button type="button" class="btn btn--fill">Choose Solo</button>
+    </li>
+
+    <li class="plan">
+      <h2 class="t-item">Crew</h2>
+      <p class="plan-price"><span class="plan-amount">$79</span> <span class="plan-period">per month</span></p>
+      <ul class="plan-features">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>Up to 8 technicians</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>Unlimited jobs</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>Route planning</li>
+      </ul>
+      <button type="button" class="btn btn--fill">Choose Crew</button>
+    </li>
+
+    <li class="plan">
+      <h2 class="t-item">Company</h2>
+      <p class="plan-price"><span class="plan-amount">$199</span> <span class="plan-period">per month</span></p>
+      <ul class="plan-features">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>Unlimited technicians</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>Unlimited jobs</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="10"/><path class="cut" d="M7.5 12.5l3 3 6-6.5"/></svg>Monthly reports</li>
+      </ul>
+      <button type="button" class="btn btn--fill">Choose Company</button>
+    </li>
+  </ul>
+
+  <p class="page-foot">Cancel anytime.</p>
+</main>
+</body>
+</html>

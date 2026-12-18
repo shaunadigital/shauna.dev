@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to reschedule a job</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Tokens from tokens.css (day theme), only those used here */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --white: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-heading: clamp(1.75rem, 3.2vw, 2.875rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+  --btn-offset: 7px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+/* Buttons (copied from DESIGN.md) */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--card); color: var(--ink);
+  font-size: var(--text-body); font-weight: 500; white-space: nowrap;
+  box-shadow: var(--btn-offset) calc(var(--btn-offset) * -1) 0 0 var(--shape, var(--accent));
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 0 var(--shape, var(--accent)); }
+.btn--text { padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover, .btn--text:focus-visible { background: none; color: var(--accent-text); box-shadow: none; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+#component { width: 1280px; min-height: 800px; background: var(--paper); }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-6) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--text-heading); line-height: 1.1; letter-spacing: var(--tracking-tight); }
+.subtitle { margin: var(--space-2) 0 0; font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+
+.field { width: 360px; }
+.field label { display: block; margin-bottom: var(--space-2); font-size: var(--text-label); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+.field input {
+  width: 100%; height: 44px; padding: 0 var(--space-3); font: inherit; font-size: var(--text-body); color: var(--ink);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-sm); background: var(--paper);
+}
+.field input::placeholder { color: var(--muted); }
+.field input:focus { outline: 2px solid var(--accent-text); outline-offset: 0; }
+
+.card { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); padding: var(--space-5); }
+
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; display: flex; align-items: center; gap: var(--space-4); min-height: 52px; padding: var(--space-2) 0; font-size: var(--text-body-l); }
+.steps li + li { border-top: 1px solid rgba(var(--ink-rgb), 0.1); }
+.steps li::before {
+  content: counter(step); flex: none; width: 32px; height: 32px; display: grid; place-items: center;
+  border-radius: var(--radius-pill); background: var(--sand); color: var(--accent-text); font-size: var(--text-small); font-weight: 700;
+}
+
+.note { display: flex; gap: var(--space-3); align-items: flex-start; margin: 0; padding: var(--space-4) var(--space-5); background: var(--sand); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); font-size: var(--text-body); }
+.note svg { flex: none; margin-top: 2px; color: var(--accent-text); }
+
+.feedback { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+.feedback h2 { margin: 0; font-size: var(--text-body-l); font-weight: 700; line-height: 1.35; }
+.actions { display: flex; align-items: center; gap: var(--space-5); }
+.actions .btn { margin-right: var(--btn-offset); }
+.contact { display: flex; align-items: center; justify-content: flex-start; }
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <div class="top">
+      <div>
+        <h1>How to reschedule a job</h1>
+        <p class="subtitle">Updated November 2, 2026</p>
+      </div>
+      <form class="field" role="search" onsubmit="return false">
+        <label for="q">Search help</label>
+        <input id="q" type="search" placeholder="Search help">
+      </form>
+    </div>
+
+    <section class="card" aria-label="Steps">
+      <ol class="steps">
+        <li>Open the job from your schedule.</li>
+        <li>Choose Reschedule and pick a new time.</li>
+        <li>Confirm, and the customer is told by text.</li>
+      </ol>
+    </section>
+
+    <p class="note">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <span>Jobs within 2 hours of the start time need a manager's approval.</span>
+    </p>
+
+    <section class="card feedback" aria-label="Feedback">
+      <h2>Was this helpful?</h2>
+      <div class="actions">
+        <button class="btn" type="button">Yes</button>
+        <button class="btn" type="button">No</button>
+      </div>
+    </section>
+
+    <div class="contact"><a class="btn btn--text" href="#contact">Contact Support</a></div>
+  </main>
+</div>
+</body>
+</html>

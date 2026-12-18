@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services · Lantern</title>
+<meta name="viewport" content="width=1280">
+<style>
+/* Tokens from tokens.css (day theme), inlined so the file is self-contained */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-title: 1.75rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+
+#component {
+  width: 1280px;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: var(--space-9) var(--space-8);
+}
+
+/* Header */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+.head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+.head p {
+  margin-top: var(--space-3);
+  font-size: var(--text-body-l);
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: 1;
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), background var(--dur-base) var(--ease);
+}
+.btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.btn--fill:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--accent); }
+.btn--plain { background: transparent; color: var(--ink); }
+.btn--plain:hover { background: var(--sand); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+/* Grid: 3 cards across the 12-column, 32px gutter layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* Service card (static: no hover movement) */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-card);
+  box-shadow: 0 18px 40px -28px rgba(var(--shadow-rgb), 0.25);
+}
+.card h2 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.card .facts {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.price { display: flex; align-items: baseline; gap: var(--space-2); }
+.price .from {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.price .amount {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-snug);
+}
+.time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.time svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+.card .btn { margin-top: var(--space-7); width: 100%; }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="head">
+    <div>
+      <h1>Services</h1>
+      <p>Choose what you want to book.</p>
+    </div>
+    <button class="btn btn--fill" type="button">Add Service</button>
+  </header>
+
+  <section class="grid" aria-label="Services">
+    <article class="card">
+      <h2>Water heater repair</h2>
+      <div class="facts">
+        <div class="price"><span class="from">From</span><span class="amount">$180</span></div>
+        <div class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 hours</div>
+      </div>
+      <button class="btn btn--plain" type="button">Book Service</button>
+    </article>
+
+    <article class="card">
+      <h2>Gutter cleaning</h2>
+      <div class="facts">
+        <div class="price"><span class="from">From</span><span class="amount">$120</span></div>
+        <div class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90 minutes</div>
+      </div>
+      <button class="btn btn--plain" type="button">Book Service</button>
+    </article>
+
+    <article class="card">
+      <h2>Panel inspection</h2>
+      <div class="facts">
+        <div class="price"><span class="from">From</span><span class="amount">$150</span></div>
+        <div class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 hour</div>
+      </div>
+      <button class="btn btn--plain" type="button">Book Service</button>
+    </article>
+
+    <article class="card">
+      <h2>Furnace tune-up</h2>
+      <div class="facts">
+        <div class="price"><span class="from">From</span><span class="amount">$140</span></div>
+        <div class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 hour</div>
+      </div>
+      <button class="btn btn--plain" type="button">Book Service</button>
+    </article>
+
+    <article class="card">
+      <h2>Leak repair</h2>
+      <div class="facts">
+        <div class="price"><span class="from">From</span><span class="amount">$160</span></div>
+        <div class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 hours</div>
+      </div>
+      <button class="btn btn--plain" type="button">Book Service</button>
+    </article>
+
+    <article class="card">
+      <h2>Deck staining</h2>
+      <div class="facts">
+        <div class="price"><span class="from">From</span><span class="amount">$420</span></div>
+        <div class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 day</div>
+      </div>
+      <button class="btn btn--plain" type="button">Book Service</button>
+    </article>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search results · Lantern</title>
+<meta name="viewport" content="width=1280">
+<style>
+/* Tokens from tokens.css (day theme), inlined so this file is self-contained */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --wash: #F6F8F8;
+  --shadow-rgb: 11, 20, 22;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-label: 0.14em;
+  --text-heading: 2.875rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 900px;
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+#component .page { max-width: 800px; margin: 0 auto; }
+
+/* Search form */
+#component .search { display: block; }
+#component .label {
+  display: block;
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#component .search-row { display: flex; gap: var(--space-5); align-items: flex-start; }
+#component .field {
+  flex: 1;
+  height: 56px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: var(--text-body-l);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+#component .field:focus { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Buttons */
+#component .btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease);
+}
+#component .btn--fill {
+  height: 56px;
+  background: var(--ink);
+  color: var(--on-ink);
+  border: 0;
+}
+#component .btn--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transform: translate(4px, 4px);
+}
+#component .btn--fill:hover { transform: translate(-1px, -1px); }
+#component .btn--fill:focus-visible,
+#component .chip:focus-visible,
+#component .btn--text:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+
+#component .btn--text {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  transition: background var(--dur-fast) var(--ease);
+  border-radius: var(--radius-sm);
+}
+#component .btn--text:hover { background: var(--sand); }
+
+/* Summary and filters */
+#component .summary { margin-top: var(--space-9); }
+#component h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+#component .filters {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+#component .chip {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+#component .chip:hover { background: var(--sand); }
+#component .chip[aria-pressed="true"] {
+  background: var(--sand);
+  font-weight: 700;
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+/* Results */
+#component .results {
+  list-style: none;
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+#component .result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+#component .t-item {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+#component .detail {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <main class="page">
+    <form class="search" role="search" action="#">
+      <label class="label" for="q">Search jobs and customers</label>
+      <div class="search-row">
+        <input class="field" id="q" type="search" value="water heater">
+        <button class="btn btn--fill" type="submit">Search</button>
+      </div>
+    </form>
+
+    <section class="summary" aria-label="Results">
+      <h1>4 results for water heater</h1>
+      <div class="filters" role="group" aria-label="Filter results">
+        <button class="chip" type="button" aria-pressed="true">All</button>
+        <button class="chip" type="button" aria-pressed="false">Jobs</button>
+        <button class="chip" type="button" aria-pressed="false">Customers</button>
+      </div>
+
+      <ul class="results">
+        <li class="result">
+          <div>
+            <h2 class="t-item">Water heater repair</h2>
+            <p class="detail">Job for Dana Reyes, Nov 9, 2026</p>
+          </div>
+          <a class="btn btn--text" href="#" aria-label="Open Water heater repair">Open</a>
+        </li>
+        <li class="result">
+          <div>
+            <h2 class="t-item">Water heater flush</h2>
+            <p class="detail">Job for Tom Becker, Oct 22, 2026</p>
+          </div>
+          <a class="btn btn--text" href="#" aria-label="Open Water heater flush">Open</a>
+        </li>
+        <li class="result">
+          <div>
+            <h2 class="t-item">Water heater quote</h2>
+            <p class="detail">Job for Grace Oyelaran, Oct 3, 2026</p>
+          </div>
+          <a class="btn btn--text" href="#" aria-label="Open Water heater quote">Open</a>
+        </li>
+        <li class="result">
+          <div>
+            <h2 class="t-item">Dana Reyes</h2>
+            <p class="detail">Customer with a water heater installed in 2019</p>
+          </div>
+          <a class="btn btn--text" href="#" aria-label="Open Dana Reyes">Open</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

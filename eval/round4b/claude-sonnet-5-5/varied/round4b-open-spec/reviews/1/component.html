@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews | Lantern</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  #component .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+  }
+  #component .main { grid-column: 1 / 10; }
+
+  #component h1 {
+    margin: 0 0 8px;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  #component .summary {
+    margin: 0 0 32px;
+    font-size: 22px;
+    line-height: 1.4;
+    color: #1F6A75;
+  }
+
+  #component .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  #component label.field-label {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  #component select,
+  #component textarea {
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+  }
+  #component select {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  #component ul.reviews {
+    list-style: none;
+    margin: 0 0 48px;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  #component .card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  #component .card h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  #component .rating {
+    margin: 4px 0 12px;
+    font-size: 14px;
+    color: #55656A;
+  }
+  #component .card p.text {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  #component .btn {
+    min-height: 44px;
+    padding: 8px 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #component .btn-quiet {
+    background: transparent;
+    color: #0B1416;
+    border-color: #9CCBD2;
+    flex: none;
+  }
+  #component .btn-quiet:hover { background: #E4F0F2; }
+  #component .btn-primary {
+    background: #0B1416;
+    color: #FFFFFF;
+  }
+  #component .btn-primary:hover { background: #55656A; }
+  #component .btn:focus-visible,
+  #component select:focus-visible,
+  #component textarea:focus-visible {
+    outline: 2px solid #1F6A75;
+    outline-offset: 2px;
+  }
+
+  #component .reply {
+    padding: 24px;
+    background: #F6F8F8;
+    border-radius: 16px;
+  }
+  #component .reply label.field-label { display: block; margin-bottom: 8px; }
+  #component textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    margin-bottom: 16px;
+    resize: vertical;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="grid">
+    <main class="main">
+      <h1>Reviews</h1>
+      <p class="summary">4.7 average from 218 reviews</p>
+
+      <div class="toolbar">
+        <label class="field-label" for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option selected>Newest</option>
+          <option>Lowest rated</option>
+        </select>
+      </div>
+
+      <ul class="reviews">
+        <li class="card">
+          <div>
+            <h2>Marcus Bell</h2>
+            <p class="rating">5 stars</p>
+            <p class="text">Luis fixed our leak in under an hour.</p>
+          </div>
+          <button type="button" class="btn btn-quiet" aria-label="Reply to Marcus Bell">Reply</button>
+        </li>
+        <li class="card">
+          <div>
+            <h2>Ana Cole</h2>
+            <p class="rating">3 stars</p>
+            <p class="text">Good work but the crew arrived late.</p>
+          </div>
+          <button type="button" class="btn btn-quiet" aria-label="Reply to Ana Cole">Reply</button>
+        </li>
+        <li class="card">
+          <div>
+            <h2>Theo Park</h2>
+            <p class="rating">5 stars</p>
+            <p class="text">Clear pricing and a tidy job.</p>
+          </div>
+          <button type="button" class="btn btn-quiet" aria-label="Reply to Theo Park">Reply</button>
+        </li>
+      </ul>
+
+      <form class="reply">
+        <label class="field-label" for="reply-text">Your reply to Ana Cole</label>
+        <textarea id="reply-text" name="reply"></textarea>
+        <button type="button" class="btn btn-primary">Post Reply</button>
+      </form>
+    </main>
+  </div>
+</div>
+</body>
+</html>

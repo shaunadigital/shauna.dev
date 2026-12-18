@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to reschedule a job</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+  body {
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0B1416;
+  }
+
+  #component {
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #FFFFFF;
+    color: #0B1416;
+  }
+
+  /* 12 columns, 32px gutters: article uses 8 columns, starting at column 3 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 32px;
+  }
+  .search-area { grid-column: 3 / span 8; }
+  .article     { grid-column: 3 / span 8; }
+
+  .label {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1F6A75;
+    margin: 0 0 8px;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    color: #0B1416;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 8px;
+    transition: background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .field:hover { background: #F6F8F8; }
+  .field:focus { outline: 2px solid #1F6A75; outline-offset: 2px; border-color: #1F6A75; background: #FFFFFF; }
+
+  .article { margin-top: 64px; }
+
+  h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    color: #0B1416;
+  }
+
+  .updated {
+    font-size: 14px;
+    line-height: 20px;
+    color: #55656A;
+    margin: 0 0 48px;
+  }
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0 0 32px;
+    padding: 0;
+  }
+  ol.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 16px 0 16px 64px;
+    font-size: 18px;
+    line-height: 28px;
+    border-top: 1px solid #9CCBD2;
+  }
+  ol.steps li:last-child { border-bottom: 1px solid #9CCBD2; }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 32px;
+    height: 28px;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 28px;
+    line-height: 28px;
+    color: #1F6A75;
+  }
+
+  .note {
+    margin: 0 0 64px;
+    padding: 16px 24px;
+    background: #E4F0F2;
+    border: 1px solid #9CCBD2;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #0B1416;
+  }
+
+  .feedback {
+    padding: 32px;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    background: #FFFFFF;
+  }
+  .feedback h2 {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 28px;
+    margin: 0 0 16px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 88px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn-primary { background: #0B1416; color: #FFFFFF; border: 1px solid #0B1416; }
+  .btn-primary:hover { background: #1F6A75; border-color: #1F6A75; }
+  .btn-quiet { background: transparent; color: #0B1416; border: 1px solid #9CCBD2; }
+  .btn-quiet:hover { background: #E4F0F2; }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  .support { margin: 32px 0 0; }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: #1F6A75;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .link:hover { color: #0B1416; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <div class="grid">
+    <form class="search-area" role="search">
+      <label class="label" for="help-search">Search help</label>
+      <input class="field" id="help-search" type="search" name="q">
+    </form>
+
+    <main class="article">
+      <h1>How to reschedule a job</h1>
+      <p class="updated">Updated November 2, 2026</p>
+
+      <ol class="steps">
+        <li>Open the job from your schedule.</li>
+        <li>Choose Reschedule and pick a new time.</li>
+        <li>Confirm, and the customer is told by text.</li>
+      </ol>
+
+      <p class="note">Jobs within 2 hours of the start time need a manager's approval.</p>
+
+      <section class="feedback" aria-labelledby="helpful-q">
+        <h2 id="helpful-q">Was this helpful?</h2>
+        <div class="actions">
+          <button class="btn btn-primary" type="button">Yes</button>
+          <button class="btn btn-quiet" type="button">No</button>
+        </div>
+      </section>
+
+      <p class="support"><a class="link" href="#contact-support">Contact Support</a></p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

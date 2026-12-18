@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Crew board</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-snug: -0.01em;
+  --tracking-tighter: -0.03em;
+  --tracking-label: 0.14em;
+  --text-display-xl: 3.5rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+}
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-body);
+  background: var(--ink);
+  color: var(--on-ink);
+  cursor: pointer;
+  margin: 0 4px 4px 0;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(4px, 4px);
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  z-index: -1;
+}
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.col {
+  background: var(--sand);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+.col h2 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--muted);
+  padding: var(--space-2) var(--space-2) var(--space-4);
+}
+.cards {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.card {
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.t-item {
+  font-weight: 700;
+  font-size: var(--text-body-l);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="head">
+    <h1>Crew board</h1>
+    <button class="btn" type="button">Add Task</button>
+  </header>
+  <main class="board">
+    <section class="col" aria-labelledby="h-todo">
+      <h2 id="h-todo">To do</h2>
+      <ul class="cards">
+        <li class="card"><p class="t-item" data-user-content>Order 40 gallon tank, Tom Becker</p></li>
+        <li class="card"><p class="t-item" data-user-content>Call Dana Reyes about arrival time, Priya Nair</p></li>
+      </ul>
+    </section>
+    <section class="col" aria-labelledby="h-prog">
+      <h2 id="h-prog">In progress</h2>
+      <ul class="cards">
+        <li class="card"><p class="t-item" data-user-content>Replace bathroom valve, Ben Soto</p></li>
+        <li class="card"><p class="t-item" data-user-content>Quote for roof vent, Grace Oyelaran</p></li>
+        <li class="card"><p class="t-item" data-user-content>Restock van 2, Omar Haddad</p></li>
+      </ul>
+    </section>
+    <section class="col" aria-labelledby="h-done">
+      <h2 id="h-done">Done</h2>
+      <ul class="cards">
+        <li class="card"><p class="t-item" data-user-content>Send invoice INV-2040, Priya Nair</p></li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

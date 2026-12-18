@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos for Deck staining | Lantern</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; color: #0B1416; font-family: "LINE Seed JP", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+
+  #component { width: 1280px; min-height: 900px; margin: 0 auto; background: #FFFFFF; padding: 48px 64px 96px; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #9CCBD2; margin-bottom: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; color: #0B1416; }
+  .brand svg { width: 24px; height: 24px; color: #1F6A75; }
+  .crumb { font-size: 14px; color: #55656A; }
+
+  .label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #1F6A75; margin-bottom: 12px; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; color: #0B1416; }
+  .byline { font-size: 18px; color: #55656A; margin-top: 12px; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  .actions { display: flex; gap: 12px; }
+
+  .btn { font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1; min-height: 44px; padding: 0 24px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .btn svg { width: 24px; height: 24px; }
+  .btn-primary { background: #0B1416; color: #FFFFFF; }
+  .btn-primary:hover { background: #1F6A75; }
+  .btn-quiet { background: transparent; color: #0B1416; border-color: #9CCBD2; }
+  .btn-quiet:hover { background: #E4F0F2; }
+  .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  .filters { display: flex; gap: 8px; margin: 48px 0 32px; padding-bottom: 24px; border-bottom: 1px solid #9CCBD2; align-items: center; }
+  .filters .btn { min-width: 80px; padding: 0 16px; font-weight: 400; }
+  .filters .btn[aria-pressed="true"] { background: #E4F0F2; border-color: #1F6A75; color: #0B1416; font-weight: 700; }
+  .count { margin-left: auto; font-size: 14px; color: #55656A; }
+
+  .grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .card { background: #FFFFFF; border: 1px solid #9CCBD2; border-radius: 16px; padding: 16px; }
+  .tile { position: relative; height: 240px; border-radius: 12px; overflow: hidden; border: 1px solid #9CCBD2; }
+  .before .tile { background: #F6F8F8; }
+  .after .tile { background: #E4F0F2; }
+  .tile::before, .tile::after { content: ""; position: absolute; }
+
+  /* ground line shared by all scenes */
+  .tile i { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: #FFFFFF; border-top: 1px solid #9CCBD2; }
+  .after .tile i { background: #F6F8F8; }
+
+  /* north railing: top rail, bottom rail, balusters */
+  .t-rail::before { left: 24px; right: 24px; top: 64px; height: 12px; border-radius: 4px; background: #55656A; }
+  .after .t-rail::before { background: #1F6A75; }
+  .t-rail::after { left: 32px; right: 32px; top: 76px; height: 116px; background: repeating-linear-gradient(90deg, #55656A 0 4px, transparent 4px 28px); }
+  .after .t-rail::after { background: repeating-linear-gradient(90deg, #1F6A75 0 4px, transparent 4px 28px); }
+
+  /* stairs: stepped blocks */
+  .t-stairs::before { left: 32px; right: 32px; bottom: 48px; height: 144px; background:
+      linear-gradient(#55656A, #55656A) 0 100% / 100% 36px no-repeat,
+      linear-gradient(#55656A, #55656A) 25% 66% / 75% 36px no-repeat,
+      linear-gradient(#55656A, #55656A) 50% 33% / 50% 36px no-repeat,
+      linear-gradient(#55656A, #55656A) 100% 0 / 25% 36px no-repeat; border-radius: 4px; }
+  .after .t-stairs::before { background:
+      linear-gradient(#1F6A75, #1F6A75) 0 100% / 100% 36px no-repeat,
+      linear-gradient(#1F6A75, #1F6A75) 25% 66% / 75% 36px no-repeat,
+      linear-gradient(#1F6A75, #1F6A75) 50% 33% / 50% 36px no-repeat,
+      linear-gradient(#1F6A75, #1F6A75) 100% 0 / 25% 36px no-repeat; }
+
+  /* full deck: floor boards in perspective-free rows plus a post */
+  .t-deck::before { left: 24px; right: 24px; top: 96px; height: 96px; border-radius: 4px; background: repeating-linear-gradient(180deg, #55656A 0 4px, #FFFFFF 4px 24px); border: 0; }
+  .after .t-deck::before { background: repeating-linear-gradient(180deg, #1F6A75 0 4px, #E4F0F2 4px 24px); }
+  .t-deck::after { left: 24px; top: 48px; width: 8px; height: 48px; background: #55656A; border-radius: 4px; box-shadow: 304px 0 0 #55656A; }
+  .after .t-deck::after { background: #1F6A75; box-shadow: 304px 0 0 #1F6A75; }
+
+  .tag { position: absolute; left: 12px; top: 12px; z-index: 1; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; padding: 4px 8px; border-radius: 8px; background: #FFFFFF; color: #0B1416; border: 1px solid #9CCBD2; }
+  .after .tag { background: #1F6A75; color: #FFFFFF; border-color: #1F6A75; }
+
+  .cap { font-size: 14px; color: #55656A; margin-top: 12px; }
+  .cap strong { color: #0B1416; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="component">
+
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M12 3v3M8 8h8l1 10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg>
+      Lantern
+    </div>
+    <div class="crumb">Jobs / Deck staining</div>
+  </div>
+
+  <header class="head">
+    <div>
+      <h1>Photos for Deck staining</h1>
+      <p class="byline">Ben Soto, Nov 13, 2026</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-quiet" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add Photos
+      </button>
+      <button class="btn btn-primary" type="button">Share with Customer</button>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter photos">
+    <button class="btn btn-quiet" type="button" aria-pressed="true">All</button>
+    <button class="btn btn-quiet" type="button" aria-pressed="false">Before</button>
+    <button class="btn btn-quiet" type="button" aria-pressed="false">After</button>
+  </div>
+
+  <ul class="grid">
+    <li class="card before">
+      <div class="tile t-rail" role="img" aria-label="Placeholder photo: north railing before staining"><i></i></div>
+      <p class="cap">Before: north railing</p>
+    </li>
+    <li class="card before">
+      <div class="tile t-stairs" role="img" aria-label="Placeholder photo: stairs before staining"><i></i></div>
+      <p class="cap">Before: stairs</p>
+    </li>
+    <li class="card before">
+      <div class="tile t-deck" role="img" aria-label="Placeholder photo: full deck before staining"><i></i></div>
+      <p class="cap">Before: full deck</p>
+    </li>
+    <li class="card after">
+      <div class="tile t-rail" role="img" aria-label="Placeholder photo: north railing after staining"><i></i></div>
+      <p class="cap">After: north railing</p>
+    </li>
+    <li class="card after">
+      <div class="tile t-stairs" role="img" aria-label="Placeholder photo: stairs after staining"><i></i></div>
+      <p class="cap">After: stairs</p>
+    </li>
+    <li class="card after">
+      <div class="tile t-deck" role="img" aria-label="Placeholder photo: full deck after staining"><i></i></div>
+      <p class="cap">After: full deck</p>
+    </li>
+  </ul>
+
+</div>
+</body>
+</html>

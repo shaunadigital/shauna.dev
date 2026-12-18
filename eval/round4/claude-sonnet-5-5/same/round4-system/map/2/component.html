@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today's routes · Lantern</title>
+<meta name="viewport" content="width=1280">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --accent-line: #9CCBD2;
+  --wash: #F6F8F8;
+  --on-ink: #FFFFFF;
+  --shadow-rgb: 11, 20, 22;
+  --felt-deep: #D0E5E8;
+  --pin-shadow-rgb: 14, 57, 64;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --tracking-snug: -0.01em;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: clamp(2rem, 4vw, 3.5rem);
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+#component { width: 1280px; min-height: 800px; margin: 0 auto; padding: var(--space-7) var(--space-8) var(--space-8); background: var(--paper); }
+
+h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-xl); line-height: 1.1; letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-6); }
+
+.layout { display: grid; grid-template-columns: 461px 1fr; gap: var(--space-6); align-items: start; }
+
+/* List */
+.stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.stop { display: grid; grid-template-columns: 32px 1fr; column-gap: var(--space-3); align-items: start; min-height: 44px; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); }
+.stop + .stop { margin-top: var(--space-1); }
+.num { width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--sand); color: var(--accent-text); font-weight: 700; font-size: var(--text-small); display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent-line); }
+.time { display: block; font-weight: 700; font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); line-height: 1.35; }
+.who { display: block; font-weight: 700; font-size: var(--text-body-l); line-height: 1.35; letter-spacing: 0; margin-top: var(--space-1); }
+.street { display: block; font-size: var(--text-small); color: var(--muted); }
+
+.actions { margin-top: var(--space-5); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-sm); font: 700 var(--text-body)/1 var(--font-body); cursor: pointer; background: var(--ink); color: var(--on-ink); isolation: isolate; transition: transform var(--dur-base) var(--ease); }
+.btn::before { content: ""; position: absolute; inset: 0; transform: translate(4px, 4px); background: var(--accent); border-radius: var(--radius-sm); z-index: -1; }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 6px; }
+
+/* Map panel */
+.panel { background: var(--card); border: 1px solid rgba(var(--ink-rgb), 0.14); border-radius: var(--radius-card); overflow: hidden; }
+.map { position: relative; height: 480px; background: var(--wash); overflow: hidden; }
+.block { position: absolute; background: var(--sand); border-radius: var(--radius-sm); }
+.park { position: absolute; background: var(--felt-deep); border-radius: var(--radius-md); }
+.road { position: absolute; background: var(--paper); box-shadow: 0 0 0 1px rgba(var(--ink-rgb), 0.06); }
+.road.h { height: 16px; left: 0; right: 0; }
+.road.v { width: 16px; top: 0; bottom: 0; }
+.river { position: absolute; left: -20px; right: -20px; top: 410px; height: 36px; background: var(--felt-deep); transform: rotate(-4deg); }
+.seg { position: absolute; height: 4px; margin-top: -2px; background: var(--accent); border-radius: var(--radius-pill); transform-origin: 0 50%; }
+.pin { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: var(--radius-pill); background: var(--accent); color: var(--paper); border: 3px solid var(--paper); font-weight: 700; font-size: var(--text-body); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px -4px rgba(var(--pin-shadow-rgb), 0.6); }
+.caption { margin: 0; padding: var(--space-4) var(--space-5); border-top: 1px solid rgba(var(--ink-rgb), 0.14); font-weight: 700; font-size: var(--text-body-l); line-height: 1.35; }
+</style>
+</head>
+<body>
+<div id="component">
+  <h1>Today's routes</h1>
+  <div class="layout">
+    <section aria-label="Stops">
+      <ol class="stops">
+        <li class="stop"><span class="num" aria-hidden="true">1</span><div><span class="time">9:00 AM</span><span class="who" data-user-content>Dana Reyes</span><span class="street">1420 SE Oak St</span></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">2</span><div><span class="time">10:30 AM</span><span class="who" data-user-content>Omar Haddad</span><span class="street">88 NE Elm Ave</span></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">3</span><div><span class="time">12:00 PM</span><span class="who" data-user-content>Priya Nair</span><span class="street">3307 N Vine St</span></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">4</span><div><span class="time">2:00 PM</span><span class="who" data-user-content>Tom Becker</span><span class="street">510 SW Ash Rd</span></div></li>
+        <li class="stop"><span class="num" aria-hidden="true">5</span><div><span class="time">3:30 PM</span><span class="who" data-user-content>Grace Oyelaran</span><span class="street">76 SE Birch Ln</span></div></li>
+      </ol>
+      <div class="actions"><button type="button" class="btn">Start Route</button></div>
+    </section>
+
+    <section class="panel" aria-label="Route map">
+      <div class="map" role="img" aria-label="Map with five numbered stops connected in order">
+        <div class="block" style="left:30px;top:30px;width:110px;height:120px"></div>
+        <div class="block" style="left:260px;top:40px;width:130px;height:90px"></div>
+        <div class="park" style="left:430px;top:260px;width:170px;height:110px"></div>
+        <div class="block" style="left:40px;top:290px;width:90px;height:80px"></div>
+        <div class="block" style="left:500px;top:30px;width:120px;height:70px"></div>
+        <div class="river"></div>
+        <div class="road h" style="top:190px"></div>
+        <div class="road h" style="top:340px"></div>
+        <div class="road v" style="left:160px"></div>
+        <div class="road v" style="left:410px"></div>
+        <div class="road v" style="left:540px"></div>
+
+        <div class="seg" style="left:90px;top:380px;width:177px;transform:rotate(-47.3deg)"></div>
+        <div class="seg" style="left:210px;top:250px;width:152px;transform:rotate(23.2deg)"></div>
+        <div class="seg" style="left:350px;top:310px;width:200px;transform:rotate(-53.1deg)"></div>
+        <div class="seg" style="left:470px;top:150px;width:136px;transform:rotate(36deg)"></div>
+
+        <div class="pin" style="left:90px;top:380px">1</div>
+        <div class="pin" style="left:210px;top:250px">2</div>
+        <div class="pin" style="left:350px;top:310px">3</div>
+        <div class="pin" style="left:470px;top:150px">4</div>
+        <div class="pin" style="left:580px;top:230px">5</div>
+      </div>
+      <p class="caption">5 stops, 31 miles</p>
+    </section>
+  </div>
+</div>
+</body>
+</html>

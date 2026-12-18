@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Calendar</title>
+<meta name="viewport" content="width=1280">
+<style>
+/* Tokens copied from tokens.css (day theme, only the roles used here) */
+:root {
+  --paper: #FFFFFF;
+  --sand: #E4F0F2;
+  --card: #FFFFFF;
+  --ink: #0B1416;
+  --ink-rgb: 11, 20, 22;
+  --muted: #55656A;
+  --accent-text: #1F6A75;
+  --accent: #1F6A75;
+  --on-ink: #FFFFFF;
+  --wash: #F6F8F8;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'LINE Seed JP', system-ui, -apple-system, sans-serif;
+  --font-label: 'LINE Seed JP', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.14em;
+  --text-display-xl: 3.5rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-base: 180ms;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+
+#component {
+  width: 1280px;
+  min-height: 800px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+/* Header: title left, actions right */
+#component .cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+#component h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+#component .cal-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+/* Buttons */
+#component .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease);
+}
+#component .btn--fill {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+#component .btn--text {
+  background: none;
+  color: var(--ink);
+  padding: 0 var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#component .btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Week view */
+#component .week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#component .day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 420px;
+  padding: var(--space-4);
+  background: var(--sand);
+  border-radius: var(--radius-card);
+}
+#component .day h2 {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#component .jobs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#component .job {
+  padding: var(--space-3);
+  background: var(--card);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-left: 3px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--ink);
+}
+#component .job b { font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="component">
+  <header class="cal-head">
+    <h1>November 2026</h1>
+    <div class="cal-actions">
+      <button type="button" class="btn btn--text">Previous Week</button>
+      <button type="button" class="btn btn--text">Next Week</button>
+      <button type="button" class="btn btn--fill">New Job</button>
+    </div>
+  </header>
+
+  <ol class="week" aria-label="Week of November 9">
+    <li class="day">
+      <h2>Mon 9</h2>
+      <ul class="jobs">
+        <li class="job" data-user-content><b>9:00 AM</b> Water heater repair, Dana Reyes</li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Tue 10</h2>
+      <ul class="jobs">
+        <li class="job" data-user-content><b>8:30 AM</b> Gutter cleaning, Omar Haddad</li>
+        <li class="job" data-user-content><b>1:00 PM</b> Panel inspection, Priya Nair</li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Wed 11</h2>
+      <ul class="jobs">
+        <li class="job" data-user-content><b>10:00 AM</b> Furnace tune-up, Tom Becker</li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Thu 12</h2>
+      <ul class="jobs">
+        <li class="job" data-user-content><b>2:30 PM</b> Leak repair, Grace Oyelaran</li>
+      </ul>
+    </li>
+    <li class="day">
+      <h2>Fri 13</h2>
+      <ul class="jobs">
+        <li class="job" data-user-content><b>11:00 AM</b> Deck staining, Ben Soto</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+</body>
+</html>

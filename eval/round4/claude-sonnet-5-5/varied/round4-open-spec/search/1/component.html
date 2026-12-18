@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; }
+  #component {
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    width: 1280px;
+    min-height: 800px;
+    margin: 0 auto;
+    padding: 64px 64px 96px;
+    background: #F6F8F8;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #component h1, #component p, #component ul { margin: 0; padding: 0; }
+  #component ul { list-style: none; }
+
+  .search {
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .label {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #1F6A75;
+    margin-bottom: 12px;
+  }
+  .row { display: flex; gap: 16px; align-items: stretch; }
+  .field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 16px;
+    background: #FFFFFF;
+    border: 1px solid #55656A;
+    border-radius: 12px;
+    color: #55656A;
+    transition: border-color 120ms var(--ease), background 120ms var(--ease);
+  }
+  .field:focus-within { border-color: #1F6A75; outline: 2px solid #9CCBD2; outline-offset: 2px; }
+  .field svg { flex: none; width: 24px; height: 24px; }
+  .field input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    color: #0B1416;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .btn:focus-visible, .open:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+  .primary { background: #0B1416; color: #FFFFFF; }
+  .primary:hover { background: #1F6A75; }
+  .search .primary { height: 56px; padding: 0 32px; }
+  .quiet { background: transparent; color: #0B1416; }
+  .quiet:hover { background: #E4F0F2; }
+  .quiet[aria-pressed="true"] { background: #E4F0F2; border-color: #9CCBD2; }
+
+  .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin: 48px 0 24px;
+    flex-wrap: wrap;
+  }
+  .summary h1 {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .results { display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+    padding: 24px 32px;
+    transition: background 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .card:hover { background: #E4F0F2; border-color: #1F6A75; }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card p { font-size: 16px; color: #55656A; }
+  .card:hover p { color: #0B1416; }
+  .open {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 8px;
+    color: #1F6A75;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 120ms var(--ease), color 120ms var(--ease);
+  }
+  .open svg { width: 24px; height: 24px; }
+  .open:hover { background: #FFFFFF; color: #0B1416; text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #component * { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="component">
+  <form class="search" role="search" action="#">
+    <label class="label" for="q">Search jobs and customers</label>
+    <div class="row">
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="text" value="water heater">
+      </div>
+      <button class="btn primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  <div class="summary">
+    <h1>4 results for water heater</h1>
+    <div class="filters" role="group" aria-label="Filter results">
+      <button class="btn quiet" type="button" aria-pressed="true">All</button>
+      <button class="btn quiet" type="button" aria-pressed="false">Jobs</button>
+      <button class="btn quiet" type="button" aria-pressed="false">Customers</button>
+    </div>
+  </div>
+
+  <ul class="results">
+    <li class="card">
+      <div>
+        <h2>Water heater repair</h2>
+        <p>Job for Dana Reyes, Nov 9, 2026</p>
+      </div>
+      <a class="open" href="#">Open
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </li>
+    <li class="card">
+      <div>
+        <h2>Water heater flush</h2>
+        <p>Job for Tom Becker, Oct 22, 2026</p>
+      </div>
+      <a class="open" href="#">Open
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </li>
+    <li class="card">
+      <div>
+        <h2>Water heater quote</h2>
+        <p>Job for Grace Oyelaran, Oct 3, 2026</p>
+      </div>
+      <a class="open" href="#">Open
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </li>
+    <li class="card">
+      <div>
+        <h2>Dana Reyes</h2>
+        <p>Customer with a water heater installed in 2019</p>
+      </div>
+      <a class="open" href="#">Open
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </li>
+  </ul>
+</div>
+</body>
+</html>

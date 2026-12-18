@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern: Plans</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    background: #FFFFFF;
+    color: #0B1416;
+    font-family: "LINE Seed JP", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  /* Header */
+  .header {
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #9CCBD2;
+  }
+  h1 {
+    margin: 0;
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    margin: 8px 0 0;
+    font-size: 18px;
+    line-height: 28px;
+    color: #55656A;
+  }
+
+  /* Plans */
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #9CCBD2;
+    border-radius: 16px;
+  }
+  .plan-name {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1F6A75;
+  }
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E4F0F2;
+  }
+  .price .amount {
+    font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 48px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .price .period {
+    font-size: 14px;
+    line-height: 20px;
+    color: #55656A;
+  }
+
+  .features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex: 1;
+  }
+  .features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #E4F0F2;
+  }
+  .features li:last-child { border-bottom: 0; }
+  .features svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: #1F6A75;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #0B1416;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-decoration: none;
+    transition: background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:hover { background: #1F6A75; }
+  .btn:focus-visible { outline: 2px solid #1F6A75; outline-offset: 2px; }
+
+  .note {
+    margin: 16px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: #55656A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="header">
+    <h1>Plans for every crew size</h1>
+    <p class="lead">Every plan includes scheduling and customer reminders.</p>
+  </header>
+
+  <ul class="plans" aria-label="Plans">
+    <li class="plan" aria-labelledby="plan-solo">
+      <h2 class="plan-name" id="plan-solo">Solo</h2>
+      <p class="price"><span class="amount">$29</span><span class="period">per month</span></p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 technician</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>50 jobs a month</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Text reminders</li>
+      </ul>
+      <a class="btn" href="#">Choose Solo</a>
+    </li>
+
+    <li class="plan" aria-labelledby="plan-crew">
+      <h2 class="plan-name" id="plan-crew">Crew</h2>
+      <p class="price"><span class="amount">$79</span><span class="period">per month</span></p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 8 technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Route planning</li>
+      </ul>
+      <a class="btn" href="#">Choose Crew</a>
+    </li>
+
+    <li class="plan" aria-labelledby="plan-company">
+      <h2 class="plan-name" id="plan-company">Company</h2>
+      <p class="price"><span class="amount">$199</span><span class="period">per month</span></p>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited technicians</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited jobs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly reports</li>
+      </ul>
+      <a class="btn" href="#">Choose Company</a>
+    </li>
+  </ul>
+
+  <p class="note">Cancel anytime.</p>
+</main>
+</body>
+</html>

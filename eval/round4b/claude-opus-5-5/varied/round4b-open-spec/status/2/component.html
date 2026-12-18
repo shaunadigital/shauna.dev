@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System status · Lantern</title>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --sand: #E4F0F2;
+    --wash: #F6F8F8;
+    --ink: #0B1416;
+    --muted: #55656A;
+    --accent: #1F6A75;
+    --accent-line: #9CCBD2;
+    --on-ink: #FFFFFF;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans: "LINE Seed JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); }
+
+  /* 1280 frame: 64px margins, 12 columns, 32px gutters */
+  #component {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 48px 64px 64px;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Header */
+  .header { grid-column: 1 / -1; }
+  .header h1 {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--sand);
+    border-radius: 8px;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .summary svg { color: var(--accent); flex: none; }
+
+  /* Columns */
+  .main { grid-column: 1 / span 8; display: grid; gap: 32px; }
+  .aside { grid-column: 9 / span 4; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Services table */
+  .services { padding: 8px 24px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 12px 0;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  tbody tr:last-child > * { border-bottom: 0; }
+
+  thead th {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  tbody th {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .col-service { width: 50%; }
+  .col-state { width: 30%; }
+  .col-uptime {
+    width: 20%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .state svg { flex: none; }
+  .state--running { color: var(--accent); }
+  .state--slow {
+    color: var(--ink);
+    font-weight: 700;
+    padding: 4px 12px 4px 8px;
+    background: var(--sand);
+    border-radius: 999px;
+  }
+  .is-degraded .col-uptime { font-weight: 700; }
+
+  /* Incidents */
+  .incidents ul { list-style: none; margin: 0; padding: 0; }
+  .incidents li {
+    padding: 12px 0;
+    border-top: 1px solid var(--accent-line);
+  }
+  .incidents li:first-child { border-top: 0; padding-top: 0; }
+  .incidents li:last-child { padding-bottom: 0; }
+  .incidents time { font-weight: 700; }
+
+  /* Subscribe */
+  .subscribe label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .field-row { display: flex; gap: 8px; }
+  input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+  }
+  input[type="email"]:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button {
+    height: 44px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--on-ink);
+    background: var(--ink);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease);
+  }
+  button:hover { background: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main id="component">
+  <header class="header">
+    <h1>System status</h1>
+    <p class="summary">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+        <path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      All systems are running
+    </p>
+  </header>
+
+  <div class="main">
+    <section class="card services" aria-label="Services">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="col-service">Service</th>
+            <th scope="col" class="col-state">State</th>
+            <th scope="col" class="col-uptime">Uptime</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="col-service">Scheduling</th>
+            <td class="col-state"><span class="state state--running"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>Running</span></td>
+            <td class="col-uptime">99.98%</td>
+          </tr>
+          <tr>
+            <th scope="row" class="col-service">Text messages</th>
+            <td class="col-state"><span class="state state--running"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>Running</span></td>
+            <td class="col-uptime">99.95%</td>
+          </tr>
+          <tr class="is-degraded">
+            <th scope="row" class="col-service">Payments</th>
+            <td class="col-state"><span class="state state--slow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Slow</span></td>
+            <td class="col-uptime">99.61%</td>
+          </tr>
+          <tr>
+            <th scope="row" class="col-service">Mobile app</th>
+            <td class="col-state"><span class="state state--running"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>Running</span></td>
+            <td class="col-uptime">99.99%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card incidents" aria-labelledby="incidents-heading">
+      <h2 id="incidents-heading">Past incidents</h2>
+      <ul>
+        <li><time datetime="11-03">November 3,</time> Payments were slow for 40 minutes</li>
+        <li><time datetime="10-21">October 21,</time> Text messages were delayed for 15 minutes</li>
+      </ul>
+    </section>
+  </div>
+
+  <aside class="aside">
+    <form class="card subscribe" action="#" method="post">
+      <label for="status-email">Get status updates</label>
+      <div class="field-row">
+        <input id="status-email" name="email" type="email" autocomplete="email" required>
+        <button type="submit">Subscribe</button>
+      </div>
+    </form>
+  </aside>
+</main>
+</body>
+</html>
